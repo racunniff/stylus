@@ -1,0 +1,138 @@
+Header files:
+
+	errors.h		Defines error codes used by interpreter
+	globals.h		Global variables and function prototypes
+	graphics.h		Defines graphics state (see gsave/grestore)
+	opcodes.h		Enumeration of all opcodes
+	streams.h		Defines I/O streams
+	vars.h			Defines variable structure
+	import.h		Defines message-passing interface to
+				ProVector - DO NOT MODIFY THIS FILE;
+				IT IS A COPY FROM PV SOURCE!
+
+
+Source files:
+
+	dict.c			Routines to handle dictionary stuff
+	exec.c			Sequencing/looping/etc.
+	fonts.c			Font emulation
+	graphics.c		Misc graphics routines
+	import.c		Interface to ProVector
+	init.c			Initializes the interpreter
+	lexer.c			Lexical analysis/tokenizing
+	main.c			Main program/execution loop
+	matrix.c		Matrix manipulation/inversion/etc.
+	names.c			Maintains hash table of names
+	oparith.c		Arithmetic operators
+	opbool.c		Boolean, comparison, bitwise operators
+	opcodes.c		Misc operators + opcode table
+	opdict.c		Dictionary operators
+	opflow.c		Control flow operators
+	opfont.c		Character and font operators
+	opmath.c		Other math operations
+	opmatrix.c		Matrix operators
+	opmisc.c		More miscellaneous operators
+	oppath.c		Path construction (moveto/lineto/etc.)
+	optype.c		Type, attr, and conversion operators
+	opstyle.c		Style and misc graphics operators
+	opstack.c		Stack manipulation operators
+	streams.c		I/O streams implementation
+	util.c			Miscellaneous utilities
+	vars.c			Variable manipulation, including
+				"virtual memory"
+Internals:
+
+	The central unit of manipulation is the Var structure (from
+	vars.h).  This structure is taken directly from the PostScript
+	definition of a value, right down to the access restrictions and
+	types.  Composite types (strings, arrays, dictionaries) are
+	represented by the SegPtr structure.  This pointer is structured
+	this way to enable the save/restore semantics, as well as
+	to implement a reference count for storage deallocation (when
+	an allocated segment's reference count hits zero, it gets
+	freed).  The routines in vars.c should be sufficient for any
+	manipulations need on a SegPtr.  Note that ALL routines in
+	the interpreter return an error indication, which is simply
+	the negative of one of the enumerations in errors.h.  Please
+	follow this convention in any new routines written, and please
+	check ALL return values for error conditions (see the opcode
+	implementations for examples).  Not only does this help the user
+	when bad PostScript is input, but it also helps catch OUR errors
+	when we do something silly.
+
+	To create a SegPtr, use one of the following two routines:
+
+		err = CreateArray( int NumElems, SegPtr *Res )
+		err = CreateString( int NumElems, SegPtr *Res )
+
+	To manipulate these values, you will want to do one of:
+
+		V = VarPtr( SegPtr Arr )
+		S = StrPtr( SegPtr Str )
+
+	This returns an actual C pointer that you can use like you
+	always use C pointers (i.e. indexing, etc.).  Do not hold
+	these pointers for long, since the memory allocation structures
+	move things around periodically.  It is save to keep the pointers
+	around for the execution time of one operator.
+
+	Any time a copy of a SegPtr is saved somewhere, you should do
+	an AddRef to that SegPtr - it increments the reference count.
+	Any time that you change the contents of a SegPtr, you should
+	call Damage on that SegPtr.  This is what implements the save/
+	restore semantics - damaged SegPtrs are stored on a list that
+	tells restore how to do its job.  Any time a SegPtr becomes
+	inaccessible (i.e. you just overwrote what used to point to
+	it) you should call DestroySeg on that SegPtr.  It will decrement
+	the reference count and possible free the segment.  There are
+	examples of all these calls scattered throughout the interpreter.
+
+	Simple variables can be easily created with the following routines:
+
+		IntVar( int Val )	makes an integer Var with the
+					specified value
+		FloatVar( double Val )	makes a floating point Var with
+					the specified value
+
+	Should you need a Null variable for some reason, the Var variable
+	NullVar contains such a variable that you can use.
+
+	Another important data structure is the Stream.  It can either
+	represent a file or a string from which data is to be taken.
+	This union makes it easy to implement the PostScript token
+	command, since the lexical analyzer can be written in terms
+	of Stream calls instead of stdio FILE calls or string calls.
+	The routine StrFILE creates a Stream from a FILE pointer.  The
+	routine StrChar creates a Stream from a char pointer.  When
+	you are done with a Stream, do a CloseStr on it.  There are
+	convenience macros you can use to do I/O to a stream:
+
+		SGET(stream)		gets the next character from the Stream
+		SUNGET(stream,chr)	Ungets that character to the Stream
+		SSEEK(stream,pos)	Moves the current Stream position
+		STELL(stream)		Returns the current Stream position
+
+	You should not need to know the internals of the lexer or
+	the execution stack (actually, read that: I'm too lazy to
+	type the internals in :-), but if you find you DO, please
+	let me know and I'll try my best to explain it (I'm not
+	sure I always understand...)
+
+	One last note, on style.  I am not a style dictator; I
+	don't care too much how far you indent, or whether you
+	put the braces on the same line or on the following line
+	of and if statement, or other nitpicks.  I would prefer,
+	though, that you don't re-indent all of the code I've written,
+	since that will make it hard to see the changes you've made
+	(they'll be buried in the cosmetic changes...)  There
+	are a few important guidelines I have tried to follow in
+	this project:
+
+		1. ALWAYS ALWAYS ALWAYS use ANSI C prototypes
+		2. ALWAYS check for error returns, and return
+		   errors as appropriate
+		3. Micro-optimizations that sacrifice code
+		   readability are not welcome.  I have already
+		   profiled the code and hand-optimized a few
+		   sections; the rest can wait until we're done.
+		4. There is no #4.

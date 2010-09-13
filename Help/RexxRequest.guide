@@ -1,0 +1,546 @@
+@DATABASE RexxRequest.guide
+## $VER: RexxRequest.guide 3.0 (06.Feb.95)
+
+@NODE Main "RexxRequest Command Host Help - Table of Contents"
+@TOC ProVector.guide/Main
+
+
+@{b}@{u}Table of Contents@{uu}@{ub}
+
+	@{" GetRequest   " link GetRequest}
+	@{" GetFiles     " link GetFiles}
+	@{" Quit         " link Quit}
+	@{" Return Codes " link Returns}
+
+
+@{u}Introduction@{uu}
+
+	RexxRequest is an ARexx command host that gives ARexx programs
+access to the Amiga operating system's gadtools.library for building
+requesters, and the asl.library for standard system requesters such as the
+file requester.  Many of the ARexx macros included with the ProVector
+distribution files take advantage of this utility.
+
+	RexxRequest currently supports three commands, @{b}GetRequest@{ub}, @{b}GetFiles@{ub},
+and @{b}Quit@{ub}.  @{b}GetRequest@{ub} and @{b}GetFiles@{ub} each have a unique compound variable
+(stem) for their respective arguments.  This stem variable is also used for
+return values.
+
+@ENDNODE
+
+
+@NODE GetRequest
+@TITLE "GetRequest"
+@TOC Main
+@PREV Main
+@NEXT GetFiles
+
+
+@{b}@{u}The GetRequest Command@{uu}@{ub}
+
+    	@{b}'GetRequest Gads';			N = Result@{ub}
+
+	@{b}GetRequest@{ub} takes a single compound variable (stem) as its argument.
+The variable is a list of attributes that describe the requester and its
+gadgets.  This stem variable is also used for return values.  The number
+returned in Result is a boolean (0 or 1) success value.  Your macro might
+use a line like the following to call GetRequest:
+
+	@{b}Address REXXREQUEST 'GetRequest Gads'; N=Result@{ub}
+
+	The following is a list of the supported attributes:
+
+		@{b}Gads.PubScreen
+		Gads.n.LeftEdge
+		Gads.n.TopEdge
+		Gads.n.Width
+		Gads.n.Height
+		Gads.n.Label
+		Gads.n.Type
+		Gads.n.EndGad
+		Gads.n.Active
+		Gads.n.Disabled
+		Gads.n.Value
+		Gads.n.Descr
+		Gads.n.Size
+		Gads.NumGads@{ub}
+
+
+	@{b}Gads.Pubscreen@{ub} is the name of the screen on which to the requester
+will appear.  This field is optional; if not specified, the requester
+appears on the Workbench screen.
+
+	@{b}Gads.NumGads@{ub} is the number of gadgets the requester will contain,
+and is a @{b}required@{ub} field.
+
+	@{b}Gads.1@{ub} through @{b}Gads.NumGads-1@{ub} (Gads.n. above) represent the
+individual gadgets of the requester.  The subfields described below are used
+to specify each gadgets attributes.  @{b}Gads.0@{ub} is a special case, representing
+the requester window's attributes.  Only @{b}.LeftEdge, .TopEdge, .Width,
+.Height,@{ub} and @{b}.Label@{ub} are relevant to @{b}Gads.0.@{ub}  All other fields are ignored.
+
+	@{b}.LeftEdge@{ub}	X position of the gadget, relative to window.
+			This value is @{b}required@{ub}.
+
+	@{b}.TopEdge@{ub}	Y position of the gadget, relative to window.
+			This value is @{b}required@{ub}.
+
+	@{b}.Width@{ub}		Width of the gadget.  This value is @{b}required@{ub}.
+
+	@{b}.Height@{ub}		Height of the gadget.  This value is @{b}required@{ub}.
+
+	@{b}.Label@{ub}		Label of the gadget.  This value is optional.
+
+	@{b}.Type@{ub}		One of the following:
+			  @{b}Toggle@{ub}      a checkbox gadget
+			  @{b}Radio@{ub}       a radio button gadget
+			  @{b}Cycle@{ub}       a cycle gadget
+			  @{b}Button@{ub}      a command button (e.g. OK or Cancel)
+			  @{b}HSlide@{ub}      a horizontal slider, from 0 to 65535
+			  @{b}HVal0@{ub}       a horiz. valuator counting from 0
+			  @{b}HVal1@{ub}       a horiz. valuator counting from 1
+			  @{b}VSlide@{ub}      a vertical slider, from 0 to 65535
+			  @{b}VVal0@{ub}       a vert. valuator counting from 0
+			  @{b}VVal1@{ub}       a vert. valuator counting from 1
+			  @{b}List@{ub}        a scrolling list
+			  @{b}Integer@{ub}     user types an integer
+			  @{b}String@{ub}      user types a string
+			  @{b}Label@{ub}       merely a text string to display
+			This field is @{b}required@{ub} for all but gads.0.
+
+	@{b}.EndGad@{ub}		1 for OK gadget, -1 for Cancel gadget (optional).
+			this is most useful for Button, String, and Integer
+			gadgets.
+
+	@{b}.Active@{ub}		1 if this String or Integer gadget is to be activated
+			when the requester is opened.  This is optional,
+			and defaults to 0.
+
+	@{b}.Disabled@{ub}	1 if this gadget is to be ghosted, and unavailable
+			for use.  This is optional, and defaults to 0.
+
+	@{b}.Value@{ub}		Initial and return value of the gadget, as follows:
+			  @{b}Toggle@{ub}     state, 0 or 1
+			  @{b}Radio@{ub}      which radio selected, from 0 to numrad-1
+			  @{b}Cycle@{ub}      which cycle selected, from 0 to numcyc-1
+			  @{b}HSlide@{ub}     initial position, 0 to 65535
+			  @{b}HVal0@{ub}      initial position, 0 to numval-1
+			  @{b}HVal1@{ub}      initial position, 1 to numval
+			  @{b}VSlide@{ub}     initial position, 0 to 65535
+			  @{b}VVal0@{ub}      initial position, 0 to numval-1
+			  @{b}VVal1@{ub}      initial position, 1 to numval
+			  @{b}List@{ub}       selected item, from 0 to numlist-1
+			  @{b}Integer@{ub}    value typed
+			  @{b}String@{ub}     value typed
+			This is optional, and defaults to 0, or null.
+
+	@{b}.Descr@{ub}		Description of the gadget, as follows:
+			  @{b}Radio@{ub}      array of radio labels
+			  @{b}Cycle@{ub}      array of cycle labels
+			  @{b}List@{ub}       array of list values
+			This is @{b}required@{ub} for those gadget types.
+
+	@{b}.Size@{ub}		"Size" of the gadget, as follows:
+			  @{b}Radio@{ub}      number of radio labels
+			  @{b}Cycle@{ub}      number of cycle labels
+			  @{b}HSlide@{ub}     size of hit box, 0 to 65535
+			  @{b}HVal0@{ub}      number of positions
+			  @{b}HVal1@{ub}      number of positions
+			  @{b}VSlide@{ub}     size of hit box, 0 to 65535
+			  @{b}VVal0@{ub}      number of positions
+			  @{b}VVal1@{ub}      number of positions
+			  @{b}List@{ub}       number of list values
+			  @{b}Integer@{ub}    maximum # of digits
+			  @{b}String@{ub}     maximum # of characters
+			(This is @{b}required@{ub} for the named gadget types.)
+
+	Upon return, the Result variable contains the index of the @{b}OK@{ub} gadget
+selected, or -1 indicating that a @{b}Cancel@{ub} gadget was selected (or the window
+close gadget). If the @{b}OK@{ub} gadget is selected, then the gadget list may be
+scanned to see what the VALUE's of the various gadgets were changed to.
+
+
+@{u}Error Returns@{uu}
+
+	The following are possible error values that @{b}GetRequest@{ub} may return
+in the ARexx RC variable:
+
+	Return Code (RC)	Explanation
+
+		10		User hit a @{b}Cancel@{ub} gadget or closed the
+				   window.
+		20		A required field was not specified.
+		30		A bad value was given for a field.
+		40		An illegal command was given to REXXREQUEST.
+		50		An internal error occurred (most likely out
+				   of memory).
+
+
+@{u}An Example Macro@{uu}
+
+	/* A Multiple Choice Test with GetRequest */
+
+	Address REXXREQUEST
+	options results
+
+	/* Establish window */
+	Gads.0.LeftEdge = 50; Gads.0.TopEdge = 50
+	Gads.0.Width = 200; Gads.0.Height = 150
+	Gads.0.Label = "Select something:"
+
+	/* Set up the multiple-choice radio button */
+	Gads.1.LeftEdge = 8; Gads.1.TopEdge = 8
+	Gads.1.Width = 64; Gads.1.Height = 12
+	Gads.1.Type = Radio
+	Gads.1.Size = 4
+	Gads.1.Descr.0 = "First"
+	Gads.1.Descr.1 = "Second"
+	Gads.1.Descr.2 = "Third"
+	Gads.1.Descr.3 = "Fourth"
+
+	/* Set up the OK and CANCEL buttons */
+	Gads.2.LeftEdge = 8; Gads.2.TopEdge = 56
+	Gads.2.Width = 64; Gads.2.Height = 12
+	Gads.2.Type = Button; Gads.2.Label = "OK"; Gads.2.EndGad = 1
+
+	Gads.3.LeftEdge = 108; Gads.3.TopEdge = 56
+	Gads.3.Width = 64; Gads.3.Height = 12
+	Gads.3.Type = Button; Gads.3.Label = "Cancel"; Gads.3.EndGad = -1
+
+	/* OK; now pop the requester up */
+	Gads.NumGads = 4
+	'GetRequest Gads'; OK=Result
+
+	if OK > 0 then do
+		/* The user didn't cancel the requester... */
+		Sel = Gads.1.Value
+		say "Value is: " Gads.1.Descr.Sel
+	end
+
+	/* EOF - Test GetRequeset */
+
+@ENDNODE
+
+
+@NODE GetFiles
+@TITLE "GetFiles"
+@TOC Main
+@PREV GetRequest
+@NEXT Quit
+
+
+@{b}@{u}The GetFiles Command@{uu}@{ub}
+
+    	@{b}'GetFiles TagList';			NumFiles = Result@{ub}
+
+	RexxRequest now supports the ASL file requester.  The syntax for
+calling the file requester is similar to that of the @{b}GetRequest@{ub} command of
+RexxRequest; ie., you address REXXREQUEST, give it the command, @{b}GetFiles@{ub}
+and a stem variable that represents a list of file requester attributes.
+(For Amiga C programmers, this list is directly analogous to a file
+requester tag list.)  Thus:
+
+	@{b}Address REXXREQUEST 'GetFiles Tags';  NumFiles = Result@{ub}
+
+	The following is a list of the supported attributes, and their
+default values.
+
+		@{b}Tags.LeftEdge@{ub}	= 0
+		@{b}Tags.TopEdge@{ub}	= 11
+		@{b}Tags.Width@{ub}	= 320
+		@{b}Tags.Height@{ub}	= 200
+		@{b}Tags.PubScreen@{ub}	= "WORKBENCH"
+		@{b}Tags.Title@{ub}	= ""
+		@{b}Tags.OK@{ub}		= "OK"
+		@{b}Tags.Cancel@{ub}	= "Cancel"
+		@{b}Tags.File@{ub}	= ""
+		@{b}Tags.Dir@{ub}	= ""
+		@{b}Tags.Patt@{ub}	= ""
+		@{b}Tags.Save@{ub}	= 0
+		@{b}Tags.Multi@{ub}	= 0
+		@{b}Tags.PattGad@{ub}	= 0
+		@{b}Tags.DirOnly@{ub}	= 0
+		@{b}Tags.NoIcons@{ub}	= 1
+		@{b}Tags.FiltDirs@{ub}	= 0
+
+Note:  The stem name can be any legal REXX stem.  "Tags" is used as a
+convenient example.
+
+	All fields are optional; if not supplied, defaults will be used.
+However, the stem variable name @{b}must@{ub} be supplied for return values.
+
+	The @{b}*.LeftEdge@{ub} field specifies the distance in pixels of the file
+requester from the left edge of the screen.  The @{b}*.TopEdge@{ub} field specifies
+the distance of the file requester from the top edge of the screen.   The
+*.Width field specifies the width of the file requester.  Lastly, the
+*.Height field specifies the height of the file requester.
+
+	The @{b}*.PubScreen@{ub} text string can be used to specify the name of the
+Public Screen you wish the file requester to open on.  If no name is
+supplied it will default to "WORKBENCH."  If the specified screen is not
+found, the file requester will not open.
+
+	The @{b}*.Title@{ub} text string will appear in the title bar of the file
+requester.
+@{b}
+	The @{b}*.OK@{ub} text string in the positive gadget.  The @{b}*.Cancel@{ub} text
+string appears in the negative gadget.
+
+	The @{b}*.File@{ub} text string may be used to specify the initial file name
+that appears in the @{b}File@{ub} text gadget of the file requester.  If a filename
+is selected, it will be returned in this field.
+
+	The @{b}*.Dir@{ub} text string specifies the initial directory that appears
+in the @{b}Drawer@{ub} text gadget.  If the user selects a file, the directory path
+will be returned in this field.  If this Tag is not specified the requester
+willl default to directory from which RexxRequest was started (probably
+"SYS:WBStartup").
+
+	The @{b}*.Patt@{ub} text string can be used to specify a wildcard pattern to
+filter the files displayed in the requester.
+
+	The @{b}*.Save@{ub} boolean field can be set to either 0 or 1 (true or
+false).  If it is set true, the file requester will use an alternate color
+scheme to indicate that it is in Save mode.  This field will also disable
+double-clicking on a filename to indicate acceptance; this is to avoid the
+accidental overwriting of files.
+
+	If the @{b}*.Multi@{ub} boolean field is set equal to 1 (true), the user may
+select multiple files.  The filenames will be returned in @{b}Tags.Multi.0@{ub}
+through @{b}Tags.Multi.n-1@{ub} (where "n" is the number of files selected.  The
+number of selected files selected will be in Result.  If the @{b}*.Save@{ub} field is
+set true, this @{b}*.Multi@{ub} will be ignored.
+
+	If the @{b}*.PattGad@{ub} boolean is true, the file requester will display a
+@{b}Pattern@{ub} text gadget.  This gadget will initially contain the value of @{b}*.Patt.@{ub}
+
+	If the @{b}*.DirOnly@{ub} boolean is true, the requester will only list
+directorys, and will not have a @{b}File@{ub} text gadget.  The user will only be
+able to select a directory.
+
+	If the @{b}*.NoIcons@{ub} boolean is true (the default), the file requester
+will not list icon (*.info) files.
+
+	If the @{b}*.FiltDirs@{ub} boolean is true, the requester will apply the
+@{b}*.Patt@{ub} filter to directories as well.
+
+
+@{u}Return Values@{uu}
+
+	The special ARexx variable Result will contain a boolean (1 or 0)
+depending on whether the user selects OK or Cancel.  If Multiple-Selection
+is enabled (Tags.Multi = 1), then the number of files selected will be in
+Result.
+
+	Of the above list of attribute fields, the following are also used
+for return values.
+
+	@{b}Tags.LeftEdge
+	Tags.TopEdge
+	Tags.Width
+	Tags.Height
+	Tags.File
+	Tags.Dir
+	Tags.Multi@{ub}
+
+	The @{b}*.File@{ub} field will contain the file name selected.  The @{b}*.Dir@{ub}
+field will contain the directory (drawer).  You will need to concatenate
+these two fields if you need a fully qualified filename.  For example:
+
+    @{b}/* Append "/" to directory name if needed;
+       then concatentate with the filename */
+    FullName = Tags.Dir
+    if right(FullName,1) ~= ":" then FullName = FullName||"/"
+    FullName = FullName||Tags.File@{ub}
+
+	If Multiple-Selection is enabled (@{b}Tags.Multi = 1@{ub}), then @{b}Tags.Multi.0@{ub}
+through @{b}Tags.Multi.Result-1@{ub} will contain the files selected.  Remember that
+in this case the Result of 'GetFiles' is the number of files selected.
+
+	The requester position fields will have the position and size of the
+file requester when the user closed it.  You can use these fields to reopen
+the requester in the user's preferred position.
+
+
+@{u}Additional Considerations@{uu}
+
+	Since the default for the @{b}*.Dir@{ub} field is a null string (""), the
+file requester will default to the home directory of RexxRequest.  You can
+use the REXX Pragma() function to get the current directory of your macro,
+then assign its result to the @{b}*.Dir@{ub} field to make the file requester open in
+the macro's currrent directory.  Thus:
+
+    @{b}/* Get macro current directory; assign to file requester directory */
+    CurrDir = Pragma("D")
+    Tags.Dir = CurrDir
+    /* OR, if you wish to be terse */
+    Tags.Dir = Pragma("D")@{ub}
+
+
+@{u}An Example Macro@{uu}
+
+	/* Test RexxRequest ASL support */
+
+	options results
+
+	Tags.LeftEdge = 0
+	Tags.TopEdge = 11
+	Tags.Width = 320
+	Tags.Height = 200
+	Tags.PubScreen = ""
+	Tags.Title = "Select File(s):"
+	Tags.OK = "OK"
+	Tags.Cancel = "Cancel"
+	Tags.File = ""
+	Tags.Dir = Pragma("D")		/* Set to macro's directory */
+	Tags.Patt = "#?.txt"		/* Only show text files */
+	Tags.Save = 0
+	Tags.Multi = 1
+	Tags.PattGad = 1
+	Tags.DirOnly = 0
+	Tags.NoIcons = 1
+	Tags.FiltDirs = 0
+
+	Address REXXREQUEST
+	 'GetFiles Tags';	NumFiles = Result
+
+	say "RC = "||RC
+	say "NumFiles = "||NumFiles
+	say "Dir = "||Tags.Dir
+	say "File = "||Tags.File
+	do i=0 while i<NumFiles
+		say "Multi-File = "||Tags.Multi.i
+	end
+
+	say "Tags.LeftEdge = "||Tags.LeftEdge
+	say "Tags.TopEdge = "||Tags.TopEdge
+	say "Tags.Width = "||Tags.Width
+	say "Tags.Height = "||Tags.Height
+
+	/* EOF - Test RexxRequest ASL support */
+
+
+@{u}Error Returns@{uu}
+
+	The following are possible error values that may be returned in the
+ARexx RC variable:
+
+	Return Code (RC)	Explanation
+
+		 0		User canceled the file requester.
+		60		Not enought memory to open file requester.
+		80		ARexx was unable to return the values of the
+				   @{b}GetFiles@{ub} command.  This could be due to a
+				   shortage of memory, a text string that is
+				   too long, or an invalid message.
+
+
+@{u}ASL File Requester Tags and RexxRequest Equivalents@{uu}
+
+	The column on the left lists the ASL file requester tags as
+documented by Commodore, and their RexxRequest equivalents.
+
+        ASLFR_InitialLeftEdge    Tags.LeftEdge
+        ASLFR_InitialTopEdge     Tags.TopEdge
+        ASLFR_InitialWidth       Tags.Width
+        ASLFR_InitialHeight      Tags.Height
+        ASLFR_PubScreenName      Tags.PubScreen
+        ASLFR_TitleText          Tags.Title
+        ASLFR_PositiveText       Tags.OK
+        ASLFR_NegativeText       Tags.Cancel
+        ASLFR_InitialFile        Tags.File
+        ASLFR_InitialDrawer      Tags.Dir
+        ASLFR_InitialPattern     Tags.Patt
+        ASLFR_DoSaveMode         Tags.Save
+        ASLFR_DoMultiSelect      Tags.Multi
+        ASLFR_DoPatterns         Tags.PattGad
+        ASLFR_DrawersOnly        Tags.DirOnly
+        ASLFR_RejectIcons        Tags.NoIcons
+        ASLFR_FilterDrawers      Tags.FiltDirs
+
+
+@{u}The Default Tag List of RexxRequest@{uu}
+
+	The following is the default tag structure that is passed to the ASL
+library, if not modified by the above RexxRequest variables.
+
+/* Set file requester tags */
+    struct TagItem FRTags[] = {
+        ASLFR_InitialLeftEdge,  0,
+        ASLFR_InitialTopEdge,   11,
+        ASLFR_InitialWidth,     320,
+        ASLFR_InitialHeight,    200,
+        ASLFR_PubScreenName,    (ULONG)"WORKBENCH",
+        ASLFR_TitleText,        (ULONG)"",
+        ASLFR_PositiveText,     (ULONG)"OK",
+        ASLFR_NegativeText,     (ULONG)"Cancel",
+        ASLFR_InitialFile,      (ULONG)"",
+        ASLFR_InitialDrawer,    (ULONG)"",
+        ASLFR_InitialPattern,   (ULONG)"",
+        ASLFR_DoSaveMode,       0,
+        ASLFR_DoMultiSelect,    0,
+        ASLFR_DoPatterns,       0,
+        ASLFR_DrawersOnly,      0,
+        ASLFR_RejectIcons,      1,
+        ASLFR_FilterDrawers,    0,
+        TAG_DONE,
+    };
+
+@ENDNODE
+
+
+@NODE Quit
+@TITLE "Quit"
+@TOC Main
+@PREV GetFiles
+@NEXT Returns
+
+@{b}@{u}The Quit Command@{uu}@{ub}
+
+	The @{b}Quit@{ub} command tells RexxRequest to free the system resources it
+has acquired, and quit.  For instance, to tell RexxRequest to quit from a
+CLI or Shell, enter the following command:
+
+	@{b}1> rx "address REXXREQUEST;'Quit'"@{ub}
+
+@ENDNODE
+
+
+@NODE Returns
+@TITLE "Return Codes"
+@TOC Main
+@PREV Quit
+@NEXT Main
+
+
+@{b}@{u}Error Returns@{uu}@{ub}
+
+	The following are possible error values that @{b}GetRequest@{ub} may return
+in the ARexx RC variable:
+
+	Return Code (RC)	Explanation
+
+		10		User hit a @{b}Cancel@{ub} gadget or closed the
+				   window.
+		20		A required field was not specified.
+		30		A bad value was given for a field.
+		40		An illegal command was given to REXXREQUEST.
+		50		An internal error occurred (most likely out
+				   of memory).
+
+
+	The following are possible error values that @{b}GetFiles@{ub} may return in
+the ARexx RC variable:
+
+	Return Code (RC)	Explanation
+
+		 0		User canceled the file requester.
+		60		Not enough memory to open file requester.
+		80		ARexx was unable to return the values of the
+				   @{b}GetFiles@{ub} command.  This could be due to a
+				   shortage of memory, a text string that is
+				   too long, or an invalid message.
+
+@ENDNODE
+
+

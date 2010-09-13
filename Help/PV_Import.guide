@@ -1,0 +1,702 @@
+@DATABASE PV_Import.guide
+## $VER: PV_Import.guide 3.0 (06.Feb.95)
+## NOTE: To enter the sub-menu char "»" press Alt-0.
+
+@NODE Main
+@TITLE "ProVector Import Drivers"
+@TOC ProVector.guide/Main
+@PREV ProVector.guide/Main
+@NEXT External
+
+@{b}@{u}Import Modules@{uu}@{ub}
+
+	@{" External   " link External} - External Module Requester
+	@{" DR2D       " link DR2D} - IFF-DR2D, Standard Amiga Structured Drawings
+	@{" HPGLImport " link HPGL} - Commonly Used by Plotters & Sign-Cutters
+	@{" ILBM       " link ILBM} - IFF-ILBM, Standard Amiga Bitmaps
+	@{" LightWave® " link LightWave} - Video Toaster® 3-D
+	@{" PSImport   " link PostScript} - PostScript, EPS, Illustrator, etc.
+
+
+@{u}The Project/Import Sub-Menu@{uu}
+
+	The @{b}Project/Import  »@{ub} lists the different file formats that
+ProVector® can load.  There will always be at least three items in the
+sub-menu:
+
+	@{" External " link External}
+	@{" DR2D     " link DR2D}
+	@{" ILBM     " link ILBM}
+
+	These three functions are built into ProVector.  Additional sub-menu
+items may be present, depending on whether you have any external import
+modules installed.  Any import modules that ProVector finds in the PV_Import
+drawer at startup will automatically be added to the @{b}Project/Import  »@{ub}
+sub-menu*.
+
+	The ProVector Installer program may have installed, or given you the
+option to install external import modules.  Some external modules may have
+been included in your package; other specialized modules may be available as
+separate products from Stylus, Inc.  Import modules currently available from
+Stylus, Inc. include PSImport, featuring full PostScript to IFF-DR2D
+interpretation; and HPGLImport, for importing HP-GL® files.  Other import
+modules may be available.  If you have need for particular import
+capabilities, please contact Stylus, Inc.
+
+	Choosing an import module from the @{b}Project/Import  »@{ub} sub-menu will
+open a requester with options specific to that module.  The exception is
+@{b}Project/Import/External@{ub}, which opens a file requester to allow you to load
+an import module from a drawer other than the standard PV_Import drawer.
+
+	All ProVector Import modules insert the imported file into the
+current project.  Thus @{b}Project/Import/DR2D...@{ub} will import a DR2D structured
+drawing into the current drawing; in contrast, @{b}Project/Open...@{ub} will open a
+DR2D file as a new project.
+
+	*(Specifically, ProVector will assume that any file found in the
+PV_Import drawer that has its "Executable" protection bit set is an import
+module.)
+
+@ENDNODE
+
+
+@NODE External
+@TITLE "Project/Import/External..."
+@TOC Main
+@PREV Main
+@NEXT DR2D
+
+@{b}@{u}Sub-Menu Item:	Project/Import/External...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choosing the @{b}Project/Import/External...@{ub} sub-menu item opens the file
+requester to load an import module located in some directory or device
+other than the standard PV_Import drawer.
+
+	Once you select the module's file name, the module will load and
+display its requester just like any of the modules found in the PV_Import
+drawer.
+
+	See @{" Project/Open... " link Provector.guide/PM_OPEN} for more details on the file requester.
+
+@ENDNODE
+
+
+@NODE DR2D
+@TITLE "Project/Import/DR2D..."
+@TOC Main
+@PREV External
+@NEXT ILBM
+
+@{b}@{u}Menu Item:	Project/Import/DR2D...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choosing the @{b}Project/Import/DR2D...@{ub} sub-menu item will open a file
+requester similar to the @{" Project/Open... " link ProVector.guide/PM_OPEN} menu item.  However, instead of
+opening the selected DR2D file as a separate project, the drawing will be
+inserted into the current project window.
+
+	The objects of the imported drawing will assume the corresponding
+colors and fill patterns of the current project's palette.  The palette of
+the imported drawing is ignored.  Thus, an object with solid fill #2 (pure
+red in the default palette) will assume the RGB (Red, Blue, Green) color
+values of color #2 in the importing drawing.  The importing drawing might
+have a custom palette where color #2 has been modified to a burgundy rather
+than a pure red.
+
+	This is similar to the handling of color assignments when objects
+are pasted between projects with the clipboard.  See @{" Edit/Paste " link ProVector.guide/EM_PASTE} for
+details.
+
+@ENDNODE
+
+
+@NODE ILBM
+@TITLE "Project/Import/ILBM..."
+@TOC Main
+@PREV DR2D
+@NEXT HPGL
+
+@{b}@{u}Menu Item:	Project/Import/ILBM...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Project/Import/ILBM...@{ub} sub-menu item to load a bitmap
+into the current project.  After the file requester opens, select a standard
+(IFF-ILBM) bitmap file, just as you would any other file.  The bitmap will be
+displayed in the project.
+
+	The image can be thus be incorporated into your composition, or
+traced with ProVector drawing tools to create a structured (and thus,
+resolution independent) version of the image.  In the second case, the
+original bitmap can then be deleted with the @{" Delete " link ProVector.guide/EM_DELETE} tool to save memory.
+
+	All of the Object Manipulation tools with the exceptions of the
+@{" Rotate " link ProVector.guide/OM_ROTATE} tool and the @{" Change " link ProVector.guide/OM_CHANGE} tool will operate on a bitmap.
+
+	The bitmap itself is not saved in the project file.  Only the
+directory path/filename of the bitmap will be stored in the DR2D (project)
+file.  The bitmap can then be looked up, and reloaded when the project is
+reloaded.
+
+	See @{" Project/Open... " link ProVector.guide/PM_OPEN} for more details on the file requester.
+
+@ENDNODE
+
+
+@NODE HPGL
+@TITLE "Project/Import/HPGLImport..."
+@TOC Main
+@PREV IBLM
+@NEXT LightWave
+
+@{b}@{u}Sub-Menu Item:	Project/Import/HPGLImport...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Select the @{b}Project/Import/HPGLImport...@{ub} menu item to import a file
+in the Hewlett-Packard Graphics Language format.  This format is popular in
+CAD applications and sign-cutting.
+
+	When you choose this item, a small requester opens with a a text
+gadget for specifying the name of the file you wish to import.  Selecting
+the @{b}File@{ub} gadget will open the file requester.
+
+	Select @{b}OK@{ub} when the desired file is entered in the text gadget, and
+the file will be loaded into the current layer.
+
+	Select the @{b}Cancel@{ub} gadget if you do not wish to import a file.
+
+
+@{u}The HPGLImportPath Environment Variable@{uu}
+
+	When you initially select the @{b}OK@{ub} gadget from the HPGLImport requester
+to import a file, HPGLImport will create an environment variable named
+"HPGLImportPath."  Into this variable, HPGLImport will write the drawer
+(directory path) and filename of the last file imported.
+
+	Subsequently, when HPGLImport is loaded, it will retrieve the drawer
+and filename stored in the @{b}HPGLImportPath@{ub} environment variable, and insert it
+into the @{b}File@{ub} text gadget of the HPGLImport requester.  It will also use that
+drawer as the default directory for loading HP-GL files from the Import
+HPGL: file requester.
+
+	The @{b}HPGLImportPath@{ub} variable will persist until you warm boot your
+Amiga.
+
+	If you wish for the environment variable to survive rebooting, open
+a CLI, and enter the following commands:
+
+	@{b}1> MakeDir ENVARC:Stylus
+	1> Copy ENV:PV/HPGLImportPath ENVARC:PV{ub}
+
+	The @{b}HPGLImportPath@{ub} variable will overide the @{b}File@{ub} Tool Type.
+@ENDNODE
+
+
+@NODE LightWave
+@TITLE "Project/Import/LightWave..."
+@TOC Main
+@PREV HPGL
+@NEXT PostScript
+
+@{b}@{u}Sub-Menu Item:	Project/Import/LightWave...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	A LightWave(tm) import module is under development.  Please contact
+Stylus, Inc. if you are interested in this feature.
+
+@ENDNODE
+
+
+@NODE PostScript
+@TITLE "Project/Import/PSImport..."
+@TOC Main
+@PREV LightWave
+@NEXT PS_Request
+
+@{b}@{u}Sub-Menu Item:	Project/Import/PSImport...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Project/Import/PSImport...@{ub} sub-menu item lets you import art
+from virtually any program as long as that program can output industry
+standard PostScript® (PostScript or EPS).
+
+	PSImport actually interprets the PostScript, converting it to
+ProVector data, and rendering it to the screen in true WYSIWYG, not an
+inaccurate bounding-box that makes you guess at image placement.  Once
+imported, the drawing can be edited and saved in any of the output formats
+ProVector supports.
+
+
+@{u}PSImport Usage@{uu}
+
+	When you choose the @{b}Project/Import/PSImport...@{ub} menu item,  a
+requester will open, presenting the PSImport options.  The basic steps are
+outlined below.  For more details see @{" Requester Options " link PS_Request}.
+
+
+@{u}Basic Steps to Import an EPS Drawing:@{uu}
+
+	* Choose the @{b}Project/Import/PSImport...@{ub} menu item.
+
+	* When the PSImport requester opens, select the File gadget to open
+	    the Import PS: file requester for specifying the PostScript file
+	    to be imported.
+
+	* Select a file, then the @{b}OK@{ub} gadget from the Import PS: file
+	    requester.
+
+	* Alternatively, you may simply type the directory path and filename
+	    into the File text gadget at the top of the PSImport requester.
+
+	* Select @{b}OK@{ub} in the PSImport requester.
+
+	* A requester with a @{b}Cancel@{ub} gadget and the message, "Importing..."
+	    will appear during importation.  Selecting the @{b}Cancel@{ub} gadget will
+	    abort the import process.
+
+
+	@{" Requester Options              " link PS_Request}
+	@{" Importing Non-Amiga PostScript " link CrossPlatform}
+	@{" Customizing PSImport Defaults  " link Customize}
+	@{" Calling from ARexx             " link PS_REXX}
+	@{" Limitations of PSImport        " link PS_Limits}
+	@{" PostScript Error Returns       " link PS_Errors}
+	@{" PSImport 3 Changes             " link PS_Changes}
+
+@ENDNODE
+
+
+@NODE PS_Request
+@TITLE "PSImport Requester Options"
+@TOC PostScript
+@PREV PostScript
+@NEXT CrossPlatform
+
+@{b}@{u}Requester Options@{uu}@{ub}
+
+	In addition to the @{b}File@{ub} gadget and @{b}File@{ub} text gadget (and, of course,
+@{b}OK@{ub} and @{b}Cancel@{ub}), the PSImport requester has three other gadgets, @{b}New Colors@{ub},
+@{b}Center@{ub}, and @{b}No Patts@{ub}  Details of all the gadgets follow.
+
+
+@{u}The File Gadget and File Text Gadget@{uu}
+
+	The @{b}File@{ub} gadget opens the Import PS: file requester for selecting a
+PostScript file to load and convert.  Once you have selected a file with the
+requester, the file will be displayed in the @{b}File@{ub} text gadget.
+
+	The contents of the @{b}File@{ub} text gadget can be configured to default to
+a drawer (directory path) and filename of your choice when PSImport is
+initially loaded by setting the File Tool Type in the PSImport tool icon.
+Its syntax follows:
+
+	@{b}File=Volume:DirectoryPath/File@{ub}
+
+	Note that the PSImportPath environment variable takes precedence
+over the @{b}File@{ub} Tool Type.  See @{" Customizing PSImport Defaults " link Customize}.
+
+
+@{u}The New Colors Checkbox@{uu}
+
+	If the @{b}New Colors@{ub} checkbox is selected, ProVector will assign the
+colors of the PostScript file to the available colors of the current
+ProVector project palette, changing the Red/Green/Blue (RGB) values of the
+current project palette to reflect those of the PostScript palette's colors.
+
+	However, colors in the ProVector palette that are already assigned
+to existing objects in the project will not have their RGB values changed.
+
+	When the PostScript file has more colors than are available in the
+ProVector project palette, PSImport will assign the excess colors of the
+PostScript palette to their nearest matches in the existing project palette.
+
+	If the @{b}New Colors@{ub} checkbox is not selected, PSImport will assign the
+colors of the PostScript palette to their nearest matches in the current
+project palette without altering the RGB values of the ProVector palette.
+
+	If the imported PostScript drawing has more than 256 colors, Stylus,
+Inc. recommends that you import the drawing into a new ProVector project (a
+project created with the @{b}Project/New@{ub} menu item), with the @{b}New Colors@{ub} checkbox
+off.  Using the default palette of a new project will give you the best
+approximate matches to the original colors of the PostScript drawing.
+
+	The @{b}NewColors@{ub} option can be configured to default to deselected
+(FALSE) by using the @{b}NewColors@{ub} Tool Type.  Its syntax follows:
+
+	@{b}NewColors=[True|False]@{ub}
+
+	The @{b}New Colors@{ub} checkbox is active (True) by default in the absence of
+a Tool Type setting.  For more information on PSImport Tool Types, see
+@{" Customizing PSImport Defaults " link Customize}.
+
+
+@{u}The Center Checkbox@{uu}
+
+	Selecting the @{b}Center@{ub} checkbox will cause the imported drawing to be
+centered on the importing project's page. This option requires a standard
+Encapsulated PostScript (EPS) bounding-box comment in the source file.
+
+	If the @{b}Center@{ub} checkbox is not active, or the file does not contain a
+proper bounding-box comment, the drawing may be imported off-center, or even
+completely out of view, off the page.
+
+	If the Importing... requester seems to display for an appropriate
+amount of time, then close, but no objects are visible in the drawing, they
+may have been created outside the page limits.  If you suspect this has
+happened, choose the @{b}Edit/Select All@{ub} menu item, then the User/Center menu
+item (an ARexx macro).  Any imported objects will be brought into view.  If
+there are no objects, the macro will give the error, "NO OBJECT SELECTED!"
+
+	If you do not have ARexx installed on your Amiga, you may detect
+objects outside the limits of an apparently empty page by choosing the
+@{b}Edit/Select All@{ub} menu item, then selecting the @{b}Move@{ub} tool. If the @{b}Move@{ub} tool
+stays highlighted, there are objects somewhere on the page.  You should
+choose the @{b}Misc/Page Prefs...@{ub} menu item, and temporarily expand the size of
+your page to bring the objects into view for proper placement.
+
+	The @{b}Cente@{ub}r option can be configured to default to deselected (FALSE)
+by using the @{b}Center@{ub} Tool Type.  Its syntax follows:
+
+	@{b}Center=[True|False]@{ub}
+
+	The @{b}Center@{ub} checkbox is active (True) by default in the absence of a
+Tool Type setting.  For more information on PSImport Tool Types, see
+@{" Customizing PSImport Defaults " link Customize}.
+
+
+@{u}The OK Gadget@{uu}
+
+	Selecting the @{b}OK@{ub} gadget accepts the current settings of the PSImport
+requester, and begins the PostScript interpretation (conversion) process.
+
+
+@{u}The Cancel Gadget@{uu}
+
+	Selecting the @{b}Cancel@{ub} gadget aborts PSImport.  The PSImport requester
+will close without importing a file.
+
+@ENDNODE
+
+
+@NODE CrossPlatform
+@TITLE "CrossPlatform Importing"
+@TOC PostScript
+@PREV PS_Request
+@NEXT Customize
+
+@{u}@{b}Other Computer Platforms@{ub}@{uu}
+
+	PSImport should be able to convert most PostScript structured
+drawings from other (MS-DOS®, Macintosh®, etc.) computer platforms.  You
+simply have to transfer the file from the other system to your Amiga.  There
+are several products available to facilitate this.  A partial list follows:
+
+	Both CrossDOStm from Consultron, and Dos-2-Dostm from Central Coast
+Software will allow your Amiga to read MS-DOS (as well as Atari ST®) format
+disks.
+
+	To read Macintosh disks, there are Mac-2-Dos, from Central Coast
+Software, A-Max IItm from ReadySoft, Inc., and Emplant from Utilities
+Unlimited.
+
+	@{b}Do not FILTER the PostScript!@{ub}
+
+	Diskless file transfers are possible using various networking
+options now available on the Amiga, and, of course, modems.
+
+@ENDNODE
+
+
+@NODE Customize
+@TITLE "Customizing PSImport Defaults"
+@TOC PostScript
+@PREV CrossPlatform
+@NEXT PS_REXX
+
+@{b}@{u}Customizing the PSImport Installation@{uu}@{ub}
+
+	There are several configurable options available to PSimport users.
+These include the @{b}PV_Import:@{ub} logical device, several Tool Types, and the
+@{b}PSImportPath@{ub} environment variable, and several Tool Types.
+
+
+@{u}The PV_Import: Logical Device@{uu}
+
+	ProVector will recognize a @{b}PV_Import:@{ub} logical assignment, if you
+wish to put your "PV_Import" drawer (directory) somewhere other than nested
+within your "ProVector" directory.  You can use the AmigaDOS Assign command
+to create a logical device named "PV_Import:" equivalent to the directory
+path of your choice, and ProVector will always find its import modules if
+they are in that directory.  An example command line follows:
+
+	@{b}1> Assign PV_Import: WORK:PV_Import@{ub}
+
+	See your AmigaDOS documentation for the usage of the Assign command.
+
+
+@{u}PSImport Tool Types@{uu}
+
+	Several PSImport options can be configured by setting Tool Types in
+its tool icon.  The following Tool Types are supported:
+
+	@{b}File=Volume:DirectoryPath/File
+	NewColors=[True|False]
+	Center=[True|False]@{ub}
+
+	All of the Tool Types have equivalent gadgets in the PSImport
+requester, and are described above in the PSImport Usage section with their
+associated gadgets.
+
+	The @{b}PSImportPath@{ub} variable (below) will overide the File Tool Type.
+
+	The PSImport tool icon contains examples of all the above Tool
+Types.  To view or edit the Tool Types, select the PSImport tool icon, then
+choose the Workbench/Info menu item (the @{b}Icons/Information...@{ub} menu item
+under Workbench 2.0). The examples (with the exception of the @{b}File@{ub} Tool
+Type) are set to the same settings that PSImport would use if no Tool Types
+were present.  The @{b}File@{ub} Tool Type is simply set to an arbitrary filename.
+
+
+@{u}The PSImportPath Environment Variable@{uu}
+
+	When you initially select the @{b}OK@{ub} gadget from the PSImport requester
+to import a file, PSImport will create an environment variable named
+"PSImportPath."  Into this variable, PSImport will write the drawer
+(directory path) and filename of the last file imported.
+
+	Subsequently, when PSImport is loaded, it will retrieve the drawer
+and filename stored in the @{b}PSImportPath@{ub} environment variable, and insert it
+into the File text gadget of the PSImport requester.  It will also use that
+drawer as the default directory for loading PostScript files from the Import
+PS: file requester.
+
+	The @{b}PSImportPath@{ub} variable will persist until you warm boot your
+Amiga.
+
+	If you wish for the environment variable to survive rebooting, open
+a CLI, and enter the following commands:
+
+	@{b}1> MakeDir ENVARC:Stylus
+	1> Copy ENV:PV/PSImportPath ENVARC:PV{ub}
+
+	The @{b}PSImportPath@{ub} variable will overide the @{b}File@{ub} Tool Type.
+
+@ENDNODE
+
+
+@NODE PS_REXX
+@TITLE "Calling from ARexx"
+@TOC PostScript
+@PREV Customize
+@NEXT PS_Limits
+
+@{u}Calling PSImport From ARexx@{uu}
+
+	PSImport can be called from ARexx using the @{" Import " link PVRX_Commands.guide/Import} command.
+
+	The arguments are identical to the @{" PSImport Tool Types " link Customize}:
+
+		@{b}File=Volume:DirectoryPath/File
+		NewColors=[True|False]
+		Center=[True|False]@{ub}
+
+	There is an additional option only available through ARexx:
+
+		@{b}AskUser=[True|False]@{ub}
+
+	If @{b}AskUser@{ub} is set equal to "FALSE" the PSImport requester will not
+open, and PSImport will proceed to import a file based the other arguments
+passed from ARexx, the @{b}PSImportPath@{ub} environment variable, and the current
+settings of its Tool Types.
+
+	An example ARexx clause:
+
+	@{b}'Import' "PSImport File=RAM:Temp.eps NewColors=False
+	AskUser=True"@{ub}
+
+	The ARexx arguments will override both the environment variable and
+Tool Type settings; however, they are not required.
+
+@ENDNODE
+
+
+@NODE PS_Limits
+@TITLE "Limitations of PSImport"
+@TOC PostScript
+@PREV PS_REXX
+@NEXT PS_Errors
+
+@{b}@{u}Limited Operators@{uu}@{ub}
+
+	The following operators and variables exist to allow certain
+PostScript® programs to execute properly; however, they are limited in
+certain ways:
+
+	FontDirectory - The PostScript Font Directory exists, but new fonts
+are not placed in it.
+@REM /*** FONT DIR IS MAINTAINED NOW? ***/
+
+	StandardEncoding - Standard Encoding is defined as the native Amiga
+encoding (ANSI 3.64-1979, ISO/DIS 6429.2).
+
+	fill - The fill operator is interpreted the same as the eofill
+operator.
+
+
+@{u}Diverted Operators@{uu}
+
+	The following operators and variables are recognized by PSImport;
+however, they do not actually perform as documented in the PostScript
+Language Reference Manual. They instead pop their arguments off the stack,
+and push an appropriate number of nulls or 0's back on the stack.
+
+	ashow				kshow
+	awidthshow              	makefont
+	banddevice              	nulldevice
+	bytesavailable          	pathforall
+	cachestatus             	prompt
+	charpath                	renderbands
+	clip                    	resetfile
+	clippath                	reversepath
+	copypage                	scalefont
+	currentdash             	setcachedevice
+	currentflat             	setcachelimit
+	currentfont             	setcharwidth
+	currentlinecap          	setdash
+	currentmiterlimit       	setflat
+	currentscreen           	setfont
+	currenttransfer         	setlinecap
+	definefont              	setmiterlimit
+	echo                    	setscreen
+	eoclip                  	settransfer
+	erasepage               	show
+	findfont                	showpage
+	flattenpath             	stringwidth
+	framedevice             	strokepath
+	image                   	usertime
+	imagemask               	vmstatus
+	initclip                	widthshow
+
+
+@{u}Imbedded Assembly Code@{uu}
+
+	Apparently, some early Macintosh programs imbedded 68000 assembly
+code in their PostScript output, actually writing directly to the printer's
+68000 CPU chip.  PSImport will abort if it encounters assembly code.
+
+@ENDNODE
+
+
+@NODE PS_Errors
+@TITLE "PostScript Error Returns"
+@TOC PostScript
+@PREV PS_Limits
+@NEXT PS_Changes
+
+@{b}@{u}PSImport Error Messages@{uu}@{ub}
+
+	The following is a list of possible PostScript errors that PSImport
+may encounter, along with a short explanation of the error.
+
+	@{b}dictfull@{ub}  -  An attempt was made to define a new symbol in a full
+dictionary.
+
+	@{b}dictstackoverflow@{ub}  -  Too many @{b}begin@{ub} operators were found (the
+PostScript limit is 20).
+
+	@{b}dictstackunderflow@{ub}  -  Too many @{b}end@{ub} operators were found (more
+@{b}ends@{ub} than @{b}begins@{ub}).
+
+	@{b}execstackoverflow@{ub}  -  The execution stack (used for keeping track of
+procedure execution) has filled up.  This is caused by too many procedure
+calls.
+
+	@{b}internal@{ub}  -  PSImport has detected an inconsistency in its internal
+data structures.  In the unlikely event that this occurs, please contact
+Stylus, Inc.
+
+	@{b}invalidaccess@{ub}  -  An attempt was made to write to a read-only
+object, or read or write an execute-only object, or do anything with a
+no-access object.
+
+	@{b}invalidexit@{ub}  -  An @{b}exit@{ub} was performed without an enclosing loop
+construct.
+
+	@{b}invalidfileaccess@{ub}  -  An attempt was made to write to a read-only
+file.
+
+	@{b}invalidfont@{ub}  -  A font was found that does not conform to the
+PostScript Type 1 specifications.
+
+	@{b}invalidrestore@{ub}  -  A @{b}restore@{ub} was performed on an invalid @{b}save@{ub}
+object.  Usually a result of restoring too many times.
+
+	@{b}ioerror@{ub}  -  An error occurred reading or writing a file.
+
+	@{b}limitcheck@{ub}  -  There are many possible causes, the most frequent
+being too many path elements (the PostScript limit is 1500 points).  This is
+a common error in inefficiently auto-traced drawings.
+
+	@{b}nocurrentpoint@{ub}  -  A path construction operator was performed
+without an initial 'moveto' instruction.
+
+	@{b}rangecheck@{ub}  -  An attempt was made to access a string or array out
+of its bounds, or a mathematical operator was performed with an out-of-range
+operand.
+
+	@{b}stackoverflow@{ub}  -  Too many items were pushed on the operand stack
+(the PostScript limit is 500).
+
+	@{b}stackunderflow@{ub}  -  Too many items were removed from the operand
+stack.
+
+	@{b}syntaxerror@{ub}  -  An illegal token was read (such as an illegal name
+or illegal hex string).
+
+	@{b}typecheck@{ub}  -  An operand of the wrong type was given to an operator;
+for example, attempting to add two text strings would produce a @{b}typecheck@{ub}.
+
+	@{b}undefined@{ub}  -  A variable name was encountered which did not have a
+value associated with it.
+
+	@{b}undefinedfilename@{ub}  -  An attempt was made to open a nonexistent file.
+
+	@{b}undefinedresult@{ub}  -  A divide-by-zero or other such impossible
+operation was requested.
+
+	@{b}unmatchedmark@{ub}  -  A ']' operator was encountered with no matching
+'[' operator.
+
+	@{b}VMerror@{ub}  -  Insufficient memory.
+
+@ENDNODE
+
+
+@NODE PS_Changes
+@TITLE "PSImport 3 Changes"
+@TOC PostScript
+@PREV PS_Errors
+@NEXT Main
+
+@{b}@{u}New Features of PSImport for ProVector 3@{uu}@{ub}
+
+
+@{u}Clipping Paths@{uu}
+
+	PostScript clipping paths are now supported.  This makes importing
+gradient-filled objects, etc. possible.
+
+
+@{u}Text Objects@{uu}
+
+	Text Objects are now supported.
+
+@ENDNODE
+
+

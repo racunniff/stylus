@@ -1,0 +1,1841 @@
+@DATABASE StylusTracer.guide
+## $VER: StylusTracer.guide 3.0 (06.Feb.95)
+
+@NODE Main "StylusTracer Help Table of Contents"
+
+The @{" Project " link Project} Menu
+	@{" Open... " link Open}
+	@{" Save... " link Save}                               @{"  StylusTracer Overview   " link Overview}
+	@{" Save As... " link SaveAs}                            @{" Customizing StylusTracer " link Config}
+	@{" AutoTrace... " link Autotrace}
+	@{" Close " link Close}
+	@{" About... " link About}
+	@{" Quit " link Quit}
+				T@{b}echnical Support:@{ub}  If you need further
+The @{" Process " link Process} Menu                 assistance, you can reach us below.
+	@{" Undo " link Undo}                     Please mention your registration number.
+	@{" Smooth " link Smooth}                   We reserve the right to refuse technical
+	@{" Misc " link ProcMisc}                     support to non-registered users.
+	@{" Remap " link Remap}
+	@{" Convert " link Convert}
+
+The @{" Misc " link Misc} Menu                    Stylus, Inc.
+	@{" Help... " link Help}                  P.O. Box 1671
+	@{" Active... " link Active}                Ft. Collins, CO   80522
+	@{" Background... " link Background}            (303) 484-7321
+	@{" Screen Mode... " link Screen_Mode}           Monday through Friday
+	@{" Display Prefs... " link Display}         9:00 am to 5:00 pm MST
+	@{" Save Settings " link SaveSettings}
+
+The @{" User " link User} Menu and ARexx®
+	@{" Rexxecute... " link Rexxecute}
+
+The @{" Touch-Up Toolbox " link Toolbox}
+	@{"  Zoom In   " link ZoomIn}@{"   Zoom Out  " link ZoomOut}
+	@{"  Palette   " link Palette}@{" Eye Dropper " link EyeDropper}
+	@{"    Crop    " link Crop}@{"   Polygon   " link Polygon}
+	@{" Flood Fill " link Flood}@{"  Rectangle  " link Rectangle}
+	@{"    Line    " link Line}@{"    Paint    " link Paint}
+	@{" 1x1 Brush  " link Brushes}@{"  3x3 Brush  " link Brushes}
+	@{" 5x5 Brush  " link Brushes}@{"  7x7 Brush  " link Brushes}
+
+@ENDNODE
+
+
+@NODE Overview
+@TITLE "StylusTracer Overview"
+@TOC Main
+@PREV Main
+@NEXT Config
+
+
+
+
+
+
+
+
+		Load a file and trace it; whatza' matter?
+
+		    (Overview/tutorial to come... :-)
+
+@ENDNODE
+
+
+@NODE Config
+@TITLE "Customizing StylusTracer"
+@TOC Main
+@PREV Overview
+@NEXT Project
+
+
+@{b}@{u}Customizing StylusTracer@{uu}@{ub}
+
+	StylusTracer can be customized to suit the requirements of the types
+bitmaps you most often trace.  There two principal methods of doing this:
+one is by modifying the ARexx startup macro, "StylusTracer.strx."  The other
+is through standard Amiga tool types.
+
+
+@{u}The Startup Macro@{uu}
+
+	If you are running ARexx on your system, StylusTracer will look for
+a macro named "StylusTracer.strx" when it is first loaded.  This startup
+macro can be used to configuring custom men items in the User menu, as well
+as pre-configure the initial settings of numerous StylusTracer operations.
+See the @{" STRX Commands " link STRX_Commands.guide/Main} for more information.
+
+
+@{u}Tool Types@{uu}
+
+	To set StylusTracer tool types, choose the @{b}Icons/Information...@{ub} menu
+item from the Workbench.  There are tool types for setting your default
+screen mode, and avoid the Screen Mode requester when you startup
+StylusTracer, tool types for setting the trace options, and miscellaneous
+options like @{b}Undo@{ub}.
+
+
+@{u}Screen Mode Tool Types@{uu}
+
+	 The first seven tool types relate directly to the settings of the
+Amiga @{" Screen Mode " link Screen_Mode} requester.
+
+	@{b}ScreenMode=Screen Mode Name@{ub}
+
+		The @{b}ScreenMode@{ub} tool type can be set equal to any screen mode
+		name as listed by the Screen Mode requester on your system.
+		You should enter the screen mode name exactly as displayed
+		by the Screen Mode requester; however, you may use upper or
+		lower case letters.
+
+	@{b}Width=<nnnn>
+	Height=<nnnn>@{ub}
+
+		These tool types directly correspond to the @{b}Width@{ub} and @{b}Height@{ub}
+		numeric gadgets in the Screen Mode requester.
+
+	@{b}OScan=<Text,Graphics,Extreme,Maximum>@{ub}
+
+		@{b}OScan@{ub} is equivalent to the @{b}Overscan@{ub} cycle gadget.  Enter one
+		of the four listed settings.
+
+	@{b}Depth=<n>			(in bitplanes)@{ub}
+
+		@{b}Depth@{ub} corresponds the @{b}Colors@{ub} scroll bar, but it the value
+		should be entered as the number of bitplanes rather than the
+		number of colors.  Thus:
+
+			Bitplanes	Colors
+			  1		  2
+			  2		  4
+			  3		  8
+			  4		 16
+			  5		 32
+			  6		 64   (or 4096 in a HAM display mode)
+			  7		 128
+			  8		 256  (or >256,000 in a HAM mode)
+
+	@{b}AutoScroll=<True,False>		(default=False)@{ub}
+
+		The @{b}AutoScroll@{ub} tool type is equivalent to the @{b}AutoScroll@{ub}
+		check box.
+
+	@{b}AskUser=<True,False>		(default=True)@{ub}
+
+		If the @{b}AskUser@{ub} tool type is set to False, the Screen Mode
+		requester will not be displayed, and StylusTracer will
+		immediately open its screen as specified by the tool types.
+
+
+@{u}AutoTrace Tool Types@{uu}
+
+	The following ten tool types correspond to the @{" Trace " link AutoTrace} requester's
+options, and are exactly equivalent to the ARexx TraceOpts command arguments.
+
+	@{b}LineFit=<n.n>@{ub}
+
+		Equivalent to the Line fit numeric gadget.  Fractional
+		values are permitted.
+
+	@{b}CurveFit=<n.n>@{ub}
+
+		Equivalent to the @{b}Curve fit@{ub} numeric gadget.  Fractional
+		values are permitted.
+
+	@{b}BreakAngle=<n.n>@{ub}
+
+		Equivalent to the @{b}Break Angle@{ub} numeric gadget.  Fractional
+		degree values are permitted.
+
+	@{b}MinSize=<n.n>@{ub}
+
+		Equivalent to the @{b}Min size@{ub} numeric gadget.  Fractional
+		values (in pixels) are permitted.
+
+	@{b}TraceObjs=<True,False>@{ub}
+
+		The @{b}TraceObjs@{ub} tool type corresponds to the @{b}Trace: Objects@{ub}
+		check box.
+
+	@{b}TraceHoles=<True,False>@{ub}
+
+		The @{b}TraceHoles@{ub} tool type corresponds to the @{b}Trace: Holes@{ub}
+		check box.
+
+	@{b}TraceLines=<True,False>@{ub}
+
+		The @{b}TraceLines@{ub} tool type corresponds to the @{b}Trace: Lines@{ub}
+		check box.
+
+	@{b}Smoothing=<None,Lines,Curves>@{ub}
+
+		The @{b}Smoothing@{ub} tool type sets the options of the @{b}Smoothing@{ub}
+		radio buttons.
+
+	@{b}Output=<EPS,DR2D>@{ub}
+
+		The @{b}Output@{ub} tool type sets the options of the @{b}Output@{ub} radio
+		buttons.
+
+	@{b}Preview=<True,False>@{ub}
+
+		The @{b}Preview@{ub} tool type corresponds to the @{b}Preview@{ub} check box.
+
+
+@{u}Miscellaneous Tool Types@{uu}
+
+	The last three tool types correspond to the options of the
+@{" Display Prefs " link Display} requester.
+
+	@{b}Undo=<True,False>		(Default=False)@{ub}
+
+		The @{b}Undo@{ub} tool type corresponds to the @{b}Undo@{ub} check box in the
+		@{b}Misc/Prefs@{ub} requester.  NOTE:  This option can require very
+		large amounts of memory.
+
+	@{b}Dither=<True,False>		(Default=True)@{ub}
+
+		The @{b}Dither@{ub} tool type corresponds to the @{b}Dither@{ub} check box in
+		the @{b}Misc/Prefs@{ub} requester.
+
+	@{b}Mono=<True,False>		(Default=True)@{ub}
+
+		The @{b}Mono@{ub} tool type corresponds to the @{b}Mono@{ub} check
+		box in the @{b}Misc/Prefs@{ub} requester.
+
+@ENDNODE
+
+
+@NODE Project
+@TITLE "Project"
+@TOC Main
+@PREV  Overview
+@NEXT Open
+
+@{b}@{u}Menu:	Project@{uu}@{ub}
+
+	The Project menu offers various commands to @{" Open " link Open}, @{" Save " link Save},
+@{" AutoTrace " link AutoTrace},  and @{" Close " link Close} bitmap files (projects).  You may also @{" Quit " link Quit}
+StylusTracer via the Project menu.
+
+@ENDNODE
+
+
+@NODE Open
+@TITLE "Open..."
+@PREV Main
+@NEXT Save
+
+@{b}@{u}Menu Item:	Project/Open...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-O@{uu}
+
+	Opens the file requester for loading an IFF-ILBM, TIFF (except
+FAX-TIFF), or GIF bitmap-graphic file as the current image.  The file format
+is automatically recognized.
+
+	@{b}NOTE:  Importing of GIF files and certain TIFF files with LZW
+compression has been disabled in response to recent patent claims by UNISYS.@{ub}
+
+
+@ENDNODE
+
+
+@NODE Save
+@TITLE "Save..."
+@PREV Open
+@NEXT SaveAs
+
+@{b}@{u}Menu Item:	Project/Save...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-S@{uu}
+
+	The @{b}Project/Save...@{ub} menu item may be used to save a processed image
+in its interim stages so that it may later be reloaded for additional
+processing.  The saved image may also supplement @{b}Process/Undo@{ub} as a backup so
+that successful processing steps need not be repeated, if subsequent
+processing produces undesired results.
+
+	@{b}Project/Save...@{ub} always saves the file in the IFF-ILBM format,
+regardless of the format of the original file. The file is saved in the
+current color depth; thus, if the image is currently in Full Color mode it
+will be saved as a 24-bit ILBM; if it is 256-color/Indexed, it will be saved
+as an 8-bit IBLM, etc.
+
+@ENDNODE
+
+
+@NODE SaveAs
+@TITLE "Project/Save As..."
+@PREV Save
+@NEXT AutoTrace
+
+@{b}@{u}Menu Item:	Project/Save As...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Project/Save As...@{ub} menu item will open the file requester to
+specify a new file name under which to save a project (bitmap).
+
+	The command may be used to save a processed image in its
+interim stages, without overwriting the original bitmap, so that additional
+processing may be performed later.  The saved image may also supplement the
+@{b}Process/Undo@{ub} command as a backup so that successful processing steps need
+not be repeated, if subsequent processing produces undesire results.
+
+@ENDNODE
+
+
+@NODE AutoTrace
+@TITLE "AutoTrace..."
+@PREV SaveAs
+@NEXT Close
+
+@{b}@{u}Menu Item:	Project/AutoTrace...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-T@{uu}
+
+	Choosing the @{b}Project/AutoTrace...@{ub} menu item opens the AutoTrace
+requester with various options for controlling the actual tracing process as
+well as assigning a file name for the new structured graphic created from
+the bitmap.
+
+	When the AutoTrace requester opens the File text gadget (at the top
+of the requester) will be active.  If you know the full directory path and
+name of the file you wish to create, you can simply type the it into the
+text gadget at this time.  If you are unsure of the path/file name, you may
+select the File gadget to open the File requester and specify a directory
+and file name.
+
+	The column of check boxes labeled "Trace" determine what types of
+objects will be traced.  If only the @{b}Objects@{ub} check box is selected, then the
+trace output will only contain closed, filled, objects.  There will be no
+simple lines (ie. open, unfilled objects); furthermore, the objects will not
+contain transparent holes (sub-polygons) through which the background would
+be visible.
+
+	If @{b}Objects@{ub} and @{b}Holes@{ub} are checked, then the trace output will contain
+objects with transparent holes (sub-polygons) through which the background
+is visible.  However, there will be no lines.
+
+	If only @{b}Lines@{ub} is checked, then the trace output will contain only
+thin (single-pixel-wide) lines.  StylusTracer will not attempt to assign a
+line weight to the lines.
+
+	If @{b}Objects@{ub} and @{b}Lines@{ub} are selected, then the trace output will
+contain closed, filled, objects; and, center lines (ie. StylusTracer will
+try to assign line weights to heavy lines).  However, objects will not
+contain transparent holes (sub-polygons) through which the background would
+be visible.
+
+	If all three are selected, Objects with Holes, and Center lines will
+be traced.  Note that some combinations of these check boxes do not make
+sense (for instance Lines & Holes, or Holes only); these combinations will
+not be permitted.
+
+	The set of radio buttons labeled "Smoothing" determine what type of
+smoothing StylusTracer will apply to a bitmap.  If @{b}Curves@{ub} is selected,
+StylusTracer will attempt to match the best combination of straight lines
+and curves needed to accurately represent lines in the bitmap.  If @{b}Lines@{ub} is
+selected, lines of pixels will be smoothed into straight lines, but no curve
+fitting will be attempted.  If @{b}None@{ub} is selected, the lines of the trace will
+follow the exact ouline of the pixels of the bitmap.  This will produce a
+very jagged structured drawing, but it can be useful occasionally.
+
+	The set of radio buttons labeled "Output" determine the format of
+the finished, traced, file.  If @{b}IFF-DR2D@{ub} is selected, the file will be in
+the Amiga® standard, IFF-DR2D structured-drawing format.  If @{b}AI EPS@{ub} is
+selected, the file will be in Adobe Illustrator(TM) Encapsulated
+PostScript®.
+
+	The values of the four numeric gadgets in the lower portion of the
+requester determine the accuracy of the trace.  No other autotracing program
+has the accuracy and efficiency of StylusTracer; nor, does any other
+autotracer give the user as much control over the process as StylusTracer.
+These gadgets are set to reliable defaults for average bitmap images, but
+some bitmaps may trace more accurately and efficiently at different
+settings.  With other bitmaps, you may wish to sacrifice some accuracy in
+favor of a simpler traced drawing with fewer points; with yet others, you
+may wish the opposite, to sacrifice speed and simplicity for maximum
+accuracy in the traced drawing.
+
+	 The values of the @{b}Line Fit@{ub} and @{b}Curve Fit@{ub} text gadgets are given as
+pixels from the ideal line; fractional values (ie. 1.5 pixels) are accepted.
+If a straight line will not fit within the Line Fit limit, StylusTracer will
+try to fit a curve to the line.  If a single spline will not describe the
+line without exceeding the @{b}Curve Fit@{ub}, more and smaller splines will be used.
+The smaller the values of these two settings, the more accurate the trace.
+However, smaller values also produce more complex objects, or paths;
+possibly with more points than some PostScript Interpreters (or ProVector)
+can handle. (For instance, the Raster Image Processor, or RIP, in the
+original Apple LaserWriter is limited to 1,500 points in a path.)  Also,
+setting the tracing accuracy too high can create more points than are really
+needed to accurately represent the image being traced.
+
+	The value of the @{b}Break Angle@{ub} numeric gadget represents the angle
+formed by the extension of the first line segment through its last point,
+and the next line segment.
+
+	Generally (this is somewhat dependent upon the image), the larger
+the @{b}Break Angle@{ub} value, the more curves are used to represent the line, and
+the smoother the transition between individual splines.
+
+	A @{b}Break Angle@{ub} value of 0 (zero) turns off curve-fitting altogether;
+the trace will be composed entirely of straight lines.  Thus, either too
+large or too small a @{b}Break Angle@{ub} value may create unnecessary points in the
+drawing.
+
+	Again, there is the possibility of creating object paths that exceed
+the capabilities of software or hardware that ultimately must image these
+files, so you should consider the possible trade-offs before setting the
+Trace Options at too high a resolution.
+
+	You may wish to deliberately lower the accuracy of the AutoTrace
+options to simplify your tracing by eliminating excess points and
+distracting details.
+
+	The @{b}Min size@{ub} text gadget specifies the diameter in pixels of the
+smallest object StylusTracer will trace.  Smaller areas of color will be
+ignored.  This value can be used to filter out many superfluous objects that
+can clutter an image.  The default value is 1.5.  (Fractions of a pixel are
+accepted.)
+
+	You may type into the @{b}Line Fit@{ub} gadget, then press the @{b}Return@{ub} or @{b}Tab@{ub}
+keys to advance to the other gadgets.  Alternatively, you may set all the
+values with the mouse by clicking the @{b}+@{ub} and @{b}-@{ub} boxes to the right of the
+numeric gadgets, incrementing them as desired.
+
+	Finally, if the @{b}Preview@{ub} box is checked, the outline of the trace
+will be superimposed over the bitmap image as it is calculated.  Straight
+line and curve (Bezier) anchor points will be highlighted, but intermediate
+control points of curves will not.  When the trace is complete, you will
+have the option of examining the preview with the Toolbox Magnify tools,
+then either saving it, or retracing (after changing settings, or possibly
+additional image processing).
+
+@ENDNODE
+
+
+@NODE Close
+@TITLE "Close"
+@PREV AutoTrace
+@NEXT Quit
+
+@{b}@{u}Menu Item:	Project/Close@{uu}@{ub}
+
+Command Key:	Right_Amiga-C
+@REM /*** "K" suggested by Style Guide; reserving "C" for clipboard ***/
+
+	The @{b}Project/Close@{ub} menu item closes the currently loaded image and
+releases its memory.  Potentially (depending on the size of the bitmap),
+this can free a significant amount of memory for other tasks without having
+to close down StylusTracer completely.
+
+@ENDNODE
+
+
+@NODE About
+@TITLE "Project/About..."
+@PREV Close
+@NEXT Quit
+
+@{b}@{u}Menu Item:	Project/About...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Project/About...@{ub} menu item reports available memory (Chip, Fast
+and Total).  It also gives credit where credit is due.
+
+@ENDNODE
+
+
+@NODE Quit
+@TITLE "Quit"
+@PREV Close
+@NEXT Process
+
+@{b}@{u}Menu Item:	Project/Quit@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-Q@{uu}
+
+
+	Choosing the @{b}Project/Quit@{ub} menu item quits StylusTracer.  If the
+current project (bitmap) has been modified since the last save, you will be
+prompted to save your changes before exiting.
+
+@ENDNODE
+
+
+@NODE Process
+@TITLE "The Process Menu Items"
+@PREV  Main
+@NEXT Smooth
+
+@{b}@{u}Menu:	Process@{uu}@{ub}
+
+	The various image-processing effects of the @{b}Process@{ub} menu allow you
+to distill your image to its important details.
+
+	A @{" Summary " link Summary } of Image Processing Commands is available.  The summary
+is designed to help you decide which process is appropriate for a given
+image.
+
+	Many of the operations of StylusTracer require that the image first
+be converted to a particular internal representation before it can be
+operated upon.  When menu items are not available, they will be ghosted.
+See the @{" Convert » " link Convert } submenu for more information.
+
+	@{" Undo " link Undo}
+	@{" Smooth » " link Smooth}
+	@{" Misc » " link ProcMisc}
+	@{" Remap » " link Remap}
+	@{" Convert » " link Convert}
+
+@ENDNODE
+
+
+@NODE Undo
+@TITLE "Process/Undo"
+@TOC Process
+@PREV Process
+@NEXT Smooth
+
+@{b}@{u}Menu Item:	Process/Undo@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-U@{uu}
+
+	The @{b}Process/Undo Menu Item...@{ub} allows you to restore the state of the
+bitmap prior to the most recent change (either through Process menu or
+Toolbox operations).
+
+	Depending upon the size and number of colors of the currently loaded
+bitmap, @{b}Undo@{ub} may require large amounts of memory!  It may be disabled with
+the @{" Misc/Display Prefs... " link Display} menu item.
+
+@ENDNODE
+
+
+@NODE Smooth
+@TITLE "The Process/Smooth Submenu"
+@TOC Process
+@PREV Process
+@NEXT ProcMisc
+
+@{b}@{u}Submenu:	Process/Smooth   »@{uu}@{ub}
+
+	@{" Average... " link Average}
+	@{" Median... " link Median}
+	@{" Blur... " link Blur}
+	@{" Gradient... " link Gradient}
+	@{" Region... " link Region}
+	@{" Minimum... " link Minimum}
+	@{" Maximun... " link Maximum}
+
+@REM /*** Is this usually the best order to use the processes in, or is it
+@REM   too dependent on individual bitmaps to have a "usual" best order? ***/
+
+@ENDNODE
+
+
+@NODE Average
+@TITLE "Process/Smooth/Average..."
+@TOC Smooth
+@PREV Smooth
+@NEXT Median
+
+@{b}@{u}Menu Item:	Process/Smooth/Average...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-A@{uu}
+
+	The @{u}Process/Smooth/Average...@{uu} menu item smooths the image by
+replacing each pixel with the average (Average = Mean) of the width-by-
+height area surrounding the pixel.  The process is repeated the specified
+number of times.  This is a nice, fast smoothing operation, but it tends to
+excessively blur things.  Nonetheless, in 3x3-5x5 matrices, it is useful for
+de-dithering gently dithered images.
+
+	Specifically, the process finds the average value of each channel of
+color (Red, Green, or Blue).  That is, it finds the average red value of all
+the pixels in the matrix, the average green value, and the average blue
+value, then assigns those values to the current pixel.
+
+@ENDNODE
+
+
+@NODE Median
+@TITLE "Process/Smooth/Median..."
+@TOC Smooth
+@PREV Average
+@NEXT Blur
+
+@{b}@{u}Menu Item:	Process/Smooth/Median...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-M@{uu}
+
+	The @{b}Process/Smooth/Median...@{ub} menu item can be particularly useful
+for consolidating small, extraneous clumps of pixels into larger color
+contours (it clears up the speckled appearance of some bitmaps).  Obviously,
+it is also useful for de-dithering.  It does tend to eliminate small
+features, thin lines, sharp corners, and isolated pixels.  With 3x3-5x5
+matrices, it is a standard smoothing tool for removing noise from an image.
+
+	@{b}Median Smoothing@{ub} with a @{b}Width@{ub} of 1 and a @{b}Height@{ub} of 5 is useful for
+cleaning up the time-base jitter in images captured from un-corrected VCR
+input.
+
+	It smooths the image by replacing each pixel with the median of the
+width by height area surrounding the pixels, repeating this process the
+given number of times.  This is somewhat slower than average smoothing, but
+it keeps the image a little sharper.
+
+	Specifically, the process finds the median value of each channel of
+color (Red, Green, or Blue).  That is, it finds the median red value of all
+the pixels in the matrix, the median green value, and the median blue
+value, then assigns those values to the current pixel.
+
+@ENDNODE
+
+
+@NODE Blur
+@TITLE "Process/Smooth/Blur..."
+@TOC Smooth
+@PREV Median
+@NEXT Gradient
+
+@{b}@{u}Menu Item:	Process/Smooth/Blur...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Smooth/Blur...@{ub} menu item opens a requester, with @{b}Radius@{ub}
+and @{b}Repeat@{ub} text gadgets.  The @{b}Radius@{ub} value is the radius (in pixels) of the
+area of the bitmap surrounding a given pixel that the pixel is compared to
+during processing.
+
+	The @{b}Repeat@{ub} values is the number of times you wish the process to be
+repeated.
+
+	Blur is useful for de-dithering heavily dithered bitmaps, but as its
+name implies, it may tend to blur the image.  It is slower than Average
+smoothing, but does not blur as badly as Average at default settings.
+
+	This differs from the other convolution based smoothing processes,
+@{b}Average@{ub} and @{b}Median@{ub} in that the area of comparison is specified by a radius
+rather than width and height.  Also, the value may be in fractions of a
+pixel where as Average and Median must be integer values.
+
+	@{b}Blur@{ub} is actually a form of Gaussian smooth, which can be a very coarse
+smoothing operation.  However, the ability to accept fractional pixel values
+allows for more subtle control, with the result that @{b}Blur@{ub} will not blur as
+much as @{b}Average@{ub} smoothing at small radii.
+
+@ENDNODE
+
+
+@NODE Gradient
+@TITLE "Process/Smooth/Gradient..."
+@TOC Smooth
+@PREV Blur
+@NEXT Region
+
+@{b}@{u}Menu Item:	Process/Smooth/Gradient...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Smooth/Gradient...@{ub} menu item performs a fairly low-key
+smoothing algorithm, applied the specified number of times.  It tries to
+avoid smoothing across sharp gradients in the image (hence the name).  It is
+useful for removing noise without loss of fine details.
+
+	This is a fair amount slower than the convolution-based smoothing
+algorithms (ie. @{b}Average, Median, Blur,@{ub} etc.).
+
+@ENDNODE
+
+
+@NODE Region
+@TITLE "Process/Smooth/Region..."
+@TOC Smooth
+@PREV Gradient
+@NEXT Minimum
+
+@{b}@{u}Menu Item:	Process/Smooth/Region...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Smooth/Region...@{ub} menu item is similar in concept to
+@{b}GradSmooth@{ub}, but it is a more aggressive smoothing algorithm.  It still tries
+to avoid smoothing across sharp gradients, but is more likely to lose fine
+details.  It is very slow.
+
+	This process can be useful in converting anti-aliased areas of color
+into distinct color boundaries for cleaner tracing.  It has a tendency to
+organize finely dithered regions into small facet-like areas that may be
+consolidated with the @{b}Misc/Posterize...@{ub} menu item.
+
+	@{b}Region Smooth@{ub} does not have any signicant effect beyond four or five
+iterations.  However, it usually requires two or more iterations to get
+satisfactory results.
+
+@ENDNODE
+
+
+@NODE Minimum
+@TITLE "Process/Smooth/Minimum..."
+@TOC Smooth
+@PREV Region
+@NEXT Maximum
+
+@{b}@{u}Menu Item:	Process/Smooth/Minimum...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Smooth/Minimum...@{ub} menu item replaces each pixel in the
+image with the minimum value of all pixels in a sample area around the pixel.
+
+	Choosing @{b}Process/Smooth/Minimum...@{ub} opens a requester with three
+sliders, @{b}Width, Height,@{ub} and @{b}Repeat.@{ub}  The @{b}Width@{ub} and @{b}Height@{ub} sliders are used
+to specify the width and height in pixels of the sample area (or matrix)
+around a pixel to be used for determining the minimum.
+
+	The process will be performed the number of times specified by the
+@{b}Repeat@{ub} slider to a maximum of 15 repetitions.  If desired, it may be
+repeated additional times by reselecting the @{b}Process/Smooth/Minimum...@{ub} menu
+item.
+
+	Minimum smoothing can be used in conjunction with Maximum smoothing
+to cleanup small bright areas or dark areas in a Black & White image.  If
+Minimum smoothing is used, followed by Maximum smoothing, small bright areas
+will be removed.  If Maximum smoothing is used first, followed by Minimum
+smoothing, small dark areas will be removed.
+
+@ENDNODE
+
+
+@NODE Maximum
+@TITLE "Process/Smooth/Maximum..."
+@TOC Smooth
+@PREV Minimum
+@NEXT ProcMisc
+
+@{b}@{u}Menu Item:	Process/Smooth/Maximum...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Smooth/Maximum...@{ub} menu item opens a requester identical
+to that of @{b}Process/Smooth/Minimum...@{ub}, but performs the opposite process.  It
+replaces each pixel with the maximum value of all pixels in a sample area
+around the pixel.
+
+	The @{b}Width@{ub} and @{b}Height@{ub} sliders are used to specify the width and
+height in pixels of the sample area (or matrix) around a pixel to be used
+for determining the maximum.
+
+	The process will be performed the number of times specified by the
+@{b}Repeat@{ub} slider to a maximum of 15 repetitions.  If desired, it may be
+repeated additional times by reselecting the @{b}Process/Smooth/Maximum...@{ub} menu
+item.
+
+	Maximum smoothing can be used in conjunction with Minimum smoothing
+to cleanup small bright areas or dark areas in a Black & White image.  If
+Minimum smoothing is used, followed by Maximum smoothing, small bright areas
+will be removed.  If Maximum smoothing is used first, followed by Minimum
+smoothing, small dark areas will be removed.
+
+@ENDNODE
+
+
+@NODE ProcMisc
+@TITLE "Process/Misc   »"
+@TOC Process
+@PREV Smooth
+@NEXT Remap
+
+@{b}@{u}Submenu:	Process/Misc   »@{uu}@{ub}
+
+	The @{b}Process/Misc   »@{ub} submenu...
+
+	@{" Posterize... " link Posterize}
+	@{" Remove Isolated... " link Remove_Iso}
+	@{" Sharpen... " link Sharpen}
+	@{" Edge Detect " link Edge_Detect}
+	@{" Thin... " link Thin}
+	@{" Scale... " link Scale}
+
+@ENDNODE
+
+
+@NODE Posterize
+@TITLE "Process/Misc/Posterize..."
+@TOC ProcMisc
+@PREV ProcMisc
+@NEXT Remove_Iso
+
+@{b}@{u}Menu Item:	Process/Misc/Posterize...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Misc/Posterize...@{ub} menu item attempts to create regions
+of constant color in the image, where each region consists of groups of
+pixels whose intensities differ from each other by no more than the value of
+the @{b}Difference@{ub} numeric gadget.  The operation is fairly quick, creating a
+"posterized" effect.  Permissible values range from 1-127.
+
+	This process is very useful after a @{b}Region Smooth;@{ub} it consolidates
+the facet-like artifacts characteristic of @{b}Region Smooth.@{ub}
+
+	The process works by "auto-flooding;" that is, it picks an initial
+point, then floods out to all adjacent pixels whose intensities differ from
+the selected pixel by no more than the @{b}Difference@{ub} value.  Therefore, the
+flooded region could contain what was originally a spread of 2 * @{b}Difference@{ub}
+intensity values.
+
+@ENDNODE
+
+
+@NODE Remove_Iso
+@TITLE "Process/Misc/Remove Isolated"
+@TOC ProcMisc
+@PREV Posterize
+@NEXT Sharpen
+
+@{b}@{u}Menu Item:	Process/Misc/Remove Isolated@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choosing the @{b}Process/Misc/Remove Isolated@{ub} menu item removes isolated
+pixels and replaces them with the median of the eight surrounding pixels.
+This is a fairly quick and very useful process, since single pixels of
+isolated color rarely represent details important to the final traced image.
+
+	Note that many of the other processes can actually create isolated
+pixels, so it is usually best to do @{b}Remove Isolated@{ub} as the last step before
+actual tracing (after you convert to Indexed, GreyScale, or B&W; @{b}Remove
+Isolated@{ub} is less effective in Full Color mode).
+
+	It could be useful to run this process twice; once as the initial step
+in image processing to quickly remove unimportant details, then again as the
+last step before actual tracing.
+
+@ENDNODE
+
+
+@NODE Sharpen
+@TITLE "Process/Misc/Sharpen..."
+@TOC ProcMisc
+@PREV Remove_Iso
+@NEXT Edge_Detect
+
+@{b}@{u}Menu Item:	Process/Misc/Sharpen...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Misc/Sharpen...@{ub} menu item applies an unsharp mask to the
+image.  This can bring out subtle features in the image.  It is not very
+useful for autotracing objects, but may be useful in conjunction with
+@{" Process/Misc/Edge Detect " link Edge_Detect}, @{" Process/Misc/Thin " link Thin} and the @{" Lines " link Autotrace} only
+tracing option in the @{" AutoTrace " link AutoTrace} requester.
+
+	Choosing @{b}Process/Misc/Sharpen...@{ub} opens a requester with a single
+text gadget for specifying the Sharpen Factor.  The higher the @{b}Factor@{ub} value,
+the @{b}lower@{ub} the amount of sharpening done.  The practical range of values is 1
+to 255; larger values will have negligible effect.
+@REM /*** NON-INTUITIVE ***/
+
+@ENDNODE
+
+
+@NODE Edge_Detect
+@TITLE "Process/Misc/Edge Detect..."
+@TOC ProcMisc
+@PREV Sharpen
+@NEXT Thin
+
+@{b}@{u}Menu Item:	Process/Misc/Edge Detect@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Misc/Edge Detect@{ub} menu item reduces an image to the edges
+(lines) which define its objects.  That is, it detects the edges of the
+color contours in an image; in effect, converting it into an bitmapped,
+outline drawing.
+
+@ENDNODE
+
+
+@NODE Thin
+@TITLE "Process/Misc/Thin..."
+@TOC ProcMisc
+@PREV Edge_Detect
+@NEXT Scale
+
+@{b}@{u}Menu Item:	Process/Misc/Thin...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Misc/Thin....@{ub} menu item thins thick objects while
+leaving thin objects intact.  It replaces the outer part of the thick
+objects with the current background color.
+
+	The process maybe repeated a specified number of times.  Enough
+iterations can reduce an image to single-pixel lines.
+
+@ENDNODE
+
+
+@NODE Scale
+@TITLE "Process/Misc/Scale..."
+@TOC ProcMisc
+@PREV Thin
+@NEXT Remap
+
+@{b}@{u}Menu Item:	Process/Misc/Scale...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Misc/Scale...@{ub} menu item resizes a bitmap to a specified
+pixel width and height.  The image may be enlarged, shrunk or distorted with
+this command.
+
+	Choosing the @{b}Process/Misc/Scale...@{ub} opens a requester with numeric
+gadgets displaying the @{b}Width@{ub} and @{b}Height@{ub} in pixles of the bitmap, along with
+corresponding @{b}%@{ub} (percent) gadgets.
+
+	You may scale the bitmap either by entering percentage scale
+factors for the @{b}Width@{ub} and @{b}Height,@{ub} or by specifying the size in pixels that
+you wish the bitmap to be scaled after scaling.
+
+	Changing a pixel @{b}Width@{ub} or @{b}Height@{ub} value will automatically update the
+corresponding @{b}Percentage@{ub} value, and vice versa.  If the Width and Height
+Percentages are not equal, the aspect ratio of the object will be distorted.
+
+	Shrinking an image with this command can be an effective way of
+removing dithering or adding anti-aliasing, depending on the bitmap.
+
+@ENDNODE
+
+
+@NODE Remap
+@TITLE "Process/Remap   »"
+@TOC Process
+@PREV ProcMisc
+@NEXT Convert
+
+@{b}@{u}Submenu:	Process/Remap   »@{uu}@{ub}
+
+	The @{b}Process/Remap   »@{ub} submenu...
+
+	@{" Invert " link Invert}
+	@{" Strip Bits... " link Strip_Bits}
+	@{" Brightness... " link Brightness}
+	@{" Contrast... " link Contrast}
+	@{" Gamma... " link Gamma}
+
+@ENDNODE
+
+
+@NODE Invert
+@TITLE "Process/Remap/Invert"
+@TOC Remap
+@PREV Remap
+@NEXT Brightness
+
+@{b}@{u}Menu Item:	Process/Remap/Invert@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Remap/Invert@{ub} menu item replaces the image with its
+inverse (ie. black changes to white, white to black, red to cyan, etc.).
+
+@ENDNODE
+
+
+@NODE Strip_Bits
+@TITLE "Process/Remap/Strip Bits..."
+@TOC ProcMisc
+@PREV Remove_Iso
+@NEXT Brightness
+
+@{b}@{u}Menu Item:	Process/Remap/Strip Bits...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Remap/Strip Bits...@{ub} menu item strips the specified
+number of bits of color precision (bit-planes) from the current image.
+
+	This is a fast way of reducing the number of colors in an image.
+However, the bit-planes are arbitrarily stripped, rather than remapping the
+pixels to the nearest approximation of the color in the lower resolution.
+Thus, you may find that using the Process/Convert/@{" Indexed... " link Indexed} menu item will
+give more desirable results.
+
+@ENDNODE
+
+
+@NODE Brightness
+@TITLE "Process/Remap/Brightness..."
+@TOC Remap
+@PREV Invert
+@NEXT Contrast
+
+@{b}@{u}Menu Item:	Process/Remap/Brightness...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Remap/Brightness...@{ub} menu item increases or decreases the
+brightness of the image by the amount you specify in its numeric gadet (a
+positive amount increases the brightness; a negative amount decreases it).
+
+	The value may range from 0 to 255.  The value is added to each of
+the Red, Green, and Blue values of every color in the image.  Thus, each
+color is brightened or darkened equally.  Compare this with @{" Gamma Brightness " link Gamma}.
+
+@ENDNODE
+
+
+@NODE Contrast
+@TITLE "Process/Remap/Contrast..."
+@TOC Remap
+@PREV Brightness
+@NEXT Gamma
+
+@{b}@{u}Menu Item:	Process/Remap/Contrast...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Remap/Contrast...@{ub} menu item	increases or decreases the
+contrast of the image by the amount that you specify in the requester's
+numeric gadget.  A positive amount increases contrast; a negative amount
+decreases contrast.
+
+	The value may range from -127 to 127.  Contrast 127 in a monochrome
+image forces to B&W.  However, generally, the most useful values will be in
+the range of -63 to 63 (-50% to 50%).
+
+@REM /*** Expanding and contracting histogram discussion save for manual.
+@REM 	Value of 30 would compress the histogram to the range of
+@REM 	30 to 256-30
+@REM ***/
+
+@ENDNODE
+
+
+@NODE Gamma
+@TITLE "Process/Remap/Gamma..."
+@TOC Remap
+@PREV Contrast
+@NEXT Convert
+
+@{b}@{u}Menu Item:	Process/Remap/Gamma...@{uu}@{ub}
+@REM  (Gamma Brightness...???)
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Process/Remap/Gamma...@{ub} menu item... increases or decreases the
+gamma correction (gamma brightness) of the image by the amount you specify
+in its numeric gadget.  Values greater than 1 increase the brightness;
+values less than 1 decrease brightness.  The image tends to wash out quickly
+with values over 3.
+@REM  /*** NEGATIVE NUMBERS white it out - should be TRAPPED??? ***/
+
+	Gamma correction is a way of changing the brightness of a picture
+that is perceptually correct.  That is, it increases (or decreases)
+brightness exponentially, the way the human eye perceives it.
+
+	The process adjusts the midtones while Black stays Black, and White
+stays White.  All pixels in the midtones can change; pixels at 0 or 255
+remain constant.  Increasing gamma preserves detail in dark areas at the
+cost of highlight detail; conversely, decreasing gamma preserves detail in
+the highlights at the cost of shadow detail.
+
+@ENDNODE
+
+
+@NODE Convert
+@TITLE "Process/Convert   »"
+@TOC Process
+@PREV Gamma
+@NEXT BW
+
+@{b}@{u}Menu Item:	Process/Convert   »@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	StylusTracer may use any of the following four color models for its
+internal representation (ie. how the bitmap is stored in system memory) of
+the image being processed:  Black & White, Greyscale, Indexed, or Full Color
+(24-bit). Some color models are more appropriate for certain operations;
+some models will not allow certain processes or commands.  If a command is
+not available with the current color model, its menu item will be ghosted.
+
+	Most processes compare the respective Red, Green, and Blue values
+(RGB channels) of pixels in the bitmap; and thus, must be converted to the
+Full Color(24-bit) state.  Other operations compare the relative intensities
+of pixels, and require one of the other color models.  All of the conversion
+operations operate on the pixel intensities.
+
+	In general, indexed images must be converted to either Greyscale or
+Full Color before most processes can be performed on them.  Indexed and
+Black & White images are limited to the @{b}Remove Isolated, Thin,@{ub} and @{b}Invert@{ub}
+commands.  Full Color images must be converted to one of the other three
+models before tracing.
+
+	@{" Black+White... " link BW}
+	@{" Greyscale " link Grey}
+	@{" Indexed... " link Indexed}
+	@{" Full Color " link Full_Color}
+
+@ENDNODE
+
+
+@NODE BW
+@TITLE "Process/Convert/Black+White..."
+@TOC Convert
+@PREV Convert
+@NEXT Grey
+
+@{b}@{u}Menu Item:	Process/Convert/Black+White...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-B@{uu}
+
+	The @{b}Process/Convert/Black+White...@{ub} menu item converts the current
+image to a black-and-white image.
+
+	Choosing this menu item opens a small requester with a @{b}Comparison@{ub}
+cycle gadget and a numeric gadget.  The cycle gadget permits you to specify
+one of six Comparisons:  @{b}Greater or equal, Greater than, Not equal to, Less
+than, Less or equal, Equal to.@{ub}
+
+	The intensity of each pixel is compared to the value in the numeric
+gadget, using the comparison specified by the cycle gadget.  If the
+comparison is true, the pixel is changed to color number 1.  If it is false,
+it is changed to color number 0.  The value of the numeric gadget may range
+from 0-255.
+
+	Color number 1 is always white, and color number 0 is black.  Thus,
+given default settings of @{b}Greater or equal,@{ub} and 127, and a 256 level
+greyscale image, all of the greys with an intensity of 127 or greater, will
+become white, while all of the greys less than that value would become black.
+
+	Both tracing and limited processing operations are possible in this
+mode.  Note that it requires only one eight of the memory required to
+maintain the image as an indexed or greyscale image.
+
+@ENDNODE
+
+
+@NODE Grey
+@TITLE "Process/Convert/Greyscale"
+@TOC Convert
+@PREV BW
+@NEXT Indexed
+
+@{b}@{u}Menu Item:	Process/Convert/Greyscale...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-G@{uu}
+
+
+	The @{b}Process/Convert/Greyscale...@{ub} menu item converts the current
+image to a 256-shade greyscale image.  Both tracing and processing are
+possible in this mode.
+
+@ENDNODE
+
+
+@NODE Indexed
+@TITLE "Process/Convert/Indexed..."
+@TOC Convert
+@PREV Grey
+@NEXT Full_Color
+
+@{b}@{u}Menu Item:	Process/Convert/Indexed...@{uu}@{ub}
+
+@{u}CommandKey:	Right_Amiga-I@{uu}
+
+	The @{b}Process/Convert/Indexed...@{ub} menu item converts the current image
+to an indexed color image with the given number of colors.  Tracing is
+available when images are in this form; however, they must be in one of the
+other modes to perform most image processing.
+
+	@{b}Remove Isolated, Thin,@{ub} and @{b}Invert@{ub} are available; however, none of
+the @{b}Process@{ub} submenu items are available for images in this form. They must
+first be converted into one of the othering image models.
+
+@ENDNODE
+
+
+@NODE Full_Color
+@TITLE "Convert/Full Color"
+@TOC Convert
+@PREV Indexed
+@NEXT Summary
+
+@{b}@{u}Menu Item:	Process/Convert/Full Color@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-F@{uu}
+
+	@{b}Process/Convert/Full Color@{ub} converts the current image to a
+24-bit-plane ("true color") image.  Indexed color images must be converted
+to Full Color before most image processing.
+
+	Full color images must be converted to one of the other three modes
+before tracing.
+
+@ENDNODE
+
+
+@NODE Summary
+@TITLE "Summary of Image Processing Commands"
+@TOC Process
+@PREV Process
+@NEXT Main
+
+@{b}@{u}Summary of Image Processing Effects@{uu}@{ub}
+
+
+@{" Average Smooth " link Average} - Good for de-dithering gently dithered images.  A fast
+process.  A fast process, but may excessively blur the image.
+
+@{" Median Smooth " link Median} - Useful for de-dithering, consolidating small groups of
+color into larger color contours (clears up the speckled appearance of some
+bitmaps).  Removes small features, thin lines, sharp corners, and isolated
+pixels (although it CAN add isolated pixels). Median Smoothing with a Width
+of 1 and a Height of 5 is useful for cleaning up the time-base jitter from
+un-corrected VCR input.
+
+@{" Blur " link Blur} - Good for de-dithering coarsely dithered images.  Not as fast as
+Average, but tends to blur less than Average with small radii.
+
+@{" Gradient Smooth " link Gradient} - Smooths while avoiding smoothing across sharp color
+gradients.  Useful for removing noise without loss of detail.
+
+@{" Region Smooth " link Region} - Similar to Gradient smooth, but more agressive.  Useful
+for removing anti-aliasing.  May create small facet-like areas that can be
+consolidated by Posterize (see below).
+
+@{" Minimum Smooth " link Minimum} - Replaces a pixel with the minimum pixel value in its
+neighborhood.  In conjunction with Maximum smooth, can be useful for
+removing small bright or dark areas.
+
+@{" Maximum Smooth " link Maximum} - Replaces a pixel with the maximum pixel value in its
+neighborhood.
+
+@{" Sharpen " link Sharpen} - Sharpens the edges of an image.  Not useful for tracing objects,
+but can be effective in conjunction with Edge Detection when tracing for
+lines only.
+
+@{" Edge Detect " link Edge_Detect} - Reduces an image to the edges (lines) which define its
+contours (contours become objects after tracing).
+
+@{" Thin " link Thin} - "Thins" thick objects into narrow lines while preserving existing
+narrow lines.
+
+@{" Remove Isolated " link Remove_Iso} - Replaces isolated pixels with the median of its
+neighbors.
+
+@{" Strip Bits " link Strip_Bits} - Reduces the color depth (bit-planes) of an image.
+Arbitrarily strips the highest-order bit-planes from the image; thus, you
+may get more desirable results by specifying depth with @{" Convert/Black+White " link BW}.
+
+@{" Posterize " link Posterize} - A fairly quick process that gives a "posterizing" effect.
+Particularly useful after Region Smooth to consolidate the facet-like
+artifacts characteristic of that process.
+
+@{" Scale " link Scale} - Shrinks or enlarges a bitmap.  Shrinking can be useful for
+removing dithering.
+
+@{" Invert " link Invert} - Replaces each pixel of the image with a pixel of the opposite
+value.
+
+@{" Brightness " link Brightness} - Adjusts intensity of all image pixels by the same amount.
+Compare with Gamma Brightness below.
+
+@{" Gamma Brightness " link Gamma} - Adjusts image brightness in a manner more consistent
+with the way the human eye perceives it.  Will not alter Black or White.
+
+@ENDNODE
+
+
+@NODE Misc
+@TITLE "Misc"
+@PREV Main
+@NEXT Help
+
+@{b}@{u}Submenu:	Misc@{uu}@{ub}
+
+	The @{b}Misc@{ub} menu items...
+
+	@{" Help... " link Help}
+	@{" Active... " link Active}
+	@{" Background... " link Background}
+	@{" Screen Mode... " link Screen_Mode}
+	@{" Display Prefs... " link Display}
+
+@ENDNODE
+
+
+@NODE Help
+@TITLE "Misc/Help..."
+@TOC Main
+@PREV Misc
+@NEXT Active
+
+@{b}@{u}Menu Item:	Misc/Help...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-H@{uu}
+
+	Choosing the @{b}Misc/Help...@{ub} menu item opens the on-line help data-base
+provided with StylusTracer.  StylusTracer on-line help utilizes the standard
+AmigaGuide hyper-text help utility.
+
+	Simply choosing this menu item opens the Help data-base to its table
+of contents.  From there you can browse the Help file, or select a gadget to
+jump to the Help for a specific function.
+
+	If you press the @{b}Help@{ub} key while the mouse pointer is over a menu
+item or Toolbox tool, the Help data-base will open directly to the help for
+that function; similarly, if the Help data-base is already open, it will
+jump to the appropriate text.
+
+@ENDNODE
+
+
+@NODE Active
+@TITLE "Misc/Active..."
+@TOC Misc
+@PREV Help
+@NEXT Background
+
+@{b}@{u}Menu Item:	Misc/Active...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Misc/Active...@{ub} menu item allows you to isolate which color
+channel (Red, Green, or Blue) processing should be done on.  By default, all
+three channels are processed, but with this funtion you can turn off
+processing for a single channel or only allow processing on a single channel.
+
+	This command has no effect on indexed, B&W, or greyscale images;
+consequently it is ghosted when the image is in one of those forms.
+
+@ENDNODE
+
+
+@NODE Background
+@TITLE "Misc/Background..."
+@TOC Misc
+@PREV Active
+@NEXT Display
+
+@{b}@{u}Menu Item:	Misc/Background...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-0@{uu}
+
+	The Background requester allows you to specify one color as
+background.  The Background color will not be traced, but will be treated
+simply as the background upon which the objects are drawn.  Some of the
+image-processing commands (@{b}Process/Misc/Thin@{ub}, among others) are also
+dependent on this setting.
+
+	The Background requester contains a cycle, an @{b}OK,@{ub} and a @{b}Cancel@{ub}
+gadget. The Background cycle gadget options are @{b}Current,@{ub} which uses the
+currently selected color of the Toolbox palette as the background; @{b}Darkest,@{ub}
+which treats the darkest color as the background; @{b}Brightest@{ub} (the default),
+which treats the brightest color as the background; @{b}Most,@{ub} which treats the
+color represented by the most pixels as the background; and None, which
+traces all colors.
+
+	@{b}NOTE:@{ub}  The Background is not a global setting.  The @{b}Darkest,
+Brightest,@{ub} and @{b}Most@{ub} colors will always be specific to a given bitmap.  Thus,
+the current color is reset to "0", and a new value must be re-calculated for
+either, @{b}Brightest, Darkest,@{ub} or @{b}Most@{ub} each time a new bitmap is loaded.  Also,
+the @{b}Brightest, Darkest,@{ub} or @{b}Most@{ub} color can be changed by many of the
+processes, so it may be necessary to recalculate the Background color after
+processing by reselecting this command.
+
+	Lastly, the Background can not be calculated in @{" Full Color " link Full_Color}.
+@REM /*** IS THIS TRUE, IT SEEMS TO WORK? ***/
+Since, image processing may change the actual color value that best
+represents @{b}Brightest, Darkest,@{ub} or @{b}Most;@{ub} to be most accurate, you should set
+this just before actual tracing.
+
+@ENDNODE
+
+
+@NODE Screen_Mode
+@TITLE "Misc/Screen Mode..."
+@TOC Misc
+@PREV Background
+@NEXT Display
+
+@{b}@{u}Menu Item:	Misc/Screen Mode...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Misc/Screen Mode...@{ub} menu item opens the standard system Screen
+Mode requester. This requester is the same one that you see when you startup
+StylusTracer(TM).  It checks the Display database, then lists available
+modes; if the new Amiga Advanced Graphics Architecture chips are present, it
+will support the new 8-bit screen modes.
+
+	In the top half of the requester is a scrolling list of possible
+screen modes, similar to the list in the Workbench ScreenMode Prefs Editor.
+Selecting a screen mode will update the @{b}Colors@{ub} cycle gadget and the screen
+width and height text immediately below the list.  If the selected screen
+mode has a user definable number of colors, you may set this with the Colors
+scroll bar.
+
+	Directly below the display list is the @{b}Overscan@{ub} cycle gadget.  This
+allows you to select the display overscan from four options, @{b}Text Size@{ub}
+(based on the setting of the Text Overscan in the Workbench Overscan Prefs
+Editor), @{b}Graphics Size@{ub} (also from the Overscan Prefs Editor), @{b}Maximum Size@{ub}
+(Maximum overscan possible with the current screen mode), or @{b}Extreme Size.@{ub}
+
+	Extreme overscan may be able to display a few more pixels (ie. about 3)
+than Maximum overscan, at the expense of it taking over most of the systems
+resources.  It is not usually recommended.
+
+	Directly below @{b}Colors@{ub} is the @{b}Autoscroll@{ub} checkbox.  If @{b}Autoscroll@{ub} is
+checked, and you have entered values in the @{b}Width@{ub} and @{b}Height@{ub} numeric gadgets
+that are larger than the Overscan settings (specifying a virtual screen),
+the screen will automatically scroll to show the hidden portions of the
+virtual screen, when the mouse reaches the borders of the display.
+
+@ENDNODE
+
+
+@NODE Display
+@TITLE "Misc/Display..."
+@TOC Misc
+@PREV Screen_Mode
+@NEXT SaveSettings
+
+@{b}@{u}Menu item:	Misc/Preferences...@{uu}@{ub}
+
+@{u}Command key:	Right_Amiga-P@{uu}
+
+	The @{b}Misc/Preferences...@{ub} menu item opens the Preferences requester.
+This requester has three gadgets, @{b}Color,@{ub} @{b}Dither@{ub}, and @{b}Undo@{ub}.  The Color gadget
+toggles the display between color and greyscale representations of the
+current bitmap.  Depending upon the current @{" Screen Mode " link Screen_Mode} this gadget may be ghosted.
+
+	The @{b}Dither@{ub} gadget toggles dithering on and off.  If the image has
+more colors than the current screen mode can represent, dithering may
+improve the apparent accuracy of the display.  However, display redraws will
+be significantly slower.  If the current screen mode can display all of the
+colors of the bitmap, dithering will automatically be turned off.
+
+	The @{b}Undo@{ub} gadget toggles the @{b}Undo@{ub} buffering on and off.  With large
+bitmaps, this feature can require a lot of memory.  If you do not have the
+memory to spare, you can disable this feature.
+
+@ENDNODE
+
+
+@NODE SaveSettings
+@TITLE "Misc/Save Settings"
+@TOC Misc
+@PREV Display
+@NEXT Misc
+
+@{b}@{u}Menu item:	Misc/Save Settings...@{uu}@{ub}
+
+@{u}Command key:	Not available@{uu}
+
+	The @{b}Misc/Save Settings...@{ub} menu item saves the current settings of
+the AutoTrace, Screen Mode, and Preferences requesters as Tool Types in the
+StylusTracer Tool icon.
+
+	See @{" Customizing StylusTracer " link Config} for more information on setting
+StylusTracer defaults.
+
+@ENDNODE
+
+
+@NODE User
+@TITLE "User"
+@PREV  Main
+@NEXT Toolbox
+
+@{b}@{u}Menu:	User@{uu}@{ub}
+
+	The @{b}User@{ub} menu can be customized to create menu items for running
+ARexx macros.  This menu has one permanent item, @{" Rexxecute... " link Rexxecute}.  Other
+menu items may be added to it with the ARexx startup macro (named
+"StylusTracer.strx" by default).  These @{b}User@{ub} menu items can be assigned to
+ARexx macros of the user's choice.  Several useful examples are provided.
+
+	For instructions on the use of the provided ARexx macros, see the
+@{" STRX " link STRX.guide/Main} help.
+
+	For information on how to write StylusTracer ARexx macros,
+see @{" STRX Commands " link STRX_Commands.guide/Main}.
+
+	To add a new @{b}User@{ub} menu item, load the file "REXX:StylusTracer.strx"
+into a text editor, and insert a @{b}Define@{ub} command clause for each menu item
+you wish to define.
+
+	Command syntax:
+
+		@{b}'Define "Menu item text" Macro.strx'@{ub}
+
+	"Menu item text" is the message to be displayed in the menu.
+"Macro.strx" is the name of the ARexx program to be run.  The ".strx" suffix
+may be omitted from the ARexx clause, but must be part of the macro's actual
+file name.
+
+@ENDNODE
+
+
+@NODE Rexxecute
+@TITLE "User/Rexxecute..."
+@TOC User
+@PREV User
+@NEXT User
+
+@{b}@{u}Menu Item:	User/Rexxecute...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-R@{uu}
+
+	Choosing the @{b}User/Rexxecute...@{ub} menu item opens a file requester to
+allow users to select and run ARexx macros.  By default, the requester lists
+the contents of the @{b}REXX:@{ub} logical device (directory).  You may select any
+StylusTracer macro and run it by clicking on the @{b}OK@{ub} gadget.
+@REM /*** or PROGDIR:REXX ? ***/
+
+	For instructions on the use of the provided ARexx macros, see the
+@{" STRX " link STRX.guide/Main} help.
+
+	Additional menu items can be added to the @{b}User@{ub} menu to call macros
+directly without needing to open the file requester.  See the @{" User " link User} menu.
+
+	For information on how to write StylusTracer ARexx macros, see
+@{" STRX Commands " link STRX_Commands.guide/Main}.
+
+@ENDNODE
+
+
+@NODE Toolbox
+@TITLE "Toolbox"
+@PREV Main
+@NEXT Summary
+
+@{b}@{u}The Touch-Up Toolbox...@{uu}@{ub}
+
+	@{"  Zoom In   " link ZoomIn}@{"   Zoom Out  " link ZoomOut}
+	@{"  Palette   " link Palette}@{" Eye Dropper " link EyeDropper}
+	@{"    Crop    " link Crop}@{"   Polygon   " link Polygon}
+	@{" Flood Fill " link Flood}@{"  Rectangle  " link Rectangle}
+	@{"    Line    " link Line}@{"    Paint    " link Paint}
+	@{" 1x1 Brush  " link Brushes}@{"  3x3 Brush  " link Brushes}
+	@{" 5x5 Brush  " link Brushes}@{"  7x7 Brush  " link Brushes}
+
+@ENDNODE
+
+
+@NODE ZoomIn
+@TITLE "The Zoom In Tool"
+@TOC ToolBox
+@PREV ToolBox
+@NEXT ZoomOut
+
+@{b}@{u}Tool:		Zoom In@{uu}@{ub}
+
+@{u}Hotkey:		i (In) - optional keys: > and +@{uu}
+
+	The @{b}Zoom In@{ub} (magnify) tool allows you to zoom in on a specific area
+of the image for detailed touch-up work.  Simply select the @{b}Zoom In@{ub} tool; a
+rectangle centered on the Mouse Pointer will delimit the area to be magni-
+fied.  Position the rectangle as desired and click the Left-Mouse Button.
+
+	To magnify further, simply repeat the above.  There are seven levels
+of magnification in all ranging from minimum view, through normal view (no
+magnification, ie. 1:1 pixel ratio), to maximum magnification.  Thus, there
+are three @{b}Zoom In@{ub} steps from normal view to maximum magnification.  Each
+step is a factor of two.
+
+	The cursor keys will then allow you to scroll the magnified view
+across the bitmap.
+
+	See the @{" ZoomOut " link ZoomOut} tool.
+
+@ENDNODE
+
+
+@NODE ZoomOut
+@TITLE "The Zoom Out Tool"
+@TOC ToolBox
+@PREV ZoomIn
+@NEXT Palette
+
+@{b}@{u}Tool:		Zoom Out@{uu}@{ub}
+
+@{u}Hotkey:		o (Out) - optional keys: < and -@{uu}
+
+
+	The @{b}Zoom Out@{ub} tool allows you to zoom back out from maximum
+magnification, through normal view (no magnification, ie. 1:1 pixel ratio),
+to minimum magnification.  There are seven @{b}Zoom Out@{ub} steps from maximum
+magnification through normal view to minimum magnification.  Each step is a
+factor of two.
+
+	See the @{" Zoom In " link ZoomIn} tool.
+
+@ENDNODE
+
+
+@NODE Palette
+@TITLE "The Palette Requester Tool"
+@TOC Toolbox
+@PREV ZoomOut
+@NEXT EyeDropper
+
+@{b}@{u}Tool:		Palette Requester@{uu}@{ub}
+@REM /*** Select Color Requester ? ***/
+
+@{u}Hotkey:		Not available@{uu}
+@REM /*** "p" ? ***/
+
+	The @{b}Palette@{ub} tool will always display the current color (within the
+limits of the current screen mode and color depth).  If you select the
+Palette requester, the palette will open allowing you to select a new
+current color from an array of colors.
+
+	If you select the @{b}Edit@{ub} gadget within the Palette requester, the Edit
+Color requester will open. This requester is similar to the Palette Prefs
+Editor available under AmigaDOS 3.0.  It allows you to edit the current
+color via a @{b}Color-Wheel,@{ub} @{b}Intensity,@{ub} and @{b}RGB@{ub} sliders.  Changes to the current
+color will be displayed in the @{b}Color Swatch@{ub} in the upper-right of the
+requester.
+
+	If you are in Full Color mode, the Color-Wheel will be displayed
+immediately when you select the @{b}Palette@{ub} tool.
+
+@ENDNODE
+
+
+@NODE EyeDropper
+@TITLE "The EyeDropper Tool"
+@TOC Toolbox
+@PREV Palette
+@NEXT Crop
+
+@{b}@{u}Tool:		Eye Dropper@{uu}@{ub}
+
+@{u}Hotkey:		Not available@{uu}
+@REM /*** "e" (DP uses ",") ? ***/
+
+	The @{b}Eye Dropper@{ub} tool provides an easy way to set the current color
+directly from the bitmap display.  Simply select the @{b}EyeDropper,@{ub} then click
+on a color in the display.  You may observe the @{b}Palette@{ub} tool changing color
+to reflect the new color you have chosen.
+
+@ENDNODE
+
+
+@NODE Crop
+@TITLE "The Crop Tool"
+@TOC Toolbox
+@PREV EyeDropper
+@NEXT Polygon
+
+@{b}@{u}Tool:		Crop@{uu}@{ub}
+
+@{u}Hotkey:		Not available@{uu}
+
+	The @{b}Crop@{ub} tool allows you to crop an image down to just the area or
+details that you wish to trace.  To crop a bitmap, select the @{b}Crop@{ub} tool;
+when the Mouse Pointer returns to the image area, it will have extended
+cross-hairs attached to it.  Click-and-drag the Mouse Pointer to mark the
+area you wish to include in your cropped image.  As you drag out the Mouse
+Pointer, a rubberband will expand, defining the cropped area.
+
+	See the @{" Crop Control " link CropReq} requester for a pixel-precise method
+of cropping a bitmap.
+
+@ENDNODE
+
+
+#@{" Crop... " link CropReq}
+@NODE CropReq
+@TITLE "Crop Control Requester"
+@TOC ProcMisc
+@PREV Posterize
+@NEXT Scale
+
+@{b}@{u}Tool:		Shift-Crop@{uu}@{ub}
+
+@{u}Hotkey:		Not available@{uu}
+
+	The shift-clicking on the @{b}Crop@{ub} tool opens the Crop Control requester
+requester, providing a pixel-precise method of cropping a bitmap.  When it
+opens, it will display the current width and height of the bitmap.  You may
+crop the bitmap by specifying the X,Y coordinates of the upper-left corner
+of the area you wish to retain; and the width and height relative to that
+corner.
+
+	See the @{" Crop " link Crop} tool for a simple, mouse-oriented method of
+marking an area to be cropped.
+
+@ENDNODE
+
+
+@NODE Polygon
+@TITLE "The Polygon Tool"
+@TOC Toolbox
+@PREV Crop
+@NEXT Flood
+
+@{b}@{u}Tool:		Polygon@{uu}@{ub}
+
+@{u}Hotkey:		Not available@{uu}
+
+	The @{b}Polygon@{ub} tool allows you to draw simple, straight-sided, filled
+polygons.  It is most useful for masking-out unwanted details in your image,
+but can be used to add or clarify details.
+
+	To draw a polygon simply click the Left-Mouse Button to mark the
+first corner; a rubberband will appear, stretching between this point and
+the Mouse Pointer.  Subsequent clicks will define straight edges of the
+polygon.  Click on an original point to complete the polygon.
+
+	The polygon will fill with the current color.  See the @{" Palette " link Palette}
+tool for choosing or editing colors.
+
+@ENDNODE
+
+
+@NODE Flood
+@TITLE "The Flood Fill Tool"
+@TOC Toolbox
+@PREV Polygon
+@NEXT Brushes
+
+@{b}@{u}Tool:		Flood Fill@{uu}@{ub}
+
+@{u}Hotkey:		Not available@{uu}
+@REM /*** "f" ? ***/
+
+	The @{b}Flood Fill@{ub} tool will replace a color contour of the image with a
+new color.  It has the optional ability to replace areas of similar color
+rather than just pixels of the exactly identical color.
+
+	Select the color you wish to fill with (see the @{" Palette " link Palette} tool)
+Then click in the area of the image you wish to fill.
+
+	To fill similar areas of color, shift-click on the @{b}Flood Fill@{ub} tool
+to open the Flood Delta requester.  Use the slider to set the percent of
+difference in color a pixel may have and still be replaced with the @{b}Flood
+Fil@{ub}l color.  As the area is flooded, any pixel whose color differs from the
+color contour initially selected by more than this percentage will not be
+replaced.
+
+@ENDNODE
+
+
+@NODE Rectangle
+@TITLE "The Rectangle Tool"
+@TOC Toolbox
+@PREV Brushes
+@NEXT Main
+
+@{b}@{u}Tool:		Rectangle@{uu}@{ub}
+
+@{u}Hotkey:		Not available@{uu}
+@REM /*** "r" ? ***/
+
+	With the @{b}Rectangle@{ub} tool you may paint rectangular areas in the
+current color.  Select the @{b}Rectangle@{ub} tool, then click-and-drag the
+Left-Mouse Button to place opposite corners of the rectangle.  Releasing the
+mouse button fills the rectangle.
+
+@ENDNODE
+
+
+@NODE Line
+@TITLE "The Line Tool"
+@TOC Toolbox
+@PREV Rectangle
+@NEXT Paint
+
+@{b}@{u}Tool:		Line@{uu}@{ub}
+
+@{u}Hotkey:		Not available@{uu}
+@REM /*** "l" or "L" ? ***/
+
+	The @{b}Line@{ub} tool is used in conjunction with the currently selected
+@{" Brush " link Brushes} to paint straight lines of various thicknesses.  If you wish
+to paint in a more freehand manner, see the @{" Paint " link Paint} tool.
+
+	Simply, click-and-drag the Left-Mouse Button to create a straight
+line.  Release the button when the object is completed.  It will create a
+line 1,3,5, or 7-pixels wide, depending, on the currently selected brush.
+
+@ENDNODE
+
+
+@NODE Paint
+@TITLE "The Paint Tool"
+@TOC Toolbox
+@PREV Line
+@NEXT Brushes
+
+@{b}@{u}Tool:		Paint@{uu}@{ub}
+
+@{u}Hotkey:		Not available@{uu}
+@REM /*** "p" or "P" ? ***/
+
+	This tool is used in conjunction with the currently selected
+@{" Brush " link Brushes} to touch up a bitmap image.  This tool essentially allows you to
+paint freehand.  To draw straight lines, see the @{" Line " link Line} tool.
+
+	Depending on the brush selected, a simple click-release of the
+Left-Mouse Button will modify the single pixel immediately under the Mouse
+Pointer hot spot, or a 3, 5, or 7-pixel-square area centered on the pointer.
+
+	If you click-and-drag to paint freehand, it will create a line
+1,3,5, or 7-pixels wide, depending, again, on the currently selected brush.
+
+@ENDNODE
+
+
+@NODE Brushes
+@TITLE "The Paint Brushes"
+@TOC Toolbox
+@PREV Flood
+@NEXT Main
+
+@{b}@{u}Tools:		Brushes@{uu}@{ub}
+
+@{u}Hotkey:		Not available@{uu}
+@REM /*** 1,3,5,7 or 1,2,3,4 ? ()DPaint uses "." for single-pixel ***/
+
+	The last four tools in the Toolbox are brushes of various sizes to
+use in conjunction with the @{" Polygon " link Polygon} tool, @{" Rectangle " link Rectangle} tool, @{" Line " link Line} tool,
+and @{" Paint " link Paint} tool.  They allow you to adjust the size of the
+mouse pointer's "brush stroke" when you paint with the various touch-up
+tools.
+
+	The sizes available include 1-pixel, 3x3-pixel, 5x5-pixel, and
+7x7-pixel brushes.
+
+@ENDNODE

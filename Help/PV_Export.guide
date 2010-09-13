@@ -1,0 +1,1976 @@
+@DATABASE PV_Export.guide
+## $VER: PV_Export.guide 3.0 (06.Feb.95)
+## NOTE: To enter the sub-menu char "»" press Alt-0.
+@FONT topaz.font 11
+
+@NODE Main
+@TITLE "ProVector Export Table of Contents"
+@TOC ProVector.guide/PM_FPLOT
+@PREV ProVector.guide/Main
+@NEXT ExportOver
+
+@{u}@{b}Common Features of the Export Drivers@{ub}@{uu}
+
+	@{" Overview of Printing, Etc. " link ExportOver}
+	@{" Define Output Area         " link ProVector.guide/SM_OUTPUTAREA}
+	@{" Configuring Drivers        " link Config}
+	@{" Calling Drivers from ARexx " link ARexx}
+
+
+@{u}@{b}The Printing and Exporting Drivers@{ub}@{uu}
+
+	@{" External    " link External} - External Driver Requester
+	@{" AI_EPS      " link AI_EPS} - Adobe Illustrator(TM)
+	@{" HPGL        " link HPGL} - Plotters & Sign-Cutters
+	@{" HPGL_Tile   " link HPGL_Tile} - Large & Tiled HP-GL Pages
+	@{" ILBM        " link ILBM} - Standard Amiga Bitmaps
+	@{" ILBM24      " link ILBM24} - 24-Bit, Anti-Aliased Bitmaps
+	@{" PostScript® " link PostScript} - PostScript Printers, ImageSetters, EPS
+	@{" Preferences " link Preferences} - Amiga Preferences Printers
+
+
+@{u}The Project/Export Sub-Menu@{uu}
+
+	The @{b}Project/Export  »@{ub} sub-menu lists the output drivers installed in
+your PV_Drivers drawer.  These drivers format ProVector output appropriately
+for the specified output device or file format choosen.  This list will
+vary, depending upon your installation of ProVector.  There will always be
+at least one item in the sub-menu:
+
+	@{" External " link External}
+
+	Various additional sub-menu items may be present, depending upon
+what drivers you elected to install when you ran the ProVector Installer
+program.  Any Export drivers that ProVector finds in the PV_Drivers drawer
+at startup will be added automatically to the @{b}Project/Export  »@{ub} sub-menu.*
+
+	Some drivers may have been included in your package; other
+specialized drivers may be available as separate products from Stylus, Inc.
+Export drivers currently available from Stylus, Inc. include those listed
+above.  Stylus, Inc. is considering support for a number of other formats.
+If you have need for a particular driver not included in your package (or
+the above list), please contact Stylus, Inc.
+
+	Choosing an Export driver from the @{b}Project/Export »@{ub} sub-menu will
+open a requester with options specific to that driver.  The exception is
+@{b}Project/Export/External...@{ub} which opens a file requester to allow you to
+load a driver from a drawer other than the standard PV_Drivers drawer.
+
+	Each driver has its own requester.  See the help for the particular
+driver for details on its use.
+
+	*(Specifically, ProVector will assume that any file found in the
+PV_Drivers drawer that has its "Executable" protection bit set is a driver.)
+
+@ENDNODE
+
+
+@NODE ExportOver
+@TITLE "Overview of Printing, & Other Output"
+@TOC Main
+@PREV Main
+@NEXT External
+
+@{u}@{b}Overview of Printing, etc.@{ub}@{uu}
+
+	There are three general areas of concern when when you print, or
+otherwise output, a drawing with one of the various drivers supplied with
+ProVector.  The last two are the most important:
+
+	1. The @{" Page Size " link ProVector.guide/FM_Page}
+	2. The @{" Defined Output Area " link ProVector.guide/SM_OUTPUTAREA}
+	3. The @{" Output Device Dimensions " link Main} (see specific drivers)
+
+	By default the page size and output area are the same, but you may
+redefine the output area with the @{" Project/Define Output Area " link ProVector.guide/SM_OUTPUTAREA} menu item.
+The output area is the portion of the drawing that will actually be printed,
+rendered to bitmap, etc.
+
+
+@{u}The Output Device Dimensions@{uu}
+
+	You define the output device dimensions using the @{b}Width@{ub} and @{b}Height@{ub}
+numeric gadgets in each driver requester.  These values may be given in
+inches (or pixels for the @{b}ILBM@{ub} and @{b}ILBM24@{ub} drivers), and should not exceed
+the size of the @{b}printable area@{ub} of the printer or other output device that
+you are using.  This will frequently be smaller than the size of the paper
+itself.  (eg. Many laser printers can not print outside of an approximately
+.5 inch margin of the paper.)  You may also preset these dimensions using
+the Tool Types stored in the drivers icon.  The latter is recommended, as it
+will usually save you a step at output time.  See @{" Configuring Drivers " link Config} for
+details.
+
+	Some Preferences printers have fixed pages sizes.  When printing to
+one of these printers, the ProVector Preferences driver will automatically
+recognize the appropriate output device dimensions for your printer.
+
+	PostScript devices differ from other output devices in that 
+PostScript treats the origin (0,0 coordinates) of the page as the lower-left
+corner of the @{b}physical@{ub} page (ie. the actual paper) rather than the @{b}printable@{ub}
+page, even though most PostScript devices can not print to the edge of the
+page.  Thus, your drawing may be cropped if part of it falls outside the
+margin imposed by the printable area.  See the @{" Project/Define Output Area " link SM_OUTPUTAREA}
+menu item for additional information.
+
+
+@{u}Output Area to Output Device Scaling@{uu}
+
+	When you OK the driver requester, the output area will be scaled to
+fit the dimensions of the output device, while maintaining the aspect ratio
+of the drawing.  If the output area  and device dimensions are equal, the
+resulting output will be the full drawing at its actual size (a 1:1 ratio).
+However, if they are not equal scaling will be perform.
+
+	This scaling of the output area is useful for making enlarged
+printouts of detailed areas of your drawing, etc.
+
+	Please see the following related features, in particular the
+@{b}Project/Define Output Area@{ub} menu item.
+
+
+@{u}Related Features@{uu}
+
+	@{" Project/Page Setup...      " link ProVector.guide/FM_PAGE}
+	@{" Define Output Area         " link ProVector.guide/SM_OUTPUTAREA}
+	@{" Configuring Drivers        " link Config}
+	@{" Calling Drivers from ARexx " link ARexx}
+
+@ENDNODE
+
+
+@NODE External
+@TITLE "Project/Export/External..."
+@TOC Main
+@PREV ExportOver
+@NEXT AI_EPS
+
+@{b}@{u}Sub-Menu Item:	Project/Export/External...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choosing the @{b}Project/Export/External...@{ub} sub-menu item opens the file
+requester to load an output driver not listed in the @{b}Project/Export  »@{ub}
+sub-menu.  This might be a driver stored in a directory other than
+PV_Drivers, or one installed after the current session of ProVector was
+started.
+
+	Select the driver for the device or format to which you wish to send
+your output in the same way in which you would select a file to load.  Once
+you select the driver's file name, the driver will load and display its
+requester just like any of the drivers listed in the @{b}Project/Export  »@{ub}
+sub-menu.
+
+	Each driver has its own requester interface.  See the help for the
+particular driver for details on its use.
+
+	See @{" Project/Open... " link Provector.guide/PM_OPEN} for more details on the file requester.
+
+@ENDNODE
+
+
+@NODE AI_EPS
+@TITLE "The AI_EPS Driver"
+@TOC Main
+@PREV External
+@NEXT HPGL
+
+@{u}@{b}Sub-Menu Item:	Project/Export/AI_EPS@{ub}@{uu}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Project/Export/AI_EPS...@{ub} sub-menu item allows you to save your
+drawing in Adobe Illustrator(TM) EPS format.  The Illustrator file format is
+closely related to PostScript, and widely supported by Desktop Publishing
+Programs on various platforms.
+
+
+@{u}The File Gadgets@{uu}
+
+	When the AI_EPS Plot Requester opens, you will a large text gadget
+at the top.  You may enter the full directory path/filename destination for
+you Illustrator file here, or select the @{b}File@{ub} gadget to open the file
+requester for setting the destination file.  When you @{b}OK@{ub} the file requester,
+the full directory path will appear in the Filename text gadget.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}File=[Filename]@{ub}
+
+
+This example Tool Type will save the drawing to a temporary file in RAM:
+
+			@{b}File=DF1:My_Drawing.ai_eps@{ub}
+
+
+@{u}The Patterns Gadget@{uu}
+
+	If the @{b}Patterns@{ub} gadget is selected, any pattern or gradient fills in
+the drawing will be converted by the driver to Illustrator information.  If
+@{b}Patterns@{ub} is disabled, those objects with pattern fills will not be filled.
+Saving with @{b}Patterns@{ub} can create very large files.  You may wish to avoid this
+setting when making early proofs of your drawing.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Patts=[True|False]@{ub}
+
+This example Tool Type will instruct the driver to render any structured
+pattern fills as AI_EPS:
+
+			@{b}Patts=True@{ub}
+
+
+@{u}The AI_EPSExportPath Environment Variable@{uu}
+
+	When you @{b}OK@{ub} the AI_EPS plot requester, it updates a file in your
+system's ENV: logical device.  This file stores the last directory to which
+the driver wrote a file.  When the driver is next loaded, its file requester
+will open to that directory.
+
+
+@{u}Limitations of the AI_EPS Driver@{uu}
+
+	The AI_EPS driver does not currently support ProVector sub-polygons
+(compound objects).  The AI_EPS driver tries to work around this by
+splitting the sub-polygons into separate objects, then set the "holes" of the
+former sub-polygons to a white background color.
+
+	The presumption of white as the background color may not always be
+satisfactory.  In some cases, you may wish to manually split the objects
+prior to exporting, then set the "holes" of the former sub-polygons to more
+appropriate background colors.  A macro "SplitPoly.pvrx" is provided for
+this; you may also used the @{" Object/Path/Split " link ProVector.guide/OM_Split} menu item.
+
+
+@ENDNODE
+
+
+@NODE HPGL
+@TITLE "The HPGL Driver"
+@TOC Main
+@PREV AI_EPS
+@NEXT HPGL_Tile
+
+@{u}@{b}Sub-Menu Item:	Project/Export/HPGL@{ub}@{uu}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}HPGL@{ub} sub-menu item to output to HP-GL compatible devices
+such as many plotters and sign-cutters.
+
+	The HP-GL Plot Requester is a very simple requester, and relies
+heavily on the its Tool Type settings.  It only provides for specifying the
+output destination, plus an @{b}OK@{ub} gadget to procede with the plot, and a @{b}Cancel@{ub}
+gadget to abort it.
+
+	The @{b}Filename@{ub} text gadget displays the current output destination.
+The output destination can be set by typing directly into the @{b}Filename@{ub} text
+gadget.  You may also set the output destination by selecting the @{b}PAR:@{ub}
+gadget for the Parallel port; or the @{b}SER:@{ub} gadget for the Serial port,
+according to the port to which your plotter is attached.
+
+	If you wish to redirect the output to a file, you may select the
+File gadget to open the file requester and designate a complete directory
+path and filename for the HP-GL output.  Alternatively, you may simply type
+the path/filename in the @{b}Filename@{ub} text gadget.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}File=[PAR:|SER:|Filename]@{ub}
+
+This example Tool Type will set the driver to plot to the parallel port:
+
+			@{b}File=PAR:@{ub}
+
+
+@{u}The HPGLExportPath Environment Variable@{uu}
+
+	When you initially select the @{b}OK@{ub} gadget from the HPGL requester to
+import a file, the HPGL driver will create an environment variable named
+"HPGLExportPath."  Into this variable, the driver will write the drawer
+(directory path) and filename of the last file exported.
+
+	Subsequently, when HPGL is reloaded, it will retrieve the drawer and
+filename stored in the @{b}HPGLExportPath@{ub} environment variable, and insert
+it into the @{b}File@{ub} text gadget of the HPGL requester.  It will also use that
+drawer as the default directory for loading HP-GL files from the export
+HPGL: file requester.
+
+	The @{b}HPGLExportPath@{ub} variable will persist until you warm boot your
+Amiga.
+
+	If you wish for the environment variable to survive rebooting, open
+a CLI, and enter the following commands:
+
+	@{b}1> MakeDir ENVARC:Stylus
+	1> Copy ENV:PV/HPGLExportPath ENVARC:PV@{ub}
+
+	The @{b}HPGLExportPath@{ub} variable will overide the @{b}File@{ub} Tool Type.
+
+
+@{u}Closing the HP-GL Plot Requester@{uu}
+
+	When you have made the desired changes in the requester settings,
+select @{b}OK@{ub} to start plotting, or @{b}Cancel@{ub} to close the window without plotting.
+If you select @{b}OK@{ub}, a small requester will open containing the message
+"Plotting..." and a @{b}Cancel@{ub} gadget.  If you wish to abort and return to the
+project window while in the process of plotting, select @{b}Cancel@{ub}.
+
+
+@{u}Other HP-GL Tool Types@{uu}
+
+	In addition to the File Tool Type, there are several other Tool
+Types which have no equivalents in the plot requester.  These allow you to
+configure the HP-GL driver to your particular plotter.  The values of these
+Tool Types will depend on the specific HP-GL compatible device being used,
+and once set, you will generally have no further need to modify them.
+
+
+@{u}The HPGL2 Tool Type@{uu}
+
+	The @{b}HPGL2@{ub} Tool Type may be set to "True" if your plotter is com-
+patible with HPGL2.  The syntax of this Tool Type follows:
+
+			@{b}HPGL2=[True|False]@{ub}
+
+This example Tool Type will set the driver to output using the extensions
+supported by HP-GL2:
+
+			@{b}HPGL2=True@{ub}
+
+
+@{u}The Mono Tool Type@{uu}
+
+	Some HP-GL raster devices (such as the HP LaserJet III) support a
+set of eight grey-scale fills.  You can enable these grey-scales with the
+@{b}Mono@{ub} Tool Type.  The Mono Tool Type is only effective if the HPGL2 Tool Type
+is also set to "True."  The syntax of this Tool Type follows:
+
+			@{b}Mono=[True|False]@{ub}
+
+This example Tool Type will set the driver to output using the grey-scale
+extensions supported by HP-GL2:
+
+			@{b}Mono=True@{ub}
+
+
+@{u}The MaxPoints Tool Type@{uu}
+
+	The @{b}MaxPoints@{ub} Tool Type determines the maximum number of points
+allowed in a solid-area filled polygon.  This limit will vary from one HP-GL
+compatible device to another.  The default is zero, since many HP-GL devices
+do not support solid-area fills.  However, if @{b}HPGL2@{ub} is "True" then a value
+of zero for @{b}MaxPoints@{ub} means there is no limit to the number of polygon
+points.  Solid-area fills will be disabled when @{b}MaxPoints@{ub} is zero and @{b}HPGL2@{ub}
+is "False."  This value only effects solid-area filled polygons.
+
+	Depending upon your plotter or device, this limit may be quite
+restrictive.  You may find it necessary to set the @{b}Spline Accuracy@{ub} to zero,
+then experiment with different values of @{b}Spline Steps@{ub} to get satisfactory
+results from your plotter.  (See the @{" Misc/Edit Prefs... " link SM_EDIT} menu item to set
+@{b}Spline Accuracy@{ub} and @{b}Spline Steps@{ub}.)
+
+	This Tool Type takes a numeric argument.  Its syntax follows:
+
+			@{b}MaxPoints=###@{ub}
+
+This example Tool Type will set the driver to map the colors to eight pens:
+
+			@{b}MaxPoints=127@{ub}
+
+
+@{u}The NumPens Tool Type@{uu}
+
+	You can tell the driver how many pens your plotter has with the
+@{b}NumPens@{ub} Tool Type.  This is the number of real (physical) pens your device
+supports.  This Tool Type takes a numeric argument.  Its syntax follows:
+
+			@{b}NumPens=#@{ub}
+
+This example Tool Type will set the driver to map the colors to eight pens:
+
+			@{b}NumPens=8@{ub}
+
+
+@{u}The Pen# Tool Type@{uu}
+
+	You can tell the driver the color of each pen with the @{b}Pen#@{ub} Tool
+Type.  The @{b}NumPens@{ub} and P@{b}en#@{ub} Tool Types allow the driver to map the colors of
+your drawing to their closest equivalent pen colors.  This Tool Type
+requires three values between 0 and 255, one value for each of the Red,
+Green, and Blue (RGB) components of the color.  Its syntax follows:
+
+			@{b}Pen#=###,###,###@{ub}
+
+These example Tool Types will set pen 1 to black, and pen 2 to pure red:
+
+			@{b}Pen1=0,0,0
+			Pen2=255,0,0@{ub}
+
+
+@{u}The Width and Height Tool Types@{uu}
+
+	The @{b}Width@{ub} and @{b}Height@{ub} Tool Types tell the driver the paper size your
+plotter uses.  These Tool Types expect values in inches.  Their syntax
+follows:
+
+			@{b}Width=#.###
+			Height=#.###@{ub}
+
+These example Tool Types will set the driver to print to an 8 by 10 inch
+page:
+
+			@{b}Width=8
+			Height=10@{ub}
+
+	NOTE: See the @{" Project/Define Output Area " link ProVector.guide/SM_OUTPUTAREA} menu item for information
+on the relationship between the defined output area and the Width and Height
+settings of export drivers.
+
+
+@{u}The Center Tool Type@{uu}
+
+	The @{b}Center@{ub} Tool Type maps the coordinates of your drawing to the
+classic Cartesian coordinate system with the origin at the center of the
+page, the X axis increasing to the right, and the Y axis increasing towards
+the top of the page.  This is to accomodate plotters whose native coordinate
+system is based on the Cartesian system.
+
+	The syntax of this Tool Type follows:
+
+			@{b}Center=[True|False]@{ub}
+
+This example Tool Type will map your drawing to the Cartesian coordinate
+system:
+
+			@{b}Center=True@{ub}
+
+
+@{u}The Rot90 Tool Type@{uu}
+
+	The @{b}Rot90@{ub} (Rotate 90) Tool Type is provided for compatibility with
+the HP LaserJet III and certain other HP_GL devices.  Most HP-GL devices
+default to a landscape orientation; however the LaserJet III, like most
+laser printers defaults to portrait.  Setting the @{b}Rot90@{ub} Tool Type to "True"
+will rotate the page to compensate for this.  This compensation is necessary
+for such devices, regardless of the orientation set in the Page Setup
+requester.
+
+	The syntax of this Tool Type follows:
+
+			@{b}Rot90=[True|False]@{ub}
+
+This example Tool Type will set the driver to rotate the page for output to
+a LaserJet III:
+
+			@{b}Rot90=True@{ub}
+
+
+@{u}The Patts Tool Type@{uu}
+
+	The @{b}Patts@{ub} Tool Type sets the driver to render pattern fills.  The
+syntax for this Tool Type follows:
+
+			@{b}Patts=[True|False]@{ub}
+
+This example Tool Type will set the driver to perform pattern fills, if your
+plotter supports fills:
+
+			@{b}Patts=True@{ub}
+
+@ENDNODE
+
+
+@NODE HPGL_Tile
+@TITLE "The HPGL_Tile Driver"
+@TOC Main
+@PREV HPGL
+@NEXT ILBM
+
+@{u}@{b}Sub-Menu Item:	Project/Export/HPGL_Tile@{ub}@{uu}
+
+@{u}Command Key:	Not available@{uu}
+
+	The@{b} HPGL_Tile@{ub} sub-menu item loads the HPGL_Tile driver for HP-GL
+compatible sign-cutter/plotters.  Like the HPGL driver, the HPGL_Tile driver
+will support one pass plotting of pages to the maximum page size of the
+device; additionally, it has the capability of plotting even larger pages by
+tiling, ie. plotting the page in sections.  However, it does not support
+HP-GL2.
+
+	Like the HPGL driver, most of the options are configured using the
+Tool Types of the driver icon, and it has many Tool Types in common with the
+@{" HPGL " link HPGL} driver.  You may edit these Tool Type settings from
+the Workbench using the Icons/Information... menu item.
+
+	A description of the Tool Types unique to the HPGL_Tile driver
+follow:
+
+
+@{u}The XTiles and YTiles Tool Types@{uu}
+
+	The @{b}XTiles@{ub} and @{b}YTiles@{ub} values determine the number of tiles
+(sections) a drawing will be divided by in the X and Y axis respectively.
+ProVector will make XTiles * YTiles passes across the project.  The
+assembled page size of all the output tiles will be (XTiles * Width) by
+(YTiles * Height).  The default is @{b}XTiles=1@{ub} and @{b}YTiles=1@{ub}; ie, the drawing
+will be output in one piece, scaled if necessary to fit the device page size.
+
+	NOTE:  The @{b}XTiles@{ub} and @{b}YTiles@{ub} Tool Type settings are relative to the
+driver Width and Height @{b}Tool Types@{ub}, not the Width and Height settings of the
+@{b}Page Setup@{ub} requester.  Thus,the driver @{b}Width@{ub} Tool Type value will be divided
+by the @{b}XTiles@{ub} value, and the driver@{b} Height@{ub} Tool Type value will be divided
+by the @{b}YTiles@{ub} value.
+
+	The syntax of these Tool Types follow.  "#" should be an integer
+greater than 0 (zero):
+
+	@{b}XTiles=#
+	YTiles=#@{ub}
+
+	The following example settings will divide the drawing into six
+equal sections, three horizontally, and two vertically:
+
+	@{b}XTiles=3
+	YTiles=2@{ub}
+
+	If the driver's @{b}Width@{ub} and @{b}Height@{ub} were set to 20 x 16 inches, the
+assembled tiles would make a page 60 X 32 inches.
+
+
+@{u}The PageCmd Tool Type@{uu}
+
+	The @{b}PageCmd@{ub} Tool Type may be used to set the string of plotter
+commands necessary to eject the current page.  By default, the driver sends
+"PU;" (Pen Up).  This will be different on just about every plotter.  You
+will need to consult your plotter manual to find the correct string of
+commands for your plotter.  The syntax for this Tool Type follows:
+
+		@{b}PageCmd=text@{ub}
+
+	The following example Tool Type sets the appropriate page eject
+string for the Roland CAMM-1:
+
+		@{b}PageCmd=PU;!PG;@{ub}
+
+
+@{u}The FirstPage and LastPage Tool Types@{uu}
+
+	The @{b}FirstPage@{ub} and @{b}LastPage@{ub} Tool Types control which tiles should be
+printed out.  This is useful if one page of a tiled drawing is somehow
+botched (ie. the paper misfeeds).  The driver tiles drawings from left to
+right, then down.  The default is @{b}FirstPage=1@{ub} and @{b}LastPage=1@{ub} (ie., no
+tiling).  The syntax of these Tool Types follow:
+
+		@{b}FirstPage=#
+		LastPage=#@{ub}
+
+	If while using the @{b}XTiles@{ub} and @{b}YTiles@{ub} example above, the last two
+pages (tiles) did not feed properly, the following settings could be used to
+reprint just those pages.
+
+		@{b}FirstPage=5
+		LastPage=6@{ub}
+
+
+@{u}The ShowBox Tool Type@{uu}
+
+	If this Tool Type is set to "True," each page (or tile) will have a
+box drawn (cut) around its perimeter.  This is useful when cutting vinyl
+used in sign making, since filled objects which lie partially off the page
+will not be fully cut out otherwise.  The syntax for this Tool Type follows:
+
+		@{b}ShowBox=[True|False]@{ub}
+
+An example:
+
+		@{b}ShowBox=True@{ub}
+
+	If this Tool Type is not set, the driver will default to
+@{b}ShowBox=False@{ub}.
+
+
+@{u}The Pause Tool Type@{uu}
+
+	Setting the @{b}Pause@{ub} Tool Type to True will pause the plotter after
+each page (tile) to allow for loading a new sheet.  The default is "False"
+(ie. no Pause).  Even if you are using paper or vinyl rolls, it is
+recommended that you Pause after each finished tile, and cut it off before
+plotting/cutting the next one.  Otherwise, the weight of the extended paper
+can cause the following tiles to be misaligned.
+
+	The syntax for this Tool Type follows:
+
+		@{b}Pause=[True|False]@{ub}
+
+An example:
+
+		@{b}Pause=True@{ub}
+
+
+@{u}The SplineSteps and SplineAcc Tool Types@{uu}
+
+	The @{u}SplineSteps@{uu} and @{u}SplineAcc@{uu} Tool Types allow you to configure
+these two aspects of the driver's output independently from the settings of
+the the @{" Edit Prefs " link SM_EDIT} requester in the main program.
+
+	Since, HP-GL devices can not draw true curves, they must break
+curves down in to many short straight-line segments to simulate curves.
+These settings let you configure the number of segments a curve is reduced
+to.  Obviously, the larger the number of segments, the smoother a curve will
+be rendered; however, it will also take longer to output.  Thus, you want to
+find a figure that will give you the smoothest curve possible without an
+excessive number of segments.  The ideal settings may vary from device to
+device.
+
+	The syntax for these Tool Type follows:
+
+	@{b}SplineSteps=#		Default is 5
+	SplineAcc=#		Default is 16@{ub}
+
+	As implied above, the @{b}SplineSteps@{ub} and @{b}SplineAcc@{ub} Tool Types override
+the settings of the Edit Prefs requester.  For sign cutting, we recommend a
+@{b}Spline Steps@{ub} value between 50 and 100, and a @{b}SplineAcc@{ub} value of 0.  (The
+@{b}SplineAcc@{ub} function is not appropriate for HP-GL output; therefor, the
+@{b}SplineAcc@{ub} value of 0 turns off Spline Accuracy, and will speed up plotting.)
+Thus:
+
+	@{b}SplineSteps=50
+	SplineAcc=0@{ub}
+
+
+@{u}The Rot90 Tool Type@{uu}
+
+	The @{b}Rot90@{ub} Tool Type performs the same function as the @{b}Rot90@{ub} Tool
+Type in the HPGL driver; however, it will work with more plotters, since
+it does not rely on the "RO90" HP-GL command, which is not supported by many
+HP-GL devices.  The HPGL driver @{b}does@{ub} use the "RO90" command.
+
+
+@{u}Tool Types Shared by HPGL and HPGL_Tile@{uu}
+
+	The following Tool Types are common to both the HPGL and HPGL_Tile
+drivers; thus, only a summary of their usage is provided.
+
+	@{b}File=Name@{ub}	Output device; no default
+
+	@{b}Width=#.###@{ub}	Width of paper/media; no default
+
+	@{b}Height=#.###@{ub}	Height of paper/media; no default
+
+	@{b}NumPens=#@{ub}	# of pens device has; default is 6
+
+	@{b}Center=[True|False]@{ub}	Should be set True for many D
+			and E size plotters.  Default is False.
+
+	@{b}Advance=[True|False]@{ub}	Default is False.
+
+	@{b}Pen#=#,#,#@{ub}	Defaults are:
+			Pen1=0,0,0		(Black)
+			Pen2=255,0,0,		(Red)
+			Pen3=0,255,0		(Green)
+			Pen4=0,0,255		(Blue)
+			Pen5=255,0,255		(Magenta)
+			Pen6=0,255,255		(Cyan)
+
+	@{b}AskUser=[True|False]@{ub}	Default is True
+
+
+	NOTE: See the @{" Project/Define Output Area " link ProVector.guide/SM_OUTPUTAREA} menu item for information
+on the relationship between the defined output area and the Width and Height
+settings of export drivers.
+
+	The HPGL and HPGL_Tile drivers also share the @{b}HPGLExportPath@{ub}
+environment variable.
+
+@ENDNODE
+
+
+@NODE ILBM
+@TITLE "The ILBM Driver"
+@TOC Main
+@PREV HPGL_Tile
+@NEXT ILBM24
+
+@{b}@{u}Sub-Menu Item:	Project/Export/ILBM@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Project/Export/ILBM...@{ub} sub-menu item to render a drawing
+as a standard Amiga bitmap.  The ILBM Plot Requester will open, presenting
+you with various choices relating to the creation of an IFF-ILBM
+(Interchange File Format-InterLeaved BitMap) file.
+
+
+@{u}The File Gadget and Filename Text Gadget@{uu}
+
+	When the requester opens, the @{b}Filename@{ub} text gadget is active.  Here,
+you may enter the full pathname (volume:directory/filename) where you wish
+to store the file, or you may call up the file requester by clicking the
+File gadget just to the left.  The syntax for the Tool Type of this feature
+follows:
+
+			@{b}File=[Filename]@{ub}
+
+This example Tool Type will set the driver to write the ILBM file named
+"temp.ilbm" to the "t:" logical device:
+
+			@{b}File=t:temp.ilbm@{ub}
+
+
+@{u}The Hires and Lace Gadgets@{uu}
+
+	The @{b}Hires@{ub} and @{b}Lace@{ub} gadgets set the display mode of the image, ie.
+the mode used by an ILBM-reading program to the display the resulting file.
+If the @{b}Hires@{ub} gadget is selected (high-lighted) the image will be displayed
+in the Amiga's Hires mode (640 pixels wide).  If this gadget is toggled off
+the image will be displayed in Lores mode (320 pixels wide).  The default is
+Hires.  If the @{b}Lace@{ub} gadget is selected the image will be displayed in
+Interlace mode (400 lines high).  If this gadget is toggled off, the image
+will be displayed in Non-Interlace mode (200 lines high).  The default is
+Lace off.
+
+	The syntax for the Tool Types of this feature follows:
+
+			@{b}Hires=[True|False]
+			Lace=[True|False]@{ub}
+
+These example Tool Types will set the driver to write a Hires,
+Interlaced ILBM file:
+
+			@{b}Hires=True
+			Lace=True@{ub}
+
+
+@{u}The X and Y Text Gadgets@{uu}
+
+	@{b}Hires@{ub} and @{b}Lace@{ub} will also set the initial size of the bitmap to
+standard Amiga display resolutions; however, the @{b}X@{ub} and @{b}Y@{ub} text gadgets can
+override these settings to create super-bitmaps (bitmaps larger than the
+actual screen display).
+
+	The value in @{b}X@{ub} determines the horizontal resolution 0(in pixels) of
+the image. The value in Y determines the vertical resolution of the image.
+The X and Y values of a bitmap have a theoretical limit of approximately
+32,000 by 32,000, but this size can be further limited by available memory
+and the number of colors in the image.
+
+	The syntax for the Tool Types of this feature follows:
+
+			@{b}X=####
+			Y=####@{ub}
+
+These example Tool Types will set the driver to write the a 1280 by 800
+bitmap:
+
+			@{b}X=1280
+			Y=800@{ub}
+
+
+@{u}The Depth Text Gadget@{uu}
+
+	The number of colors is set with the @{b}Depth@{ub} text gadget. Type the
+number of bit-planes (1 bit-plane = 2 colors, 2 bit-planes = 4 colors, 3
+bit-planes = 8 colors, 4 bit-planes = 16 colors) you wish the bitmap to
+have. The default is 3 bit-planes.  The current limit is four bit-planes.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Depth=#@{ub}
+
+This example Tool Type will set the driver to write the a four-bit deep
+bitmap:
+
+			@{b}Depth=4@{ub}
+
+
+@{u}The Dither Gadget@{uu}
+
+	If your project has more colors than the color depth of your target
+bitmap will support, ProVector can approximate the additional colors by
+dithering just as it does in the screen display.  If you select the @{b}Dither@{ub}
+gadget, just to the right of the @{b}Depth@{ub} gadget, the bitmap will be dithered.
+The default is Dither on.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Dither=[True|False]@{ub}
+
+This example Tool Type will set the driver to match the colors of the
+project to the nearest hardware colors, instead of dithering:
+
+			@{b}Dither=False@{ub}
+
+
+@{u}The X DPI and Y DPI Text Gadgets@{uu}
+
+	The @{b}X DPI@{ub} and @{b}Y DPI@{ub} text gadgets affect the aspect ratio of the
+bitmap.  These gadgets are automatically set to appropriate values when you
+toggle the @{b}Hires@{ub} and @{b}Lace@{ub} gadgets.  In normal usage, you will not have to
+set these values manually; they can be ignored.
+
+	These values become relevant if you run ProVector on the Amiga
+Workbench and your Workbench display is in one of the new "Enhanced Display
+Modes" possible using Workbench 2.0 in conjunction with the new Enhanced
+Denise custom chip.
+
+	The ratio of the height to the width of the pixels in the display
+varies from one display mode to another.  This can cause objects to appear
+distorted (ie. a circle might appear egg-shaped, a square might appear to
+be higher than it is wide).  In the normal Hires, and Hires Interlaced modes
+(on Amigas with either NTSC and PAL video), ProVector automatically
+compensates for these variations when you select the Hires and Lace gadgets.
+
+	However, in the some of the Enhanced Display Modes, such as
+SuperHires, and SuperHires Interlaced, you will have to adjust these values
+manually.
+
+	The syntax for the Tool Types of this feature follows:
+
+			@{b}XDPI=##
+			YDPI=##@{ub}
+
+These example Tool Types will set the driver to write a bitmap with an
+aspect ration of 64 by 58 (approximately the ratio of an Amiga 1080 monitor
+in Hires Interlace):
+
+			@{b}XDPI=64
+			YDPI=58@{ub}
+
+
+@{u}The Patterns Gadget@{uu}
+
+	If the Patterns gadget is selected, any structured pattern fills in
+the drawing will be rendered by the driver.  If Patterns is disabled, those
+objects with pattern fills will not be filled.  Converting structured
+patterns to a bitmap (rasterizing) can be both time and memory consuming.
+Like high resolution settings, you may wish to avoid this setting when
+making early proofs of your drawing.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Patts=[True|False]@{ub}
+
+This example Tool Type will set the driver to render any structured pattern
+fills into the bitmap:
+
+			@{b}Patts=True@{ub}
+
+
+@{u}The Buff_W and Buff_H Tool Types@{uu}
+
+	These Tool Types are used by both the ILBM driver and the
+Preferences driver.
+
+	To conserve memory, ProVector divides a drawing into sections before
+generating the image to be printed or written to an ILBM file.  The image is
+calculated one section at a time in a buffer of memory.  This buffer
+defaults to the equivalent of a 320 by 200 bitmap, to allow operation on
+systems with limited memory (RAM).  If your system has more than one meg of
+RAM, you may speed up plotting by creating a larger buffer with the @{b}Buff_W@{ub}
+and @{b}Buff_H@{ub} Tool Types.
+
+	For details in the use of these Tool Types see the documentation on
+the @{" Buffer Tool Types " link BUFF_WH}.
+
+
+@{u}Closing the ILBM Plot Requester@{uu}
+
+	When you have made the desired changes in the requester settings,
+select @{b}OK@{ub} to start plotting, or @{b}Cancel@{ub} to close the window without plotting.
+If you select @{b}OK@{ub}, a small requester will open containing the message
+"Plotting..." and a @{b}Cancel@{ub} gadget.  If you wish to abort and return to the
+project window while in the process of plotting, select @{b}Cancel@{ub}.
+
+
+@{u}The ILBMExportPath Environment Variable@{uu}
+
+	When you initially select the @{b}OK@{ub} gadget from the ILBM requester to
+import a file, the ILBM driver will create an environment variable named
+"ILBMExportPath."  Into this variable, the driver will write the drawer
+(directory path) and filename of the last file exported.
+
+	Subsequently, when ILBM is reloaded, it will retrieve the drawer and
+filename stored in the @{b}ILBMExportPath@{ub} environment variable, and insert
+it into the @{b}File@{ub} text gadget of the ILBM requester.  It will also use that
+drawer as the default directory for loading ILBM files from the export ILBM:
+file requester.
+
+	The @{b}ILBMExportPath@{ub} variable will persist until you warm boot your
+Amiga.
+
+	If you wish for the environment variable to survive rebooting, open
+a CLI, and enter the following commands:
+
+	@{b}1> MakeDir ENVARC:Stylus
+	1> Copy ENV:PV/ILBMExportPath ENVARC:PV@{ub}
+
+	The @{b}ILBMExportPath@{ub} variable will overide the @{b}File@{ub} Tool Type.
+
+@ENDNODE
+
+
+@NODE ILBM24
+@TITLE "The ILBM24 Driver"
+@TOC Main
+@PREV ILBM
+@NEXT PostScript
+
+@{b}@{u}Sub-Menu Item:	Project/Export/ILBM24...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Project/Export/ILBM24...@{ub} menu item to render the current
+drawing as a 24-bit IFF-ILBM (bitmap).  Naturally, the ILBM24 requester is
+similar to the standard ILBM requester.  The @{b}File@{ub} button and text gadgets;
+the @{b}Width@{ub}, @{b}Height@{ub}; the @{b}X DPI@{ub}, @{b}Y DPI@{ub}, and @{b}Pattern@{ub} gadgets are all identical
+to those in the @{" ILBM " link ILBM} requester.
+
+	The @{b}Oversample@{ub} radio buttons and the @{b}Filter@{ub} check box control the
+ILBM24 driver's anti-aliasing.  Anti-aliasing is a method of smoothing the
+jaggedness of bitmap lines.  If the @{b}2x Oversample@{ub} radio button is selected,
+basic anti-aliasing is performed.  If the @{b}4x Oversample@{ub} radio button is
+selected, maximum oversampling is performed.  Be aware that over-sampling
+requires a large amount of additional memory; 4 times the memory, of the
+basic bitmap for 2x; four times for 4x.  However, @{b}2x@{ub} is usually enough.
+
+	The @{b}1x@{ub} setting is equivalent to no over-sampling; no anti-aliasing
+is performed when this button is selected.
+
+	The @{b}Filter@{ub} check box, if checked provides additional smoothing.
+
+	It should go without saying that you should have plenty of memory if
+you plan on regularly working with 24-bit-deep images.
+
+
+@{u}The ILBM24ExportPath Environment Variable@{uu}
+
+	When you initially select the @{b}OK@{ub} gadget from the ILBM24 requester to
+import a file, the ILBM24 driver will create an environment variable named
+"ILBM24ExportPath."  Into this variable, the driver will write the drawer
+(directory path) and filename of the last file exported.
+
+	Subsequently, when ILBM24 is reloaded, it will retrieve the drawer
+and filename stored in the @{b}ILBM24ExportPath@{ub} environment variable, and insert
+it into the @{b}File@{ub} text gadget of the ILBM24 requester. It will also use that
+drawer as the default directory for loading ILBM24 files from the export
+ILBM24: file requester.
+
+	The @{b}ILBM24ExportPath@{ub} variable will persist until you warm boot your
+Amiga.
+
+	If you wish for the environment variable to survive rebooting, open
+a CLI, and enter the following commands:
+
+	@{b}1> MakeDir ENVARC:Stylus
+	1> Copy ENV:PV/ILBM24ExportPath ENVARC:PV@{ub}
+
+	The @{b}ILBM24ExportPath@{ub} variable will overide the @{b}File@{ub} Tool Type.
+
+@ENDNODE
+
+
+@NODE PostScript
+@TITLE "The PostScript Driver"
+@TOC Main
+@PREV ILBM24
+@NEXT Preferences
+
+@{b}@{u}Sub-Menu Item:	Project/Export/PostScript...@{ub}@{uu}
+
+Command Key:	Not available@{ub}
+
+	Choosing the @{b}Project/Export/PostScript...@{ub} sub-menu item will open
+the PostScript Plot requester for printing to a PostScript printer attached
+via the parallel or serial ports of your Amiga.  Alternatively, it can save
+a file to disk as Encapsulated PostScript for import into a desktop pub-
+lishing program or processing on a high-resolution image setter at a service
+bureau.
+
+	Most of the options in this requester have corresponding Tool Types
+in the drivers icon that can be used to set default values.  The @{b}Save@{ub} button
+at the bottom of the requester will automatically save all of the current
+settings into the icon Tool Types.
+
+	@{b}Note:@{ub}  If you are producing camera-ready art for reproduction, it is
+always advisable to consult with your service bureau and printer.  Ideal
+settings for PostScript output can depend on the particular operation of any
+individual service bureau or printer.
+
+
+@{u}The PAR: SER: and File Gadgets@{uu}
+
+	When the PostScript Plot Requester opens, you will notice three
+gadgets, @{b}PAR: SER:@{ub} and @{b}File@{ub}.  These gadgets are for directing the output of
+the driver.  If your printer is on your system's parallel port, select @{b}PAR:@{ub}
+The text "PAR:" will appear in the Filename text gadget just above the three
+redirection gadgets.  Likewise, if your printer is on the serial port,
+select @{b}SER:@{ub}  Again, the appropriate text will appear above.
+
+	To send the PostScript output to a file, click File and the file
+requester will open.  Use the file requester to select a volume and drawer,
+enter a filename, and select @{b}OK@{ub}.  The full directory path will appear in the
+Filename text gadget.  If you wish, you may avoid the file requester; and
+type the full pathname (volume:directory/filename) directly into the
+Filename text gadget.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}File=[PAR:|SER:|Filename]@{ub}
+
+This example Tool Type will set the driver to print to the parallel port:
+
+			@{b}File=PAR:@{ub}
+
+
+@{u}The Output Cycle Gadgets@{uu}
+
+	This output cycle gadget has three options, @{b}Black & White@{ub}, @{b}Color
+PostScript@{ub}, and @{b}Separated@{ub}.
+
+	If the @{b}Black & White@{ub} option is set, all colors will be rendered as
+shades of grey.
+
+	The @{b}Color PostScript@{ub} option outputs color PostScript for high-end
+color printers with the ability to print such files.
+
+	The @{b}Separated@{ub} option outputs process color (CMYK) color separations.
+
+	@{b}Note on EPS@{ub}:  All output from this driver is in the form of Encap-
+sulated PostScript without a preview bitmap.  It makes no difference to a
+PostScript device whether a file is PostScript or Encapsulated PostScript.
+However, importing applications do care; thus, the PostScript driver always
+outputs EPS.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Color=[Grey|Color|Seperate]@{ub}
+
+The following example Tool Type will set the driver to output process color
+separations:
+
+			@{b}Color=Separate@{ub}
+
+
+@{u}The Proof Checkbox@{uu}
+
+	If Proof is checked, a simplified version of the drawing will be
+output.  This will exclude the rendering of any pattern fills, gradient
+fills, or imported bitmaps.  Rendering these types of objects can be time
+consuming.  This option allows you to quickly print rough proofs in the
+early stages of your drawing.
+
+
+@{u}The Grad Qual Numeric Gadget@{uu}
+
+	The Grad Qual percentage determines the number of PostScript color
+contours in your drawing's gradient fills.  This gives you additional
+control over the quality and complexity of your output.
+
+	At 100 percent, the PostScript driver will create a maximum of 255
+intermediate steps between any two gradient reference colors.  This will
+eliminate most color-banding when output to a high-resolution image-setter;
+however, with complex files, this setting may cause long printing times.  It
+may also create more contours than a PostScript device is capable of
+distinquishing as separate values; thus, wasting printing time.  Lastly, it
+may create a PostScript file too complex for an output device to render.
+
+	The Grad Qual percentage is applied to the maximum number of steps
+between two gradient reference colors.  Depending on the degree of spread
+between the reference colors, the maximum number of steps may vary.  For
+instance, a spread from black to white will have a maximum of 255
+intermediate steps (this is generally considered the maximum number of
+distinct levels of grey the human eye can perceive), while a spread from
+black to a mid-grey would only require 128 steps.
+
+	The number of grey levels a PostScript device can produce is
+dependent on the resolution (DPI) of the device and the screen frequency of
+the PostScript file.  Generally, the higher the resolution, the more greys;
+so, an image setter will have more grey levels than a laser printer.  Also,
+the lower the screen frequency, the more greys.  However, lower screen
+frequencies tend to lower the apparent resolution; thus, there may be trade
+offs in the setting of screen frequency.
+
+	A Grad Qual percentage of zero effectively turns off gradients (they
+will appear as solid fills), while still printing bitmaps and pattern fills.
+Grad Qaul is ignored when Proof is checked.
+@REM /*** How is number of steps calculated? ***/
+@REM /*** Do a Blender calculator macro? ***/
+
+
+@{u}@{b}The W: and H: (Page Size), PV Page, Scale, and Rotate Options.@{ub}@{uu}
+
+	The @{b}W:@{ub} and @{b}H:@{ub} Page Size fields, @{b}PV Page, Scale, and Rotate@{ub} options
+are closely related.  In most cases, you will want to set the @{b}W:@{ub} and @{b}H:@{ub} to
+the width and height of you printer, or other output device (such as a
+service bureau's image setter).
+
+	If your output area (set in the @{" Project/Define Output Area " link ProVector.guide/SM_OUTPUTAREA} 
+requester) is different from the Page Size fields, your drawing will be
+centered on the page.  Depending upon whether your drawing's Output Area is
+larger or smaller than the @{b}W:@{ub} and @{b}H:,@{ub} it may be either cropped or bordered
+by white space.
+
+	If your output area is different from the @{b}W:@{ub} and @{b}H:@{ub} values, and the
+@{b}Scale@{ub} check box is selected, your drawing will be scaled to fit the
+printer's page (as defined by the PostScript driver's Page Size fields),
+while preserving the aspect ratio of the drawing.
+
+	The @{b}Scale@{ub} option can be useful for proofing large drawings on your
+printer before taking the output to a service bureau capable of imaging the
+drawing at its proper size.  By isolating a small area of the drawing with
+the @{b}Project/Define Output Area@{ub} command, you can greatly magnify small
+details of your drawing for proofing.
+
+
+@{u}The W: and H: (Page Size) Numeric Gadgets@{uu}
+
+	In these gadgets, you should enter the page size of the paper your
+printer (or destination device) uses.  If your drawing is larger than your
+printer page, you can still proof it to your printer by turning on the @{b}Scale@{ub}
+check box (see below).
+
+	Note that this differs from the Preferences driver in which the
+Width and Height specify the size of the @{b}printable@{ub} page.  This is because
+PostScript treats the origin (0,0 coordinates) of the page as the lower-left
+corner even though most PostScript devices can not print to the edge of the
+page.  (See the @{" Overview of Printing " link ExportOver}.)  Since the origin of the PostScript
+coordinate system is the lower-left corner of the physical page (ie. the
+actual paper, rather than the printable area of the page), your drawing may
+be cropped if part of it falls outside the margin imposed by the @{b}printable@{ub}
+area.  See the @{" Project/Define Output Area " link SM_OUTPUTAREA} menu item for additional
+information.
+
+ 	The orientation (portrait or landscape) of @{b}W:@{ub} and @{b}H:@{ub} should
+agree with the default orientation of the output device, usually portrait. 
+Thus, to print standard Letter size pages to PostScript laser printer, these
+values should be 8.5 x 11, even if your drawing's @{" Page Setup " link ProVector.guide/FM_Page} is 11 x 8.5.
+
+	The syntax for the Tool Types of this feature follows:
+
+			@{b}Width=#@{ub}
+			@{b}Height=#@{ub}
+
+This example Tool Type will set the driver's Page Size to a standard letter:
+
+			@{b}Width=8.5@{ub}
+			@{b}Height=11@{ub}
+
+
+@{u}The PV Page Checkbox@{uu}
+
+	If the @{b}PV Page@{ub} checkbox is checked, the @{b}W:@{ub} and @{b}H:@{ub} numeric gadgets
+above will be ghosted and automatically take their values from the project
+@{b}Output Area.@{ub}
+
+	If @{b}PV Page@{ub} is not checked and the Page Size values differ from than
+the Define Output Area (other than orientation, see Page Size above), the
+page will be centered upon the output page.
+
+	@{b}PV Page@{ub} should @{b}always@{ub} be checked when you wish to write PostScript
+for @{" image setters " link Lino} (typesetters), and other PostScript devices with
+variable page sizes; as well as, for exporting @{b}EPS@{ub} to desktop publishing
+programs.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}PVPage=[TRUE|FALSE]@{ub}
+
+This example Tool Type will set the @{b}PV Page@{ub} check box to active by default:
+
+			@{b}PVPage=TRUE@{ub}
+
+
+@{u}The Scale Check Box@{uu}
+
+	If checked, @{b}Scale@{ub} scales the @{b}Defined Output Area@{ub} to the page size
+set above.  See @{" Project/Define output area " link ProVector.guide/SM_OUTPUTAREA} menu item.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Scale=[TRUE|FALSE]@{ub}
+
+This example Tool Type will set @{b}Scale@{ub} to active:
+
+			@{b}Scale=TRUE@{ub}
+
+
+@{u}The Rotate Check Box@{uu}
+
+	The @{b}Rotate@{ub} check box is to orient a drawing properly when outputting
+to a device of the opposite orientation.  For instance, since PostScript
+laser printers default to portrait orientation, you should activate the
+@{b}Rotate@{ub} check box when printing landscape pages to them.
+
+	Since Linos, and other image setters, have definable page sizes;
+rotation of drawings is usually less critical.  However, be sure to peruse
+@{" Image Setter PostScript " link Lino}, before sending your PostScript to a
+service bureau.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Rot90=[True|False]@{ub}
+
+This example Tool Type will set the driver to rotate the objects in
+PostScript:
+
+			@{b}Rot90=True@{ub}
+
+
+@{u}The Neg. Check Box@{uu}
+
+	If the @{b}Neg.@{ub} check box is checked, a negative image of the project
+will be generated, ie. the values of the project will be inverted, black to
+white, white to black, dark grey to light grey, etc.  This is most useful
+for creating negative film from imagesetters.
+
+	U.S. printers generally prefer to work with negative film, or
+positive RC (Resin-Coated) paper.  However, the European printing industry
+prefers positive film.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Invert=[True|False]@{ub}
+
+This example Tool Type will set the driver to output negative images:
+
+			@{b}Invert=True@{ub}
+
+
+@{u}The Mirror Check Box@{uu}
+
+	  If the @{b}Mirror@{ub} check box is checked, a mirror (ie. flipped
+right to left) image of the project will be generated.  This, also, is most
+useful for creating negative film from imagesetters.
+
+	If your printer specifies "wrong-reading, emulsion-up" film, select
+this box.  If he or she simply specifies "wrong-reading," also check this
+box.  (Film is always exposed emulsion-up for best sharpness.)  Finally,
+"right-reading, emulsion-down" is a synonym for "wrong-reading, emulsion-
+up."  (Think about it...)
+
+	If your final output is to film, you will generally want to check
+this box.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Mirror=[True|False]@{ub}
+
+This example Tool Type will set the driver to output mirror images:
+
+			@{b}Mirror=True@{ub}
+
+
+@{u}The Copies Numeric Gadget@{uu}
+
+	To print multiple copies of your project, enter the desired number of
+copies in the @{b}Copies@{ub} numeric gadget.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Copies=#@{ub}
+
+This example Tool Type will set the driver to output 3 copies:
+
+			@{b}Copies=3{ub}
+
+
+@{b}@{u}The Color Separation Options@{uu}@{ub}
+
+	There are several options in the requester that are specific to color
+separation output.  @{b}NOTE:@{ub}  With the exception of the @{b}Plate@{ub} check boxes, the
+options below can be very specific to the equipment, and even the working
+habits, of your service bureau and printer.  @{b}We strongly recommend that
+you consult with your service bureau and printer, before producing your own
+color separations!@{ub}
+
+	For example Linotype-Hell publishes recommended screen frequencies
+specific to particular image setter models that have three decimal places of
+accuracy, and screen angles to four decimal places.  This is the sort of
+information your service bureau can provide you.
+
+	Every step of color reproduction is expensive, from pre-press,
+through the actual press-run.  If you do not get it right the first time,
+you may find yourself eating a large printing bill when your job has to be
+redone.
+
+	@{b}NOTE:@{ub}  The PostScript driver @{b}does not place crop marks,@{ub} registration
+marks, or plate labels on your film.  A @{" CropMarks " link PVRX.guide/CropMarks} macro is provided for
+this purpose.
+
+	The PostScript driver does not directly support mechanical (spot-
+color) separations.  However, mechanical separations of up to four colors
+could be done using the process (CMYK) color separation capabilities with
+some careful planning.  See @{" Spot Color via Process Separations" link ProVector.guide/SpotColor}.
+
+
+@{u}The Plate Check Boxes@{uu}
+
+	The @{b}Cyan@{ub}, @{b}Magenta@{ub}, @{b}Yellow@{ub}, and @{b}Black@{ub} plate check boxes determine
+which color plates are to be output.  If you are plotting to a file, all
+plates checked will go to the same file.  You can write separate files for
+each plate by only checking one color at a time.  Any combination of one
+through all plates may be output.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}DoCyan=[TRUE|FALSE]@{ub}
+			@{b}DoMagenta=[TRUE|FALSE]@{ub}
+			@{b}DoYellow=[TRUE|FALSE]@{ub}
+			@{b}DoBlack=[TRUE|FALSE]@{ub}
+
+This example Tool Type will set the driver to output only the process black
+plate:
+
+			@{b}DoCyan=TRUE@{ub}
+			@{b}DoMagenta=FALSE@{ub}
+			@{b}DoYellow=FALSE@{ub}
+			@{b}DoBlack=FALSE@{ub}
+
+
+@{u}The LPI Numeric Gadgets@{uu}
+
+	The @{b}LPI@{ub} gadgets set the Lines-Per-Inch (also called "screen fre-
+quency") of the screens for their respective CMYK plates.  Half-tone screens
+are necessary for printers and printing presses to simulate continuous tones
+from solid ink colors.  Common screen sizes may range from 80 to 130 lines
+(or more for very high quality reproduction).
+
+	If you are not familiar with half-tone screens, consult with your
+printer or service bureau.
+
+	The Lines-Per-Inch (LPI) and Dots-Per-Inch (DPI, or resolution) of
+an output device such as a laser printer or image setter, are very closely
+related in digital half-toning.  Generally, for any given device, increasing
+the @{b}LPI@{ub} will increase the apparent sharpness (smoothness of curves, etc.) of
+the image, but can reduce the number of grey-scales a device can create
+through half-toning, potentially causing "banding" in what should be smooth
+color gradients.  This is especially true of relatively lower-resolution
+devices such as laser printers.
+
+	The opposite is also true.  Reducing the @{b}LPI@{ub} can increase the number
+of apparent grey scales, but reduce the sharpness, resulting in "jaggies."
+This can be a trade-off on laser printers and lesser resolution devices.  It
+is less of a problem on high-resolution image setters, but still may need to
+be considered.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}CyanFreq=#@{ub}
+			@{b}MagentaFreq=#@{ub}
+			@{b}YellowFreq=#@{ub}
+			@{b}BlackFreq=#@{ub}
+
+This example Tool Type will set the LPI of all plates to 133:
+
+			@{b}CyanFreq=133@{ub}
+			@{b}MagentaFreq=133@{ub}
+			@{b}YellowFreq=133@{ub}
+			@{b}BlackFreq=133@{ub}
+
+
+@{u}The Angle Numeric Gadgets@{uu}
+
+	The @{b}Angle@{ub} (°) gadgets set the screen angles for their respective CMYK
+plates.
+
+	@{b}These values should only be modified on the advice of your service
+bureau or printer.@{ub}
+
+	The screens of the individual plates must be rotated in respect to
+each other, or they will produce moire patterns when they are superimposed
+by the printing press.  Moire patterns seriously reduce the quality of
+image reproduction.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}CyanAngle=#@{ub}
+			@{b}MagentaAngle=#@{ub}
+			@{b}YellowAngle=#@{ub}
+			@{b}BlackAngle=#@{ub}
+
+This example Tool Type will set the screen angles to standard values:
+
+			@{b}CyanAngle=15@{ub}
+			@{b}MagentaAngle=75@{ub}
+			@{b}YellowAngle=0@{ub}
+			@{b}BlackAngle=45@{ub}
+
+
+@{u}The UCR Numeric Gadget@{uu}
+
+	The value of the @{b}UCR@{ub} (Under Color Removal) gadget sets the percent-
+age of "process grey" that is removed from the Cyan, Magenta, and Yellow
+plates; and replaced with additional Black ink.
+
+	Since, in practice, process CMY inks can not produce a true black,
+this can result in richer blacks and improved contrast, as well as reduce
+press problems associated with excess ink on the page.
+
+	This setting is very press specific!  Proper @{b}UCR@{ub} can vary depending
+upon the press used, the type of ink, and numerous other variables of your
+printer's particular operation.  It is a good idea to consult with your
+printer, before modifying the @{b}UCR@{ub} value.  However a reasonable starting
+value is 75 percent.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}UCR=%@{ub}
+
+This example Tool Type will set the UCR to 75 percent:
+
+			@{b}UCR=75{ub}
+
+
+@{u}The BG Numeric Gadget@{uu}
+
+	The value in the @{b}Black Generation@{ub} numeric gadget is applied to the
+Black component of each color after Under Color Removal is applied.  Greater
+than 100 percent increases the density of the Black plate; less than 100
+percent decreases the density; 100% leaves the density unchanged (after
+Under Cover Removal).
+
+	Increasing the Black Generation value can create richer Blacks and
+greater contrast.  To a point, it can increase detail; but with too large a
+value, shadows may start to fill in.  Decreasing the @{b}BG@{ub} value can reduce
+contrast.
+
+	This setting is very press specific!  It is a good idea to consult
+with your printer, before modifying the @{b}BG@{ub} value.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}BG=%@{ub}
+
+This example Tool Type will set the Black Generation to 100 percent:
+
+			@{b}Copies=100@{ub}
+
+
+@{u}Closing the PostScript Plot Requester@{uu}
+
+	When you have made the desired changes in the requester settings,
+select @{b}OK@{ub} to start printing, or @{b}Cancel@{ub} to close the window without printing.
+If you select @{b}OK@{ub}, a small requester will open containing the message
+"Plotting..." and a @{b}Cancel@{ub} gadget.  If you wish to abort and return to the
+project window while in the process of plotting, select @{b}Cancel@{ub}.
+
+
+@{u}Exporting for a Service Bureau@{uu}
+
+	The Amiga CrossDOS(tm) utility is invaluable in working with a
+service bureau.  Most MacIntosh(tm) computers now support reading MS_DOS(tm)
+formated disks, so disks formatted to the MS-DOS format should work fine for
+service bureaus based on either the MacIntosh or MS-DOS compatible systems.
+
+	In general, you should avoid either filtering or translating the
+text.  (Make sure the Text Filtering and Text Translation checkboxes or not
+checked in the CrossDOS commodity requester.)
+
+	Keep in mind that the MS-DOS file system limits filenames to eight
+characters plus a three letter suffix (e.g. "FILENAME.EPS").  It is a good
+idea to use ".EPS" as the suffix.  This is a common convention, and many
+systems, MacIntosh, in particular, rely on it for proper handling of the
+files.
+@REM  (See CrossDOS in your Amiga Workbench manual.)  For
+@REM MacIntosh(®) oriented service bureaus, CrossDOS should not have @{b}Text
+@REM Filtering@{ub} checked.  @{b}Text Translation@{ub} should be checked, and @{b}Translation Type@{ub}
+@REM should be cycled to MAC.
+@REM 
+@REM 	For MS-DOS/Windows based service bureaus, Text Filtering should be
+@REM checked.  Text Translation should be checked, and Translation Type should be
+@REM cycled to ASCII-7.
+@REM /*** WHAT IF FONTS ARE DOWNLOADED??? ***/
+
+	Lastly, you can always transmit the file by modem, which usually
+makes the different file systems moot (other than the filename limitations).
+
+
+@{u}The PSExportPath Environment Variable@{uu}
+
+	When you initially select the @{b}OK@{ub} gadget from the PostScript requester
+to import a file, the PostScript driver will create an environment variable
+named "PSExportPath."  Into this variable, the driver will write the drawer
+(directory path) and filename of the last file exported.
+
+	Subsequently, when PostScript driver is reloaded, it will retrieve
+the drawer and filename stored in the @{b}PSExportPath@{ub} environment variable, and
+insert it into the @{b}File@{ub} text gadget of the PS requester.  It will also use
+that drawer as the default directory for loading PS files from the export
+PS: file requester.
+
+	The @{b}PSExportPath@{ub} variable will persist until you warm boot your
+Amiga.
+
+	If you wish for the environment variable to survive rebooting, open
+a CLI, and enter the following commands:
+
+	@{b}1> MakeDir ENVARC:PV
+	1> Copy ENV:PV/PSExportPath ENVARC:PV@{ub}
+
+	The @{b}PSExportPath@{ub} variable will overide the @{b}File@{ub} Tool Type.
+
+@ENDNODE
+
+
+@NODE Lino
+@TITLE "Image Setter PostScript"
+@TOC Main
+@PREV PostScript
+@NEXT Preferences
+
+@{u}@{b}PostScript Settings for Image Setters@{ub}@{uu}
+
+	Image setters are somewhat different from laser printers in that
+they have a variable page size.  Thus, @{b}PV Page should always be checked
+when you wish to write PostScript for Linos, and other image setters.@{ub}
+
+	Although you do have more freedom in specifying your page size, you
+still need to be careful not to exceed the limits of the image setter's
+printable area.
+
+	On an image setter, the @{b}height@{ub} of the page is normally the @{b}width@{ub} of
+the roll of film or paper (usually 12 to 18 inches).  The @{b}width@{ub} of the page
+runs the direction that the film or paper unrolls.  The length of the page
+in this direction is limited by the device's memory.
+
+	Although, it is not necessary to get good output; if the longest
+dimension of a landscape page is less than the width of the roll, film and
+paper may be conserved by rotating the page.
+
+	However, if the @{b}height@{ub} of a portrait page exceeds the @{b}width@{ub} of the
+roll; it will be necessary to rotate the page for the image to fit.  This
+presumes, of course, that the page does not simply exceed the maximum page
+size of the device.
+
+@ENDNODE
+
+
+@NODE Preferences
+@TITLE "The Preferences Driver"
+@TOC Main
+@PREV PostScript
+@NEXT Main
+
+@{u}@{b}Sub-Menu Item:	Project/Export/Preferences...@{ub}@{uu}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choosing @{b}Project/Export/Preferences...@{ub} will open the Preferences
+Plot Requester for printing to any printer supported by the Workbench
+Preferences.
+
+	When the Preferences Plot requester opens, relevant gadgets will be
+preset to the values you set with the Workbench Preferences program and the
+driver's Tool Types.  If the Workbench Preferences driver for a particular
+printer does not support a feature, that Tool Type will be ignored.
+However, the Tool Types and gadgets do give you the ability to modify
+supported settings from within ProVector.
+
+
+@{u}The Density Text Gadget@{uu}
+
+	If your printer is capable of printing at different resolutions, the
+@{b}Density@{ub} text gadget allows you to set the resolution for this print.  For
+instance, a Hewlett-Packard LaserJet can be set to a density of 1,2,3, or 4.
+That is 75, 100, 175, or 300 dots-per-inch (DPI) respectively.  Consult your
+printer manual and the Workbench Preferences documentation for the densities
+available to your specific printer.
+
+	Keep in mind that the higher the density you select, the larger the
+bitmap ProVector must calculate, thus the longer printing will take.  It is
+recommended that you use a lower density when proofing drawings in progress,
+then setting the density to the maximum for your finished project.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Density=#@{ub}
+
+This example Tool Type will instruct the driver to set the density to four:
+
+			@{b}Density=4@{ub}
+
+
+@{u}The Shade Cycle Gadget@{uu}
+
+	If your printer supports color, either the @{b}B & W@{ub} or @{b}Color@{ub} option
+will be set, depending on your Preferences and Tool Type settings.  If your
+printer only supports black and white, the @{b}B & W@{ub} gadget will be active.  If
+your printer supports both B & W and Color printing, you may select either
+option.
+
+	There are two additional options, @{b}Grey,@{ub} and @{b}True@{ub}.
+
+	The @{b}Grey@{ub} option is provided for those with continuous tone printers,
+(ie. printers that can actually print shades of grey, rather than just
+dithered black and white).  In this mode, the driver will dither your
+drawing to four bitplanes, (only one bitplane is used with the @{b}B & W@{ub}
+setting).  Furthermore, the @{b}Grey@{ub} option will use the dithering mode set in
+your Amiga PrinterGfx preferences; whereas, the @{b}B & W@{ub} mode always uses
+Ordered dithering.  You may get better results by experimenting with this
+option and the dithering options in PrinterGfx preferences.  Or, you or may
+not; this will be depending upon your printer's resolution.
+
+	There is also a @{b}Cluster@{ub} Tool Type, which enables a special Cluster
+dithering mode internal to the driver.  The Cluster dithering mode may well
+give you the best results, but again, this can be dependent on your make of
+printer.
+
+	The syntax for the Tool Type of these features follows:
+
+			@{b}Cluster=[True|False]
+
+	Cluster defaults to False, so that the driver uses the Amiga system
+dithering modes.  This example Tool Type will instruct the driver to use
+Cluster dithering:
+
+			@{b}Cluster=True{ub}
+
+	The @{b}True{ub} (True Color) option is provided for use with
+certain color printers (such as the Fargo Primera(TM)) that are capable of a
+wider range of color than most Preferences printers.
+
+	The syntax for the Tool Type of the Shade cycle gadget follows:
+
+			@{b}Shade=[B&W|Grey|Color|True]@{ub}
+
+This example Tool Type will instruct the driver to send color information to
+the output device:
+
+			@{b}Shade=Color{ub}
+@REM /*** Currently tool type is Color and Color=True yeilds B&W, and other
+@REM      value yields Color ***/
+
+
+@{u}The Dither Checkbox@{uu}
+
+	In @{b}B & W@{ub} mode, @{b}Dither@{ub} will create a grey-scaled image.  Without
+dithering, all objects will be printed either black or white.  In @{b}Color@{ub}
+mode, @{b}Dither@{ub} will mix dots of each of your printers colors to extend its
+palette.
+
+
+@{u}The Patterns Checkbox@{uu}
+
+	If the @{b}Patterns@{ub} checkbox is selected, any structured pattern fills in
+the drawing will be rendered by the driver.  If @{b}Patterns@{ub} is disabled, those
+objects with pattern fills will not be filled.  Printing patterns can be
+both time and memory consuming.  Like high density settings, you may wish to
+avoid this setting when making early proofs of your drawing.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Patts=[True|False]@{ub}
+
+This example Tool Type will instruct the driver to render structured pattern
+fills:
+
+			@{b}Patts=True@{ub}
+
+
+@{u}The Advance Checkbox@{uu}
+
+	If the Advance checkbox is active, the driver will send a form feed to
+your printer when it is finished printing the page.  The form feed will
+instruct your printer to eject the finished page.  Whether a form feed is
+necessary or not is dependent on your particular printer.
+
+	The syntax for the Tool Type of this feature follows:
+
+			@{b}Advance=[True|False]@{ub}
+
+This example Tool Type will instruct the driver to send a form feed after
+the information for the output device:
+
+			@{b}Advance=True@{ub}
+
+
+@{u}The Width and Height Numeric Gadgets@{uu}
+
+	Lastly, @{b}Width@{ub} and @{b}Height@{ub} allow you to set the page size from
+ProVector.  These values will default to the logical (printable) page size
+of your printer, according to the Workbench Preferences driver.  Workbench
+Preferences does not support altering these values on all printers.  In this
+case, the Height and Width numeric gadgets will show the page size, but the
+gadgets will be ghosted, and their values will not be modifiable.
+
+	When printing to Preferences, ProVector proportionaly scales the
+Output Area to fit into the printable area of the page as determined by
+the Height and Width values and the limitations of the printer.  Thus, if
+you wish for a one to one representation between the printout and your
+project, ie. one inch on the printout equals one ProVector inch (default
+unit) in your project, the dimensions of the project's @{" Defined Output Area " link ProVector.guide/SM_OUTPUTAREA}
+should correspond to the @{b}Width@{ub} and @{b}Height@{ub} values you have chosen in the
+Preferences Plot requester.  (In any case these values should not exceed the
+limitations of your printer.)  This scaling option allows you to make
+magnified printouts of detailed areas of your drawing.
+
+	The Tool Types for this feature expect values in inches. Their
+syntax follows:
+
+			@{b}Width=#.###
+			Height=#.###@{ub}
+
+These example Tool Types will set the driver to print to an 8 by 10 inch
+page:
+
+			@{b}Width=8
+			Height=10@{ub}
+
+
+@{u}The Buff_W and Buff_H Tool Types@{uu}
+
+	These Tool Types are used by both the ILBM driver, and the
+Preferences driver.
+
+	To conserve memory, ProVector divides a drawing into sections before
+generating the image to be printed or written to an ILBM file.  The image is
+calculated one section at a time in a buffer of memory.  This buffer
+defaults to the equivalent of a 320 by 200 bitmap, to allow operation on
+systems with limited memory (RAM).  If your system has more than one meg of
+RAM, you may speed up plotting by creating a larger buffer with the Buff_W
+and Buff_H Tool Types.
+
+	For details in the use of these Tool Types see the documentation on
+the @{" Buffer Tool Types " link BUFF_WH}.
+
+
+@{u}Closing the Preferences Plot Requester@{uu}
+
+	When you have made the desired changes in the requester settings,
+select @{b}OK@{ub} to start printing, or @{b}Cancel@{ub} to close the window without printing.
+If you select @{b}OK@{ub}, a small requester will open containing the message
+"Plotting..." and a @{b}Cancel@{ub} gadget.  If you wish to abort and return to the
+project window while in the process of printing, select @{b}Cancel@{ub}.
+
+
+@{u}Workbench Preferences Settings@{uu}
+
+	Other than, of course, the selection of the correct printer driver
+for your printer, the Workbench Preferences settings relevant to ProVector
+operation are controlled by ProVector and restored when ProVector has
+finished printing.  No special Workbench Preferences are necessary for
+ProVector.
+
+@ENDNODE
+
+
+@NODE ARexx
+@TITLE "Calling Export Drivers from ARexx"
+@TOC Main
+@PREV Preferences
+@NEXT Config
+
+@{u}@{b}Calling Drivers from ARexx@{ub}@{uu}
+
+	The Export Drivers can be called from ARexx using the @{" FullPlot " link PVRX_Commands.guide/FullPlot} command.
+
+	The arguments that a driver accepts from ARexx are identical to its
+Tool Types, and have the same syntax, thus:
+
+@{b}'FullPlot "PV_Drivers/ILBM24 Width=752 Height=480 AskUser=False File=T:PV24"'@{ub}
+
+	The above command will render the current project to a 24-bit
+IFF-ILBM file at VideoToaster® resolution.  The file will be placed in the
+"T:" logical device, and named "PV24."  Since @{b}AskUser@{ub} is set to FALSE, the
+ILBM24 driver requester will not be opened; rendering will begin
+immediately.  The anti-aliasing and pattern rendering options will be
+determined by the current Tool Types settings, if present; or, by the
+drivers defaults.
+
+	The ARexx arguments will override Tool Type settings; however, they
+are not required.  For arguments not supplied from ARexx, the driver will
+first check the Tool Type settings, before falling back on its defaults.
+
+	See the documentation of individual @{" Export Drivers " link Main} for details.
+
+@ENDNODE
+##'FullPlot "PV_Drivers/ILBM24 Width=752 Height=480 OverSample=2 Filter=True Patts=True File=T:PV24"'
+
+
+@NODE Config
+@TITLE "ProVector® Output Configuration"
+@TOC Main
+@PREV ARexx
+@NEXT BUFF_WH
+
+@{b}@{u}Configuring the Export Drivers@{uu}@{ub}
+
+	The default settings of the ProVector export drivers may be
+configured to the your requirements using the Tool Types found in each
+drivers' icon.
+
+	To edit these Tool Types, select the icon of the driver you wish to
+configure, then choose the @{b}Icons/Information...@{ub} menu item from the Workbench
+menu.  The Icon Information window will open, displaying a scrolling list of
+the current Tool Types.  If you are not familiar with the operation of this
+requester, please consult the Workbench documentation that was packaged with
+your Amiga.
+
+	Common Tool Types include the following:
+
+	@{b}AskUser = [TRUE|FALSE]@{ub}
+
+	If the @{b}AskUser@{ub} Tool Type is set to "FALSE," it will not open its
+requester when loaded; instead it will immediately begin plotting the
+current project.  This option is most useful for controlling the drivers
+through ARexx.
+
+
+	@{b}File = {Device/Filename}@{ub}
+
+	The @{b}File@{ub} Tool Type determines the destination of the driver's
+output.  If a full device/drawer/filename path is specified, the output will
+be saved to that file.  If "PAR:" or "SER:" is specified, the output will be
+sent to a printer (or other device) attached to the parallel or serial port,
+respectively.
+
+
+	@{b}Width = #.###
+	Height = #.###@{ub}
+
+	These Tool Types set the output device dimensions; that is, the
+actual area plotted or rendered.  This should not exceed the @{b}printable@{ub} area
+of the output device; although, it may be less.  These are the dimensions
+to which the @{" Defined Ouput Area " link ProVector.guide/SM_OUTPUTAREA} is scaled.
+
+	Usually these values are in inches; however, the ILBM and ILBM24
+drivers use pixel values.  Note:  the ILBM driver Tool Types are named "X"
+and "Y" rather than "Width" and "Height."
+
+
+	@{b}Patts = [TRUE|FALSE]@{ub}
+
+	The @{b}Patts@{ub} Tool Type determines whether Pattern fills and Gradient
+fills are output.  These types of fills greatly increase the complexity of
+the output, and increase output time.  Setting this value to "FALSE" can be
+useful for proofing drawings.  Once a project is nearing completion, this
+Tool Type can be set to "TRUE" again, to output the final graphic.
+
+	Each driver has Tool Types specific to its use, as well as those
+common to most drivers.  See the documentation on a given driver for
+specifics.
+
+
+@{u}Environment Variables@{uu}
+
+	The drivers that most commonly write their output to a file (ie.
+AI_EPS, ILBM, etc.), maintain environment variables that function similarly
+to their @{b}File@{ub} Tool Types.
+
+	When you initially select the @{b}OK@{ub} gadget from an export requester,
+the driver will create an environment variable in the ENV: logical device.
+Into this variable, the driver will write the drawer (directory path) and
+filename of the last file exported.
+
+	Subsequently, when the driver is reloaded, it will retrieve the
+drawer and filename stored in the environment variable, and insert it into
+the @{b}File@{ub} text gadget of the driver requester.  It will also use that drawer
+as the default directory for exporting files.
+
+	The driver environment variables will persist until you warm boot
+your Amiga.
+
+
+@ENDNODE
+
+
+@NODE BUFF_WH
+@TITLE "The BUFF_W BUFF_H Tooltypes"
+@TOC Main
+@PREV Config
+@NEXT Main
+
+@{b}@{u}The BUFF_W BUFF_H Tooltypes@{uu}@{ub}
+
+	To conserve memory, ProVector divides a drawing into sections before
+generating the image to be printed or written to an ILBM file.  The image is
+calculated one section at a time in a buffer of memory.  This buffer
+defaults to the equivalent of a 320 by 200 bitmap, to allow operation on
+systems with limited memory (RAM).  If your system has more than one meg of
+RAM, you may speed up plotting by creating a larger buffer with the @{b}Buff_W@{ub}
+and @{b}Buff_H@{ub} Tool Types.
+
+	The syntax for these Tool Types and their defaults follow, these
+should be integer values of pixels. Furthermore, the values for these Tool
+Types should be evenly divisible by four; otherwise, horizontal lines caused
+by dithering artifacts may appear in the drawing:
+
+	@{b}Buff_W=####
+	Buff_H=####@{ub}
+
+The default values:
+
+	@{b}Buff_W=320
+	Buff_H=200@{ub}
+
+	Some suggested maximum values for typical RAM configurations,
+plotting to an HP PaintJet(TM) follow (note that any Fast RAM over 1 meg is
+not relevant):
+
+
+			@{u}Color plotting@{uu}
+
+@{b}Chip/Fast	1.3/Old Agnus Chip	2.0/New Agnus
+
+
+512/512		720x180			1440x180
+1Meg/0		720x180			1440x180
+512/1Meg	720x268			1440x268
+1Meg/1Meg	720x448			1440x448
+2Meg/1Meg	720x900			1440x900@{ub}
+
+
+			@{u}B&W Plotting@{uu}
+
+@{b}512/512		800x300			2400x300
+1Meg/0		800x300			2400x300
+512/1Meg	800x448			2400x448
+1Meg/1Meg	800x748			2400x748
+2Meg/1Meg	800x1000		2400x1500@{ub}
+
+NOTE:  The above are MAXIMUM values. Furthermore, these buffers require
+contiguous blocks of memory, so depending upon current memory usage you may
+not actually have this much RAM available. To determine if you have large
+enough blocks of memory, open a CLI and enter the command, "Avail." The
+command will report information about used and available memory. The far
+right column of numbers gives the size of the largest block of Chip memory
+and the largest block of Fast memory.
+
+	Advanced users may calculate the actual size of the buffer to be
+allocated by the following formula:
+
+	@{b}# of buffers	Size (bytes)			Memory type
+	------------	------------			-----------
+	Depth+1		2*((BUFF_W+47)/16) * (BUFF_H+2)	CHIP
+	Depth		2*((XMax+15)/16) * BUFF_H	Any@{ub}
+
+   If @{b}Patterns@{ub} are enabled, the following buffers are also allocated:
+
+	@{b}# of buffers	Size (bytes)			Memory type
+	------------	------------			-----------
+	Depth+1		2*((BUFF_W+47)/16) * (BUFF_H+2)	CHIP@{ub}
+
+	These buffers MUST be contiguous.  XMax is the maximum width of the
+output, in pixels.  Depth is the number of bitplanes output.  In the
+Preferences driver, Depth is 1 when B & W output is selected and 3 when
+Color output is selected. For example, given a Color PaintJet 8x10 page at
+180 DPI with @{b}Patterns=True@{ub}, @{b}BUFF_W=720@{ub}, and @{b}BUFF_H=720@{ub}, the following
+buffers are allocated:
+
+	@{b}4		2*((720+47)/16) * (720+2)	CHIP
+	4		2*((720+47)/16) * (720+2)	CHIP (patterns)
+	1		2*((1440+15)/16) * 720		Any@{ub}
+
+Calculating, the memory requirements are:
+
+	@{b}4		67868	= 271472		CHIP
+	4		67868	= 271472		CHIP
+				  542944 (chip total)
+	1		129600	= 129600 (other total)
+
+				  672544 (total bytes)@{ub}
+
+
+
+@ENDNODE

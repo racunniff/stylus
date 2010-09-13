@@ -1,0 +1,195 @@
+@DATABASE STRX.guide
+## $VER: STRX.guide 3.0 (05.Feb.95)
+
+@NODE Main
+@TITLE "StylusTracer ARexx Macro Help - Table of Contents"
+@TOC StylusTracer.guide/Main
+@PREV StylusTracer.guide
+@NEXT Create
+
+@{b}@{u}The User Menu ARexx Macros@{uu}@{ub}
+
+	StylusTracer ships with a number of ARexx macro files.  When
+properly installed these macros, will appear as menu items in the @{b}User@{ub} menu
+when you load StylusTracer (if, of course, you have ARexx running on your
+system).  These macros provide useful extensions to the capabilities of
+StylusTracer, as well as, models for writing additional macros.
+
+	An index to the @{b}User@{ub} menu macro descriptions, as well as other
+macros that are not found in the menu follows.  Note that the @{b}User@{ub} menu
+items and control key assignments described below are user configurable.
+What is described are the assignments found in the example startup macro,
+"StylusTracer.strx," but the user may substitute other control keys or menus
+for the ones given, by altering the startup macro.
+
+
+	@{" Create.strx       " link Create}
+	@{" Custom.strx       " link Custom}
+	@{" Status.strx       " link Status}
+	@{" StylusTracer.strx " link StylusTracer}
+	@{" TraceBatch.strx   " link TraceBatch}
+
+
+@ENDNODE
+
+@NODE Create
+@TITLE The Create Macro"
+@TOC Main
+@PREV Main
+@NEXT Custom
+
+@{b}@{u}Macro:		Create.strx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}CreateBitMap@{ub} macro allows you to create an blank image which you
+may then edit with the Touch-Up tools to create an original bitmap image.
+
+	When you run the macro, a requester opens, prompting you to specify
+the @{b}Width, Height, Type@{ub} (Indexed, Greyscale, Full Color, or Black+White),
+and @{b}Colors@{ub} in the new bitmap.
+
+	The @{b}Colors@{ub} numeric gadget only applies to the Indexed and Greyscale
+image types, and allows any number between 2 and 256.
+
+@ENDNODE
+
+
+@NODE Custom
+@TITLE "The Custom Macro"
+@TOC Main
+@PREV Create
+@NEXT Status
+
+@{b}@{u}Macro:		Custom.strx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}Custom@{ub} macro allows you to design and apply your own custom
+convolutions to an image.  In effect, it allows you to design your own image
+processing tools.
+
+	When you choose the @{b}User/Custom...@{ub} menu item, it opens a requester
+with a 5x5 array of text gadgets (the convolution @{b}matrix@{ub}), a @{b}Divisor@{ub} text
+gadget, an @{b}Offset@{ub} text gadget, @{b}Save@{ub} and @{b}Load@{ub} gadgets.
+
+	By entering different combinations of values in the @{b}Matrix, Divisor,@{ub}
+and @{b}Offset@{ub} text gadgets, you may create new image processing effects.  These
+values may be quite arbitrary, and experimentation is encouraged.
+
+	It is common in so-called "unity transformations" for the @{b}Divisor@{ub} to
+equal the sum of matrix.  However, this is only a suggested starting place.
+A value of 0 (zero) entered in the @{b}Divisor@{ub} text gadget will be rounded up to
+1.
+
+	When you discover an effective combination of values, you may save
+the convolution by selecting the @{b}Save@{ub} gadget.  It can then be reloaded
+later, by selecting the @{b}Load@{ub} gadget.
+
+	The "How and Why" of Convolutions will not be dealt with here.
+Suffice to say that the technique is aptly named, because it is certainly
+convoluted!  The technique of convolutions has been described as a "Black
+Art."  Even in scholarly papers on image processing, there is a degree of
+hand-waving, and trial and error in describing the effects of a given
+convolution:  "Well, we plugged in these numbers, and got this graphic
+effect.  Neat, huh?"
+
+	A interesting convolution is a combination of the 3x3 matrix above
+with a @{b}Divisor@{ub} of 1, and an @{b}Offset@{ub} of 128, which creates an image with an
+embossed metal appearance.  (This is one of the example convolutions
+supplied with StylusTracer.)
+
+	We encourage you to experiment with this feature.  You may get some
+surprising results, as well as useful effects.
+
+@ENDNODE
+
+
+@NODE Status
+@TITLE "The Status Macro"
+@TOC Main
+@PREV Custom
+@NEXT StylusTracer
+
+@{b}@{u}Macro:		Status.strx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	When you choose the @{b}User/Status...@{ub} menu item, a small window will
+open reporting the width, height, type (Indexed, Greyscale, Full Color, or
+Black+White), and number of colors (CMAP) in the current bitmap.
+
+@ENDNODE
+
+
+@NODE StylusTracer
+@TITLE "The StylusTracer Macro"
+@TOC Main
+@PREV Status
+@NEXT TraceBatch
+
+@{b}@{u}Macro:		StylusTracer.strx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}StylusTracer@{ub} macro is a macro that StylusTracer initially looks
+for when it is loaded.  This macro configures the @{b}User@{ub} menu, adding menu
+items for several of the ARexx macros included with StylusTracer.
+
+	It may also be used to set various options of the program to the
+user's preferences.  For information on customizing this file, see the
+@{" StylusTracer ARexx Command Reference" link STRX_Commands.guide/Main}.
+
+@ENDNODE
+
+
+@NODE TraceBatch
+@TITLE "The TraceBatch Macro"
+@TOC Main
+@PREV StylusTracer
+@NEXT Main
+
+@{b}@{u}Macro:		TraceBatch.strx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}TraceBatch@{ub} macro allows you to perform unattended batch- tracing
+of a set of bitmaps.  When run, the macro opens a requester, presenting you
+with a number of options for batch processing.
+
+	The radio buttons in the upper-left represent the two principal
+modes of batch processing, @{b}Multi-Select@{ub} and @{b}Range.@{ub}  If the @{b}Multi-Select@{ub}
+button is active, a file requester will open in multi-select mode, allowing
+you to specify as many files as you wish for processing.
+
+	The @{b}Picture Range@{ub} option allows you to trace a set of animation
+frames in ILBM format, that have been numbered in the using the convention
+used by Deluxe Paint® "pictures," (ie. the last three characters of the
+filename represent a frame number from 001-999).
+
+	In this case, you may pick any one of the files (frames) from the
+file requester.  The actual frames that will be traced are determined by the
+range of values in the @{b}Start Picture #@{ub} and @{b}End Picture #@{ub} numeric gadgets.
+Do not enter leading zeros in these gadgets; "1" is sufficient for
+"Frame001."
+
+	If you check the @{b}All@{ub} checkbox, all of the frames will be traced.
+
+	If you check the @{b}To Layers@{ub} checkbox, as each file is traced, a named
+and numbered layer will be created in a ProVector® project to receive it.
+This "layered" animation can then be previewed with the @{b}LayerPlayer@{ub} macro
+included with ProVector.
+
+	If the @{b}Custom Process@{ub} or @{b}Custom Options@{ub} checkboxes are selected,
+corresponding routines in the @{b}TraceBatch@{ub} macro will be called.  These
+options allow you to specify a sequence of image processing commands to be
+performed before tracing, and a set of tracing options specific to your
+batch of images.
+
+	Only a text editor and a minimal knowledge of ARexx are required to
+take advantage of these options.  Comments in the @{b}TraceBatch@{ub} macro will
+direct you to the two custom routines that you may modify.  These options
+are provided to allow you to perform the optimum processing and tracing
+while still providing the convenience of unattended batch processing.
+
+@ENDNODE

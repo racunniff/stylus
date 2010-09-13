@@ -1,0 +1,41 @@
+% Init file for PSImport
+
+% Define the errordict
+/errordict 25 dict dup begin
+/dictfull {} def
+/dictstackoverflow {} def
+/dictstackunderflow {} def
+/execstackoverflow {} def
+/interrupt {} def
+/invalidaccess {} def
+/invalidexit {} def
+/invalidfileaccess {} def
+/invalidfont {} def
+/invalidrestore {} def
+/ioerror {} def
+/limitcheck {} def
+/nocurrentpoint {} def
+/rangecheck {} def
+/stackoverflow {} def
+/stackunderflow {} def
+/syntaxerror {} def
+/timeout {} def
+/typecheck {} def
+/undefined {} def
+/undefinedfilename {} def
+/undefinedresult {} def
+/unmatchedmark {} def
+/unregistered {} def
+/VMerror {} def
+end
+def
+
+/break /exit load def	% (almost) fixes Illustrator 5...
+
+% Define some Level 2 operators
+%/<< /mark load def
+%/>>	{counttomark 2 idiv dup dict begin
+%	{def} repeat
+%	pop currentdict end
+%} bind def
+%/arct { arcto pop pop pop pop } bind def

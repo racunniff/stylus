@@ -1,0 +1,4 @@
+FROM LIB:c.o,ilbm24.o,bits.o,ibits.o,request.o,channels.o,readilbm.o,tagfile.o
+TO ILBM24
+LIB LIB:scm.lib,LIB:sc.lib,LIB:amiga.lib
+NODEBUG

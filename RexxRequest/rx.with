@@ -1,0 +1,11 @@
+from lib:cback.o,*
+main.o,*
+_main.o,*
+lib:rexxglue.o,*
+lib:rexxvars.o,*
+request.o,*
+rexx.o,*
+nalloc.o
+to RexxRequest
+library lib:sc.lib,lib:amiga.lib
+nodebug

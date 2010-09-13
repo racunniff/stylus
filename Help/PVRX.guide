@@ -1,0 +1,866 @@
+@DATABASE PVRX.guide
+## $VER: PVRX.guide 3.0 (06.Feb.95)
+
+@NODE Main
+@TITLE "ProVector ARexx Macro Help - Table of Contents"
+@TOC ProVector.guide/Main
+@PREV ProVector.guide
+@NEXT Cart_Coords
+
+@{b}@{u}The User Menu ARexx Macros@{uu}@{ub}
+
+	ProVector 3 ships with a number of ARexx macro files.  When properly
+installed these macros, will appear as menu items in the @{b}User@{ub} menu when you
+load ProVector (if, of course, you have ARexx running on your system).
+These macros provide useful extensions to the capabilities of ProVector, as
+well as, models for writing additional macros.
+
+	An index to the @{b}User@{ub} menu macro descriptions, as well as other
+macros that are not found in the menu follows.  Note that the @{b}User@{ub} menu
+items and control key assignments described below are user configurable.
+What is described are the assignments found in the example startup macro,
+"ProVector.pvrx," but the user may substitute other control keys or menus
+for the ones given, by altering the startup macro.
+
+
+	@{" Cartesian_Coords.pvrx " link Cart_Coords}
+	@{" Center.pvrx           " link Center}
+	@{" ChangeSelWeights.pvrx " link ChangeSelWeights}
+	@{" CutPath.pvrx          " link CutPath}
+	@{" Dimension.pvrx        " link Dimension}
+	@{" JoinPaths.pvrx        " link JoinPaths}
+	@{" LayerPlayer.pvrx      " link LayerPlayer}
+	@{" LayerSel.pvrx         " link LayerSel}
+	@{" LockObj.pvrx          " link LockObj}
+	@{" Measure.pvrx          " link Measure}
+	@{" MinWeight.pvrx        " link MinWeight}
+	@{" MINorNOweight.pvrx    " link MINorNOweight}
+	@{" MovePts.pvrx          " link MovePts}
+	@{" PaletteLoad.pvrx      " link PaletteLoad}
+	@{" PaletteSave.pvrx      " link PaletteSave}
+	@{" ProVector.pvrx        " link ProVector}
+	@{" PS_Coords             " link PS_Coords}
+	@{" Random.pvrx           " link Random}
+	@{" RoundRect.pvrx        " link RoundRect}
+	@{" SelectNOT.pvrx        " link SelectNOT}
+	@{" ShowMag.pvrx          " link ShowMag}
+	@{" Status.pvrx           " link Status}
+	@{" ToggleFastEdit.pvrx   " link ToggleFastEdit}
+	@{" ToggleRulers.pvrx     " link ToggleRulers}
+	@{" ToggleToolsStay.pvrx  " link ToggleToolsStay}
+	@{" ToggleView.pvrx       " link ToggleView}
+	@{" TraceBatch.pvrx       " link TraceBatch}
+	@{" ZoomNonProp.pvrx      " link ZoomNonProp}
+	@{" ZoomSel.pvrx          " link ZoomSel}
+
+@ENDNODE
+@NODE BROKEN
+	@{" Tile_Prefs.pvrx       " link TilePrefs}
+	@{" Unify.pvrx            " link Unify}
+	@{" ZoomPlot.pvrx         " link ZoomPlot}
+@ENDNODE
+@NODE DISCONTINUE
+			Anti-Alias.pvrx
+			FlipYaxis.pvrx
+	@{" PartialPlot.pvrx      " link PartialPlot}
+	@{" SplitPoly.pvrx        " link SplitPoly}
+@ENDNODE
+
+
+@NODE Cart_Coords
+@TITLE "The Cartesian Coords Macro"
+@TOC Main
+@PREV Main
+@NEXT Center
+
+@{b}@{u}Macro:		Cartesian_Coords.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	This macro provides an example of how you can change the orientation
+of the ProVector coordinate system for special applications.  Specifically,
+it moves the origin to the center of the page, and causes the Y axis to be
+ascending rather than descending as in the Cartesian coordinate system.
+
+@ENDNODE
+
+
+@NODE Center
+@TITLE "The Center Macro"
+@TOC Main
+@PREV Cart_Coords
+@NEXT ChangeSelWeights
+
+@{b}@{u}Macro:		Center.pvrx@{uu}@{ub}
+
+@{u}Hotkey: 	Ctrl-C@{uu}
+
+	The @{b}Center@{ub} macro will center all selected objects.  When you run
+this macro from the @{b}User@{ub} menu, it will open a requester with a single cycle
+gadget.  The cycle gadget gives you the option to center the selected
+objects both horizontally and vertically (@{b}Both@{ub}), just horizontally (@{b}Horiz@{ub}),
+or just vertically (@{b}Vert@{ub}).
+
+	The cycle gadget also has an @{b}Origin@{ub} option.  Setting this option,
+then selecting the requester's @{b}OK@{ub} gadget will shift the selected objects up
+into the drawings upper-left corner (origin).  This can be useful when
+resizing your page dimensions.
+
+	Precisely what the @{b}Origin@{ub} option does is shift the selected objects
+so that the collective bounding box will be flush with the origin of the
+drawing.  The origin is usually the upper-left corner; however, the origin
+can be reset from ARexx.  See the @{" Cartesian_Coords " link Cart_Coords} and @{" PS_Coords " link PS_Coords} macros.
+
+	Pressing @{b}Ctrl-C@{ub} is equivalent to chooseing the @{b}User/Center@{ub} menu item,
+then selecting the @{b}Both@{ub} option.
+
+@ENDNODE
+
+
+@NODE ChangeSelWeights
+@TITLE "The ChangeSelWeights Macro"
+@TOC Main
+@PREV Center
+@NEXT CutPath
+
+@{b}@{u}Macro:		ChangeSelWeights.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	@{b}ChangeSelWeights@{ub} changes the line weights of selected objects to a
+specified weight.  To use it, select the objects you wish to change, then
+choose the @{b}User/ChangeSelWeights@{ub} menu item.  A requester will open with a
+numeric gadget to enter the new line weight (in inches).  Press @{b}Return@{ub} or
+select @{b}OK@{ub} and the line weights of the selected objects will be changed to
+the new value.
+@REM /*** FIX MACRO TO FOR POINTS ***/
+
+	The macro also demonstrates how a single attribute (such as line
+weight, fill color, etc.) of several objects can be changed via ARexx
+without affecting their other atttributes.  It could easily be modified to
+change a different attribute.
+
+@ENDNODE
+
+
+@NODE CutPath
+@TITLE "The CutPath Macro"
+@TOC Main
+@PREV ChangeSelWeights
+@NEXT Dimension
+
+@{u}@{b}Macro:		CutPath.pvrx@{ub}@{uu}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}CutPath@{ub} macro will cut an object outline (a path) into two
+object outlines at a selected point.  To use it, select one object (and only
+one), then choose the @{b}User/CutPath@{ub} menu item.  You will then be prompted to
+select one point of the object as the point at which to make the cut.  All
+points from point "1" through the selected point will become a new object.
+All points after the selected point through point "N" will become a second
+new object.  The original object will be deleted.
+
+	If the path to be cut is a closed polygon it will first be converted
+to an open polygon (a "polyline") to aid in selecting the cut point.
+
+	The macro will not allow you to cut the path at the first point, the
+second to the last point, the last point, or the first three points of a
+curve.  If you cut at the first point, the first new object would have only
+one point.  Likewise, if you cut at the second to last point, the second new
+object would have only one point.  If you cut at the last point, the second
+new object would have no points.  Finally, curves must be converted into
+straight lines before they can be broken apart.
+
+@ENDNODE
+
+
+@NODE Dimension
+@TITLE "The Dimension Macro"
+@TOC Main
+@PREV CutPath
+@NEXT JoinPaths
+
+@{u}@{b}Macro:		Dimension.pvrx@{ub}@{uu}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	This macro draws a line and groups a text label to it showing the
+length (in inches).  To use it, choose the @{b}User/Dimension@{ub} menu item, and
+click on two points when prompted to do so.
+
+	If you "Magnetize" an existing object, then when you run the
+@{b}Dimension@{ub} macro you can click on the points of a line making up the object,
+attaching the dimension line to that line of the object.
+
+@ENDNODE
+
+
+@NODE JoinPaths
+@TITLE "The JoinPaths Macro"
+@TOC Main
+@PREV Dimension
+@NEXT LayerPlayer
+
+@{b}@{u}Macro:		JoinPaths.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	This macro will add the points of two objects together to create a
+new object.  To use it, select the two objects to be joined, then choose the
+@{b}User/JoinPaths@{ub} menu item.  When prompted, click on a first or last point
+from each object by which the two objects will be joined.  The macro will
+report its progress as it searches for the points you have selected then
+joins the objects into the new object.
+
+	It is generally easier to change the two objects into open,
+un-filled polygons (lines) before processing them with the JoinPaths macro.
+This facillitates orienting the two objects prior to joining them, as well
+as making the first and last points more obvious.  This can be done by
+selecting the objects, then choosing the Object/Path/Make Open menu item.
+
+	See also the @{" CutPath " link CutPath} macro.
+
+@ENDNODE
+
+
+@NODE LayerPlayer
+@TITLE "The LayerPlayer Macro"
+@TOC Main
+@PREV JoinPaths
+@NEXT LayerSel
+
+@{u}@{b}Macro:		LayerPlayer.pvrx@{ub}@{uu}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	One possible use of the multiple drawing layers in ProVector is to
+store separate cel animation frames (as well as common backgrounds).  The
+@{b}LayerPlayer@{ub} macro allows you to preview such an animation by hiding and
+showing the layers in seqence.
+
+	When you select @{b}User/LayerPlayer@{ub}, the macro's requester presents
+several options for controlling animation.  The @{b}Repeat@{ub} numeric gadget lets
+you specify the number of times the animation should be cycled through.
+
+	The @{b}Fast Display@{ub} cycle gadget allows you to speed up the animation
+by sacrificing color resolution, line weight rendering, and other aspects of
+display rendering.  The @{b}Standard@{ub} option (the default) turns off un-necessary
+display functions like Rulers, then lowers the display resolution to one
+bitplane.  The@{b} Medium@{ub}, and @{b}Coarse@{ub} settings progressively reduce the
+resolution by lowering the @{b}Spline Steps@{ub} settings.  See the @{" Edit Prefs " link ProVector.guide/SM_EDIT},
+reqester.
+
+	If the @{b}Off@{ub} option is selected, the animation will display in the
+current display mode.
+
+	The @{b}Frame Hold@{ub} radio buttons tell the animation to hold each frame
+for one of the preset (brief) intervals.  In some cases, this may actually
+make for a smoother preview.
+
+@ENDNODE
+
+
+@NODE LayerSel
+@TITLE "The LayerSel Macro"
+@TOC Main
+@PREV LayerPlayer
+@NEXT LockObj
+
+@{b}@{u}Macro:		LayerSel.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Ctrl-L@{uu}
+
+	@{b}LayerSel@{ub} selects all the objects in a given layer.  To use this
+macro, choose the @{b}User/LayerSel@{ub} menu item.  A requester will open, prompting
+you to enter the name of a layer in its text gadget.  Type the name of the
+layer that you wish selected and press @{b}Return@{ub} or select @{b}OK@{ub}.  All of the
+objects in that layer will then become selected.
+
+@ENDNODE
+
+
+@NODE LockObj
+@TITLE "The LockObj Macro"
+@TOC Main
+@PREV LayerSel
+@NEXT Measure
+
+@{b}@{u}Macro:		LockObj.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}LockObj@{ub} macro locks selected objects so they can not be
+accidentally manipulated.  To use it select the objects that you wish to
+lock and choose the @{b}User/LockObj@{ub} menu item.
+
+	Once an object is locked, ProVector will trap any attempt to
+manipulate the object.  A requester will open, warning that the object is
+locked, and verifying whether you wish to perform the action anyway.
+
+	A locked object can be unlocked by selecting it, then selecting the
+@{b}Object/UnGroup@{ub} menu item.  A requester will verify that you wish to unlock
+the object.
+
+	@{b}LockObj@{ub} can not lock out ARexx macros that attempt to manipulate a
+locked object.
+
+@ENDNODE
+
+
+@NODE Measure
+@TITLE "The Measure Macro"
+@TOC Main
+@PREV LockObj
+@NEXT MovePts
+
+@{b}@{u}Macro:		Measure.pvrx@{uu}@{ub}
+
+@{u}Hotkey: 	Ctrl-D ("D" for "Dimension")@{uu}
+
+	The @{b}Measure@{ub} macro will measure the distance between two mouse
+clicks.  To use it, choose the @{b}User/Measure@{ub} menu item.  You will be prompted
+to "Click points to measure:" After you indicate two points by clicking on
+them with the Left-Mouse Button, a window will open, reporting the distance
+(in inches) between the two points.  The window will remain open until you
+select either of the two @{b}OK@{ub} buttons or press Return.
+
+	If you "Magnetize" objects prior to measuring them, the mouse clicks
+will snap to the points you select, resulting in very precise measurements.
+See the @{" Magnet " link ProVector.guide/GM_Magnet} tool.
+
+	In addition to the basic ARexx files, the @{b}Measure@{ub} macro requires
+that the file, "rexxmathlib.library" (an optional file installed by the
+Install_PV3 script), is installed in your "LIBS:" directory.
+
+@ENDNODE
+
+
+@NODE MinWeight
+@TITLE "The MinWeight Macro"
+@TOC Main
+@PREV Measure
+@NEXT MINorNOweight
+
+@{b}@{u}Macro:		MinWeight.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	@{b}MinWeight@{ub} compares the border (line) weights of @{b}all@{ub} objects in a
+file to a minimum value, and changes those weights below the minimum to that
+minimum.  This helps avoid the possibility of too-thin border weights
+dropping out on high resolution devices such as PostScript® imagesetters.
+
+	To use it, choose the @{b}User/MinWeight@{ub} menu item.  A requester will
+open with a numeric gadget for entering the minimum border weight.  This
+value must be in inches.  If no value is entered, the macro will default to
+.000346in. (.25pt.).  Press @{b}Return@{ub} or select @{b}OK@{ub} to enter the value (or
+accept the default), and have the changes take effect.
+@REM /*** FIX FOR POINTS ***/
+
+@ENDNODE
+
+
+@NODE MINorNOweight
+@TITLE "The MINorNOweight Macro"
+@TOC Main
+@PREV MinWeight
+@NEXT MovePts
+
+@{b}@{u}Macro:		MINorNOweight.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	@{b}MINorNOweight@{ub} is similar to @{b}MinWeight@{ub}, and has the same usage.
+However, it performs an additional function.  It will set borders with
+weights less than the minimum to the @{b}No line@{ub} type, if the line color is the
+same as the fill.
+
+	It presumes that border weights less than the minimum and with the
+same fill and border color are insignificant, and by setting them to @{b}No line@{ub}
+speeds up object rendering.
+@REM /*** FIX FOR POINTS ***/
+
+@ENDNODE
+
+
+@NODE MovePts
+@TITLE "The MovePts Macro"
+@TOC Main
+@PREV MINorNOweight
+@NEXT PaletteLoad
+
+@{b}@{u}Macro:		MovePts.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}MovePts@{ub} macro allows you to move selected points in precise
+distances in the X and Y axis.
+
+	To use it, select the objects whose points you wish to move, then
+choose the @{b}User/MovePts@{ub} menu item.  You will be prompted to click on the
+points you wish to move, and to double-click on the last point.  A requester
+will then open with a numeric gadget to enter the distances (in inches) in X
+and Y that you wish to move the points.  Enter the X distance first,
+followed by a blank space, then the Y distance.  Press @{b}Retur@{ub}n or select @{b}OK@{ub}
+and the selected points will be moved the specified distance.
+
+	If "0" (zero) is entered for the X distance the points will only be
+moved in the Y direction.  Likewise, if "0" (zero) is entered for the Y
+distance, the points will only be moved in the X direction.
+
+	Negative X and negative Y values can be entered to move the points
+to the left and up respectively.
+
+@ENDNODE
+
+
+@NODE PaletteLoad
+@TITLE "The PaletteLoad Macro"
+@TOC Main
+@PREV MovePts
+@NEXT PaletteSave
+
+@{b}@{u}Macro:		PaletteLoad.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}PaletteLoad@{ub} macro allows you to load a custom CMYK palette
+previously saved with the @{" PaletteSave " link PaletteSave} macro.
+
+	When you choose the @{b}User/PaletteLoad...@{ub} menu item, a file requester
+will open listing the available custom palettes.  Once the selected palette
+has been loaded, a second requester will open, giving you the option of
+appending the new CMYK palette data to the current palette, or overwriting
+and replacing the current palette.
+
+@ENDNODE
+
+
+@NODE PaletteSave
+@TITLE "The PaletteSave Macro"
+@TOC Main
+@PREV PaletteLoad
+@NEXT ProVector
+
+@{b}@{u}Macro:		PaletteSave.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}PaletteSave@{ub} macro allows you to save the current palette's CMYK
+data in a file for later reloading using the @{" PaletteLoad " link PaletteLoad} macro.
+
+	When you choose the @{b}User/PaletteSave...@{ub} menu item a file requester
+will open for you to name the custom palette file.  The macro will
+automatically append the suffix "*.plt" to the filename you specify.  This
+suffix is necessary for the @{" PaletteLoad " link PaletteLoad} macro to identify the file as a
+palette file.
+
+@ENDNODE
+
+
+@NODE ProVector
+@TITLE "The ProVector.pvrx Macro"
+@TOC Main
+@PREV PaletteSave
+@NEXT Random
+
+@{b}@{u}Macro:		ProVector.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not appropriate@{uu}
+
+	@{b}ProVector.pvrx@{ub} is an example startup macro that configures the
+ProVector @{b}User@{ub} menu, Control keys, and RX tool to run the included macros.
+This macro can be modified to add your own macros to the user menu,
+different Control keys, etc.
+
+	You may also use an entirely different startup macro by setting the
+@{b}Startup@{ub} Tool Type.  See the example Tool Type in the ProVector icon.
+
+@ENDNODE
+
+
+@NODE PS_Coords
+@TITLE "The PS_Coords Macro "
+@TOC Main
+@PREV ProVector
+@NEXT Random
+
+@{u}@{b}Macro:		PS_Coords.pvrx@{ub}@{uu}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}PS_Coords@{ub} macro flips the coordinate system Y axis, so that the
+origin of the page is at the lower-left as in the PostScript® system, rather
+than at the upper-left as is the default for ProVector and many graphic
+devices.
+
+@ENDNODE
+
+
+@NODE Random
+@TITLE "The Random Macro"
+@TOC Main
+@PREV PS_Coords
+@NEXT RoundRect
+
+@{b}@{u}Macro:		Random.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	This macro makes a specified number of clones of selected objects,
+the randomly distributes them, with rotation and scaling.
+
+	There is a slight bias in distribution (to the upper-left).  This
+bias is less perceptible as the number of clones increases.  Sixty clones
+shows little bias; 55 is noticeably more biased.  The bias is due to
+deficiencies in the random number generator (if you think about it, a
+computer generated random number is something of an oxymoron).
+
+@ENDNODE
+
+
+@NODE RoundRect
+@TITLE "The RoundRect Macro"
+@TOC Main
+@PREV Random
+@NEXT SelectNOT
+
+@{b}@{u}Macro:		RoundRect.pvrx@{uu}@{ub}
+
+@{u}HotKey:		Not configured@{uu}
+
+	The @{b}RoundRect@{ub} Macro lets you draw rectangles with rounded corners.
+After choosing @{b}User/RoundRect...@{ub}, simply drag out the outline of your
+rectangle as you normally would.  A requester will then open, prompting you
+to enter the percentage of rounding.  This percentage is in relation to the
+shortest side of the rectangle.
+
+	If you press @{b}Return@{ub} or select @{b}OK@{ub} without entering a percentage, the
+macro will use a default of 20 percent.
+
+	The rounded rectangle will be rendered after you select @{b}OK@{ub} or press
+@{b}Return@{ub}.
+
+@ENDNODE
+
+
+@NODE SelectNOT
+@TITLE "The SelectNOT Macro"
+@TOC Main
+@PREV RoundRect
+@NEXT ShowMag
+
+@{u}@{b}Macro:		SelectNOT.pvrx@{ub}@{uu}
+
+@{u}HotKey:		Not configured@{uu}
+
+	The @{b}SelectNOT@{ub} macro selects all objects that are @{b}not@{ub} currently
+selected, and de-selects all objects that are.  It will not operate on
+objects in locked or hidden layers.
+
+@ENDNODE
+
+
+@NODE ShowMag
+@TITLE "The ShowMag Macro"
+@TOC Main
+@PREV SelectNOT
+@REM @NEXT SplitPoly
+@NEXT Status
+
+@{b}@{u}Macro:		ShowMag.pvrx@{uu}@{ub}
+
+@{b}Hotkey:		Not configured@{ub}
+
+	  This macro reminds you which objects have been magnetized by
+flashing the highlight points of the magnetized objects a number of times.
+The macro demonstrates the use of the @{b}GetMagnets@{ub} ARexx command.
+
+@ENDNODE
+
+
+@NODE SplitPoly
+@TITLE "The SplitPoly Macro"
+@TOC Main
+@PREV ShowMag
+@NEXT Status
+
+@{b}@{u}Macro:		SplitPoly.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured{uu}
+
+	This macro splits the selected polygons with holes into polygons
+without holes and white fills.  Note: this doesn't work if a hole extends
+outside the parent polygon boundaries.  This macro is useful to do before
+exporting to AI EPS.
+
+	You may wish to change the fill color of the white "hole objects" to
+that of the background.
+@REM /*** The AI_EPS driver takes care of this itself now, yes? ***/
+
+@ENDNODE
+
+
+@NODE Status
+@TITLE "The Status Macro"
+@TOC Main
+@PREV ShowMag
+@NEXT ToggleFastEdit
+@REM @NEXT TilePrefs
+
+@{b}@{u}Macro:		Status.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Ctrl-S@{uu}
+
+	This macro provides statistics about the currently selected objects
+or, if no objects are selected, the project as a whole.
+
+	The following project statistics are reported:
+
+		Current layer
+		Total number of layers
+		Total number of polygons
+		Total number of points
+		Number of non-polygon objects (ie. Text, Groups, etc.)
+		Largest object (ie. most points)
+		File size
+		Current Magnification level
+
+
+	The following object statistics are reported:
+
+		Total number of points
+		Fill type
+		Fill value
+		Line type
+		Line value
+		Line weight
+		Line join
+		Line cap	(not implemented in macro yet)
+		Font (if appropriate)
+		Point size (if appropriate)
+		Magnetism state
+		Layer occupied
+@REM /*** Type, join, and cap should be translated to English (from number) ***/
+
+@ENDNODE
+
+
+@NODE TilePrefs
+@TITLE "The Tile_PREFS Macro"
+@TOC Main
+@PREV Status
+@NEXT ToggleFastEdit
+
+@{b}@{u}Macro:		Tile_PREFS.pvrx@{uu}@{ub}
+
+@{u}Hotkey: 	Not configured@{uu}
+
+	The @{b}Tile_PREFS@{ub} macro lets you tile pages larger than the physical
+page your Preferences printer can print.  It works in a similar manner to
+the HPGL_Tile driver.
+
+	When you choose the @{b}User/Tile_PREFS@{ub} menu item. A requester will prompt
+you to enter the of tiles in the X direction and the number of tiles in the
+Y direction.  You will then be asked whether you wish to pause between each
+page (tile).
+
+	The page will be divided into the requested number of tiles and each
+tile will be then be scaled to fit onto your printers page.
+
+@ENDNODE
+
+
+##@PREV Tile_Prefs
+@NODE ToggleFastEdit
+@TITLE "The ToggleFastEdit Macro"
+@TOC Main
+@PREV Status
+@NEXT ToggleRulers
+
+@{b}@{u}Macro:		ToggleFastEdit.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Ctrl-F@{uu}
+
+	This macro toggles ProVector between the old @{b}Fast Edit@{ub} mode and the
+newer WYSIWYG mode of object manipulation.  Normally, it has no @{b}User@{ub} menu
+entry, and is run from a Control key such as @{b}Control-F@{ub}.
+
+@ENDNODE
+
+
+@NODE ToggleRulers
+@TITLE "The ToggleRulers Macro"
+@TOC Main
+@PREV ToggleFastEdit
+@NEXT ToggleToolsStay
+
+@{b}@{u}Macro:		ToggleRulers.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Ctrl-R@{uu}
+
+	 This macro toggles the Ruler display off and on.  Normally, it has
+no User Menu entry, and is run from a Control key such as @{b}Control-R@{ub}.
+
+@ENDNODE
+
+
+@NODE ToggleToolsStay
+@TITLE "The ToggleToolsStay Macro"
+@TOC Main
+@PREV ToggleRulers
+@NEXT TraceBatch
+
+@{b}@{u}Macro:		ToggleToolsStay.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Ctrl-T@{uu}
+
+	This macro toggles ProVector between the new Tools Stay mode and the
+older mode where object manipulation tools would deselect after each use.
+Normally, it has no User Menu entry, and is run from a Control key such as
+@{b}Control-T@{ub}.
+
+@ENDNODE
+
+
+@NODE TraceBatch
+@TITLE "The TraceBatch Macro"
+@TOC Main
+@PREV ToggleToolsStay
+@NEXT ToggleView
+
+@{b}@{u}Macro:		TraceBatch.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	The @{b}TraceBatch.pvrx@{ub} macro allows you to perform unattended batch-
+tracing of a set of bitmaps by running StylusTracer in its background server
+mode.  When run, the macro opens a requester, presenting you with a number
+of options for batch processing.
+
+	The radio buttons in the upper-left represent the two principal
+modes of batch processing, @{b}Multi-Select@{ub} and @{b}Range@{ub}.  If the @{b}Multi-Select@{ub}
+button is active, a file requester will open in multi-select mode, allowing
+you to specify as many files as you wish for processing.
+
+	The @{b}Picture Range@{ub} option allows you to trace a set of animation
+frames in ILBM format, that have been numbered in the using the convention
+used by Deluxe Paint® "pictures," (ie. the last three characters of the
+filename represent a frame number from 001-999).
+
+	In this case, you may pick any one of the files (frames) from the
+file requester.  The actual frames that will be traced are determined by the
+range of values in the @{b}Start Picture #@{ub} and @{b}End Picture #@{ub} numeric gadgets.
+Do not enter leading zeros in these gadgets; "1" is sufficient for
+"Frame001."
+
+	If you check the @{b}All@{ub} checkbox, all of the frames will be traced.
+
+	If you check the @{b}To Layers@{ub} checkbox, as each file is traced, a named
+and numbered layer will be created in a ProVector® project to receive it.
+This "layered" animation can then be previewed with the @{b}LayerPlayer@{ub} macro
+included with ProVector.
+
+	Once you have selected the files to be traced, the file reqester
+will open a second time for you to specify a destination directory for the
+traced files.  You may wish to designate a temporary directory in RAM: if
+you have selected the @{b}To Layers@{ub} checkbox above.
+
+@ENDNODE
+
+
+@NODE ToggleView
+@TITLE "The ToggleView Macro"
+@TOC Main
+@PREV ToggleToolsStay
+@NEXT ZoomNonProp
+
+@{b}@{u}Macro:		ToggleView.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	If your project is magnified, the ToggleView macro will zoom out to
+@{b}Full Page@{ub}.  If you then run ToggleView again it will zoom back in to your
+previous magnification.
+
+	The @{b}ToggleView@{ub} macro is currently assigned to the @{b}Rx@{ub} tool in the
+Toolbox by the @{b}ProVector.pvrx@{ub} startup macro.
+
+@ENDNODE
+
+
+@NODE Unify
+@TITLE "The Unify Macro"
+@TOC Main
+@PREV TraceBatch
+@NEXT ZoomNonProp
+
+@{b}@{u}Macro:		Unify.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Ctrl-U (Think about it... :-)@{uu}
+
+	The @{b}Unify@{ub} macro uses StylusTracer in its background, server mode to
+combine the outlines of two over-lapping objects into one continous,
+non-intersecting outline.
+
+@REM /*** HOWEVER, IT IS CURRENTLY BROKEN WHILE THE NEW OUTPUT AREA METHOD
+@REM 	OF PARTIAL PLOTTING IS WORKED OUT ***/
+
+@ENDNODE
+
+
+@NODE ZoomNonProp
+@TITLE "The ZoomNonProp Macro"
+@TOC Main
+@PREV TraceBatch
+@NEXT ZoomSel
+
+@{b}@{u}Macro:		ZoomNonProp.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Not configured@{uu}
+
+	@{b}ZoomNonProp@{ub} (Zoom-Non-Proportional) gives an optional method of
+magnifying your page in which you are prompted to mark the area you wish to
+zoom in on by clicking and dragging the mouse.  When you release the mouse,
+the project will zoom in exactly to the area defined by the mouse
+rubberband.
+
+	If the zoom area is of a different aspect ratio than the current
+project window, the zoom will not be expanded to fill the view as it does
+with the @{b}Magnify@{ub} tool.  This is similar to the behavior of the @{b}Magnify@{ub} tool
+in earlier releases of ProVector.  Some users prefer this method to the
+current one, feeling that it gives them finer control in defining the zoom
+area, and the resulting zoom does not have possibly distracting elements of
+the project that were not included in the defined area.
+
+@ENDNODE
+
+
+@NODE ZoomPlot
+@TITLE
+@TOC
+@PREV
+@NEXT
+
+@REM Output area partial plot has broken this.
+
+@ENDNODE
+
+
+@NODE ZoomSel
+@TITLE "The ZoomSel.pvrx Macro"
+@TOC Main
+@PREV ZoomNonProp
+@NEXT Main
+
+@{b}@{u}Macro:		ZoomSel.pvrx@{uu}@{ub}
+
+@{u}Hotkey:		Ctrl-Z@{uu}
+
+	This macro will zoom in on selected objects for detail work.  To use
+it, select the desired objects, then choose the @{b}User/ZoomSel@{ub} menu item.
+ProVector will magnify in on the selected objects leaving a small border
+around them for work space.
+
+@ENDNODE

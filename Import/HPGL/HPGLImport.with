@@ -1,0 +1,11 @@
+FROM lib:c.o,*
+O/xlate.o,*
+O/circle.o,*
+O/globals.o,*
+O/interp.o,*
+O/main.o,*
+O/parse.o,*
+O/poly.o,*
+O/request.o
+TO HPGLImport
+LIBRARY lib:scm.lib,lib:sc.lib,lib:amiga.lib

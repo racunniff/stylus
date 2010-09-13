@@ -1,0 +1,1387 @@
+@DATABASE STRX_Commands.guide
+## $VER: STRX_Commands.guide 3.0 (05.Feb.95)
+
+@NODE Main "StylusTracer ARexx Command Help - © 1994 Stylus, Inc."
+@TOC StylusTracer.guide/Main
+
+
+@{b}@{u}Table of Contents@{uu}@{ub}
+
+	@{" ARexx® Setup                         " link Setup}
+	@{" StylusTracer® ARexx Overview         " link Overview}
+	@{" Commands Indexed by Related Function " link Related}
+	@{" Commands Indexed Alphabetically      " link Index}
+	@{" Return Codes                         " link Returns}
+
+
+@{u}What Is ARexx?@{uu}
+
+	StylusTracer supports ARexx, the Amiga version of the REXX inter-
+process communication (IPC) language.  If you have ARexx installed on your
+Amiga, you will have access to the over 60 macro commands in the
+StylusTracer ARexx command set, in addition to the ARexx language
+instructions.  Using ARexx "macro programs" you will be able to automate
+many StylusTracer functions, as well as create new menu items to actually
+expand the capabilities of StylusTracer, and customize it for particular
+applications.
+
+	Furthermore, StylusTracer will be able to directly communicate with
+other programs that support ARexx through REXX message ports.  In a typical
+example, "TraceBatch.pvrx," prompts a ProVector user to select a list of
+bitmaps, instructs StylusTracer to load, process, and trace them, then loads
+each traced output file into a separate ProVector layer.
+
+	ARexx is a high-level programming language of the relative
+difficulty of BASIC.  You can create many useful macros with no more trouble
+(often less) than writing an AmigaDOS batch file.
+
+@ENDNODE
+
+
+@NODE Setup
+@TITLE "Setting Up ARexx®"
+@TOC Main
+@PREV Main
+@NEXT Overview
+
+@{b}@{u}Setting Up ARexx@{uu}@{ub}
+
+	For the StylusTracer® ARexx interface to work, the program, "RexxMast,"
+needs to be running before StylusTracer is started.  RexxMast is found in the
+"Workbench:System" drawer.  You may start it by double-clicking on its icon,
+or entering "RexxMast" from a command line.
+
+	It is suggested that you have ARexx run automatically at startup;
+either by dragging the RexxMast icon from the "Workbench:System" drawer to
+the "Workbench:WBStartup" drawer, or by adding the line "RexxMast >NIL:" to
+your "S:User-Startup" file.
+
+@ENDNODE
+
+
+@NODE Overview
+@TITLE "StylusTracer® ARexx Overview"
+@TOC Main
+@PREV Setup
+@NEXT Related
+
+@{b}@{u}StylusTracer ARexx Basics@{uu}@{ub}
+
+	Although you will find it relatively easy to create simple, useful
+macros that consist only of StylusTracer commands; this section is not
+intended as a tutorial for ARexx.  It is a reference for the StylusTracer
+specific commands that may be used in conjunction with ARexx.  For writing
+complex macro programs, previous knowledge of ARexx is assumed; however, you
+will find that several useful example macros are provided with the
+StylusTracer distribution.
+
+
+@{u}Running ARexx Macros@{uu}
+
+	ARexx macro programs can be launched by StylusTracer using the
+configurable @{b}User@{ub} menu.  Macros can be assigned to menu items using simple
+commands from the StylusTracer ARexx command set.  (See the @{" StylusTracer " link STRX.guide/StylusTracer}
+sample startup-macro.)
+
+	The @{b}User@{ub} menu items are usually configured with an ARexx macro that
+StylusTracer automatically runs when it is first loaded.  By convention, the
+startup-macro is named "StylusTracer.strx" (see above), but you can con-
+figure StylusTracer to run any macro you wish at startup.  For details on
+configuring the @{b}User@{ub} menu see the @{" Define " link Define} ARexx command.
+
+
+@{u}The StylusTracer ARexx Message Port@{uu}
+
+	ARexx macros communicate with application programs that support REXX
+(referred to as REXX Hosts) through REXX Message Ports.  Macros launched by
+a REXX Host assume that they are to "address" their commands to the Host
+that initiated them; thus, macros executed by StylusTracer will assume they
+should pass their commands to StylusTracer.  If a REXX host wishes to
+communicate with another REXX host via an ARexx macro, the macro needs to
+know the "address" (the name of the other host application's REXX Message
+Port).  "STYLUSTRACER" is the name of the StylusTracer REXX Message Port.
+
+	Therefore, to instruct another REXX host's ARexx macro program to
+send its commands to StylusTracer, the macro should include the following
+instruction:
+
+	@{b}address STYLUSTRACER@{ub}
+
+	Amiga message ports are case sensitive.  Thus the following commands
+will not work:
+
+	@{b}address "stylustracer"
+	address "StylusTracer"@{ub}
+
+	However, the ARexx interpreter will upper-case any token that is not
+quoted, so the following will work:
+
+	@{b}address stylustracer
+	address StylusTracer@{ub}
+
+	Macros launched by StylusTracer will be addressed to "STYLUSTRACER"
+by default.  If you change the host address with the "address" statement,
+you will have to reset the address to "STYLUSTRACER" before you can again
+issue commands to StylusTracer.
+
+
+@{u}Other StylusTracer ARexx Conventions@{uu}
+
+	By convention, an ARexx macro program written for StylusTracer
+should have the suffix ".strx" appended to its name. When giving
+StylusTracer the name of a macro to execute the suffix ".strx" may then be
+omitted; StylusTracer will assume the full name of the macro includes the
+suffix.  An example (from the "StylusTracer.strx" startup macro:
+
+	@{b}'Define "Custom           " Custom'@{ub}
+
+	Once the menu item defined by the above command has been chosen,
+StylusTracer will look in @{b}REXX:@{ub} for a macro by the name of "Center" or
+"Center.strx"
+
+	Like other REXX host applications, StylusTracer will also assume
+that the macro is located in the @{b}REXX:@{ub} logical device; therefore, the full
+directory path to the macro may also be omitted.  Of course, you may store
+macros in a directory other than @{b}REXX:@{ub} but you will then have to pass the
+complete directory path to StylusTracer.  If in the above example, the macro
+"Custom.strx" was located in the directory, "DH0:MyRexx" the command would
+need to modified thus:
+
+	@{b}"Define C DH0:MyRexx/Custom"@{ub}
+@REM /*** What is final path search list? ***/
+
+@ENDNODE
+
+
+@NODE Open
+@TITLE "The Open Command"
+@TOC Related
+@PREV Overview
+@NEXT Create
+
+	@{b}Open <filename>@{ub}
+
+		Loads an ILBM, a TIFF (except FAX-TIFF), or a GIF, file into
+		the current image.
+
+@ENDNODE
+
+
+@NODE Create
+@TITLE "Create"
+@TOC Related
+@PREV Open
+@NEXT Save
+
+	@{b}Create type [colors] width height@{ub}
+
+		Type follows the same form as the @{" ImageType " link ImageType} command; that
+		is, a numeric value from the following table:
+
+		   @{b}0 = B&W
+		   1 = Indexed
+		   2 = Greyscale
+		   3 = True Color@{ub}
+
+		The @{b}Colors@{ub} argument is only required for Type = 1 (Indexed);
+		@{b}Colors@{ub} should be an integer for the number of desired colors
+		(not bitplanes).
+
+@ENDNODE
+
+
+@NODE Save
+@TITLE "Save"
+@TOC Related
+@PREV Create
+@NEXT Close
+
+	@{b}Save <filename>@{ub}
+
+		Saves the current image as an ILBM file.
+
+
+@ENDNODE
+
+
+@NODE Close
+@TITLE "Close"
+@TOC Related
+@PREV Save
+@NEXT Quit
+
+	@{b}Close@{ub}
+
+		Closes the current image.
+
+@ENDNODE
+
+
+@NODE Quit
+@TITLE "The Quit Command"
+@TOC Related
+@PREV Close
+@NEXT Undo
+
+	@{b}Quit@{ub}
+
+		Quit StylusTracer.
+
+@ENDNODE
+
+
+@NODE Undo
+@TITLE "Undo"
+@TOC Main
+@PREV Quit
+@NEXT AvgSmooth
+
+	@{b}Undo@{ub}
+
+	The @{b}Undo@{ub} command....
+@REM /*** Is there an UNDO command? ***/
+
+@ENDNODE
+
+
+@NODE AvgSmooth
+@TITLE "AvgSmooth"
+@TOC Related
+@PREV Undo
+@NEXT MedSmooth
+
+	@{b}AvgSmooth width height repeat@{ub}
+
+		Smooths the image by replacing each pixel with the average
+		of the width by height area surrounding the pixel.  Repeats
+		this process the given number of times.  This is a nice,
+		fast smoothing operation, but it tends to excessively blur
+		things.  (Average = Mean)
+
+@ENDNODE
+
+
+@NODE MedSmooth
+@TITLE "MedSmooth"
+@TOC Related
+@PREV AvgSmooth
+@NEXT GradSmooth
+
+	@{b}MedSmooth width height repeat@{ub}
+
+		Smooths the image by replacing each pixel with the median of
+		the width by height area surrounding the pixel.  Repeats
+		this process the given number of times.  This is somewhat
+		slower than average smoothing, but it keeps the image a
+		little sharper.  It does tend to eliminate small features,
+		thin lines, sharp corners, and isolated pixels.
+		(Median = the middle value)
+
+@ENDNODE
+
+
+@NODE Blur
+@TITLE "Blur"
+@TOC Related
+@PREV MedSmooth
+@NEXT GradSmooth
+
+	@{b}Blur radius repeat@{ub}
+
+		@{b}Blur@{ub} is a version of the standard Gaussian smoothing.  The
+		@{b}Radius@{ub} value is the radius (in pixels) of the area of the
+		bitmap surrounding a given pixel that the pixel is compared
+		to during processing.  The @{b}Repeat@{ub} values is the number of
+		times you wish the process to be repeated.
+
+		This differs from the other convolution based smoothing
+		processes, @{b}Average@{ub} and @{b}Median@{ub} in that the area of comparison
+		is specified by a radius rather than width and height.
+		Also, the value may be in fractions of a pixel where as
+		Average and @{b}Median@{ub} must be integer values.  The ability to
+		accept fractional pixel values allows for more subtle
+		control, with the result that @{b}Blur@{ub} will not blur as much as
+		@{b}Average@{ub} smoothing at small radii.
+
+@REM /*** IS THE FOLLOWING STILL TRUE? - 7X7, etc. ***/
+		@{b}Blur@{ub} smooths the image by applying a 7 by 7 approximation to
+		a Gaussian curve (ie. a bell-shaped curve) as a convolution
+		to the image.
+
+		The actual convolution follows:
+
+			 1  4  8 10  8  4  1
+			 4 12 25 29 25 12  4
+			 8 25 49 58 49 25  8
+			10 29 58 67 58 29 10
+			 8 25 49 58 49 25  8
+			 4 12 25 29 25 12  4
+			 1  4  8 10  8  4  1
+
+		Offset = 0,  Divisor = 999 with an offset of 0, and a total
+		sum of 999.
+
+@ENDNODE
+
+
+@NODE GradSmooth
+@TITLE"GradSmooth"
+@TOC Related
+@PREV Blur
+@NEXT RegSmooth
+
+	@{b}GradSmooth repeat@{ub}
+
+		A fairly low-key smoothing algorithm is applied the given
+		number of times.  It tries to avoid smoothing across sharp
+		gradients in the image (hence the name).  This is a fair
+		amount slower than the convolution-based smoothing
+		algorithms.
+
+@ENDNODE
+
+
+@NODE RegSmooth
+@TITLE "RegSmooth"
+@TOC Related
+@PREV GradSmooth
+@NEXT MinSmooth
+
+	@{b}RegSmooth repeat@{ub}
+
+		This is similar in concept to @{b}GradSmooth,@{ub} but it is a more
+		aggressive smoothing algorithm.  It still tries to avoid
+		smoothing across sharp gradients.  It is very slow.
+
+@ENDNODE
+
+
+@NODE MinSmooth
+@TITLE MinSmooth
+@TOC Related
+@PREV RegSmooth
+@NEXT MaxSmooth
+
+	@{b}MinSmooth width height repeat@{ub}
+
+		Replace each pixel with the minimum value in the width by
+		height neighborhood.  Do this repeat times.
+
+@ENDNODE
+
+
+@NODE MaxSmooth
+@TITLE "MaxSmooth"
+@TOC Related
+@PREV MinSmooth
+@NEXT Custom
+
+	@{b}MaxSmooth width height repeat@{ub}
+
+		Replace each pixel with the maximum value in the width by
+		height neighborhood. Do this repeat times.
+
+@ENDNODE
+
+
+@NODE Custom
+@TITLE "Custom"
+@TOC Related
+@PREV MaxSmooth
+@NEXT RegGrow
+
+	@{b}Custom width height offset divisor f[1,1] f[1,2] ... f[height,width]@{ub}
+
+		Applies a custom convolution to the image.  @{b}Width@{ub} and @{b}Height@{ub}
+		are the size of the convolution.  @{b}Offset@{ub} is an amount to be
+		added to the convolution.  @{b}Divisor@{ub} is the amount to divide
+		the sum of products by. A fun convolution is:
+
+			@{b}Custom 3 3 128 1  -1 0 0  0 0 0  0 0 1@{ub}
+
+		which creates an image with an embossed metal appearance.
+
+@ENDNODE
+
+
+@NODE RegGrow
+@TITLE "RegGrow"
+@TOC Related
+@PREV Custom
+@NEXT RemoveIsolated
+
+	@{b}RegGrow pixdiff@{ub}
+
+		Attempts to create regions of constant color in the image,
+		where each region consists of groups of pixels which differ
+		from each other by no more than @{b}2*pixdiff@{ub}.  Fairly quick,
+		creates a "posterized" effect.
+
+@ENDNODE
+
+
+@NODE RemoveIsolated
+@TITLE "RemoveIsolated"
+@TOC Related
+@PREV REgGrow
+@NEXT Sharpen
+
+	@{b}RemoveIsolated@{ub}
+
+		Removes isolated pixels and replaces them with the average
+		of the eight surrounding pixels.
+
+@ENDNODE
+
+
+@NODE Sharpen
+@TITLE "Sharpen"
+@TOC Related
+@PREV RemoveIsolated
+@NEXT Edges
+
+	@{b}Sharpen factor@{ub}
+
+		Applies an unsharp mask to the image.  This can bring out
+		subtle features in the image.  It is cute, but not very
+		useful for autotracing, unless @{b}Edge@{ub} tracing is done. The
+		higher the factor, the @{b}lower@{ub} the amount of sharpening done.
+
+@ENDNODE
+
+
+@NODE Edges
+@TITLE "Edges"
+@TOC Related
+@PREV Sharpen
+@NEXT Thin
+
+	@{b}Edges@{ub}
+		Replaces the image with an estimation of how sharp the
+		object edges are at each pixel.
+
+@ENDNODE
+
+
+@NODE Thin
+@TITLE "Thin"
+@TOC Related
+@PREV Edges
+@NEXT Scale
+
+	@{b}Thin repeat@{ub}
+
+		Applies a 'thinning' algorithm which thins thick structures
+		while leaving thin structures intact. Replaces the outer
+		part of the thick structures with the current background
+		color. Applies this process the given number of times.
+		"Repeat" "n" times.
+
+@ENDNODE
+
+
+@NODE Scale
+@TITLE "Scale"
+@TOC Related
+@PREV Thin
+@NEXT Expand
+
+	@{b}Shrink xfact yfact@{ub}
+
+	Shrinks the image by a factor of xfact by yfact, using averaging.
+	Note that both xfact and yfact must be integers. This can be
+	a useful, fast way of getting rid of dithering in an image.
+
+@ENDNODE
+
+
+@NODE Expand
+@TITLE "Expand"
+@TOC Related
+@PREV Scale
+@NEXT Shrink
+
+@REM /*** DELETE and supply a macro? ***/
+	@{b}Expand xfact yfact@{ub}
+
+		Uses pixel replication to expand the image by a factor of
+		@{b}xfact@{ub} by @{b}yfact@{ub}.  Note that both @{b}xfact@{ub} and @{b}yfact@{ub} must be
+		integers.
+
+@ENDNODE
+
+
+@NODE Shrink
+@TITLE "Shrink"
+@TOC Related
+@PREV Expand
+@NEXT Invert
+
+	@{b}Shrink xfact yfact@{ub}
+
+		Shrinks the image by a factor of @{b}xfact@{ub} by @{b}yfact,@{ub} using
+		averaging.  Note that both @{b}xfact@{ub} and @{b}yfact@{ub} must be integers.
+		This can be a useful, fast way of getting rid of dithering
+		in an image.
+
+@ENDNODE
+
+
+@NODE Invert
+@TITLE "Invert"
+@TOC Related
+@PREV Expand
+@NEXT Strip
+
+	@{b}Invert@{ub}
+
+		Replaces the colormap of an image with its inverse.
+
+@ENDNODE
+
+
+@NODE Strip
+@TITLE "Strip"
+@TOC Related
+@PREV Invert
+@NEXT Contrast
+
+	@{b}Strip nbits@{ub}
+
+		Strips @{b}nbits@{ub} number of bitplanes of color precision from
+		the current image. A fast way of reducing the number of
+		colors in an image.
+
+@ENDNODE
+
+
+@NODE Contrast
+@TITLE "Contrast"
+@TOC Related
+@PREV Strip
+@NEXT Brightness
+
+	@{b}Contrast amt@{ub}
+
+		Increases (a positive amt) or decreases (a negative amt)
+		the contrast of the image.  Contrast 127 in a monochrome
+		image forces to B&W. Range -127 to 127. Iterations of same
+		value are cumulative.
+
+@ENDNODE
+
+
+@NODE Brightness
+@TITLE "Brightness"
+@TOC Related
+@PREV Contrast
+@NEXT Gamma
+
+	@{b}Brightness amt@{ub}
+
+		Increases (a positive amt) or decreases (a negative amt)
+		the brightness of the image. Range -255 to 255. Iterations
+		of same value are cumulative.
+
+@ENDNODE
+
+
+@NODE Gamma
+@TITLE "Gamma"
+@TOC Related
+@PREV Brightness
+@NEXT Stretch
+
+	@{b}Gamma amt@{ub}
+
+		Increases (a positive amt) or decreases (a negative amt)
+		the gamma correction of the image.
+
+@ENDNODE
+
+
+@NODE Stretch
+@TITLE "Stretch"
+@TOC Related
+@PREV Gamma
+@NEXT DepthFromShade
+
+	@{b}Stretch lb ub@{ub}
+
+		Takes the image, and 'stretches' the histogram so that the
+		region [@{b}lb,ub@{ub}] is placed across the entire range. This tends
+		to increase the contrast.
+
+@ENDNODE
+
+
+@NODE DepthFromShade
+@TITLE "DepthFromShade"
+@TOC Related
+@PREV Stretch
+@NEXT
+
+	@{b}DepthFromShade@{ub}
+
+		This command...
+@REM /*** (I haven't got a clue...) ***/
+
+@ENDNODE
+
+
+@NODE Crop
+@TITLE "Crop"
+@TOC Related
+@PREV DepthFromShade
+@NEXT
+
+	@{b}Crop x y width height@{ub}
+
+		Extracts a portion of the image with a size of @{b}Width@{ub} by
+		@{b}Height,@{ub} starting at postition (@{b}x,y@{ub}). The rest of the image
+		is discarded.
+
+@ENDNODE
+
+
+@NODE XForm
+@TITLE "XForm"
+@TOC Related
+@PREV Crop
+@NEXT Aspect
+
+	@{b}XForm@{ub}
+
+		The @{b}XForm@{ub} command...
+@REM /*** (I haven't got a clue...) ***/
+
+@ENDNODE
+
+
+@NODE Aspect
+@TITLE "Aspect"
+@TOC Related
+@PREV XForm
+@NEXT CvtBilevel
+
+	@{b}Aspect@{ub}
+
+		The @{b}Aspect@{ub} command...?
+@REM /*** (I haven't got a clue...) ***/
+
+@ENDNODE
+
+
+@NODE CvtBilevel
+@TITLE "CvtBilevel"
+@TOC Related
+@PREV Aspect
+@NEXT CvtGrey
+
+	@{b}CvtBilevel cmp pixval@{ub}
+
+		Converts the current image to a bilevel (black-and-white)
+		image. Cmp is one of < (for less than), > (for greater
+		than), <= (for less than or equal to), >= (for greater than
+		or equal to), = (for equal to), or <> (for not equal to).
+		@{b}Pixval@{ub} is a value against which each pixel in the image is
+		compared, using the given comparison. If the comparison is
+		true, the pixel is replaced with pixel number 1. If the
+		comparison is false, the pixel is replaced with pixel
+		number 0.
+
+@ENDNODE
+
+
+@NODE CvtGrey
+@TITLE "CvtGrey"
+@TOC Related
+@PREV CvtBilevel
+@NEXT CvtIndexed
+
+	@{b}CvtGrey@{ub}
+
+		Converts the current image to a 256-shade greyscale image.
+
+@ENDNODE
+
+
+@NODE CvtIndexed
+@TITLE "CvtIndexed"
+@TOC Related
+@PREV CvtGrey
+@NEXT CvtTrue
+
+	@{b}CvtIndexed numcolor@{ub}
+
+		Converts the current image to an indexed color image with
+		the given number of colors.
+
+@ENDNODE
+
+
+@NODE CvtTrue
+@TITLE "CvtTrue"
+@TOC Related
+@PREV CvtIndexed
+@NEXT TraceOpts
+
+	@{b}CvtTrue@{ub}
+
+	Converts the current image to a 24-bitplane true color image.
+
+@ENDNODE
+
+
+@NODE TraceOpts
+@TITLE "TraceOpts"
+@TOC Related
+@PREV CvtTrue
+@NEXT Outline
+
+	@{b}TraceOpts LineFit=1 CurveFit=3 BreakAngle=65 MinSize=1.5@{ub}
+
+		@{u}Optional TraceOpts Parameters		Defaults@{uu}
+
+		@{b}LineFit=num				2
+		CurveFit=num				2
+		BreakAngle=num				60
+		MinSize=num				1.5
+		TraceObjs={True,False}			True
+		TraceHoles={True,False}			True
+		TraceLines={True,False}			True
+		Smoothing={None,Lines,Curves}		Curves
+		Output={EPS,DR2D}			DR2D
+		Preview={True,False}			True@{ub}
+
+		Any of the arguments may be omitted. StylusTracer will use
+		defaults for any omitted arguments. See the @{" AutoTrace... " link StylusTracer.guide/AutoTrace}
+		menu item for the proper use of these settings.
+
+@REM 		The following was best for the "WhaleEdge" bitmap:
+@REM
+@REM 		'TraceOpts LineFit=1 CurveFit=3 BreakAngle=65 MinSize=1.5'
+@REM /***
+@REM BUG ALERT !!!  Due to bug tracing from ARexx requires a 'TraceOpts'
+@REM statement to initialize values, even to use defaults; otherwise may crash!
+@REM ( FIXED - I THINK ??? - )
+@REM ***/
+
+@ENDNODE
+
+
+@NODE Outline
+@TITLE "Outline"
+@TOC Related
+@PREV TraceOpts
+@NEXT Enable
+
+	@{b}Outline <filename>@{ub}
+
+		Extracts object outlines from the image, and puts them in
+		the DR2D file named. See @{" TraceOpts " link TraceOpts} for how to control how
+		this tracing is done.
+
+@ENDNODE
+
+
+@NODE Enable
+@TITLE "Enable"
+@TOC Related
+@PREV Outline
+@NEXT Background
+
+	@{b}Enable chan1 chan2 chan3@{ub}
+
+		Sets flags telling whether image processing should be done
+		on the named channel.  For true color, chan1 is Red, chan2
+		is Green, and chan3 is Blue.  This command has no effect on
+		indexed, bilevel, or greyscale images.
+
+@ENDNODE
+
+
+@NODE Background
+@TITLE "Background"
+@TOC Related
+@PREV Enable
+@NEXT Define
+
+	@{b}Background  [Current|Darkest|Brightest|Most|None]@{ub}
+
+		The @{b}Background@{ub} command allows you to set the current
+		background color value through ARexx. The mutually exclusive
+		arguments, @{b}Current, Darkest, Brightest, Most,@{ub} and @{b}None@{ub}
+		represent the cycle gadget options of the same name in the
+		Background requester.
+
+@REM /*** IS THIS STILL AVAILABLE??? ***/
+@REM   If instead, you use a numeric argument from 0 to 255, it will be used as
+@REM the Custom background color value.
+
+@ENDNODE
+
+
+@NODE Define
+@TITLE "Define"
+@TOC Related
+@PREV Background
+@NEXT UnDef
+
+	@{b}Define Menu Macro@{ub}
+
+		Enters a new command into the user menu. @{b}Menu@{ub} is the text to
+		be placed in the user menu, @{b}Macro@{ub} is the ARexx command to be
+		executed when this item is selected.
+
+@ENDNODE
+
+
+@NODE UnDef
+@TITLE "UnDef"
+@TOC Related
+@PREV Define
+@NEXT ImageType
+
+	@{b}UnDef Menu@{ub}
+
+		Removes the given menu item from the @{b}User@{ub} menu. @{b}Menu@{ub} is the
+		same string that was used to define the menu item.
+
+@ENDNODE
+
+
+@NODE ImageType
+@TITLE "ImageType"
+@TOC Related
+@PREV UnDef
+@NEXT ImageWidth
+
+	@{b}ImageType@{ub}
+
+		Returns the type of the current image. 0 = bilevel,
+		1 = indexed, 2 = greyscale, 3 = true color.
+
+@ENDNODE
+
+
+@NODE ImageWidth
+@TITLE "ImageWidth"
+@TOC Related
+@PREV ImageType
+@NEXT ImageHeight
+
+	@{b}ImageWidth@{ub}
+
+		Returns the width of the current image.
+
+@ENDNODE
+
+
+@NODE ImageHeight
+@TITLE "ImageHeight"
+@TOC Related
+@PREV ImageWidth
+@NEXT ImageCmap
+
+	@{b}ImageHeight@{ub}
+
+		Returns the height of the current image.
+
+@ENDNODE
+
+
+@NODE ImageCmap
+@TITLE "ImageCmap"
+@TOC Related
+@PREV ImageHeight
+@NEXT ImageCmapSize
+
+	@{b}ImageCmap@{ub}
+
+		Returns the address of the colormap of the current indexed
+		color image.
+@REM /* This needs a little work yet? */
+
+@ENDNODE
+
+
+@NODE ImageCmapSize
+@TITLE "ImageCmapSize"
+@TOC Related
+@PREV ImageCmap
+@NEXT GetRow
+
+	@{b}ImageCmapSize@{ub}
+
+		The @{b}ImageCmapSize@{ub} command...
+
+@ENDNODE
+
+
+@NODE GetRow
+@TITLE "GetRow"
+@TOC Related
+@PREV
+@NEXT PutRow
+
+	@{b}GetRow	 chan y@{ub}
+
+		Gets the address of the given row in the given channel
+		(0 = red or grey or index; 1 = green; 2 = blue).
+
+@ENDNODE
+
+
+@NODE PutRow
+@TITLE "PutRow"
+@TOC Related
+@PREV GetRow
+@NEXT PaintColor
+
+	@{b}PutRow chan y@{ub}
+
+		Informs StylusTracer that changes have been made to the
+		given row in the given channel.
+
+@ENDNODE
+
+
+@NODE PaintColor
+@TITLE "PaintColor"
+@TOC Related
+@PREV PutRow
+@NEXT Flood
+
+	@{b}PaintColor@{ub}
+
+	The @{b}PaintColor@{ub} command...
+@REM /*** Have to try this...? ***/
+
+@ENDNODE
+
+
+@NODE Flood
+@TITLE "Flood"
+@TOC Related
+@PREV PaintColor
+@NEXT FloodDelta
+
+	@{b}Flood@{ub}
+
+	The @{b}Flood@{ub} command...
+@REM /*** Have to try this...? ***/
+
+@ENDNODE
+
+
+@NODE FloodDelta
+@TITLE "FloodDelta"
+@TOC Related
+@PREV Flood
+@NEXT Rect
+
+	@{b}Flood@{ub}
+
+	The @{b}Flood@{ub} command...
+@REM /*** Have to try this...? ***/
+
+@ENDNODE
+
+
+@NODE Rect
+@TITLE "Rect"
+@TOC Related
+@PREV FloodDelta
+@NEXT Line
+
+	@{b}Rect@{ub}
+
+	The @{b}Rect@{ub} command...
+@REM /*** Have to try this...? ***/
+
+@ENDNODE
+
+
+@NODE Line
+@TITLE "Line"
+@TOC Related
+@PREV Rect
+@NEXT Brush
+
+	@{b}Line@{ub}
+
+	The Line command...
+@REM /*** Have to try this...? ***/
+
+@ENDNODE
+
+
+@NODE Brush
+@TITLE "Brush"
+@TOC Related
+@PREV Line
+@NEXT Half19
+
+	@{b}Brush@{ub}
+
+	The Brush command...
+@REM /*** Have to try this...? ***/
+
+@ENDNODE
+
+
+@NODE Half19
+@TITLE "Half19"
+@TOC Related
+@PREV Brush
+@NEXT Half33
+
+	@{b}Half19@{ub}
+
+	The Half19 command...
+@REM /*** Have to try this...? ***/
+
+@ENDNODE
+
+
+@NODE Half33
+@TITLE "Half33"
+@TOC Related
+@PREV Half19
+@NEXT Half129
+
+	@{b}Half33@{ub}
+
+	The Half33 command...
+@REM /*** Have to try this...? ***/
+
+@ENDNODE
+
+
+@NODE Half129
+@TITLE Half129
+@TOC Related
+@PREV Half33
+@NEXT HalfFS
+
+	@{b}Half129@{ub}
+
+	The Half129 command...
+@REM /*** Have to try this...? ***/
+
+@ENDNODE
+
+
+@NODE HalfFS
+@TITLE "HalfFS"
+@TOC Related
+@PREV Half129
+@NEXT Related
+
+	@{b}HalfFS@{ub}
+
+	The HalfFS command...
+@REM /*** Have to try this...? Sets dither mode to Floyd-Steinberg? ***/
+
+@ENDNODE
+
+
+@NODE TEMP
+
+DISPLAY COMMANDS
+/*** Show commands defunct ***/
+/*** Maybe a DisplayPrefs RVI and simple "VIEW" command??? ***/
+
+@ENDNODE
+
+
+@NODE Related
+@TITLE "Index by Related Functions"
+@TOC Main
+@PREV Main
+@NEXT Index
+
+@{b}@{u}The StylusTracer ARexx Command Set@{uu}@{ub}
+
+	The StylusTracer command set is listed below, grouped by related
+function.  Selecting a command displays the purpose and syntax of each
+command, along with the values returned in the special ARexx variables,
+"Result" and "RC" where appropriate.  The numeric equivalents of the "RC"
+return codes are listed in @{" Return Code Definitions " link Returns}.
+
+
+@{u}Project Commands@{uu}
+
+		@{" Open " link Open}
+		@{" Create " link Create}
+		@{" Save " link Save}
+		@{" Close " link Close}
+		@{" Quit " link Quit}
+
+
+@{u}Process Commands@{uu}
+
+		@{" Undo " link Undo}
+		@{" AvgSmooth " link AvgSmooth}
+		@{" MedSmooth " link MedSmooth}
+		@{" Blur " link Blur}
+		@{" GradSmooth " link GradSmooth}
+		@{" RegSmooth " link RegSmooth}
+		@{" MinSmooth " link MinSmooth}
+		@{" MaxSmooth " link MaxSmooth}
+		@{" Custom " link Custom}
+
+		@{" RegGrow " link RegGrow}
+		@{" RemoveIsolated " link RemoveIsolated}
+		@{" Sharpen " link Sharpen}
+		@{" Edges " link Edges}
+		@{" Thin " link Thin}
+		@{" Scale " link Scale}
+		@{" Expand " link Expand}
+		@{" Shrink " link Shrink}
+
+		@{" Invert " link Invert}
+		@{" Strip " link Strip}
+		@{" Contrast " link Contrast}
+		@{" Brightness " link Brightness}
+		@{" Gamma " link Gamma}
+		@{" Stretch " link Stretch}
+@REM /* ? */		@{" DepthFromShade " link DepthFromShade}
+		@{" Shrink " link Shrink}
+		@{" Expand " link Expand}
+		@{" Crop " link Crop}
+		@{" XForm " link XForm}
+		@{" Aspect " link Aspect}
+
+
+@{u}Color Model Conversion Commands@{uu}
+
+		@{" CvtBilevel " link CvtBilevel}
+		@{" CvtGrey " link CvtGrey}
+		@{" CvtIndexed " link CvtIndexed}
+		@{" CvtTrue " link CvtTrue}
+
+
+@{u}Tracing Commands@{uu}
+
+		@{" TraceOpts " link TraceOpts}
+		@{" Outline " link Outline}
+
+
+@{u}Miscellaneous Commands@{uu}
+
+		@{" Enable " link Enable}
+		@{" Background " link Background}
+
+
+@{u}User Menu Commands@{uu}
+
+		@{" Define " link Define}
+		@{" UnDef " link UnDef}
+
+
+@{u}Status Commands@{uu}
+
+		@{" ImageType " link ImageType}
+		@{" ImageWidth " link ImageWidth}
+		@{" ImageHeight " link ImageHeight}
+		@{" ImageCmap " link ImageCmap}
+		@{" ImageCmapSize " link ImageCmapSize}
+		@{" GetRow " link GetRow}
+		@{" PutRow " link PutRow}
+
+
+@{u}Toolbox Commands@{uu}
+
+		@{" PaintColor " link PaintColor}
+		@{" Crop " link Crop}
+		@{" Flood " link Flood}
+		@{" FloodDelta " link FloodDelta}
+		@{" Rect " link Rect}
+		@{" Line " link Line}
+		@{" Brush " link Brush}
+
+
+@{u}Half-Tone Commands@{uu}
+
+		@{" Half19 " link Half19}
+		@{" Half33 " link Half33}
+		@{" Half129 " link Half129}
+		@{" HalfFS " link HalfFS}
+
+@ENDNODE
+
+
+@NODE Index
+@TITLE
+@TOC
+@PREV
+@NEXT
+
+@TITLE "Aphabetical Index of Commands"
+@TOC Main
+@PREV Related
+@NEXT New
+
+@{b}@{u}The StylusTracer ARexx Command Set@{uu}@{ub}
+
+	The StylusTracer command set is listed alphabeticallly below.
+Selecting a command displays the purpose and syntax of each command, along
+with the values returned in the special ARexx variables, "Result" and "RC"
+where appropriate.  The numeric equivalents of the "RC" return codes are
+listed in @{" Return Code Definitions " link Returns}.
+
+
+     A
+
+	@{" Aspect " link Aspect}
+	@{" AvgSmooth " link AvgSmooth}
+
+     B
+
+	@{" Background " link Background}
+	@{" Blur " link Blur}
+	@{" Brightness " link Brightness}
+	@{" Brush " link Brush}
+
+     C
+
+	@{" Close " link Close}
+	@{" Contrast " link Contrast}
+	@{" Create " link Create}
+	@{" Crop " link Crop}
+	@{" CvtBilevel " link CvtBilevel}
+	@{" CvtGrey " link CvtGrey}
+	@{" CvtIndexed " link CvtIndexed}
+	@{" CvtTrue " link CvtTrue}
+	@{" Custom " link Custom}
+
+     D
+
+	@{" Define " link Define}
+@REM /* ? */		@{" DepthFromShade " link DepthFromShade}
+
+     E
+
+	@{" Edges " link Edges}
+	@{" Enable " link Enable}
+	@{" Expand " link Expand}
+
+     F
+
+	@{" Flood " link Flood}
+	@{" FloodDelta " link FloodDelta}
+
+     G
+
+	@{" Gamma " link Gamma}
+	@{" GetRow " link GetRow}
+	@{" GradSmooth " link GradSmooth}
+
+     H
+
+	@{" Half19 " link Half19}
+	@{" Half33 " link Half33}
+	@{" Half129 " link Half129}
+	@{" HalfFS " link HalfFS}
+
+     I
+
+	@{" ImageCmap " link ImageCmap}
+	@{" ImageCmapSize " link ImageCmapSize}
+	@{" ImageHeight " link ImageHeight}
+	@{" ImageType " link ImageType}
+	@{" ImageWidth " link ImageWidth}
+	@{" Invert " link Invert}
+
+     J
+     K
+     L
+
+	@{" Line " link Line}
+
+     M
+
+	@{" MedSmooth " link MedSmooth}
+
+     N
+
+	@{" MinSmooth " link MinSmooth}
+	@{" MaxSmooth " link MaxSmooth}
+
+     O
+
+	@{" Open " link Open}
+	@{" Outline " link Outline}
+
+     P
+
+	@{" PaintColor " link PaintColor}
+	@{" PutRow " link PutRow}
+
+     Q
+
+	@{" Quit " link Quit}
+
+     R
+
+	@{" Rect " link Rect}
+	@{" RegGrow " link RegGrow}
+	@{" RegSmooth " link RegSmooth}
+	@{" RemoveIsolated " link RemoveIsolated}
+
+     S
+
+	@{" Save " link Save}
+	@{" Scale " link Scale}
+	@{" Sharpen " link Sharpen}
+	@{" Shrink " link Shrink}
+	@{" Strip " link Strip}
+
+     T
+
+	@{" Thin " link Thin}
+	@{" TraceOpts " link TraceOpts}
+
+     U
+
+	@{" UnDef " link UnDef}
+	@{" Undo " link Undo}
+
+     V
+     W
+     X
+
+	@{" XForm " link XForm}
+
+     Y
+     Z
+
+@ENDNODE
+
+
+@NODE Returns
+@TITLE "Return Code Definitions"
+@TOC Main
+@PREV Main
+@NEXT Main
+
+@{b}@{u}Return Code Definitions@{uu}@{ub}
+
+	The following variable assignments show the numeric values the
+various commands return in "RC," the special ARexx variable. You could put
+these assignments into an ARexx program and test against the symbolic
+values, or you could simply test against the given number.
+
+
+	@{b}RE_NO_COMMAND=10@{ub}		/* Unknown command */
+	@{b}RE_ARG_COUNT=11@{ub}			/* Wrong number of arguments */
+	@{b}RE_NO_PROJECT=12@{ub}		/* No project window open */
+	@{b}RE_NO_VAR=13@{ub}			/* Variable not found */
+	@{b}RE_NO_DATA=24@{ub}			/* No input data available */
+	@{b}RE_CANCEL=25@{ub}			/* User cancelled GetStr call */
+	@{b}RE_BAD_CHAR=26@{ub}			/* Bad define of keyboard shortcut */
+	@{b}RE_BAD_PROJ=27@{ub}			/* Bad project ID */
+
+@ENDNODE

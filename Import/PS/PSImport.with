@@ -1,0 +1,32 @@
+FROM LIB:c.o,*
+O/copyright.o,*
+O/main.o,*
+O/names.o,*
+O/opcodes.o,*
+O/streams.o,*
+O/vars.o,*
+O/util.o,*
+O/matrix.o,*
+O/graphics.o,*
+O/fonts.o,*
+O/opfont.o,*
+O/opmatrix.o,*
+O/opstyle.o,*
+O/oppath.o,*
+O/opmisc.o,*
+O/optype.o,*
+O/opdict.o,*
+O/opmath.o,*
+O/oparith.o,*
+O/opstack.o,*
+O/opbool.o,*
+O/opflow.o,*
+O/opfile.o,*
+O/import.o,*
+O/dict.o,*
+O/exec.o,*
+O/init.o,*
+O/lexer.o,*
+O/request.o
+TO PSImport
+LIB LIB:scm.lib,LIB:sc.lib,LIB:amiga.lib

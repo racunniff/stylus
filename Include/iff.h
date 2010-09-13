@@ -1,0 +1,96 @@
+	/***************************************************************\
+	*								*
+	*	FILE:							*
+	*		iff.h						*
+	*	AUTHOR:							*
+	*		Ross Cunniff					*
+	*	HISTORY:						*
+	*		8/2/87 - created by RAC				*
+	*	DESCRIPTION:						*
+	*		This header file contains data type def's	*
+	*		for IFF files.					*
+	*								*
+	\***************************************************************/
+
+#ifndef EXEC_TYPES_H
+#include <exec/types.h>			/* Include def's for ULONG, etc. */
+#endif
+
+/* Generic chunk IDs */
+#define FORM_ID	"FORM"
+#define BODY_ID	"BODY"
+
+/* ILBM-related IDs */
+#define ILBM_ID	"ILBM"			/* InterLeaved BitMap		*/
+#define CAMG_ID	"CAMG"			/* Commodore AMiGa		*/
+#define CMAP_ID	"CMAP"			/* Color MAP			*/
+#define CRNG_ID	"CRNG"			/* Color RaNGe			*/
+#define BMHD_ID	"BMHD"			/* BitMap HeaDer		*/
+#define GRAB_ID	"GRAB"			/* Plane grab			*/
+
+/* 8SVX IDs */
+#define VOIC_ID	"8SVX"			/* 8SVX header			*/
+#define VHDR_ID	"VHDR"			/* Voice header			*/
+#define NAME_ID	"NAME"			/* Name of sample		*/
+#define AUTH_ID	"AUTH"			/* Author of sample		*/
+#define ANNO_ID	"ANNO"			/* Annotation			*/
+#define ATAK_ID	"ATAK"			/* Attack envelope		*/
+#define RLSE_ID	"RLSE"			/* Release envelope		*/
+
+/* The structure of an IFF header */
+typedef struct {
+    char CH_ID[ 4 ];			/* The ID string		*/
+    LONG CH_Size;			/* The size of the chunk	*/
+} ChunkHdr;
+
+/* The structure of the BitMapHeaDer chunk */
+typedef struct {
+    UWORD BM_Width, BM_Height;		/* The size of the bitmap	*/
+    WORD BM_XPos, BM_YPos;		/* The position of the bitmap	*/
+    UBYTE BM_Depth;			/* The number of bitplanes	*/
+    UBYTE BM_Mask;			/* Where the planes are to show	*/
+    UBYTE BM_Compression;		/* The compression type		*/
+    UBYTE BM_PadByte;			/* Just padding, not used	*/
+    UWORD BM_Trans;			/* ???				*/
+    UBYTE BM_XAspect, BM_YAspect;	/* The aspect ratio		*/
+    WORD BM_PageWidth, BM_PageHeight;	/* The size of the screen	*/
+} BMHD_Chunk;
+
+/* Possible compression modes for BM_Compression */
+#define BM_NONE		0		/* No compression		*/
+#define BM_RUNLENGTH	1		/* Electronic Arts run-length	*/
+
+/* The structure of a GRAB chunk */
+typedef struct {
+    UWORD GRAB_X, GRAB_Y;		/* Where the hotspot is		*/
+} GRAB_Chunk;
+
+/* The structure of a Commodore-Amiga chunk */
+typedef struct {
+    ULONG CA_Modes;			/* Display modes		*/
+} CAMG_Chunk;
+
+/* The structure of a Color Range chunk */
+typedef struct {
+    WORD CR_Pad1;			/* Pad word			*/
+    WORD CR_Rate;			/* Rate of cycling		*/
+    WORD CR_Active;			/* Cycling on/off		*/
+    UBYTE CR_Low, CR_High;		/* Low color, high color	*/
+} CRange_Chunk;
+
+/* The structure of the 8-bit sampled sound chunk header */
+typedef struct {
+    ULONG V8_OneShotHiSamples;
+    ULONG V8_RepeatHiSamples;
+    ULONG V8_SamplesPerHiCycle;
+    UWORD V8_SamplesPerSec;
+    UBYTE V8_CtOctave;
+    UBYTE V8_Compression;
+    ULONG V8_Volume;
+} Voice8_Header;
+
+/* Possible values for V8_Compression */
+#define V8_NONE				/* No compression		*/
+#define V8_FIB_DELTA			/* Fibonacci-Delta encoding	*/
+
+/*** EOF iff.h ***/

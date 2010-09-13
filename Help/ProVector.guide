@@ -1,0 +1,4932 @@
+@DATABASE ProVector.guide
+## $VER: ProVector.guide 1.0 (18.Feb.95)
+
+@NODE Main "ProVector® Help - Copyright © 1994 by Stylus, Inc."
+
+@{b}@{u}ProVector Help Table of Contents@{uu}@{ub}
+
+The @{" Toolbox & Summary of Operations " link Toolbox}    @{b}Technical Support@{ub}:  If you need
+	@{"   Freehand   " link DM_FREEHAND}@{"    Drawing   " link DM_BEZIER}     further assistance, you can reach
+	@{"   Rectangle  " link DM_RECTANGLE}@{"    Ellipse   " link DM_ELLIPSE}     us below.  Please mention your
+	@{"     Text     " link DM_TEXT}@{"   Selection  " link OM_SELECT}     registration number.  We reserve
+	-----------------------------     the right to refuse technical
+	@{" Grid Display " link GM_DISP}@{"   Grid Snap  " link GM_SNAP}     support to non-registered users.
+	@{"    Magnet    " link GM_MAGNET}@{"    Magnify   " link VM_INZOOM}
+	-----------------------------           Stylus, Inc.
+	@{"    Clone     " link OM_CLONE}@{"     Move     " link OM_MOVE}           (303) 484-7321
+	@{"    Rotate    " link OM_ROTATE}@{"     Scale    " link OM_SCALE}           P.O. Box 1671
+	@{"    Front     " link OM_FRONT}@{"    Change    " link OM_CHANGE}           Ft. Collins, CO   80522
+	@{"     Back     " link OM_BACK}@{"      Rx      " link OM_REXX}           Monday through Friday
+                                                9:00 am to 5:00 pm MST
+The @{" Project " link PM_NEW} Menu
+	@{" New " link PM_NEW}
+	@{" Open... " link PM_OPEN}
+	@{" Save " link PM_SAVE}
+	@{" Save As... " link PM_SAVE_AS}
+	@{" Page Setup... " link FM_PAGE}
+	@{" Define Output Area " link SM_OUTPUTAREA}             @{b}Miscellaneous Topics@{ub}
+	@{" Import  » " link PM_IMPORT}                        @{" Hotkey Summary          " link Hotkeys}
+	@{" Export  » " link PM_FPLOT}                        @{" Configuration Summary   " link Config}
+	@{" Close " link PM_CLOSE}                            @{" Installation Notes      " link Install}
+	@{" About... " link PM_ABOUT}                         @{" Summary of New Features " link Changes}
+	@{" Quit ProVector... " link PM_QUIT}                @{" Trademarks              " link Trademarks}
+
+The @{" Edit " link EM_CUT} Menu
+	@{" Cut " link EM_CUT}
+	@{" Copy " link EM_COPY}
+	@{" Paste " link EM_PASTE}
+	@{" Paste Inside " link EM_PASTE_INSIDE}
+	@{" Delete " link EM_DELETE}
+	@{" Undo " link EM_UNDO}
+	@{" Redo " link EM_REDO}
+	@{" Select All " link EM_SELECT_ALL}
+
+The @{" Object " link OM_ATTRS} Menu
+	@{" Attributes... " link OM_ATTRS}
+	@{" Obj to Fill " link OM_OBJ2FILL}
+	@{" Fill to Obj " link OM_FILL2OBJ}
+	@{" Typeface... " link TM_TYPEFACE}
+	@{" Convert to Paths " link OM_CVT2OBJ}
+	@{" Align " link OM_ALIGN}
+	@{" Group " link OM_GROUP}
+	@{" UnGroup " link OM_UNGROUP}
+	@{" Relayer " link OM_RELAYER}
+	@{" Path  » " link OM_PATH}
+	@{" Effect  » " link OM_EFFECT}
+
+The @{" View " link VM_100} Menu
+	@{" Refresh " link VM_Refresh}
+	@{" 100% " link VM_100}
+	@{" Zoom In " link VM_ZOOMIN}
+	@{" Zoom Out " link VM_ZOOMOUT}
+	@{" Full Page " link VM_PAGE}
+	@{" Full Width " link VM_WIDTH}
+	@{" Full Height " link VM_HEIGHT}
+	@{" User Defined... " link VM_DEFINE}
+	@{" Grid... " link VM_GRID}
+	@{" Layers... " link VM_LAYERS}
+	@{" Rulers... " link VM_RULERS}
+
+The @{" Settings " link SM_ICONS} Menu
+	@{" Create Icons " link SM_ICONS}
+	@{" Display Prefs... " link SM_DISP}
+	@{" Default Page... " link SM_PAGE}
+	@{" Edit Prefs... " link SM_EDIT}
+	@{" Font Manager... " link SM_FONTMGR}
+	@{" Save Settings " link SM_SAVE}
+
+The @{" Help " link HM_HELP} Menu
+	@{" Contents... " link Main}
+	@{" Import... " link HM_IMP}
+	@{" Export... " link HM_EXP}
+	@{" Macros... " link HM_MACROS}
+
+The @{" User " link UM_REXXECUTE} Menu and ARexx®
+	@{" Rexxecute... " link UM_REXXECUTE}
+
+@ENDNODE
+
+
+@NODE Toolbox
+@TITLE "The Toolbox Tools"
+@PREV Main
+@NEXT DM_TEXT
+
+@{u}@{b}The Toolbox & Summary of Operations@{ub}@{uu}
+
+@{u}Function Key:	F1@{uu}
+
+	The tools of the @{b}ProVector®@{ub} toolbox are organized into three groups,
+generally according to their purpose and the mode in which they are
+effective. The top group, comprising the six tools in the first three rows,
+is for creating new objects.  The middle four tools are global in their
+effect, and may be used in conjunction with any of the other tools in the
+toolbox.  The bottom group consists of the tools used to manipulate existing
+objects.
+
+
+@{u}The Toolbox Tools@{uu}
+
+	@{"   Freehand   " link DM_FREEHAND}@{"    Drawing   " link DM_BEZIER}
+	@{"   Rectangle  " link DM_RECTANGLE}@{"    Ellipse   " link DM_ELLIPSE}
+	@{"     Text     " link DM_TEXT}@{"   Selection  " link OM_SELECT}
+	-----------------------------
+	@{" Grid Display " link GM_DISP}@{"   Grid Snap  " link GM_SNAP}
+	@{"    Magnet    " link GM_MAGNET}@{"    Magnify   " link VM_INZOOM}
+	-----------------------------
+	@{"    Clone     " link OM_CLONE}@{"     Move     " link OM_MOVE}
+	@{"    Rotate    " link OM_ROTATE}@{"     Scale    " link OM_SCALE}
+	@{"    Front     " link OM_FRONT}@{"    Change    " link OM_CHANGE}
+	@{"     Back     " link OM_BACK}@{"      Rx      " link OM_REXX}
+
+	There are two exceptions to this generalization.  One is the @{b}Rx@{ub}
+tool, which can be assigned by the user to execute an @{" ARexx " link OM_REXX} macro which
+could both create and manipulate objects.  The other is the @{b}Selection @{ub}tool,
+which is the last tool in the object creation group, but is perhaps more
+closely associated with the object manipulation.
+
+	Several of the tools have Shift-Select options that bring up
+requesters for configuring the actions of the tools.
+
+	The @{b}Drawing @{ub}tool is active by default.  Double-clicking the
+Left-Mouse Button or pressing the Return (or Enter) key will complete an
+object created with the @{b}Drawing@{ub} tool.  If the last point placed with the
+@{b}Drawing@{ub} tool is near the first point of a new object, the object will be
+closed; otherwise, it will be open (and unfilled).
+
+	Newly created objects inherit the @{b}Current Attributes@{ub} (ie. fill
+color, line color, etc.).  The Current Attributes are set by the Object
+menu's Attributes... and Typeface... menu items.  If no object is selected
+these menu items change the Current Attributes; if an object is selected,
+these menu items affect the selected object (or objects).  The
+@{" Status Window " link Status} displays the Current Attributes.
+
+	Pressing the @{b}Backspace @{ub}key while entering points with the @{b}Drawing@{ub}
+tool will undo (or delete) the most recently placed point.  You may use the
+@{b}Backspace @{ub}key to successively undo all currently entered points to the
+beginning of the object (Pressing the @{b}Esc@{ub} (Escape) key will cancel the
+object altogether.
+
+	You may move an object or a point of an object with a click-and-drag
+operation.  If you press the @{b}Shift@{ub} key while moving an object, the move will
+be constrained to either an exactly horizontal or exactly vertical move.
+
+	Multiple objects may be selected by shift-clicking or lasso
+selection (drag selection), then shift-click-and-dragging the objects or
+points.  If you press and hold the @{b}Shift@{ub} key while moving the move will be
+constrained to an exactly horizontal or vertical move.  If you release the
+@{b}Shift@{ub} key while moving, the move will no longer be constrained.
+
+	More complicated editing of the points of objects is possible by
+double-clicking the Right-Mouse button on a selected point to bring up the
+@{" Edit Object " link EdObj} pop-up menu.  This allows you to add or delete
+points, add curves or straighten them, etc.
+
+ 	Pressing the @{b}Esc@{ub} (Escape) key will cancel any toolbox operation in
+progress. For speed and convenience, ProVector allows you to interrupt
+screen rendering (refreshing) when your next action is not dependent upon
+viewing the results of your last action. To cause a refresh interrupt,
+simply proceed with your next operation; any action, such as selecting a new
+tool, clicking new points, choosing a menu item, etc. will cancel the
+refresh in progress, and you can carry on with your desired operation.
+
+	Occasionally, canceling a tool or interrupting a refresh may leave
+the project window partially or even incorrectly rendered.  You can correct
+this by pressing the @{b}Spacebar@{ub}.  The @{b}Spacebar@{ub} can force a refresh of the
+project window any time you suspect your drawing is incorrectly rendered.
+
+	Use the "F1" Function Key to open and close the Toolbox.
+
+@ENDNODE
+
+
+@NODE DM_TEXT
+@TITLE "The Text Tool"
+@TOC Toolbox
+@PREV Toolbox
+@NEXT DM_FREEHAND
+
+@{u}@{b}Tool:	Text@{ub}@{uu}
+
+@{u}Hotkey:	T@{uu}
+
+	Select the @{b}Text@{ub} tool to create text objects.  Select this tool, then
+click to mark the baseline/starting point of your text.  The Edit Text
+window will open.
+
+	Enter the desired text into the window.  Your text may include
+new lines (using the @{b}Return@{ub} key).  Additional text formatting capabilities
+are available through the imbedded commands below.  Select the window Close
+gadget when you are finished entering text.  The text will be displayed with
+the currently selected typeface, point size, fill, and border attributes.
+
+	Shift-clicking on the Text tool opens the @{" Type Control " link TM_TYPEFACE} requester.
+
+
+@{u}Text On Path@{uu}
+
+	If, when marking your text base line, you click on an anchor point
+of a previously selected, ungrouped, open object, the text you type will
+follow the path of the of the object.  This can be useful for a variety of
+special effects.
+
+
+@{u}Imbedded Formatting Commands@{uu}
+
+	ProVector 3 now supports imbedded text formatting commands in its
+Text Objects.  The following commands are implemented:
+
+	Backslash		\\
+	Newline			\nl			Same as ASCII NewLine
+	Horizontal Motion	\hm(points)
+	Vertical Motion		\vm(points)
+	Horizontal Spacing	\hs(points)
+	Word Spacing		\ws(points)
+
+	Fill Style		\fs(index)
+	Fill Value		\fv(index)
+	Edge Style		\es(index)
+	Edge Value		\ev(index)
+	Edge Weight		\ew(index)
+	Font number		\fn(index)
+
+	Point size		\ps(points)
+	Aspect Ratio		\ar(ratio)
+	Rotate			\ro(angle)
+	Slant			\sl(angle)
+
+Note: Text-on-path currently only supports Horizontal Motion...
+
+@REM The following commands are planned for a future release:
+@REM
+@REM	Paragraph Spacing	\ps(points)
+@REM	Indentation		\in(points)
+@REM	Alignment		\al(type)		0, 1, 2, or 3
+@REM
+@REM	Vertical Spacing	\vs(points)
+@REM	Tab stop settings	\ts(t1,t2,...,tn)
+@REM	Left Margin		\lm(points)
+@REM	Right Margin		\rm(points)
+@REM	Top Margin		\tm(points)
+@REM	Bottom Margin		\bm(points)
+@REM
+
+@{u}Editing Text@{uu}
+
+	To edit the text of an existing text object, select the object with
+the @{b}Selection@{ub} tool, then double-click over it with the Right-Mouse Button.
+The text editor will open and display the contents of the text object.
+
+	If you have a three-button mouse, or other input device that can
+emulate a Middle-Mouse Button (such as a graphics tablet), a single-click of
+the Middle-Mouse Button may be used instead of double-clicking with the
+Right-Mouse Button.
+
+@ENDNODE
+
+
+@NODE DM_FREEHAND
+@TITLE "The Freehand Tool"
+@TOC Toolbox
+@PREV DM_TEXT
+@NEXT DM_BEZIER
+
+@{u}@{b}Tool:	Freehand@{ub}@{uu}
+
+@{u}Hotkey: F@{uu}
+
+	Select the @{b}Freehand@{ub} tool to create a freehand drawing.  Select this
+tool, then click and drag in the project window.  The freehand line will
+follow your mouse movements.  When you have finished drawing your object,
+release the button, and the object will be rendered with the currently
+selected attributes.  If you release the Left-Mouse_Button near the starting
+point of your freehand object, the object will be closed; otherwise, it will
+be open (and unfilled).
+
+	Shift-clicking on the @{b}Freehand@{ub} tool opens the @{" Attributes " link OM_ATTRS} requester.
+Also, see the @{b}Curve Tolerance@{ub} setting in the @{" Settings/Edit Prefs... " link SM_EDIT}
+requester.
+
+@ENDNODE
+
+
+@NODE DM_BEZIER
+@TITLE "The Drawing Tool"
+@TOC Toolbox
+@PREV DM_FREEHAND
+@NEXT DM_RECTANGLE
+
+@{u}@{b}Tool:	Drawing@{ub}@{uu}
+
+@{u}Hotkey:	D@{uu}
+
+	Select the @{b}Drawing@{ub} tool to create objects composed of both straight
+lines and curves (B-splines).  If you want straight lines just click points
+to place the ends of the line segments.
+
+	To create a curve in ProVector, you must enter four points.  The
+first and last points are called @{b}anchor@{ub} points; the second and third points
+are @{b}control@{ub} points.  The anchor points define the beginning and end of the
+curve along the outline of the object.  The distance and direction of the
+control points modify the straight line formed by the anchor points. The
+direction of the curve and the distance it is distorted from the straight
+line is proportional to the that of the control points.
+
+	To create a curve, click and release to place the first anchor, then
+click and drag from the point of the second anchor.  At this stage you will
+see an interactive rendering of the curve as you move the mouse.  Releasing
+the Left-Mouse Button places the first control point.  Click to place the
+second control point.  The rubber-banding will then jump to the last anchor
+point, from which you can add more straight lines or another curve (clicking
+and dragging the next point places the @{b}second@{ub} anchor of a subsequent curve).
+
+	Double-clicking the @{b}second control@{ub} point (or the second point of a
+line segment), or pressing the@{b} Return@{ub} key will complete the object.  If the
+last point placed with the @{b}Drawing@{ub} tool is near the first point of the new
+object, the object will be closed and filled with the current attributes;
+otherwise, it will be open (and unfilled).
+
+	If ProVector is in @{b}FastEdit@{ub} mode (see the @{" Settings/Edit Prefs... " link SM_EDIT}
+menu item), the outline of the curve segment being created is not rendered
+until all four points of the curve are entered.
+
+	If you press the Shift key while clicking to add a point to your
+object, the point will be constrained to form either a horizontal, vertical,
+or 45 degree angle with the previous point.
+
+	You can create sub-polygons (transparent holes) within an object
+with the @{b}Ctrl@{ub} key (Control key).  Once you have defined the outer borders of
+the object you are creating, you may create a sub-polygon within it by
+pressing the @{b}Ctrl@{ub} key while clicking the Left-Mouse Button to place the next
+point. Entering subsequent points (without pressing Ctrl) will define
+the sub-polygon or hole.
+
+	You may create sub-polygons within sub-polygons (nested sub-
+polygons) in the same manner.  Sub-polygons may also be created with the
+@{" Edit/Path/Merge " link OM_MERGE} menu item.
+
+	Finally, shift-clicking on the @{b}Drawing@{ub} tool opens the @{" Attributes " link OM_ATTRS}
+requester.
+
+@ENDNODE
+
+
+@NODE DM_RECTANGLE
+@TITLE "The Rectangle Tool"
+@TOC Toolbox
+@PREV DM_BEZIER
+@NEXT DM_REGULAR
+
+@{b}@{u}Tool:	Rectangle@{uu}@{ub}
+
+@{u}Hotkey:	R@{uu}
+
+	Select the @{b}Rectangle@{ub} tool to create polygons of a given number of
+sides.  The default is four sides (a rectangle).
+
+	To draw a rectangle, click and hold the Left-Mouse Button where you
+wish the object to be placed; the outline of the rectangle will be displayed
+as you drag the mouse away from the original point.  Release the mouse when
+the object is the size you wish.  The new rectangle will be created with the
+@{" Current Object Attributes" link OM_ATTRS}.
+
+	If you press the @{b}Shift@{ub} key while dragging out the rectangle, it will
+be constrained to a square.
+
+	Shift-clicking on the @{b}Rectangle@{ub} tool itself will open the
+@{" Regular Polygon Control " link DM_REGULAR} requester.
+
+@ENDNODE
+
+
+@NODE DM_REGULAR
+@TITLE "The Regular Polygon Control Requester"
+@TOC Toolbox
+@PREV DM_RECTANGLE
+@NEXT DM_ELLIPSE
+
+@{b}@{u}Tool:	Regular Polygon Control Requester@{uu}@{ub}
+
+@{u}Hotkey:	Not available@{uu}
+
+	Shift-click on the @{b}Rectangle@{ub} tool to open the Regular Polygon
+Control requester.  This requester allows you to draw regular polygons of a
+specified number of sides, such as squares, pentagons (five sides), and
+hexagons (six sides).
+
+	When the requester opens, a text gadget will prompt you for the
+number of sides that the object is to have.  Type in the number of sides
+(eg. "8" sides for an octagon), and press the @{b}Return@{ub} key or click the @{b}OK@{ub}
+gadget.  Now, each time you use the @{b}Rectangle@{ub} tool it will create a polygon
+of the specified number of sides. Shift-click on the @{b}Rectangle@{ub} tool again to
+open the requester and set a new value.
+
+    If the @{b}Constrain@{ub} gadget is selected (or the @{b}Shift@{ub} key is pressed while
+you click & drag), all sides of the polygon will be of equal length.  If
+this gadget is selected, it is not necessary to press the @{b}Shift@{ub} key to
+constrain the rectangle while dragging it out.
+
+	If the @{b}Center@{ub} gadget is selected (the default), the tool will draw
+from the center of the object rather than the corner.  Thus, when you click
+and drag out the object outline, the click will mark the center of the
+object you are creating, and the outline will expand out in all directions
+from it.
+
+	If the @{b}Corner@{ub} gadget is selected, when you click and drag out the
+object outline, the click will mark a corner of the object and the outline
+will stretch out from it in the direction that you drag the mouse pointer.
+
+	In @{b}FastEdit@{ub} mode, only a bounding-box of the object will be
+displayed, rather than the requested number of sides.  See the
+@{" Settings/Edit Prefs... " link SM_EDIT} menu item.
+
+@ENDNODE
+
+
+@NODE DM_ELLIPSE
+@TITLE "The Ellipse Tool"
+@TOC Toolbox
+@PREV DM_REGULAR
+@NEXT DM_ARC
+
+@{b}@{u}Tool:	Ellipse@{uu}@{ub}
+
+@{u}Hotkey: E@{uu}
+
+	Select the @{b}Ellipse@{ub} tool to create ellipses, arcs, and pie-shaped
+wedges.  The @{b}Ellipse@{ub} tool defaults to drawing ellipses.  To draw an ellipse,
+click and hold the Left-Mouse Button where you wish the ellipse to be
+placed; the outline of the ellipse will be displayed as you drag the mouse
+away from the original point. Release the mouse when the ellipse is the size
+you wish.  The new ellipse will be created with the
+@{" Current Object Attributes" link OM_ATTRS}.
+
+	If you press the @{b}Shift@{ub} key while dragging out the ellipse, it will
+be constrained to a circle.
+
+	In @{b}FastEdit@{ub} mode, only a bounding-box of the ellipse will be
+displayed.  See the @{" Edit Prefs... " link SM_EDIT} menu item.
+
+	Shift-click on the @{b}Ellipse@{ub} tool to open the @{" Arc Control " link DM_ARC} requester.
+
+@ENDNODE
+
+
+@NODE DM_ARC
+@TITLE "The Arc Control Requester"
+@TOC Toolbox
+@PREV DM_ELLIPSE
+@NEXT GM_DISP
+
+@{b}@{u}Tool:	Arc Control Requester@{uu}@{ub}
+
+@{u}Hotkey:	Not available@{uu}
+
+	Shift-click on the @{b}Ellipse@{ub} tool to open the Arc Control requester.
+A requester will open with two text gadgets labeled @{b}Arc from@{ub} and @{b}Arc
+to@{ub}.  Type values in degrees for the start and end of your arc.  Zero degrees
+is at three o'clock; degrees proceed counter-clockwise.
+
+	If the @{b}Constrain@{ub} gadget is selected (or the @{b}Shift@{ub} key is pressed
+while you click & drag), the ellipse will be a perfect circle, or portion of
+a circle.  If this gadget is selected, it is not necessary to press the
+Shift key to constrain the ellipse while dragging it out.
+
+	If the @{b}Center@{ub} gadget is selected (the default), the tool will draw
+from the center of the object rather than the corner.  Thus, when you click
+and drag out the object outline, the click will mark the center of the
+object you are creating, and the outline will expand out in all directions
+from it.
+
+	If the @{b}Corner@{ub} gadget is selected, when you click and drag out the
+object outline, the click will mark a corner of the object and the outline
+will stretch out from it in the direction that you drag the mouse pointer.
+
+	Drawing arcs and pie shapes is similar to drawing ellipses.  Simply
+enter the desired values in the @{b}Arc from@{ub} and @{b}Arc to@{ub} numeric gadgets.  In
+@{b}FastEdit@{ub} mode the center of the arc or the "point" of the pie shape will
+be the center of the bounding box that you stretch out.
+
+	Dragging and releasing will result in a pie shape being created.  If
+you delete the point of the pie (the center of its circle), you will get a
+filled chord.  If you then perform the @{b}Edit/Path/Open@{ub} command on the filled
+chord you will get an arc.
+
+	The settings of the requester remain in effect each time you select
+the @{b}Elipse@{ub} tool, until you change them again with the requester.
+
+@ENDNODE
+
+
+@NODE GM_DISP
+@TITLE "The Grid Display Tool"
+@TOC Toolbox
+@PREV DM_ARC
+@NEXT GM_SNAP
+
+@{u}@{b}Tool:	Grid Display@{ub}@{uu}
+
+@{u}Hotkey: G@{uu}
+
+	Selecting the @{b}Grid Display@{ub} tool displays a grid in the current
+project window.  Grid spacing can be changed with the @{" Settings/Page Prefs... " link SM_PAGE}
+menu item.  The @{" Grid Snap " link GM_SNAP} tool is immediately to the right.
+
+	Shift-clicking on the @{b}Grid Display@{ub} tool opens the @{" Grid Size " link VM_GRID}
+requester for setting the spacing of the grid points.
+
+@ENDNODE
+
+
+@NODE GM_SNAP
+@TITLE "The Grid Snap Tool"
+@TOC Toolbox
+@PREV GM_DISP
+@NEXT GM_MAGNET
+
+@{b}@{u}Tool:	Grid Snap@{uu}@{ub}
+
+@{u}Hotkey: g@{uu}
+
+	Selecting the @{b}Grid Snap@{ub} tool causes your input points to be snapped
+to the grid intersections.  The grid spacing can be modified with the
+@{" Settings/Page Prefs... " link SM_PAGE} menu item.  The @{" Grid Display " link GM_DISP} tool is immediately to
+the left.
+
+	Shift-clicking on the @{b}Grid Snap@{ub} tool opens the @{" Grid Size " link VM_GRID} requester
+for setting the spacing of the grid points.
+
+@ENDNODE
+
+
+@NODE GM_MAGNET
+@TITLE "The Magnet Tool"
+@TOC ToolBox
+@PREV GM_MAGNET
+@NEXT VM_INZOOM
+
+@{b}@{u}Tool:	Magnet@{uu}@{ub}
+
+@{u}Hotkey: M@{uu}
+
+	Select the @{b}Magnet@{ub} tool to assign "magnetism" to the currently
+selected objects. When the left-mouse button is clicked within a specified
+distance of an object which has been "magnetized," it will be drawn to that
+object.  The effect is similar to the mouse snapping to the grid when the
+@{" Grid Snap " link GM_SNAP} tool is selected.  If you are creating a new object, the new
+points clicked within the range of the "magnetized" object will snap to its
+border. In this way the new object can be given a perfectly contiguous edge
+with the "magnetized" object.
+
+	To "magnetize" an object or objects, @{" Select " link OM_SELECT} (high-light) them,
+then click on the @{b}Magnet@{ub} tool.   Note that previously "magnetized" objects
+will be "demagnetized" by this action.  The @{b}Magnet@{ub} tool will remain
+high-lighted as long as there are "magnetized" objects. If you click on the
+Magnet tool when no objects are selected, all "magnetized" objects will be
+"demagnetized."
+
+	Like the @{b}Grid@{ub} tools and the @{b}Magnify@{ub} tool, the @{b}Magnet@{ub} tool can be
+selected at any stage of object creation or manipulation.  Virtually all
+toolbox operations which expect additional input are affected by
+"magnetism," including the @{b}Magnify@{ub} tool.
+
+@ENDNODE
+
+
+@NODE VM_INZOOM
+@TITLE "The Magnify Tool"
+@TOC Toolbox
+@PREV GM_MAGNET
+@NEXT VM_OUTZOOM
+
+@{b}@{u}Tool:	Magnify@{uu}@{ub}
+
+@{u}Hotkey: z@{uu}
+
+	Select the @{b}Magnify@{ub} tool to "Zoom in" on an area of your project to
+do detailed work.  Click on the @{b}Magnify@{ub} tool to activate it, then click and
+hold (click-and-drag) the Left-Mouse Button in the project window at the
+center of the area that you want to enlarge.  As you move the Mouse Pointer
+away from the initial point, a rectangular "rubberband" will expand with
+your mouse pointer.  "Stretch" the rubberband by dragging  the mouse, until
+it encloses the area you wish to be magnified, then release the mouse
+button.  The area will be magnified to fill the full viewing area of the
+window.
+
+	The @{b}Magnify@{ub} tool can be activated at almost any stage of creating or
+editing an object. Simply click on the tool, click-and-drag to set the
+desired magnification, and resume entering points, manipulating the object,
+etc.  Once magnified, use your cursor arrows or the window sliders to move
+your "magnified window" around your project.
+
+@ENDNODE
+
+
+@NODE VM_OUTZOOM
+@TITLE "Zooming Out"
+@TOC Toolbox
+@PREV VM_INZOOM
+@NEXT OM_SELECT
+
+@{b}@{u}Tool:	Zoom Out@{uu}@{ub}
+
+@{u}Hotkey: Z@{uu}
+
+	Shift-click on the @{b}Magnify@{ub} tool to "zoom out" from the portion of
+your project that is currently displayed.  Shift-clicking on this tool will
+display an area of your project twice as large as the current area. The
+objects in your project will thus appear smaller.  Note that you cannot
+"zoom out" past the boundaries of your project.
+
+	You may "zoom out" at almost any stage of creating or editing an
+object.
+
+	This operation is equivalent to the @{" View/Zoom Out " link VM_ZOOMOUT} menu item.
+
+@ENDNODE
+
+
+@NODE OM_SELECT
+@TITLE "The Selection Tool"
+@TOC Toolbox
+@PREV VM_INZOOM
+@NEXT OM_SHFTSEL
+
+@{b}@{u}Tool:	Selection@{uu}@{ub}
+
+@{b}Hotkey:	S@{ub}
+
+	This tool is the @{b}Selection@{ub} tool.  It is used to select existing
+objects for manipulation by other ProVector tools and menu items.
+
+	Object selection varies slightly depending upon whether you are in
+@{b}Wireframe@{ub} or @{b}Preview@{ub} mode (see the Preview checkbox in the @{" Edit Prefs " link SM_EDIT}
+requester), and whether an object is filled or unfilled.  If you are in
+@{b}Preview@{ub} mode, you may click the Left-Mouse Button anywhere within the
+boundaries of a filled object to select it; while if you are in Wireframe
+mode, you must click directly upon the outline of the object to select it.
+In @{b}Wireframe@{ub} mode, you may actually click through a filled object, to select
+the outline of an object underneath.  You must always click on the outline
+of an unfilled object to select it.
+
+	The points of the object will highlight to indicate that it is
+selected.  If you click on a second object, the previous one will deselect.
+To select multiple objects, shift-select them (i.e. click on additional
+objects with the Left-Mouse Button while holding down either @{b}Shift@{ub} key).
+
+	Once you have selected the desired objects, you may manipulate them
+with the @{b}Edit@{ub} menu items, the object manipulation tools and the
+@{" Edit Object " link EdObj} pop-up menu.
+
+	If you click @{b}inside@{ub} the boundaries of any object, and move the mouse
+without releasing the Left-Mouse Button (click-and-drag), the object will
+attach itself to the Mouse Pointer (the @{b}Move@{ub} tool will also highlight).
+When you release the Left-Mouse Button, the object will be placed at the new
+position of the Mouse Poiner.  If you click-and-drag while holding down
+either @{b}Shift@{ub} key, and multiple objects are selected, all of the selected
+objects will move in relation to the Mouse Pointer.  This @{b}Implicit Move@{ub}
+function eliminates the need to select the @{b}Move@{ub} tool before moving objects.
+There are, however, occasions when it is useful to explicitly activate the
+@{b}Move@{ub} tool prior to a move.  See the @{" Move " link OM_MOVE} tool.
+
+	If you click-and-drag the Mouse Pointer on a point of a previously
+selected object, the point will attach itself to the Mouse Pointer.  When
+you release the Left-Mouse Button, the point will be placed at the new
+position of the Mouse Poiner.
+
+	If you click-and-drag the Mouse Pointer @{b}outside@{ub} the boundaries of
+any object, and move the mouse without releasing the Left-Mouse Button
+(click-and-drag), a rubber band stretching out from the initial point will
+attach itself to the Mouse Pointer.  When you release the Left-Mouse Button,
+all objects @{b}completely enclosed@{ub} by this bounding box will be selected.  This
+is called @{b}Lasso Selection@{ub}.
+
+	If you wish to lasso select several objects on top of a larger,
+background object that you do not wish selected, you may force lasso
+selection by shift-clicking on the @{b}Selection@{ub} tool.  Now when you click on
+the background object, instead of selecting that object, the lasso will
+appear and you may select just the objects that you want.
+
+	To de-select only one of several selected objects, press the @{b}Alt@{ub} key
+while clicking on it.  Pressing the @{b}Alt@{ub} key while clicking on an object will
+alternate the selection state of the object.  Thus, if the object is
+selected, it will be deselected; if the object is not selected it will be
+selected.  This will not effect any other object.
+
+	Choose the @{" Edit/Select All " link EM_SELECT_ALL} menu item.  To de-select all selected
+objects, simply click on the previously activated Selection tool.
+
+	If the object you wish to manipulate is already selected (such as a
+newly created object), it is not necessary to select this tool before
+choosing a manipulation tool.
+
+@ENDNODE
+
+
+@NODE OM_SHFTSEL
+@TITLE "Lasso Selection"
+@TOC Toolbox
+@PREV OM_SHFTSEL
+@NEXT OM_CLONE
+
+@{b}@{u}Tool:	 Shift Selection@{uu}@{ub}
+
+@{b}Hotkey:	 Not available@{ub}
+
+	Shift-clicking on the @{b}Selection@{ub} tool activates lasso selection. To
+lasso select objects, first click on a corner of the area you wish to lasso
+select, and move the mouse without releasing the Left-Mouse Button
+(click-and-drag).  A rectangular "rubberband" will attach itself to your
+Mouse Pointer. "Stretch" the rubberband by dragging the mouse, until it
+encloses all the objects you wish to select, then release the mouse button.
+@{b}all points@{ub} of an object must be @{b}completely enclosed@{ub} by the box to become
+selected.
+
+	Click-and-draging the Mouse Pointer outside the boundaries of any
+object, while the @{b}Selection@{ub} tool is active will also initiate lasso
+selection.
+
+	Note that shift-clicking on the @{b}Selection@{ub} tool @{b}forces@{ub} lasso
+selection.  If you wish to lasso select several objects on top of a larger,
+background object that you do not wish selected, you should force lasso
+selection.  Then, when you click-and-drag on the background object, instead
+of selecting and moving that object, the lasso will appear and you may
+select just the objects that you want.
+
+@ENDNODE
+
+
+@NODE OM_CLONE
+@TITLE "The Clone Tool"
+@TOC Toolbox
+@PREV OM_SHFTSEL
+@NEXT EM_DELETE
+
+@{b}@{u}Tool:	Clone@{uu}@{ub}
+
+@{u}Hotkey:	c@{uu}
+
+	Select the @{b}Clone@{ub} tool to duplicate the currently selected object(s).
+Select this tool, then click and hold the Left-Mouse Button on a point in
+the project window (usually a selected object).  This is the initial
+reference point.  As you drag the mouse pointer, an outline of the clone
+will follow it. Position the outline(s) where you wish the cloned object(s)
+to appear, then release the mouse button.  When the Clone is completed, the
+duplicate object(s) is now selected.
+
+	In @{b}FastEdit@{ub} mode, a bounding-box is used to represent the object
+as it is cloned.  See also @{" Settings/Edit Prefs... " link SM_PAGE} menu item.
+
+@ENDNODE
+
+
+@NODE OM_MOVE
+@TITLE "The Move Tool"
+@TOC Toolbox
+@PREV EM_DELETE
+@NEXT OM_MOVE_CONTROL
+
+@{b}@{u}Tool:	Move@{uu}@{ub}
+
+@{b}Hotkey:	m@{ub}
+
+	Select the @{b}Move@{ub} tool to explicitly move the currently selected
+object(s) to a different position.  (NOTE: It is not required to activate
+this tool before moving objects.  Selecting an object with the @{b}Selection@{ub}
+tool, using click-and-drag, will implictly move an object.  See the
+@{" Selection " link OM_SELECT} tool for more information.)
+
+	After clicking on this tool, click and hold the Left-Mouse Button on
+an object.  As you drag the Mouse Pointer, the object's outline will follow
+it.  Position the outline where you wish to move the object, and release the
+mouse button.  When the move is completed, the object will remain selected.
+
+	If more than one object is selected, the other objects will also
+move in relation to the Mouse Pointer.
+
+	If you press and hold the @{b}Shift@{ub} key while moving an object, the move
+will be constrained to either an exactly horizontal or exactly vertical move.
+If you release the @{b}Shift@{ub} key while moving, the move will no longer be
+constrained.
+
+	In @{b}FastEdit@{ub} mode, a bounding-box is used to represent the object(s)
+as it is moved.  See the @{" Settings/Edit Prefs... " link SM_EDIT} menu item.
+
+	Shift-clicking on the @{b}Move@{ub} tool opens the @{" Move Control " link OM_MOVE_CONTROL} requester.
+
+	It is sometimes useful to explicitly activate the @{b}Move@{ub} tool prior to
+a move, rather than using the @{b}Implicit Move@{ub} of the @{b}Selection@{ub} tool.  For
+instance, if the object you wish to move is very small, its points may be so
+close together that when you attempt to move the object, one of its points
+moves instead.  By explicitly selecting the @{b}Move@{ub} tool, this confusion can be
+avoided.
+
+	Another example of the use of an explicit move, would be if you
+wished to pick up the object and move it exactly by one of its points.  By
+Magnetizing (see the @{" Magnet " link GM_MAGNET} tool) the object you can exactly click on the
+point, but with an implicit move, only the point would move.  By explicitly
+selecting the @{b}Move@{ub} tool, the whole object moves.
+
+
+@ENDNODE
+
+
+@NODE OM_MOVE_CONTROL
+@TITLE "The Move Control Requester"
+@TOC Toolbox
+@PREV OM_MOVE
+@NEXT OM_ROTATE
+
+@{b}@{u}Tool:	Move Control Requester@{uu}@{ub}
+
+@{u}Hotkey:	Not available@{uu}
+
+	If you shift-click on the @{b}Move@{ub} tool, the Move Control requester will
+open.  This requester allows you to move objects in precise increments in
+the X and Y axis.
+
+	Enter the distance you wish the objects to be moved in the @{b}X@{ub} and
+@{b}Y@{ub} numeric gadgets.
+
+	The two radio gadgets, @{b}Relative@{ub} and @{b}Absolute@{ub} determine whether
+the above X and Y values define a move @{b}relative@{ub} to the current location of
+the object, or the @{b}absolute@{ub} coordinates of a point the object should be
+centered upon.
+
+	If the @{b}Clone@{ub} gadget is selected, a clone of the object will be
+created, and moved as specified.
+
+@ENDNODE
+
+
+@NODE OM_ROTATE
+@TITLE "The Rotate Tool"
+@TOC Toolbox
+@PREV OM_MOVE_CONTROL
+@NEXT OM_ROT_CONTROL
+
+@{b}@{u}Tool:	Rotate@{uu}@{ub}
+
+@{u}Hotkey:	r@{uu}
+
+	Select the @{b}Rotate@{ub} tool to rotate the currently selected object(s).
+First Select the object(s) you wish to rotate, select this tool, then click
+and hold the Left-Mouse Button in the project window.  An outline of the
+object will rotate about the center of the selected object(s) as you move
+the Mouse Pointer.  Position the outline as desired, and release the mouse
+button.  The rotated object(s) will remain selected.
+
+	In @{b}FastEdit@{ub} mode, a bounding-box is used to represent the object
+as it is rotated.  The bounding-box will have a line drawn from its center
+to the edge nearest the mouse pointer.  When the line is exactly horizontal
+and extending to the right (i.e. towards the three o'clock or zero degree
+position), the object(s) are in their original orientation.  See the
+@{" Settings/Edit Prefs.. " link SM_EDIT} menu item.
+
+	Shift-clicking on the @{b}Rotate@{ub} tool opens the @{" Rotate Control " link OM_ROT_CONTROL}
+requester.
+
+@ENDNODE
+
+
+@NODE OM_ROT_CONTROL
+@TITLE "The Rotate Control Requester"
+@TOC Toolbox
+@PREV OM_ROTATE
+@NEXT OM_SCALE
+
+@{b}@{u}Tool:	Rotate Control Requester@{uu}@{ub}
+
+@{u}Hotkey:	Not available@{uu}
+
+	If you shift-click on the @{b}Rotate@{ub} tool, the Rotate Control requester
+will open for setting the preferences for this tool.
+
+	If the @{b}Free@{ub} gadget is selected, the outline of the object(s) will
+rotate freely with the movement of the mouse pointer, as described above.
+
+	If the @{b}Incr@{ub} gadget is selected, the outline, instead of rotating
+freely, will rotate in increments of the degrees specified in the @{b}Angle@{ub}
+text gadget.
+
+	If the @{b}Fixed@{ub} gadget is selected, all selected objects will
+immediately be rotated by the @{b}Angle@{ub} value when the @{b}Rotate@{ub} tool is
+selected. Zero degrees is at three o'clock; degrees proceed counter-
+clockwise.
+
+	Since an @{b}Angle:@{ub} value of 0 (zero) is useless, ProVector will round
+it up to 1.
+
+	If the @{b}Clone@{ub} gadget is selected, instead of rotating the selected
+object, a copy of the object will be created, and that copy will be rotated.
+
+	There are three gadgets and two text gadgets related to the point of
+rotation of a selected object.
+
+	If the @{b}Center@{ub} gadget is highlighted, the object will rotate about
+its center.
+
+	If @{b}Select@{ub} is highlighted, the object will be rotated about a point
+that you indicate by clicking with the Left-Mouse Button.  That point will
+be represented by a small cross-hair.  Next, click on the object and drag it
+to rotate it.  If Incr is active, the object will rotate in increments of
+the degrees specified in the Angle: text gadget.  If @{b}Fixed@{ub} is active, the
+object will rotate by the value of the @{b}Angle:@{ub} text gadget immediately after
+you mark the point of rotation.
+
+	If @{b}Point@{ub} is selected, the object will be rotated about a point
+whose coordinates are specified in the @{b}X:@{ub} and @{b}Y:@{ub} text gadgets to the left of
+the @{b}Point@{ub} gadget.  Select either text gadget, enter a coordinate value in
+the current units and press the @{b}Return@{ub} key.  The other text gadget will
+automatically activate for entering the remaining coordinate.  Select the
+@{b}OK@{ub} gadget.  Operation is otherwise similar to that when the @{b}Select@{ub}
+gadget is active.
+
+@ENDNODE
+
+
+@NODE OM_SCALE
+@TITLE "The Scale Tool"
+@TOC Toolbox
+@PREV OM_ROT_CONTROL
+@NEXT OM_SIZE_CONTROL
+
+@{b}@{u}Tool:	Scale@{uu}@{ub}
+
+@{u}Hotkey: s@{uu}
+
+	The @{b}Scale@{ub} tool can change the size and proportions of objects in
+flexible ways, allowing special effects such as mirroring and inverting
+objects.  First @{" Select " link OM_SELECT} the object(s) you wish to scale,
+select this tool, then click and hold the Left-Mouse Button on a point in
+the project window.  An oultine will expand and shring as you move the mouse
+pointer.  Stretch or shrink the outline to the proportions you desire, then
+release the mouse button.  The resized objects will remain selected.
+
+	Note that by moving the Mouse Pointer above or to the left of the
+original objects, you can mirror or invert the objects.
+
+	In @{b}FastEdit@{ub} mode, a bounding-box is used to represent the object
+as it is scaled.  See the @{" Settings/Edit Prefs... " link SM_EDIT} menu item.
+
+	Shift-clicking on the @{b}Scale@{ub} tool opens the @{" Scale Control " link OM_SIZE_CONTROL}
+requester.
+
+@ENDNODE
+
+
+@NODE OM_SIZE_CONTROL
+@TITLE "The Scale Control Requester"
+@TOC Toolbox
+@PREV OM_SCALE
+@NEXT OM_CHANGE
+
+@{u}@{b}Tool:	Scale Control Requester@{ub}@{uu}
+
+@{u}Hotkey:	Not available@{uu}
+
+	If you shift-click on the @{b}Scale@{ub} tool, the Scale Control requester
+will open for setting the preferences for this tool.
+
+	If the @{b}Free@{ub} gadget is active (the default), the @{b}Scale@{ub} tool will
+scale the object freely as you move the Mouse Pointer.  If the @{b}Fixed@{ub} gadget
+is active the object will be scaled by a precise factor specified in the
+numeric gadget just to the right of the @{b}Fixed@{ub} gadget.  Since a numeric scale
+value of 0 (zero) is useless, ProVector will round it up to 0.01.
+
+	If the @{b}Clone@{ub} gadget is selected, instead of scaling the selected
+object, a copy of the object will be created, and that copy will be scaled.
+
+	If you select the @{b}Horiz@{ub} gadget, the @{b}Scale@{ub} tool will only scale
+along the horizontal axis (X axis).  If you select the @{b}Vert@{ub} gadget, the
+@{b}Scale@{ub} tool will only scale along the vertical axis (Y axis).  If the @{b}Both@{ub}
+gadget is active, the @{b}Scale@{ub} tool will scale along both axis.
+
+	If the @{b}Prop@{ub} gadget is selected, you may scale the object(s) in both
+dimensions, but the proportions of the object(s) will be maintained.
+
+	There are four gadgets and two text gadgets related to the reference
+point for scaling a selected object.
+
+	If the @{b}Center@{ub} gadget is active, the @{b}Scale@{ub} tool will scale from the
+object's center.
+
+	If the @{b}Corner@{ub} gadget is active, the @{b}Scale@{ub} tool will scale from the
+corner of the object's bounding box.
+
+	If @{b}Select@{ub} is active, the @{b}Scale@{ub} tool will scale from a point that you
+indicate by clicking with the Left-Mouse Button.  That point will be
+represented by a small cross-hair.  Next, click on the object and drag it to
+scale it.  If @{b}Fixed@{ub} is active, the object will be scaled by the value in the
+numeric gadget immediately after you mark the point of reference.
+
+	If @{b}Point@{ub} is selected, the @{b}Scale@{ub} tool will scale from a point whose
+coordinates are specified in the @{b}X@{ub} and @{b}Y@{ub} text gadgets to the left of the
+@{b}Point@{ub} gadget.  Select either text gadget, enter a coordinate value in the
+current units and press the @{b}Return@{ub} key.  The other text gadget will
+automatically activate for entering the remaining coordinate.  Select the @{b}OK@{ub}
+gadget.  Operation is otherwise similar to that when the @{b}Center@{ub} or @{b}Corner@{ub}
+gadget is active.
+
+@ENDNODE
+
+
+@NODE OM_CHANGE
+@TITLE "The Change Tool"
+@TOC Toolbox
+@PREV OM_SIZE_CONTROL
+@NEXT OM_GETSTYLE
+
+@{b}@{u}Tool:	Change@{uu}@{ub}
+
+@{b}Hotkey:	C@{ub}
+
+	Select the @{b}Change@{ub} tool to change the attributes of the currently
+selected objects.  The selected objects will acquire the Current Attributes
+as currently set by the @{" Object/Attributes... " link OM_ATTRS} menu item.
+
+	All objects remain selected.
+
+	Shift-clicking on the @{b}Change@{ub} tool performs the @{" Get Style " link OM_GETSTYLE} option
+of this tool.
+
+@ENDNODE
+
+
+@NODE OM_GETSTYLE
+@TITLE "The Get Style Tool"
+@TOC Main
+@PREV OM_CHANGE
+@NEXT OM_GROUP
+
+@{b}@{u}Tool:	GetStyle@{uu}@{ub}
+
+@{u}Hotkey: Not available@{uu}
+
+	Shift-clicking on the @{" Change " link OM_CHANGE} tool performs the GetStyle
+function of the @{b}Change@{ub} tool.  @{b}GetStyle@{ub}  will change the Current
+Attributes to the attributes of the selected object.
+
+	If multiple (non-grouped) objects are selected, the attributes of
+the object which was selected first will be "dominant."
+
+	If @{b}GetStyle@{ub} is used on a @{" Group " link OM_GROUP}, the attributes that were current
+at the time the group was made will become current again.  These attributes
+may not necessarily be the attributes of any object in that group.
+
+@ENDNODE
+
+
+@NODE OM_RAISE
+@TITLE "The Forward Tool"
+@TOC Toolbox
+@PREV OM_UNGROUP
+@NEXT OM_FRONT
+
+@{b}@{u}Tool:	Front@{uu}@{ub}
+
+@{b}Hotkey:	Not available@{ub}
+
+	Select the @{b}Front@{ub} tool to move a selected object to the front of the
+object immediately ahead of it.
+
+	If you shift-click the @{b}Front@{ub} tool, the object will be moved all the
+way to the front of its layer.
+
+@ENDNODE
+
+
+@NODE OM_FRONT
+@TITLE "The Front Tool"
+@TOC Toolbox
+@PREV OM_RAISE
+@NEXT OM_LOWER
+
+@{b}@{u}Tool:	Front@{uu}@{ub}
+
+@{u}Hotkey: t@{uu}
+
+	Shift-click the @{b}Front@{ub} tool to bring an object all the way to the
+front (or 'top') of its layer.
+
+@ENDNODE
+
+
+@NODE OM_LOWER
+@TITLE "The Backward Tool"
+@TOC Toolbox
+@PREV OM_FRONT
+@NEXT OM_BACK
+
+@{b}@{u}Tool:	Back@{uu}@{ub}
+
+@{u}Hotkey:	Not available@{uu}
+
+	Select the @{b}Back@{ub} tool to push a selected object to the back of the
+object immediately behind it.
+
+	If you shift-click on the @{b}Back@{ub} tool, the object will be moved all
+the way to the back of its layer.
+
+@ENDNODE
+
+
+@NODE OM_BACK
+@TITLE "The Back Tool:
+@TOC Toolbox
+@PREV OM_LOWER
+@NEXT OM_REXX
+
+@{b}@{u}Tool:	Back@{uu}@{ub}
+
+@{u}Hotkey:	b@{uu}
+
+	Shift-click on the @{b}Back@{ub} tool to push an object all the way to the
+back of its layer.
+
+@ENDNODE
+
+
+@NODE OM_REXX
+@TITLE "The REXX Tool"
+@TOC Toolbox
+@PREV OM_BACK
+@NEXT Toolbox
+
+@{b}@{u}Tool:	Rx@{uu}@{ub}
+
+@{u}Hotkey:	User assignable to a control key@{uu}
+
+	Select the @{b}Rx@{ub} tool to run an ARexx macro assigned to this tool by
+your ProVector.pvrx configuration macro.
+
+@ENDNODE
+
+
+@NODE EdObj
+@TITLE "The Edit Object Pop-Up Menu"
+@TOC Main
+@PREV Main
+@NEXT Main
+
+@{u}@{b}The Edit Object Pop-Up Menu@{ub}@{uu}
+
+	The @{b}Edit Object@{ub} pop-up menu contains tools for editing existing
+objects on a point-by-point basis.  It provides much more complete editing
+capabilities than the simple click-and-drag moving of a selected point that
+is available whenever the @{" Selection " link OM_SELECT} tool is active.
+
+	For more complex editing of an object's points, double-click on on a
+point with the Right-Mouse Button to bring up the Edit Object pop-up menu.
+If you have a three-button mouse, or other input device that can emulate a
+Middle-Mouse Button (such as a graphics tablet), a single-click of the
+Middle-Mouse Button will open the pop-up menu.  This menu will have
+different items in it, depending upon the characteristics of the point
+selected.  Certain editing functions of the pop-up menu are not applicable
+to all points. For instance, if a point is already part of a curve, the Make
+Curve command will be irrelevant.  In fact, several operations may not be
+used on curve points; they must be UnCurve'd first.  Thus, only the
+currently available functions will appear as items in the pop-up menu.
+
+	Also, the order in which the points of an object were entered may be
+significant in certain operations.  For instance, the @{b}Add After@{ub} command
+inserts a new point after the selected point, while the Add Before command
+adds a point before the selected point.  To aid in identifying this order,
+the first point of an object (or sub-polygon) is labeled with an @{b}1@{ub} when
+the object is high-lighted, and the last point is labeled with an @{b}N@{ub}.
+
+	Any of the following commands may appear in the pop-up menu:
+
+		@{b}Move
+		Add Before
+		Add After
+		Delete
+		Make Curve
+		UnCurve
+		Adjust
+		Split Anch.
+		Move Curve
+		Join Sub
+		Break Sub
+		Cancel@{ub}
+
+	You select these items from the pop-up menu by clicking on them with
+the Left-Mouse Button.
+
+
+@{u}Move@{uu}
+
+	When you select this item, rubberbands will appear connecting the
+mouse pointer to the point preceding the selected point, and the point
+following the selected point.  Left-Mouse Click at the location to which you
+would like the selected point to be moved.
+
+
+@{u}Add Before@{uu}
+
+	Select this item to add a point to the object before the selected
+point.  Rubberbands will appear connecting the mouse pointer to the selected
+point and the point preceding it.  Left-Mouse Click at the location where
+you would like the new point placed.
+
+
+@{u}Add After@{uu}
+
+	Select this item to add a point to an object after the selected
+point. Rubberbands will appear connecting the mouse pointer to the selected
+point and the point after it.  Left-Mouse Click at the location where you
+would like the new point placed.
+
+
+@{u}Delete@{uu}
+
+	Select this item to @{b}Delete@{ub} the selected point.
+
+
+@{u}Make Curve@{uu}
+
+	Select this item to change the selected point and the next three
+points into a curve.  Recall that all curves in ProVector require four
+points, thus the @{b}Make Curve@{ub} menu item will only be displayed if there are
+three points following the selected point.  None of these points may already
+be part of a curve.
+
+
+@{u}UnCurve@{uu}
+
+	Select this item to convert a curve into three straight lines.  The
+selected point can be any of the four points making up the curve.
+
+
+@{u}Adjust@{uu}
+
+	The @{b}Adjust@{ub} item moves the selected point relative to its adjacent
+points.  This command is most useful for smoothing the transition at the
+junction of two curves.
+
+	If the selected point is a control point of a curve, the point will
+be shifted so that it is in a straight line with the closest anchor point
+and the next point past the anchor.
+
+	To smooth the transition between two curves you should @{b}Adjust@{ub} the
+control point nearest the junction of the curves.
+
+	If the selected point is an anchor point, @{b}Adjust@{ub} will move the
+anchor into line with the closest point (not belonging to the same curve)
+and the next point past that one.
+
+	If the point does not belong to a curve, @{b}Adjust@{ub} simply moves the
+point into a line with the points on either side of it.
+
+
+@{u}Split Anch.@{uu}
+
+	This command is used at the junction of two curves.  It allows you
+to separate the anchor points of the adjacent curves, and relocate them.
+This will make the transition between the two curves uneven (it will
+actually create a straight line between them).
+
+	The "top" point will attach itself to the mouse pointer.  This will
+be the anchor belonging to the curve which was created first. The operation
+is otherwise identical to the @{b}Move@{ub} command.
+
+
+@{u}MoveCurve@{uu}
+
+	The @{b}MoveCurve@{ub} menu item is available whenever you edit coincident
+anchor points.  This item allows you to preserve the slope of the curve when
+you move the anchor points by moving the control points adjacent to the
+anchors proportionally as you move the anchors.
+
+
+@{u}Break Sub@{uu}
+
+	Choose this command to Break off the selected point and all
+subsequent points into a sub-polygon.  There will no longer be a line
+connecting the selected point to the preceding point of the parent object.
+The sub-polygon will either become transparent, or assume the attributes of
+the parent object, depending on the nesting of sub-polygons and the degree
+to which they overlap.
+
+
+@{u}Join Sub@{uu}
+
+	Choose this command to Join the selected point of a sub-polygon to
+the preceding point of its parent object.  A line will now connect the first
+point of the sub-polygon to the last point of the parent object.  All the
+points of the sub-polygon will be assimilated into the parent object, and
+the sub-polygon to parent relationship will no longer exist.  The objects
+will become one simple object.
+
+
+@{u}Cancel@{uu}
+
+	Choose this command to close the Edit Object pop-up menu without
+performing any edits.  The window @{b}Close@{ub} gadget has the same effect as this
+command.
+
+
+@{u}Final Notes@{uu}
+
+	The Edit Object pop-up menu does not strictly require the @{b}Selection@{ub}
+tool to be active, unlike the otherwise simpler, shift-click point moving
+function.  The pop-up menu only requires that the object be active, for
+example, when the object has just been created.
+
+	The pop-up menu can not edit groups.  To edit objects within a
+group, you must first @{b}UnGroup@{ub} them.
+
+	Lastly, the status of the @{b}Fast Edit@{ub} gadget in the Edit Prefs
+requester will affect the operation of the Edit Object pop-up menu.  If you
+@{b}Move@{ub} a point of a curve while @{b}Fast Edit@{ub} is active, ProVector will just
+display straight rubber-band lines between the points, rather than the
+actual outline of the curve.
+
+	The former, straight rubber-banding will be used in @{b}Fast Edit@{ub} mode.
+See the @{" Settings/Edit Prefs... " link SM_EDIT} menu item.
+
+
+	Also, see the Edit Object Pop-Up Menu chapter in the Reference
+section of the ProVector 3.0 manual for more information.
+
+@ENDNODE
+
+
+@NODE PM_NEW
+@TITLE "Project/New"
+@TOC Main
+@PREV Main
+@NEXT PM_OPEN
+
+@{b}@{u}Menu Item:	Project/New@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-N@{uu}
+
+	Choose the @{b}Project/New@{ub} menu item to open an empty, "Untitled,"
+project window for creating a new drawing.  You may have as many projects
+open at one time as memory will allow.
+
+@ENDNODE
+
+
+@NODE PM_OPEN
+@TITLE "Project/Open..."
+@TOC Main
+@PREV PM_NEW
+@NEXT PM_SAVE
+
+@{b}@{u}Menu Item:	Project/Open...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-O@{uu}
+
+	Choose the @{b}Project Open...@{ub} menu item to open a project previously
+saved to a disk file.  The file requester will open, displaying a list of
+the entries in the current directory.  If you see the project you wish to
+load before the requester is done listing, you may immediately click on it,
+click the OK gadget, and the file will be loaded.
+
+	Double-clicking on the file name eliminates the need to click the @{b}OK@{ub}
+gadget. Selecting a directory will list the contents of that directory.
+Selecting the @{b}Parent@{ub} gadget will list the contents of the next higher
+directory level.  Selecting the @{b}Volumes@{ub} gadget will list the currently
+available drives and logical file devices.  You may have as many projects
+open at one time as memory will allow.
+
+@ENDNODE
+
+
+@NODE PM_SAVE
+@TITLE "Project/Save..."
+@TOC Main
+@PREV PM_OPEN
+@NEXT PM_SAVE_AS
+
+@{b}@{u}Menu Item:	Project/Save@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-S@{uu}
+
+	Choose the @{b}Project/Save@{ub} menu item to save the current project to a
+disk file.  If you have not named this project, the file requester will
+open.  Name your project, then click @{b}OK@{ub}.
+
+	See @{" Project/Open... " link PM_OPEN} for more details on the file requester.
+
+@ENDNODE
+
+
+@NODE PM_SAVE_AS
+@TITLE "Project/Save As..."
+@TOC Main
+@PREV PM_SAVE
+@NEXT FM_PAGE
+
+@{b}@{u}Menu Item:	Project/Save As...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Project/Save As...@{ub} menu item to save the current
+project under a new name.  The file requester will open.  Type a new name
+into the @{b}File@{ub} text gadget, or, if you wish to replace an existing file
+with the new file, click on a file name in the requester window.  If the
+file already exists, a warning requester will open to verify that you want
+to overwrite the old file.  Click @{b}OK@{ub} to save the project.
+
+	See @{" Project/Open... " link PM_OPEN} for more details on the file requester.
+
+@ENDNODE
+
+
+@NODE FM_PAGE
+@TITLE "Project/Page Setup..."
+@TOC Main
+@PREV PM_SAVE_AS
+@NEXT SM_OUTPUTAREA
+
+@{u}@{b}Menu Item:	Project/Page Setup...@{ub}@{uu}
+
+@{u}Command Key:	Right_Amiga-P@{uu}
+
+	Choosing the @{b}Project/Page Setup...@{ub} menu item opens the Page Setup
+requester.  Use this requestor to change the page layout attributes of the
+current project.
+
+    You may choose from a variety of standard page sizes by selecting from
+the @{b}Page type@{ub} scrolling list:  @{b}Standard@{ub} (8.5 by 11 inches), @{b}Legal@{ub} (8.5 by 14
+inches), @{b}B4@{ub} (25.6 by 36.4 cm), @{b}B5@{ub} (18.2 by 25.7 cm), @{b}A3@{ub} (29.7 by 42 cm), @{b}A4@{ub}
+(21 by 29.7 cm), or @{b}A5@{ub} (14.8 by 21 cm).  The actual dimensions of the page
+will appear in the numeric gadgets labeled @{b}Width@{ub} and @{b}Height@{ub} in the current
+units.
+
+	If none of the standard page sizes meet your needs, you may create
+your own page size by selecting @{b}Custom@{ub} from the @{b}Page type@{ub} list.  You may
+now enter the desired page dimensions into the @{b}Width@{ub} and @{b}Height@{ub} numeric
+gadgets.  Note that if you type in these numeric gadgets when one of the
+standard page types is selected, ProVector will automatically select the
+@{b}Custom@{ub} page type for you.
+
+	The @{b}Orientation@{ub} radio buttons let you choose whether you wish a
+Portrait or Landscape oriented page.  @{b}Portrait@{ub} lays the page out according
+to standard typesetting conventions, where the long dimension is vertical
+and the short dimension is horizontal.  If you prefer, select the @{b}Landscape@{ub}
+radio button to reverse this orientation.  Your project will be printed out
+properly regardless of the orientation.
+
+	You may customize the units used by ProVector by selecting one of
+the @{b}Inch@{ub}, @{b}CM@{ub} or @{b}Pica@{ub} radio buttons.  Internally, ProVector uses Inches.
+ProVector uses the conversion factors of 2.54 CM per inch and 0.16608 inches
+per Pica.  There are exactly 12 points per Pica.  This yields approximately
+72 points-per-inch or 6 Picas-per-inch.
+
+	You may use the numeric gadget labeled @{b}Grid Size@{ub} to modify the
+spacing between the grid points displayed when the @{b}Grid Display@{ub} tool is
+active.  This number is shown in the current units.
+
+	When you are done modifying your Page Setup, select the @{b}OK@{ub} gadget
+to confirm your changes.  If you do not wish your changes to take effect,
+select @{b}Cancel@{ub} instead.
+
+	Also, see @{" Settings/Default Page " link SM_PAGE}.
+
+@ENDNODE
+
+
+@NODE SM_OUTPUTAREA
+@TITLE "Project/Define Output Area"
+@TOC Main
+@PREV FM_PAGE
+@NEXT PM_IMPORT
+
+@{b}@{u}Menu Item:	Project/Define Output Area@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Project/Define Output Area@{ub} menu item lets you specify a portion
+of the current project for output.  The default output area is the full
+page.
+
+	To redefine the output area, click and drag the mouse pointer from
+one corner of the desired area.  As you drag the mouse, a rectangular
+bounding-box will expand from the corner, displaying the output area as you
+define it.  When you release the Left_Mouse Button, a dotted-line will mark
+the output area you have just specified.
+
+	Note that activating @{" Grid Snap " link GM_SNAP} before choosing this menu item
+can be helpful.
+
+	The area of the drawing outside the delimited section will not be
+printed, while the output area will be proportionally scaled to fit the
+dimensions of the output device page.  You will have the option of turning
+off this scaling when using the PostScript driver.
+
+	The device page dimensions are defined with Width and Height (X and
+Y in the ILBM driver) numeric gadgets in the specific driver requesters.
+Depending upon the type of device these dimensions may be in the default
+page units, or pixels in the case of the ILBM drivers.  Stylus, Inc.
+recommends that you set the Tool Types of your drivers to default to the
+dimensions used by your printer, or other output device.  For details, see
+@{" Configuring Drivers " link PV_Export.guide/Config}.  This will save you steps at output time.
+
+	This feature is most useful for making enlarged printouts of details
+of your drawing.  It may also be used for indicating the non-printable
+margins of your paper when printing to Preferences printers.
+
+	For instance; the HP LaserJet family of printers print on standard
+8.5"x11" paper, but can only print on a roughly 8"x10" area of the page.  By
+setting your page size to 8.5"x11" with the @{" Page Setup " link FM_PAGE} requester, dragging
+your margin (Output Area) from .25/.5 to 8.25/10.5, and your printable page
+to 8"x10" (in fact, the Preferences driver enforces this size when printing
+to LaserJets) in the Tool Types of your driver; you can preview the layout
+of your drawing including the white space that can not be printed.
+
+	This margin technique will also work with PostScript printers, as
+long as you @{b}do not use the Scale option@{ub} of the PostScript driver.  However,
+because PostScript treats the origin of the page as the lower-left corner of
+the @{b}physical@{ub} page (ie. the actual paper size), rather than the @{b}printable@{ub}
+page; if you turn on scaling, the Defined Output Area will be offset to the
+lower-left and into the non-printable area.
+
+@REM	Note:  This margin technique will not work with PostScript printers
+@REMbecause they treat the origin of the page as the lower-left corner of the
+@REMphysical page, rather than the printable page.  Thus, the live area of your
+@REMdrawing must always account for this, since the Defined Output Area will be
+@REMoffset to the lower-left and into the non-printable area.
+
+@ENDNODE
+
+
+@NODE PM_IMPORT
+@TITLE "The Project/Import Sub-Menu"
+@TOC Main
+@PREV SM_OUTPUTAREA
+@NEXT PM_FPLOT
+
+@{b}@{u}Menu Item:	Project/Import  »@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Project/Import  »@{ub} sub-menu lists the different file formats that
+ProVector® can load.  There will always be at least three items in the
+sub-menu:
+
+	@{" External.. " link PM_EXTERNAL} - Load module from other drive/device
+	@{" DR2D...    " link PM_DR2D} - Import another drawing into the current project
+	@{" ILBM...    " link PM_BITMAP} - Import an IFF-ILBM bitmap into the current project
+
+	These three functions are built into ProVector.  Additional sub-menu
+items may be present, depending on whether you have any external import
+modules installed.  Any import modules that ProVector finds in the PV_Import
+drawer at startup will automatically be added to the @{b}Project/Import  »@{ub}
+sub-menu*.
+
+	The ProVector Installer program may have installed, or given you the
+option to install external import modules.  Some external modules may have
+been included in your package; other specialized modules may be available as
+separate products from Stylus, Inc.  Import modules currently available from
+Stylus, Inc. include PSImport, featuring full PostScript to IFF-DR2D
+interpretation; and HPGLImport, for importing HP-GL® files.  Other import
+modules may be available.  If you have need for particular import
+capabilities, please contact Stylus, Inc.
+
+
+@{u}External Import Modules@{uu}
+
+	@{" HPGLImport " link PV_Import.guide/HPGL} -  Import HP-GL, commonly used by plotters & sign-cutters
+	@{" LightWave® " link PV_Import.guide/LightWave} -  Import Video Toaster® 3-D
+	@{" PSImport   " link PV_Import.guide/PostScript} -  Import PostScript, EPS, Illustrator, etc.
+
+
+	Choosing an import module from the @{b}Project/Import »@{ub} sub-menu will
+open a requester with options specific to that module.  The exception is
+@{b}Project/Import/External...@{ub}, which opens a file requester to allow you to
+load an import module from a drawer other than the standard PV_Import drawer.
+
+	All ProVector Import modules insert the imported file into the
+current project.  Thus @{b}Project/Import/DR2D...@{ub} will import a DR2D structured
+drawing into the current drawing; in contrast, @{b}Project/Open...@{ub} will open a
+DR2D file as a new project.
+
+	*(Specifically, ProVector will assume that any file found in the
+PV_Import drawer that has its "Executable" protection bit set is an import
+module.)
+
+@ENDNODE
+
+
+@NODE PM_EXTERNAL
+@TITLE "Project/Import/External..."
+@TOC Main
+@PREV PM_IMPORT
+@NEXT PM_DR2D
+
+@{b}@{u}Sub-Menu Item:	Project/Import/External...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choosing the @{b}Project/Import/External...@{ub} sub-menu item opens the file
+requester to load an import module located in some directory or device
+other than the standard PV_Import drawer.
+
+	Once you select the module's file name, the module will load and
+display its requester just like any of the modules found in the PV_Import
+drawer.
+
+	See @{" Export Drivers " link PV_Export.guide/Main} for specifics on the individual drivers.
+
+	See @{" Project/Open... " link Provector.guide/PM_OPEN} for more details on the file requester.
+
+@ENDNODE
+
+
+@NODE PM_DR2D
+@TITLE "Project/Import/DR2D..."
+@TOC Main
+@PREV PM_EXTERNAL
+@NEXT PM_BITMAP
+
+@{b}@{u}Sub-Menu Item:	Project/Import/DR2D...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choosing the @{b}Project/Import/DR2D...@{ub} sub-menu item will open a file
+requester similar to the @{" Project/Open... " link ProVector.guide/PM_OPEN} menu item.  However, instead of
+opening the selected DR2D file as a separate project, the drawing will be
+inserted into the current project window.
+
+	The objects of the imported drawing will assume the corresponding
+colors and fill patterns of the current project's palette.  The palette of
+the imported drawing is ignored.  Thus, an object with solid fill #2 (pure
+red in the default palette) will assume the RGB (Red, Blue, Green) color
+values of color #2 in the importing drawing.  The importing drawing might
+have a custom palette where color #2 has been modified to a burgundy rather
+than a pure red.
+
+	This is similar to the handling of color assignments when objects
+are pasted between projects with the clipboard.  See @{" Edit/Paste " link ProVector.guide/EM_PASTE} for
+details.
+
+@ENDNODE
+
+
+@NODE PM_BITMAP
+@TITLE "Project/Import/ILBM..."
+@TOC Main
+@PREV PM_DR2D
+@NEXT PM_FPLOT
+
+@{b}@{u}Sub-Menu Item:	Project/Import/ILBM...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Project/Import/ILBM...@{ub} sub-menu item to load a bitmap
+into the current project.  After the file requester opens, select a standard
+(IFF-ILBM) bitmap file, just as you would any other file. The bitmap will be
+displayed in the project.
+
+	The image can be thus be incorporated into your composition for
+output to various formats, or traced with ProVector drawing tools to create
+a structured (and thus, resolution independent) version of the image.  In
+the second case, the original bitmap can then be deleted with the @{" Delete " link ProVector.guide/EM_DELETE}
+tool to save memory.
+
+	All of the Object Manipulation tools with the exceptions of the
+@{" Rotate " link ProVector.guide/OM_ROTATE} tool and the @{" Change " link ProVector.guide/OM_CHANGE} tool will operate on a bitmap.  Furthermore,
+You may mask the bitmap using the @{" Edit/Paste Inside " link EM_PASTEIN}
+
+	The bitmap itself is not saved in the project file.  Only the
+directory path/filename of the bitmap will be stored in the DR2D (project)
+file.  The bitmap can then be looked up, and reloaded when the project is
+reloaded.
+
+	See @{" Project/Open... " link ProVector.guide/PM_OPEN} for more details on the file requester.
+
+@ENDNODE
+
+
+@NODE PM_FPLOT
+@TITLE "The Project/Export Sub-Menu"
+@TOC Main
+@PREV PM_IMPORT
+@NEXT PM_CLOSE
+
+@{b}@{u}Menu Item:	Project/Export  »@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Project/Export/External...@{ub} sub-menu item opens a file requester
+for loading an output driver that is not installed in the PV_Drivers drawer.
+
+	All of the available ProVector output options are implemented as
+external drivers that are only loaded when needed.  This saves both memory
+and disk space for users who rarely or never need all of the output options
+ProVector provides.
+
+	See @{" Overview of Printing, Etc. " link PV_Export.guide/ExportOver} for general information on
+ProVector output.  See @{" External Drivers " link PV_Export.guide/Main} for information on the use of
+specific drivers.
+
+	These drivers are normally stored in the PV_Drivers drawer.  At
+startup time, ProVector will look in this drawer, and automatically con-
+figure the @{b}Project/Export@{ub} sub-menu to list the available drivers.*  Thus,
+you may add a new driver to the PV_Drivers drawer at any time, and it will
+be available from the @{b}Export@{ub} sub-menu the next time you load ProVector.
+
+	Likewise, you may delete un-needed drivers from the drawer, and they
+will no longer appear in the sub-menu.
+
+	The @{b}Project/Export/External...@{ub} sub-menu item gives you the option of
+loading an occasionally used driver without installing it on your hard
+drive; consequently reducing the clutter on your disk and in your ProVector
+menus.
+
+	See @{" Project/Define Output Area " link SM_OUTPUTAREA} for partial (magnified) plotting of
+your drawings.
+
+	*(Specifically, ProVector will assume that any file found in the
+PV_Drivers drawer that has its "Executable" protection bit set is a driver.)
+
+@ENDNODE
+
+
+@NODE PM_CLOSE
+@TITLE "Project/Close"
+@TOC Main
+@PREV PM_FPLOT
+@NEXT PM_ABOUT
+
+@{b}@{u}Menu Item:	Project/Close@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Project/Close@{ub} menu item to close the current project.
+The current ("active") project window has a clearly readable title in the
+title bar, non-active windows have fuzzy or "ghosted" titles.  If the most
+recent changes have not been saved, you will be asked whether you wish to
+save them.
+
+@ENDNODE
+
+
+@NODE PM_ABOUT
+@TITLE "Project/About..."
+@TOC Main
+@PREV PM_CLOSE
+@NEXT PM_QUIT
+
+@{b}@{u}Menu Item:	Project/About...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Displays the amount of Chip and Fast memory available. It also gives
+"credit where credit is due..."
+
+@ENDNODE
+
+
+@NODE PM_QUIT
+@TITLE "Project/Quit"
+@TOC Main
+@PREV PM_ABOUT
+@NEXT Main
+
+@{b}@{u}Menu Item:	Project/Quit@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-Q@{uu}
+
+	Choose the @{b}Project/Quit@{ub} menu item to quit the program. If you have
+not saved your most recent changes to any open project, you will be asked if
+you want to do so.
+
+@ENDNODE
+
+
+@NODE EM_CUT
+@TITLE "Edit/Cut"
+@TOC Main
+@PREV EM_MAIN
+@NEXT EM_COPY
+
+@{b}@{u}Menu Item:	Edit/Cut@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-X@{uu}
+
+	Choose the @{b}Edit/Cut@{ub} menu item to cut the currently selected objects
+and place them in the clipboard.  Any objects already in the clipboard will
+be replaced with the current cut.
+
+	See @{" Edit/Copy " link EM_COPY} and @{" Paste " link EM_PASTE} for more details.
+
+@ENDNODE
+
+
+@NODE EM_COPY
+@TITLE "Edit/Copy"
+@TOC Main
+@PREV EM_CUT
+@NEXT EM_PASTE
+
+@{u}@{b}Menu Item:	Edit/Copy@{ub}@{uu}
+
+@{u}Command Key:	Right_Amiga-C@{uu}
+
+	Choose the @{b}Edit/Copy@{ub} menu item to copy the currently selected
+objects into the clipboard.  Any objects already in the clipboard will be
+replaced with the current cut.
+
+	See @{" Edit/Cut " link EM_CUT} and @{" Paste " link EM_PASTE} for more details.
+
+@ENDNODE
+
+
+@NODE EM_PASTE
+@TITLE "Edit/Paste"
+@TOC Main
+@PREV  EM_COPY
+@NEXT EM_PASTE_INSIDE
+
+@{b}@{u}Menu Item:	Edit/Paste@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-V@{uu}
+
+	Choose the @{b}Edit/Past@{ub}e menu item to insert the current contents of
+the clipboard into your project.  Paste will attach the clipboard contents
+to the Mouse Pointer, so that you may click to place the clip where ever you
+wish.
+
+	Pressing the @{" Esc " link CC_CANCEL} (Escape or "Cancel") key will paste the clip
+at the same coordinates that it occupied in the project from which it was
+copied or cut.  Since the Cancel operation interrupts the screen redrawing
+as well, it may be necessary to press the @{" Spacebar " link Spacebar} to correctly draw the
+pasted object.
+
+	See @{" Edit/Cut " link EM_CUT} and @{" Edit/Copy " link EM_COPY} for more details.
+
+@ENDNODE
+
+
+@NODE EM_PASTE_INSIDE
+@TITLE "Edit/Paste Inside"
+@TOC Main
+@PREV EM_PASTE
+@NEXT EM_DELETE
+
+@{b}@{u}Menu Item:	Edit/Paste Inside@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-I@{uu}
+
+	Choosing the @{b}Edit/Paste Inside@{ub} menu item pastes the current contents
+of the Clipboard into the currently selected object.  The selected object
+becomes a mask (or clipping path), cropping out all of the pasted objects
+which are not visible within the borders of the mask.
+
+	See the @{" Edit/Cut " link EM_CUT} and @{" Edit/Copy " link EM_COPY} menu items for more information
+on the use of the Clipboard.
+
+@ENDNODE
+
+
+@NODE EM_DELETE
+@TITLE "Edit/Delete"
+@TOC Main
+@PREV EM_PASTE_INSIDE
+@NEXT EM_UNDO
+
+@{b}@{u}Menu Item:	Edit/Delete@{uu}@{ub}
+
+@{u}Hotkey:		Del@{uu}
+
+	Choose the @{b}Edit/Delete@{ub} menu item to Delete the currently selected
+objects.  Note that @{b}Delete@{ub} does NOT copy to the clipboard; Delete'd objects
+can only be recovered by @{" Undo " link EM_UNDO}.
+
+	The Del­ (Delete) key is another equivalent to the @{b}Delete@{ub} menu item.
+
+@ENDNODE
+
+
+@NODE EM_UNDO
+@TITLE "Edit/Undo"
+@TOC Main
+@PREV EM_DELETE
+@NEXT EM_REDO
+
+@{b}@{u}Menu Item:	Edit/Undo@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-U@{uu}
+
+	Choose the @{u}Edit/Undo@{uu} menu item to undo the action of the most recent
+editing action (such as a creating a new object, deleting an object, moving
+an object, etc.).
+
+	You may also undo the previous undo if no editing actions have been
+performed since that undo.  See the @{" Edit/Redo " link EM_REDO} menu item.
+
+@ENDNODE
+
+
+@NODE EM_REDO
+@TITLE "Edit/Redo"
+@TOC Main
+@PREV EM_UNDO
+@NEXT EM_SELECT_ALL
+
+@{b}@{u}Menu Item:	Edit/Redo@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-R@{uu}
+
+	Choose the @{b}Edit/Redo@{ub} menu item to restore the editing action that
+the last @{" Undo " link EM_UNDO} has undone.
+
+	Note that this only works if no editing actions have been performed
+since the last Undo.
+
+@ENDNODE
+
+
+@NODE EM_SELECT_ALL
+@TITLE "Edit/Select All"
+@TOC Main
+@PREV  EM_REDO
+@NEXT OM_SMOOTH
+
+@{b}@{u}Menu Item:	Edit/Select All@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-A@{uu}
+
+	Choose the @{b}Edit/Select All@{ub} menu item to select all of the objects in
+the project.  You may unselect individual objects by pressing the Alt key
+while clicking on them.
+
+	See the @{" Selection " link OM_SELECT} tool for more information.
+
+@ENDNODE
+
+
+@NODE OM_ATTRS
+@TITLE "Object Attributes..."
+@TOC Main
+@PREV Main
+@NEXT OM_OBJ2FILL
+
+@{b}@{u}Menu Items:	Object/Attributes...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-F@{uu}
+
+	Choose the @{b}Object/Attributes...@{ub} menu item to open the Attributes
+requester for selecting and editing fill and line attributes.  Available fill
+types include solid colors, object-oriented or bit-mapped pattern fills,
+gradient fills and None (unfilled).  Lines may be assigned color, weight,
+pattern, join, cap , and None (no outline) attributes.
+
+	The Attributes requester has the following "sub-requesters:"
+
+		@{" Edit Color " link OM_EditColor}
+		@{" Edit Gradient " link OM_Gradient}
+		@{" Edit Trap " link OM_Trap}
+
+	Changes in the Object Attributes requester affect any currently
+selected objects; or, if there are no selected objects, the changes affect
+the Current Object Attributes (the Current Object Attributes are the
+attributes inherited by any newly created objects).  Note that an object must
+be closed to be filled; see the @{" Edit/Path/Close Path " link OM_CLOSEPATH} menu item.
+
+	The functions of the Attributes requester are divided roughly in half
+by Fill editing on the left and Line editing on the right.  The most
+prominent features of the two sets are the two scrolling palettes of named
+color swatches; the left palette for setting fills, and the right palette
+for setting line colors.  Between the two palettes is a larger Current Color
+swatch that indicates the currently selected fill, outlined by the current
+line color.
+
+	To select a color as a fill, simply click on a color swatch in the
+Fill scrolling palette.  The Current Color swatch will be updated to reflect
+your choice. Selecting a line color from the Line scrolling palette will
+cause the Current Color swatch to be outlined in the Line color you selected.
+
+
+@{u}The Fill Type Radio Buttons@{uu}
+
+	Fill types may be set with the four radio buttons just below the
+Fill scrolling palette.  If the @{b}None@{ub} button is selected, the scrolling
+palette will be blanked out; objects assigned this attribute will have no
+fill, that is they will be transparent.  If the @{b}Solid@{ub} button is selected the
+object will be filled with the color highlighted in the scrolling palette.
+If the @{b}Pattern@{ub} button is selected, the scrolling palette will display
+swatches of the currently defined pattern fills (to edit or define your own
+object-oriented fill patterns; see the @{" Object/Obj To Fill " link OM_OBJ2FILL} menu item). A
+pattern fill may then be selected in the same manner as a solid fill.
+Likewise, if the @{b}Gradient@{ub} button is selected the scrolling palette will
+display a list of the currently defined gradient fills.
+
+
+@{u}The Palette Gadgets@{uu}
+
+	Below the @{b}Fill Type@{ub} radio buttons is a set of gadgets for
+manipulating the palette.  Some of these buttons may be ghosted, depending
+on the selected Fill Type.
+
+	The @{b}Edit@{ub} gadget is available when either the @{b}Solid@{ub} or @{b}Gradient@{ub} Fill
+Type button is selected.  If @{b}Solid@{ub} is selected, the Edit gadget will open
+the @{" Edit Color " link OM_EditColor} requester (color wheel) to modify
+the relative color components (ie. RGB, CMYK, or HSV of the selected color).
+
+	If the @{b}Gradient@{ub} fill type is selected, the @{b}Edit@{ub} gadget will open the
+@{" Edit Gradient " link OM_Gradient} requester for redefining the selected
+gradient fill.
+
+	The @{b}Add@{ub} gadget is also available when either the @{b}Solid@{ub} or @{b}Gradient@{ub}
+Fill Type button is selected.  If @{b}Solid@{ub} is selected, the @{b}Add@{ub} gadget will
+open the Edit Color requester to define a new, named color.  If the Gradient
+Fill Type button is selected, the Edit Gradient requester will be opened to
+define a new Gradient fill.
+
+	You may add colors to a total of over 65,000 colors, any pair of
+which may be used as Reference Colors for a color @{" Gradient " link OM_Gradient} composed of up
+to 256 intermediate colors.  Thus, a ProVector drawing may contain over 16
+million colors.
+
+	The @{b}Copy@{ub}, @{b}Exch@{ub} (Exchange), and @{b}Spread@{ub} gadgets are only available
+when the @{b}Solid@{ub} Fill Type button is selected.  All three of these gadgets use
+the currently selected fill, plus a second fill which you will be prompted
+to select.
+
+	The @{b}Copy@{ub} gadget will copy a selected fill's RGB values to another
+fill. To make a copy of a color, click on a color in the Fill Scrolling
+Palette, then click on the Copy gadget. Text above the palette will prompt
+you to click on the fill you wish to "Copy to:"
+
+	You may exchange the RGB values of two colors in the pallete with
+the @{b}Exch@{ub} gadget.  Select the first fill, then click on the @{b}Exch@{ub} gadget. Text
+above the palette will prompt you to click on the fill you wish to "Exch
+with:"
+
+	Select the @{b}Spread@{ub} gadget to create a continuous range from one color
+to another. First select a color, then select the @{b}Spread@{ub} gadget.  Text above
+the palette will prompt you to click on the fill you wish to "Spread to:"
+Select the second color.  A color spread will be created using this color and
+the previously selected color as the base colors, and all intermediate fill
+values as transitions.
+
+	The @{b}Revert@{ub} gadget restores all settings of the Attributes requester
+to the settings of the requester when it was first opened for this editing
+session.  Settings affected by @{b}Revert@{ub} include those of the Edit Color and
+Edit Gradient requesters.
+
+
+@{u}The Line Attributes Settings@{uu}
+
+	Directly below the Line scrolling palette are the line @{b}Join@{ub} gadgets
+and the line @{b}Caps@{ub} gadgets.
+
+	From top to bottom, the line Joins supported are @{b}None@{ub}, @{b}Mitered@{ub},
+@{b}Beveled@{ub}, and @{b}Rounded@{ub}.  Just click on the desired gadget.
+
+	Line @{b}Caps@{ub} supported are @{b}None@{ub}, @{b}Square@{ub}, and @{b}Rounded@{ub}.
+
+	The @{b}Dashes@{ub} (line pattern) gadgets are in a column in the upper-left
+of the requester.  From top to bottom, they are @{b}None@{ub}, @{b}Solid@{ub} line, @{b}Dashed@{ub}
+line, and @{b}Dash-Dot@{ub} line.  Just select (click) the desired gadget.
+
+	The Line Weight is set by entering a value in the @{b}Weight@{ub} numeric
+gadget just beneath the @{b}Dashes@{ub} gadgets.  The value can be from 0-72 in
+points; fractions are allowed (ie. a hairline of .25 points).  You may also
+set the weight by dragging the scroll bar just below.  Clicking in the
+scroll box to the right of the bar will increase the weight by 1 point;
+clicking to the left of the bar will decrease the weight by 1 point.
+
+	Once you are done editing your fill or line style, click on the @{b}OK@{ub}
+or @{b}Cancel@{ub} gadget.  If you click on @{b}Cancel@{ub}, no modifications you have made in
+the Attributes requester will be retained.  Again, changes in the Attributes
+requester affect any currently selected objects, or; if there are no
+selected objects, the changes affect the Current Attributes (the Current
+Attributes are the attributes inherited by any newly created objects).
+
+	You may change several attributes of an object simultaneously using
+the @{b}Change@{ub} tool.  This will usually be much faster and more efficient than
+changing each attribute sequentially.  See the @{" Change " link OM_CHANGE} tool for more
+information.
+
+	You may shift-click on the @{" Freehand " link DM_FREEHAND} or @{" Drawing " link DM_BEZIER} tools to display
+the Attributes requester.
+
+	See also the @{" Text/Typeface... " link TM_TYPEFACE} menu item.
+
+@ENDNODE
+
+
+@NODE OM_EditColor
+@TITLE "Edit Color Requester"
+@TOC Main
+@PREV OM_ATTRS
+@NEXT OM_Gradient
+
+@{b}@{u}The Edit Color Requester (Color Wheel)@{uu}@{ub}
+
+	To modify an existing solid fill color, select the color in the @{b}Fill@{ub}
+list and click on the @{b}Edit@{ub} gadget just below it to open the Color Wheel for
+editing colors.  The Color Wheel may also be opened by shift-clicking on the
+color swatch in @{b}either@{ub} the @{b}Fill@{ub} or @{b}Line@{ub} color list (selecting the
+Edit gadget presumes you wish to edit the current selection in the @{b}Fill@{ub}
+list).
+
+	You may change the name of the color by editing the text gadget in
+the upper-right.
+
+	The percentage values of the component colors will be displayed in
+the four numeric gadgets in the lower right, according to the currently
+selected color model.  You may change the color model by clicking on either
+the CMYK and RGB radio buttons.  To change the component values, drag the
+horizontal sliders, or type in the numeric value of the color component that
+you wish to modify.
+
+	Lastly, you may edit colors in the Hue/Saturation/Value model (HSV)
+using the Color Wheel and vertical slider in the upper left of the
+requester.  Hue and Saturation are set with the color wheel, while the Value
+of the color is edited with the vertical slider to the right of the color
+wheel.  A small white cursor marks the Hue/Saturation position. This can be
+move by clicking within the color wheel in the desired region.  Hue values
+begin with Red at 12 o'clock, and range clockwise through the spectrum.
+Saturation increases from the center of the color wheel to its outer edge.
+The Value increases as you drag the slider bar towards the top.
+
+	The pen color (hardware color) of the Color Preview swatch to the
+right of the Color Wheel updates automatically to give you an undithered
+approximation of your color to the limits of the color accuracy of the
+display mode you are using.
+
+	Selecting the @{b}Trapping@{ub} gadget will open the with the @{" Edit Trap " link OM_Trap}
+requester.  If you are planning to color separate your file for four-color
+printing, you may wish to trap certain colors.
+
+@ENDNODE
+
+
+@NODE OM_Trap
+@TITLE "Edit Trap Requester"
+@TOC Main
+@PREV OM_EditColor
+@NEXT OM_TrapOver
+
+@{b}@{u}The Edit Trap Requester@{uu}@{ub}
+
+	The @{b}Edit Trap@{ub} requester has four numeric gadgets, one for each of
+@{b}Cyan@{ub}, @{b}Magenta@{ub}, @{b}Yellow@{ub}, and @{b}Black@{ub} process colors.  Simply enter the size of
+the trap in the appropriate gadget.  The value may range from 64 points to
+0.001 points.
+
+	@{b}Note:  Text objects using down-loaded fonts will not be trapped.@{ub}  If
+you wish to trap such an object you should either set its font to render or
+convert the text to simple objects with the @{" Object/Convert to Paths " link OM_CVT2OBJ} menu
+item.
+
+	Trapping requires a thorough understanding of color-printing
+processes, as well as careful planning and execution, to achieve profes-
+sional results.  Learning by trial and error can be an expensive education.
+If you are not familiar with trapping, please read on:
+
+	@{" Trapping:  How and Why " link OM_TrapOver}
+
+@ENDNODE
+
+
+@NODE OM_TrapOver
+@TITLE "Trapping:  How and Why"
+@TOC Main
+@PREV OM_Trap
+@NEXT OM_Gradient
+
+@{b}@{u}Trapping:  How and Why@{ub}@{uu}
+
+	Even with the most modern presses and skilled press-workers, color
+printing is an imprecise art.  During offset printing of four-color and
+spot-color jobs, particularly in large runs, plate registration may shift.
+This can create thin white outlines where objects of different color should
+be contiguous.  To compensate for this, the graphic arts industry uses a
+technique called trapping.
+
+	In conventional color printing (ie., non-digital pre-press),
+trapping is performed by placing a mask between a color-separation negative
+and unexposed film, before exposure.  The resulting refraction causes the
+borders of the image to "spread" beyond their original dimensions.  On the
+press, the end result would be that the trapped color would over-print the
+adjacent, background colors; filling in potential blemishes caused by
+mis-registration.  (This type of trap is called a "spread.")  Varying the
+thickness of the film and the length of exposure can control the degree of
+trapping.  Usually, a lighter color is chosen for trapping so that the
+darker line created by the overprinting is not noticeable.
+
+	If a background color is lighter than a color over-printing it, the
+foreground color is "choked" so that the background extends into the lighter
+foreground color.  Chokes are more difficult to automate than spreads using
+desktop publishing techniques; however, they can be approximated by using
+spreads creatively.  Some simple macros may facilitate this.  See the
+discussion below.
+
+	The following are some synonyms for trapping that you may hear used
+in the industry:  "Spreads," "fatties," and "grips" are all terms for the
+same thing.  Likewise, the converse of the previous terms are respectively,
+"chokes," "thinnies," and "shrinks."
+
+	To imitate trapping on the desktop, a stroke (outline) is added to
+the trapped object.  When a stroke already exists, the stroke weight may be
+slightly increased.  Unfortunately, object trapping has several limitations
+that are discussed below.  Some service bureaus and print shops have
+high-end trapping systems that are based on raster graphics.  Raster
+trapping avoids many of the problems inherent in object trapping; however,
+the hardware and software involved is much more expensive than is practical
+for the average desktop.
+
+
+@{u}Trapping:  How@{uu}
+
+	Traps are defined in ProVector as attributes of a color in a
+project's palette.  How to set trap values in ProVector has already been
+discussed (see the @{" Edit Trap " link OM_Trap} requester).  How to determine when to trap a
+color and what values to use is the focus here.  Only "spreads," not
+"chokes," are supported (although spreads may be simulated in some cases).
+
+	As mentioned earlier, the rule is to trap the lightest of contiguous
+colors, so that the darker line created by the over-printing is not
+noticeable.  In four-color separation printing, this would usually be the
+yellow plate.
+
+	The ideal trap would be the minimum required to compensate for any
+registration errors, while not excessively over-printing.  Many factors can
+effect the quality of registration: the length of the press run, the press
+itself, paper stock, ink, humidity, the skill of the printer, etc.
+Consequently, the best size for a trap can vary.  A trap of .375 points is
+usually more than sufficient; you may need much less.  Consult your printer.
+
+	If there are objects in your drawing that you @{b}do not@{ub} want to trap,
+but are using the same color as an object you @{b}do@{ub} want to trap, we recommend
+the following proceedure:
+
+	1. Add a new color to the project palette.
+	   (Useful to give it a name indicating it is to be a trapped color.)
+	2. Copy the desired color to the new (Add'ed) color.
+	3. Set the trap on the new color.
+	4. Assign the new color to the object you wish to trap.
+
+
+@{u}Manual Trapping/Choking@{uu}
+
+	You may encounter some circumstances where the ProVector trapping
+function can not acheive the result that you want.  In such situations, you
+may manually create "trap objects."  Manual trapping requires more steps
+than the automated method outlined above; consequently even greater care is
+required.
+
+	If the background color is lighter than the foreground color, a
+"choke" is required.  Although, ProVector does not support choking, in some
+cases you may be able to simulate it with some careful thought, and creative
+use of ProVector tools.
+
+	If the foreground object does not use a lineweight, one possible
+solution might be the following:  copy the color of the background to a new
+color, and trap the new color.  Set the outline color of the foreground
+object to the new, trapped color, the line type to solid, and the line
+weight to zero.  However, if the above foreground object overlaps more than
+one background color, you may not wish to do this since, the two backgrounds
+may need different traps.
+
+	Two contiguous, colors of light value present a special problem,
+since any overlapping of the two colors will likely produce a noticeably
+darker color.  Here, again a manual choke may be possible by using the
+outline of the foreground object.  Create a compromise color that is a
+lighter tint of the foreground color, trap it, and assign the color to the
+outline of the foreground object.  As above, set the the line type to solid,
+and the line weight to zero.
+
+	If a trapped object also extends into white space, you may need to
+create a cloned "Trap Object" as above, then reduce it to just the lines
+that are adjacent to the color it is trapping to, eliminating the lines that
+extend over the white area.  However, this will require precise editing of
+the cloned object.
+
+
+@{u}Spot Color/Mechanical Separations@{uu}
+
+	ProVector does not directly support mechanical (spot-color)
+separations.  However, mechanical separations of up to four colors could be
+done using the process (CMYK) color separation capabilities with some a
+careful planning.  See @{" Spot Color via Process Separations" link SpotColor}.
+
+
+@{u}Proofing Traps@{uu}
+
+	Checking for proper trapping is just one of many good reasons for
+having a cromallin color proof made of your color separations before you
+commit them to an expensive multi-color press run.  However, even having
+separation negatives and chromallin made is not cheap.
+
+	So, before you start running up a bill at your service bureau; as a
+preliminary proof, and to check your trapping; you may wish to print sepa-
+rated, magnified views of problem areas to your desktop printer.  A careful
+examination of these views should turn up the more obvious problems.
+
+	Use the @{" Project/Define Output Area " link SM_OUTPUTAREA} menu item to delineate the view
+you wish to proof, then use the @{" PostScript " link PV_Help:PV_Export.guide/PostScript} driver to print individual
+pages for each separation.  Examine them carefully.
+
+	If you are uncertain about the best trapping for a job, consult with
+your printer.  He/she will be happy to advise you; proper trapping makes
+his/her job easier.
+
+
+@{u}How To Avoid Trapping@{uu}
+
+	Careful thought in your design can reduce or eliminate the need for
+trapping.  Keep in mind the following points as you create your layout.
+
+1. Two adjacent colors that are tints of the same color do not need to
+	be trapped.  Since they share the same plate, there will be no gap,
+	if registration is off.
+
+2. In Process Color printing, colors that share at least 10 percent of a
+	common process color (Cyan, Magenta, Yellow, or Black), do not need
+	to be trapped.  The common plate will fill in any gaps from
+	mis-registration.
+
+3. Deliberate use of white space between colors can often be effective.
+
+4. Black lines can be used between colors to separate them while still
+	avoiding the need for trapping.
+
+5. Similarly, when a problem color is completely surrounded by a background
+	color, you may clone the surrounding object, assign the "foreground"
+	color to the clone, and push it behind the surrounding object.  Then
+	recreate the problem object as a mask in the surrounding color.  Be
+	careful that the overprinting does not create an undesirable third
+	color.  Obviously, this works best if the surrounding color is black.
+
+
+@{u}Trapping Situations to Avoid@{uu}
+
+	If an object extends over more than one color, the ideal plates for
+trapping against each of the background colors may not be the same.  Some
+times there may be an acceptable compromise; sometimes there may not be.
+The object may need to be spread against one color and choked against the
+second.
+
+	If a text object extends over more than one color, you may be able
+to solve the problem by converting the text to simple objects using the
+@{" Object/Convert to Paths " link OM_CVT2OBJ} menu item, then trapping the individual characters.
+In this case, you would have to copy the color of the text for each
+character, and set the traps accordingly.
+
+	Objects superimposed upon half-tones, such as an imported
+photograph, or bitmapped art, are difficult to trap because the color is
+continously varying underneath.
+
+	Contiguous gradients are impossible to trap using object trapping.
+The difficulty is the same as with half-tones and bitmaps above.
+
+
+@{u}When to Leave Trapping to the Experts@{uu}
+
+	The decision of whether to trap on the desktop, use a service
+bureau, or conventional trapping must depend on several factors.  The
+complexity of your design is a major one; some elements may simply not lend
+themselves to object trapping.  The budget for the job, the skill of your
+printer are others.  How demanding is your client?
+
+	If your design includes any of the elements described in "Trapping
+Situations to Avoid" above, you may wish to leave it to the experts.  The
+cost of conventional or service bureau trapping may be neglible when you
+consider the risk of having to pay for a second press run to get the job
+right.
+
+	We can not over-emphasize the importance of good communication
+between you and your printer.
+
+@ENDNODE
+
+
+@NODE SpotColor
+@TITLE "Spot Color via Process Separations"
+@TOC Main
+@PREV OM_TrapOver
+@NEXT OM_Gradient
+
+@{b}@{u}Spot Color/Mechanical Separations via Process Separations@{uu}@{ub}
+
+	ProVector does not directly support mechanical (spot-color) separa-
+tions.  However, mechanical separations of up to four colors could be done
+using the process (CMYK) color separation capabilities with some careful
+planning.
+
+	Obviously, you will be limited to a four-color run, since you only
+have four plates (CMYK) to work with.  Thus, you will need to limit your
+palette to four colors or less.  (If you need more than four spot-colors,
+you probably should be considering process color anyway, unless your client
+has a lot of money to spend on printing.)
+
+	Until you are ready to output your PostScript separations, you can
+simply ignore the fact that ProVector does not support spot-color.  Just
+keep in mind that you are limited to four colors.  Enter the CMYK values of
+the spot-colors you wish to use in your job, using the Edit Color requester
+(color-wheel).  You may set trapping now, or later as you develop your
+project.
+
+	When you are ready to output your PostScript, make sure you have
+saved your file; a backup file is recommended.  Then open the Edit Color
+requester to edit your first color.  Set that color to 100% Cyan.  If you
+are trapping this color make sure, you are trapping the Cyan component.  Now
+go through the remaining colors of the palette (up to four), setting them to
+100% Magenta, 1005% Yellow, and 100% Black.  Be sure that any traps are set
+the corresponding component of each color.  Close the Edit Color and
+Attribute requesters.
+
+	Now you can output the file using the color separation features of
+the PostScript driver.  When you get your negativdes back from your service
+bureau, remeber which spot-color corresponds to each negative, and mark them
+accordingly.  (If you are comfortable editing PostScript files, you could
+modify the plate labels to reflect the spot-colors they represent before you
+take the PostScript files to your service bureau.)
+and mark them accordingly.
+
+	Percentage tints of spot-colors could be produced using these same
+basics steps.  Tints could be assign to additional colors of the palette,
+then at output, they could be changed to a percentage of whichever CMYK
+plate is being used to produce the spot-color which is the base of the tint.
+
+	ARexx macros could automate much of this process, even making it
+relatively transparent to the user.  Stylus, Inc. hopes to make such macros
+available in the future.
+
+
+@{u}Different Considerations for Spot-Color vs. Process-Color@{uu}
+
+	Do not try to create a gradient using spot colors as base colors for
+the gradient.  This simply will not work with spot colors.  If you need such
+a gradient, you should be using process color.
+
+@ENDNODE
+
+
+@NODE OM_Gradient
+@TITLE "Edit Gradient Requester"
+@TOC Main
+@PREV OM_SpotColor
+@NEXT TM_TYPEFACE
+
+@{b}@{u}The Edit Gradient Requester@{uu}@{ub}
+
+	This requester allows you to edit existing gradient fills and to add
+new ones.  Gradient fills may be one of four types:  @{b}Conic@{ub}, @{b}Linear@{ub}, @{b}Radial@{ub},
+or @{b}Shape@{ub}.  They may have any number of @{b}Reference Colors@{ub} to define the
+intermediate shades of the gradient.
+
+	The scrolling palette is repeated in the upper-left.  From here you
+may select colors to set the reference or base colors of the gradient. In
+the center is the Gradient Preview, which updates automatically as you make
+changes in the requester settings.
+
+	The @{b}Reference Color List@{ub} is the row of color swatches just below the
+scrolling palette.  The reference colors define the range of the color
+gradient.  You may define a gradient with as many reference colors as you
+wish.  Thus, if selected reference colors of Red, Yellow, Green, Cyan, Blue,
+and Magenta; the gradient would shade from Red to Yellow to Green to Cyan to
+Blue and finally Magenta to create a rainbow gradient.
+
+	If you have selected @{b}Add@{ub} in the Attributes requester to add a new
+gradient, there will be only two reference colors displayed in the row the
+other visible gadgets will be blank.  If you are editing an existing
+gradient, all six gadgets may display reference colors; furthermore,
+additional reference colors may be viewed by dragging the scroll bar beneath
+the reference color gadgets.
+
+	To change an existing reference color, click on the color then click
+on a new color in the scrolling palette.
+
+	Below the reference color list is a set of gadgets similar to the
+palette gadgets in the Attributes requester.  These offer similar functions
+for editing the Reference Colors.  @{b}Copy@{ub} and @{b}Exch@{ub} work just like the @{b}Copy@{ub} and
+@{b}Exch@{ub} gadgets in the main Attributes Styles requester, except that they
+operate upon the Reference Colors instead of the project palette.
+
+	To add a new reference color, select the @{b}Add@{ub} gadget.  One of the
+blank reference gadgets will become highlighted (and, if necessary,
+automatically scroll into view). Click on a color in the scrolling palette.
+The reference gadget will assume the color.
+
+	The @{b}Delete@{ub} gadget will delete the currently selected Reference
+Color.  It is appropriate to note here that the more Reference colors in a
+gradient, the longer it will take to render, whether you are rendering to
+the screen or to a high-resolution image setter.
+
+	To the left of the Gradient Preview are three numeric gadgets, @{b}X@{ub}, @{b}Y@{ub},
+and @{b}A@{ub} (X/Y coordinates and Angle).  For convenience, one can think of these
+gadgets as setting the position of the highlight (X/Y coordinates) and the
+angle of the light source (Angle).  This is not exactly the case, as we will
+explain later, but is useful as an introduction.
+
+	Not all of these settings will be relevant to all types of
+gradients.  For instance, the @{b}X@{ub} and @{b}Y@{ub} gadgets are not relevant to Linear
+gradients, but the @{b}Angle@{ub} setting is. Conversely, the @{b}X@{ub} and @{b}Y@{ub} settings are
+used by the @{b}Radial@{ub} and @{b}Shape@{ub} gradients, but the @{b}Angle@{ub} is not.  The @{b}Conic@{ub}
+gradient type uses all three settings.
+
+	The @{b}X@{ub} and @{b}Y@{ub} gadgets specify the relative coordinates of the
+highlight as percentages of the width and height of the filled object's
+bounding box.  Thus, coordinates of 10% and 10% would place the highlight in
+the upper-left; 90% and 90% would place it in the lower-right; 50% and 50%
+would place the highlight in the center.
+
+	A less precise, but more intuitive way to set the highlight is to
+simply click the mouse in the Gradient Preview where you would like to place
+the highlight.
+
+	The @{b}Angle@{ub} numeric gadget defines the angle of the light source, in
+degrees with 0 (zero) degrees at the extreme right, and proceeding
+counter-clockwise.  Thus, 90 degrees would place the light source directly
+overhead; 135 degrees would be from the upper-left.
+
+	Like the @{b}X@{ub} and @{b}Y@{ub} settings, there is an easier; although, less
+precise way to set the angle of the light source.  Just shift-click in the
+Gradient Preview towards the direction you wish the light to come from.
+
+	As we said above, the highlight position and light source direction
+are useful conventions, but not exactly how these settings work.  Actually,
+the @{b}X@{ub} and @{b}Y@{ub} settings determine the center from which gradients grows out
+from, beginning with the first Reference Color (the far left color). The
+@{b}Angle@{ub} determines the direction from which the gradient grows, again
+beginning with the first Reference Color.  Thus, as long as the first
+Reference Color is your highlight color, the "highlight position/light
+source direction" convention will be true.
+
+	Furthermore, designing your gradients will usually be easier if you
+organize your Reference colors with the highlight color as the first
+Reference Color, shading to the shadow color at the far right.  Still, this
+is only a convention, and for special gradient effects you may not wish to
+follow it.
+
+	Below and to the right of the Gradient Preview are the @{b}Gradient Type@{ub}
+and @{b}Gradient Transition@{ub} cycle gadgets.  The function of these gadgets is
+most easily grasped by observing the Gradient Preview as you cycle them;
+however, a description follows.
+
+	There are four Gradient Types available, @{b}Conic@{ub}, @{b}Linear@{ub}, @{b}Radial@{ub}, and
+@{b}Shape@{ub}.  @{b}Linear@{ub} is the simplest gradient, and just gives an impression of the
+direction of the light source as it shades from light to dark.  @{b}Radial@{ub}
+gradients can give objects the appearance of a specular highlight that fades
+outward into shadow.  The @{b}Shape@{ub} Gradient Type is similar to @{b}Radial@{ub}, but the
+contours of the shading try to follow the outline of the object.  Lastly,
+the @{b}Conic@{ub} Gradient gives the impression of the object protruding from the
+drawing, and coming to a point.
+
+	The Gradient Transition determines the rate at which the gradient
+steps through intermediate shades as it approaches the last Reference Color.
+@{b}Constant@{ub} means a constant speed of transition with the shading evenly
+distributed from the first Reference Color to the last.  Consequently, the
+color contours are of equal width throughout the gradient.
+
+	The @{b}Faster@{ub} Transition will change shades more rapidly as it
+approaches the last Reference Color (that is the contours of the gradient
+become narrower); this has the effect of making the first Reference Colors
+dominate the gradient.  Slower changes shades more slowly as it approaches
+the last Reference Color, so that the contours become broader, and the final
+colors dominate the gradient.
+
+	The @{b}Fast/Slow@{ub} (really "Fast/Slow/Fast") transition changes shades
+more rapidly at first, slows down through the middle Reference Colors, then
+accelerates again towards the final Reference Color.  Thus, the middle
+shades will have broader contours and dominate more of the gradient.
+@{b}Slow/Fast@{ub} ("Slow/Fast/Slow") conversely accelerates as it approaches the
+middle Reference Colors, then slows again as it approaches the final
+Reference colors, making the outer contours broader, and thus more dominant.
+
+@ENDNODE
+
+
+@NODE OM_OBJ2FILL
+@TITLE "Object/Obj to Fill"
+@TOC OM_ATTRS
+@PREV OM_ATTRS
+@NEXT OM_FILL2OBJ
+
+@{b}@{u}Menu Item:	Object/Obj to Fill...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Object/Obj to Fill@{ub} menu item to convert the currently
+selected object or group of objects into a structured fill-pattern.  First
+select a structured fill-pattern from the Fill requester.  Then create a
+pattern.  If the pattern consists of more than one object, you must @{b}Group@{ub}
+them.  Be sure the object or pattern is selected, then choose @{b}Obj to Fill@{ub}
+from the @{b}Object@{ub} menu.  The current structured fill-pattern will be replaced
+with the new pattern.
+
+	Any existing objects filled with the old pattern will be refilled
+with the new pattern.
+
+	See also the @{" Object/Fill to Obj " link OM_FILL2OBJ} menu item.
+
+@ENDNODE
+
+
+@NODE OM_FILL2OBJ
+@TITLE "Object/Fill to Obj"
+@TOC Main
+@PREV OM_OBJ2FILL
+@NEXT  TM_TYPEFACE
+
+@{b}@{u}Menu Item:	Object/Fill to Obj@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Object/Fill to Obj@{ub} menu item to paste the currently
+selected structured fill-pattern into the project window as a standard
+ProVector object (the current fill attribute must be a structured-fill
+pattern for this command to work).  This object may then be @{b}Ungroup@{ub}'ed,
+edited and reassigned as a new fill pattern with the @{b}Obj to Fill@{ub} command.
+
+	See also the @{" Object/Obj to Fill " link OM_OBJ2FILL} menu item.
+
+@ENDNODE
+
+
+@NODE TM_TYPEFACE
+@TITLE "Text/Typeface..."
+@TOC Main
+@PREV OM_FILL2OBJ
+@NEXT OM_CVT2OBJ
+
+@{b}@{u}Menu Item:	Object/Typeface...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-T@{uu}
+
+	Choose the @{b}Object/Typeface...@{ub} menu item to open the Type Control
+requester for setting Typeface attributes.  These attributes include the
+point size and typeface in which newly created text objects will be
+displayed.  You may also shift-click on the @{" Text " link DM_TEXT} tool to open the this
+requester.
+
+	To select a new typeface, click on a typeface from the scrolling list
+of the currently available typefaces.  To add or delete typefaces from the
+list, click on the @{" Manager " link SM_FONTMGR} gadget.  The Font Manager lets you inform
+ProVector of numerous aspects of your available typefaces; where the files
+are located, whether they are resident in your printer or should be
+downloaded, etc.
+
+	To specify a new type size, enter the size in the @{b}Point Size@{ub} numeric
+gadget.  This value should be in points.
+
+	Changes in the Type Control requester affect any currently selected
+text objects, or; if there are no selected objects, the changes affect the
+Current Attributes (the Current Attributes are the attributes inherited by
+any newly created objects).
+
+	You may change several attributes of a text object simultaneously
+using the @{b}Change@{ub} tool.  This will usually be much faster and more efficient
+than changing each attribute sequentially.  See the @{" Change " link OM_CHANGE} tool for more
+information.
+
+@ENDNODE
+
+
+@NODE OM_CVT2OBJ
+@TITLE "Object/Convert to Paths"
+@TOC Main
+@PREV TM_TYPEFACE
+@NEXT OM_ALIGN
+
+@{b}@{u}Menu Item:	Object/Convert to Paths@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Object/Convert to Paths@{ub} menu item to transform selected
+text and gradient* objects into groups of objects.  This is useful for
+special effects, such as skewing, or warping text, or distorting individual
+letters.
+
+	Each text object becomes a group composed of individual letter
+objects.  The group will need to be ungrouped before any special effects may
+be applied.
+
+	You may find it necessary to convert gradients to conventional paths
+for importing into other applications that do not support the gradient
+objects found in the extended IFF-DR2D file format used by ProVector 3.
+
+	*Converting gradient-filled objects to grouped objects is not
+implemented, yet.
+
+@ENDNODE
+
+
+@NODE OM_ALIGN
+@TITLE "Object/Align..."
+@TOC Main
+@PREV OM_CVT2OBJ
+@NEXT OM_GROUP
+
+@{b}@{u}Menu Item:	Object/Align...@{uu}@{ub}
+
+@{u}Hotkey:		a@{uu}
+
+	Choose the @{b}Object/Align...@{ub} menu item to open the Align requester.
+This requester provides several options for aligning selected objects
+relative to the grid or relative to each other.  Six gadgets at the top of
+the requester allow you to designate whether the selected objects will be
+aligned by their centers (@{b}Align:  Centers@{ub}), or any of the four corners of
+the bounding boxes (@{b}Align:  Top Left@{ub}, @{b}Top Right@{ub}, @{b}Bot Left@{ub}, @{b}Bot Right@{ub}), or
+aligning all the points of the objects (@{b}Align:  Points@{ub}).
+
+	The three gadgets grouped under the title @{b}Relative to grid lines:@{ub}
+(@{b}Horiz@{ub}, @{b}Vert@{ub}, and @{b}Both@{ub}) cause the objects to be aligned to the grid, either
+to the grid marks running horizontally, the grid marks verticlally, or to
+both.
+
+	The @{b}Across@{ub} and @{b}Down@{ub} gadgets (grouped under the title, "Relative to
+object") cause all selected objects to align horizontally to the farthest
+left of the objects (@{b}Across@{ub}), or vertically to the top most object (@{b}Down@{ub}).
+
+	Alignment with the @{b}Points@{ub} option is only possible @{b}Relative to grid
+lines@{ub}.  If @{b}Points@{ub} and @{b}Horiz@{ub} are selected, points will be moved up or down to
+the nearest horizontal grid line.  If @{b}Points@{ub} and @{b}Vert@{ub} are selected, points
+will be moved left or right to the nearest vertical grid line.  If @{b}Points@{ub} and
+@{b}Both@{ub} are selected, points will be moved to the nearest intersections of the
+horizontal and vertical grid lines.
+
+	It is important to note that the @{b}Points@{ub} alignment option actually
+changes the shape of the objects that it operates upon.
+
+@ENDNODE
+
+
+@NODE OM_GROUP
+@TITLE "Object/Group"
+@TOC OM_OBJECT
+@PREV OM_ALIGN
+@NEXT OM_UNGROUP
+
+@{b}@{u}Menu Item:	Object/Group@{uu}@{ub}
+
+@{u}Hotkey:		j@{uu}
+
+	Select the @{b}Object/Group@{ub} menu item to group (or 'j'oin) the currently
+selected objects.  Grouped objects are treated as one object for any of the
+object manipulations, such as @{b}Cut@{ub}, @{b}Copy@{ub}, @{b}Clone@{ub}, @{b}Rotate@{ub}, etc., while
+retaining their individual attributes.  The new group becomes the currently
+selected object.  Groups can be grouped with other objects or groups to form
+several levels of groups within groups.
+
+	Some object effects (eg. the @{b}Object/Effects/Blend@{ub} menu item) can not
+be performed on a group; the group must first be ungrouped.
+
+	See the @{" Object/UnGroup " link OM_UNGROUP} menu item for more information.
+
+@ENDNODE
+
+
+@NODE OM_UNGROUP
+@TITLE "Object/UnGroup"
+@TOC OM_OBJECT
+@PREV OM_GROUP
+@NEXT OM_RELAYER
+
+@{b}@{u}Menu Item:	Object/Ungroup@{uu}@{ub}
+
+@{u}Hotkey:		u@{uu}
+
+	Select the @{b}Object/Ungroup@{ub} to ungroup a group of objects.  The
+ungrouped objects will be unselected.  Groups can be grouped with other
+objects or groups to form several levels of groups within groups.  Thus, it
+may be necessary to reselect and ungroup groups within groups to break them
+down into their most elementary objects.
+
+	See the @{" Object/Group " link OM_GROUP} menu item for more information.
+
+@ENDNODE
+
+
+@NODE OM_RELAYER
+@TITLE "Object/Relayer"
+@TOC OM_OBJECT
+@PREV OM_UNGROUP
+@NEXT OM_OPENPATH
+
+@{b}@{u}Menu Item:	Object/Relayer@{uu}@{ub}
+
+@{u}Hotkey:		l@{uu}
+
+	Choose the @{b}Object/Relayer@{ub} menu item to reassign the currently
+selected object(s) to the current layer as set by the Layer requester. The
+object(s) will be deselected after relayering.
+
+	See also @{" View/Layers... " link VM_LAYERS}.
+
+@ENDNODE
+
+
+@NODE OM_PATH
+@TITLE "Object/Path  »"
+@TOC Main
+@PREV EM_SELECT_ALL
+@NEXT OM_EFFECT
+
+The Object/Path Sub-Menu:
+	@{" Open Path " link OM_OPENPATH}
+	@{" Close Path " link OM_CLOSEPATH}
+	@{" Smooth " link OM_SMOOTH}
+	@{" UnSmooth " link OM_UNSMOOTH}
+	@{" Merge " link OM_MERGE}
+	@{" Split " link OM_SPLIT}
+	@{" Fit Curve " link OM_FITCURVE}
+
+@ENDNODE
+
+
+@NODE OM_OPENPATH
+@TITLE "Object/Path/Open Path"
+@TOC OM_PATH
+@PREV OM_PATH
+@NEXT OM_CLOSEPATH
+
+@{b}@{u}Sub-Menu Item:	Object/Path/Open Path@{uu}@{ub}
+
+@{u}Command Key:	o@{uu}
+
+	Choosing the @{b}Object/Path/Open Path@{ub} menu item will change any
+selected closed objects into open objects.
+
+	See the @{" Object/Path/Close Path " link OM_CLOSEPATH} menu item for more information.
+
+@ENDNODE
+
+
+@NODE OM_CLOSEPATH
+@TITLE "Object/Path/Close Path"
+@TOC OM_PATH
+@PREV OM_OPENPATH
+@NEXT OM_SMOOTH
+
+@{b}@{u}Sub-Menu Item:	Object/Path/Close Path@{uu}@{ub}
+
+@{u}Command Key:	x@{uu}
+
+	Choosing the @{b}Object/Path/Close Path@{ub} menu item will change any
+selected open objects into closed objects.
+
+	See the @{" Object/Path/Open Path " link OM_OPENPATH} menu item for more information.
+
+@ENDNODE
+
+
+@NODE OM_SMOOTH
+@TITLE "Object/Path/Smooth"
+@TOC OM_PATH
+@PREV OM_CLOSEPATH
+@NEXT OM_UNSMOOTH
+
+@{b}@{u}Sub-Menu Item:	Object/Path/Smooth@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Object/Path/Smooth@{ub} menu item to smooth the currently
+selected objects.  Curves will be approximated from the existing endpoints
+of the objects. You can not smooth groups or text.
+
+	NOTE: Smoothing Bezier objects (including ellipses and smooth
+polygons) loses important information about the objects that can not be
+recovered by the @{" Object/Path/Unsmooth " link OM_UNSMOOTH} menu item.  If you find you have
+accidentally smoothed such an object, use the @{" Edit/Undo " link EM_UNDO} menu item to
+restore it.
+
+@ENDNODE
+
+
+@NODE OM_UNSMOOTH
+@TITLE "Object/Path/Unsmooth"
+@TOC Main
+@PREV OM_SMOOTH
+@NEXT OM_MERGE
+
+@{b}@{u}Sub-Menu Item:	Object/Path/Unsmooth@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Object/Path/Unsmooth@{ub} menu item to unsmooth the currently
+selected objects.  All curves (B-splines) in the objects will be simplified
+to straight lines. You can not unsmooth groups or text.
+
+	NOTE: Unsmoothing Bezier objects (including ellipses and smooth
+polygons) loses important information about the objects that can not be
+recovered by the @{" Object/Path/Smooth " link OM_SMOOTH} menu item.  If you find you have acci-
+dentally unsmoothed such an object, use the @{" Edit/Undo " link EM_UNDO} menu item to restore
+it.
+
+@ENDNODE
+
+
+@NODE OM_MERGE
+@TITLE "Object/Path/Merge"
+@TOC Main
+@PREV OM_UNSMOOTH
+@NEXT OM_SPLIT
+
+@{b}@{u}Sub-Menu Item:	Object/Path/Merge@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Object/Path/Merge@{ub} menu item to merge the selected objects
+into parent and subpolygons.  The hierarchy of the parent and subpolygons
+will be assigned according to the order in which the objects were selected.
+The first object selected will become the parent object, the second becomes
+subpolygon-A, the third object becomes subpolygon-B (a subpolygon of the
+first subpolygon), and so on.  All subpolygons will assume the attributes of
+the parent object.
+
+	If a subpolygon overlaps a parent, the common area becomes trans-
+parent.  When a combination of several subpolygons, or subpolygons and a
+parent share a common area the area will be either opaque or transparent
+depending upon the number of objects (subpolygons or a parent) that are
+overlapping.  If an even number of objects is involved, the area of overlap
+will be transparent.  If the number of objects is odd, the area will be
+opaque.
+
+	See also @{" Object/Path/Split " link OM_SPLIT}.
+
+@ENDNODE
+
+
+@NODE OM_SPLIT
+@TITLE "Object/Path/Split"
+@TOC Main
+@PREV OM_MERGE
+@NEXT OM_FITCURVE
+
+@{b}@{u}Sub-Menu Item:	Object/Path/Split@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}Object/Path/Split@{ub} menu item to split an object and its
+related subpolygons into separate objects.  Note that the subpolygons will
+not regain their original attributes.  They will retain the attributes of
+the former parent.  See the @{" Object/Path/Merge " link OM_MERGE} menu item for details.
+
+@ENDNODE
+
+
+@NODE OM_FITCURVE
+@TITLE "Object/Path/Fit Curve"
+@TOC OM_PATH
+@PREV OM_SPLIT
+@NEXT OM_EFFECT
+
+@{b}@{u}Sub-Menu Item:	Object/Path/Fit Curve@{uu}@{ub}
+
+@{u}Command Key:	f@{uu}
+
+	Choosing the @{b}Object/Path/Fit Curve@{ub} menu item alters the number of
+points and curves that define the shape of selected objects; based on the
+values in the @{b}Curve Tolerance@{ub} and @{b}Break Angle@{ub} numeric gadget in the
+@{" Edit Prefs " link SM_EDIT} requester.
+
+	This menu item can be used to simplify complex shapes (for instance
+shapes that have too many points for a PostScript® printer to print
+properly).
+
+	The larger the value of the @{b}Curve Tolerance@{ub} setting the more
+relaxed, or simplified, the objects will become.
+
+@ENDNODE
+
+
+@NODE OM_EFFECT
+@TITLE "Object/Effect  »"
+@TOC Main
+@PREV OM_PATH
+@NEXT OM_SKEW
+
+The Object/Effect Sub-Menu:
+	@{" Skew " link OM_SKEW}
+	@{" Mirror " link OM_MIRROR}
+	@{" Warp " link OM_WARP}
+	@{" Perspective... " link OM_PERSP}
+	@{" Blend... " link OM_BLEND}
+
+	You must apply the @{" Object/Convert to Paths " link OM_CVT2OBJ} menu item to a text
+object before using these effects upon it.
+
+@ENDNODE
+
+
+@NODE OM_SKEW
+@TITLE "Object/Effect/Skew"
+@TOC OM_EFFECT
+@PREV OM_EFFECT
+@NEXT OM_MIRROR
+
+@{b}@{u}Sub-Menu Item:	Object/Effect/Skew@{uu}@{ub}
+
+@{u}Hot Key:	/@{uu}
+
+	The @{b}Object/Effect/Skew@{ub} menu item may be used to skew (or shear)
+selected objects.  Select the object(s) you wish to skew, then click-and-
+drag the mouse in the direction you wish to skew the object(s).  The amount
+of distortion of the object(s) will be directly proportional to the distance
+that you drag the mouse pointer.
+
+	As you drag the Mouse Pointer, you will see a wireframe represen-
+tation of the skewed object(s).  Release the mouse button to render the
+skewed objects.
+
+	If you press a @{b}Shift@{ub} key while you click-and-drag, the skewing will
+be constrained to 45 degree increments.
+
+	You must apply the @{" Object/Convert to Paths " link OM_CVT2OBJ} menu item to a text
+object before using this effect upon it.
+
+@ENDNODE
+
+
+@NODE OM_MIRROR
+@TITLE "Object/Effect/Mirror"
+@TOC OM_EFFECT
+@PREV OM_SKEW
+@NEXT OM_WARP
+
+@{b}@{u}Sub-Menu Item:	Object/Effect/Mirror@{uu}@{ub}
+
+@{u}Hot Key:	| (Shift-\)@{uu}
+
+	Choose the @{b}Object/Effect/Mirror@{ub} menu item to flip an object along
+any axis.  Select the object(s) you wish to mirror, then click-and-drag the
+Mouse Pointer to define the axis across which the object(s) will be mirrored.
+
+	As you drag the Mouse Pointer, you will see a wireframe
+representation of the axis and the mirrored objects.  Release the mouse
+button to render the mirrored objects.
+
+	If you press a @{b}Shift@{ub} key while you click-and-drag, the mirror axes
+will be constrained to 45 degree increments.
+
+	You must apply the @{" Object/Convert to Paths " link OM_CVT2OBJ} menu item to a text
+object before using this effect upon it.
+
+@ENDNODE
+
+
+@NODE OM_WARP
+@TITLE "Object/Effect/Warp"
+@TOC OM_EFFECT
+@PREV OM_MIRROR
+@NEXT OM_PERSP
+
+@{b}@{u}Sub-Menu Item:	Object/Effect/Warp@{uu}@{ub}
+
+@{u}Hot Key:		W@{uu}
+
+	Choose the @{b}Object/Effect/Warp@{ub} menu item to warp or distort
+object(s). Select the object(s) with the Mouse Pointer.  A box will appear
+around the object(s) with 12 handles on it.  If you click-and-drag one of
+these handles, you will see a wireframe representation of the object as it
+is proportionally distorted.  You may move any or all of the handles as many
+times as necessary to achieve the effect you desire, then press the Return
+key to accept your changes.
+
+	Interesting text effects may be achieved by converting text objects
+with the @{" Object/Convert to Paths " link OM_CVT2OBJ} menu item, then warping them.
+
+@ENDNODE
+
+
+@NODE OM_PERSP
+@TITLE "Object/Effect/Perspective..."
+@TOC OM_EFFECT
+@PREV OM_WARP
+@NEXT OM_BLEND
+
+@{b}@{u}Sub-Menu Item:	Object/Effect/Perspective...@{uu}@{ub}
+
+@{u}Hotkey:		p@{uu}
+
+	The @{b}Object/Effect/Perspective...@{ub} menu item may be used to rotate
+object(s) in three-dimensional space.  A requester will open with numerous
+options for setting the rotation in the X, Y, and Z axes, as well as the
+viewpoint of the observer.  As you change the values, a wireframe
+representation of the perspective will update in the project window.
+
+	The values of the @{b}X@{ub}, @{b}Y@{ub}, and @{b}Z Dist@{ub} numeric gadgets offset the
+object(s) by the specified distances along the respective axes.  The @{b}-@{ub} and @{b}+@{ub}
+gadgets will increment the @{b}Dist@{ub} gadgets in steps of -1 or +1.  Fractional
+(decimal) values may be entered into the numeric gadgets.
+
+	The values of the @{b}X@{ub}, @{b}Y@{ub}, and @{b}Z Rot@{ub} numeric gadgets determined the
+rotation of the object(s) in degrees about the respective axes.  The @{b}-@{ub} and @{b}+@{ub}
+gadgets will increment the @{b}Rot@{ub} gadgets in steps of -5 or +5 degrees.
+Fractional (decimal) values may be entered into the numeric gadgets.
+
+	The value of the @{b}Eye Dist@{ub} numeric gadget determines the apparent
+distance of the observer from the focal plane onto which the object(s) are
+projected.  The @{b}-@{ub} and @{b}+@{ub} gadgets will increment the @{b}Eye Dist@{ub} gadget in steps
+of - or + 33 percent.  A fractional (decimal) value may be entered into the
+numeric gadget.
+
+	If the @{b}Clone@{ub} gadget is selected, the original object(s) will be
+cloned, then rotated in perspective, leaving the original objects unchanged.
+
+	If the values of the @{b}X Tiles@{ub} and @{b}Y Tiles@{ub} numeric gadgets are greater
+than 1, the object(s) will be cloned and offset in the X and Y direction,
+then rotated in perspective.
+
+	The @{b}Reset@{ub} gadget will returns all the Perspective settings to their
+original values, (zero for the @{b}X@{ub}, @{b}Y@{ub}, @{b}Z Dist@{ub} and @{b}Rot@{ub} gadgets, 1 for the @{b}X@{ub}, @{b}Y
+Tiles@{ub} and bEye Dist.  This also returns the object preview to its current
+perspective.
+
+	When the @{b}OK@{ub} gadget is selected, the object will be rendered in the
+new perspective.  The current perspective settings will be remembered, the
+next time the Perspecive requester is opened.
+
+	Interesting text effects may be achieved by converting text objects
+with the @{" Object/Convert to Paths " link OM_CVT2OBJ} menu item, then putting them into per-
+spective.
+
+@ENDNODE
+
+
+@NODE OM_BLEND
+@TITLE "Object/Effect/Blend..."
+@TOC OM_EFFECT
+@PREV OM_PERSP
+@NEXT OM_EFFECT
+
+@{b}@{u}Sub-Menu Item:	Object/Effect/Blend...@{uu}@{ub}
+
+@{u}Hotkey:		#@{uu}
+
+	Choose the @{b}Object/Effect/Blend...@{ub} menu item to create intermediate,
+transitional, objects that blend between the shapes of two selected objects.
+
+	The value in the @{b}Steps@{ub} numeric gadget determines how many tran-
+sitional steps will be created, including the two original objects.  The
+initial value will reflect the number of colors in the project palette
+between the objects, including their colors.
+
+	The @{b}Speed@{ub} cycle gadget has five options, @{b}Const,@{ub} @{b}Accel,@{ub} @{b}Decel,@{ub}
+@{b}Sin,@{ub} and @{b}ASin.@{ub}  If @{b}Const@{ub} (Constant) is selected, the transitions will be
+evenly distributed from the the first to the last.  If @{b}Accel@{ub} (Accelerate) is
+selected the distribution of the transitions will be biased towards the
+shape of the second object.  If @{b}Decel@{ub} (Decelerate) is selected, the distri-
+bution of the transitions will be biased towards the shape of the first
+object.
+
+	In other words, with @{b}Accel@{ub} the rate of change increases as it
+approaches the second object, while with @{b}Decel@{ub} the rate of change slows as
+it approaches the second object.
+
+	With @{b}Sin,@{ub} the rate of change increases as it approaches the midway
+point of the transitions, then decreases from the mid-point to the second
+object.  With @{b}ASin,@{ub} the rate of change decreases as it approaches the midway
+point of the transitions, then increases from the mid-point to the second
+object.
+@REM /*** Did I get this right? ***/
+
+	The @{b}Start %@{ub} slider specifies where in the continuum between the two
+objects that the first transitional object should be calculated.  The @{b}End %@{ub}
+slider specifies where in the continuum between the two objects that the
+last transitional object should be calculated.  By default, these values
+will reflect a division of the continuum into equal segments.  The @{b}Start %@{ub}
+and @{b}End %@{ub} sliders will automatically update to reflect changes in the @{b}Steps@{ub}
+numeric gadget, but you may adjust them after setting the @{b}Steps@{ub} value to
+bias them closer to either of the original objects or further away.
+
+	If the @{b}Fills@{ub} check box is selected, the transitional objects will be
+assigned fill values between the fill values of the original objects based
+on the current palette.
+
+	If the @{b}New Colors@{ub} check box is selected as well as @{b}Fills@{ub}; new,
+transitional RGB (Red/Blue/Green) values will be calculated for the
+intermediate objects, based on the RGB values of the original objects.
+
+	If the @{b}Lines@{ub} check box is selected, it will blend line weights and
+line colors (if they are different).
+
+	If the @{b}Match Segs@{ub} (Match Segments) check box is selected, it will
+try to find a correspondence between line and curve segments of one object
+and the segments of the other object.  It will then use this correspondence
+as a basis for the blend.  If @{b}Match Segs@{ub} is not checked, it will assume that
+the first point of the one object corresponds with the first of the other
+object; the second point of one corresponds with the second point of the
+other, etc.; and use that as the basis for the blend.
+
+	You must apply the @{" Object/Convert to Paths " link OM_CVT2OBJ} menu item to a text
+object before using this effect upon it.
+
+@ENDNODE
+
+
+@NODE VM_100
+@TITLE "View/100%"
+@TOC Main
+@PREV Main
+@NEXT VM_ZOOMIN
+
+@{b}@{u}Menu Item:	View/100%@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}View/100%@{ub} menu item will display your drawing "life size."  That
+is, an inch in your drawign should equal an inch on your monitor screen.
+
+@ENDNODE
+
+
+@NODE VM_ZOOMIN
+@TITLE "View/Zoom In"
+@TOC Main
+@PREV VM_100
+@NEXT VM_ZOOMOUT
+
+@{b}@{u}Menu Item:	View/Zoom In@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}View/Zoom In@{ub} menu item to zoom in on the center of your
+drawing.  Each time you choose this menu item, your drawing is magnified by
+2X.
+
+	See the @{" View/Zoom Out " link VM_ZOOMOUT} menu item, and the
+@{" Magnify " link VM_INZOOM} tool.
+
+@ENDNODE
+
+
+@NODE VM_ZOOMOUT
+@TITLE "View/Zoom Out"
+@TOC Main
+@PREV VM_ZOOMIN
+@NEXT VM_PAGE
+
+@{b}@{u}Menu Item:	View/Zoom Out@{uu}@{ub}
+
+@{u}Hotkey:		Z@{uu}
+
+	Choose the @{b}View/Zoom Out@{ub} menu item to "zoom out" from the portion of
+your project that is currently displayed.  This will display an area of your
+project twice as large as the current area.  The objects in your project
+will thus appear smaller.  Note that you cannot "zoom out" past the
+boundaries of your project.
+
+	You may "zoom out" at almost any stage of creating or editing an
+object.
+
+	This menu item is equivalent to the shift-click operation of the
+@{" Magnify " link VM_INZOOM} tool.
+
+	Also, see the @{" View/Zoom In " link VM_ZOOMIN} menu item.
+
+@ENDNODE
+
+
+@NODE VM_PAGE
+@TITLE "View/Full Page
+@TOC Main
+@PREV VM_ZOOMOUT
+@NEXT VM_WIDTH
+
+@{b}@{u}Menu Item:	View/Full Page@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-Z@{uu}
+
+	Choose the @{b}View/Full Page@{ub} menu item to zoom out from a magnified
+view to a full view of the entire project (drawing).
+
+@ENDNODE
+
+
+@NODE VM_WIDTH
+@TITLE "View/Full Width"
+@TOC Main
+@PREV VM_PAGE
+@NEXT VM_HEIGHT
+
+@{b}@{u}Menu Item:	View/Full Width@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}View/Full Width@{ub} menu item will adjust the current view of your
+drawing to show its full width.
+
+@ENDNODE
+
+
+@NODE VM_HEIGHT
+@TITLE "View/Full Height"
+@TOC Main
+@PREV VM_WIDTH
+@NEXT VM_DEFINE
+
+@{b}@{u}Menu Item:	View/Full Height@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}View/Full Height@{ub} menu item will adjust the current view of your
+drawing to show its full height.
+
+@ENDNODE
+
+
+@NODE VM_DEFINE
+@TITLE "View/Full Height"
+@TOC Main
+@PREV VM_WIDTH
+@NEXT VM_GRID
+
+@{b}@{u}Menu Item:	View/User Defined...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	@{b}View/User Defined...@{ub} is equivalent to the selecting the @{" Magnify " link VM_INZOOM}
+menu item.
+
+@ENDNODE
+
+
+@NODE VM_GRID
+@TITLE "View/Grid..."
+@TOC Main
+@PREV VM_DEFINE
+@NEXT VM_LAYERS
+
+@{b}@{u}Menu Item:	View/Grid...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	 Choosing the @{b}View/Grid...@{ub} menu item opens a small requester for
+defining the spacing between the grid lines without having to open the
+@{" Settings/Page Prefs... " link SM_PAGE} requester.  You will be prompted to enter a value.
+This value is in the current units.  The default value is 1.0 inches, but
+may be changed via the @{b}GridSize@{ub} Tool Type.
+
+	This requester may also be opened by Shift-clicking on either the
+@{b}Grid Display@{ub} or @{b}Grid Snap@{ub} tools.
+
+@ENDNODE
+
+
+@NODE VM_LAYERS
+@TITLE "View/Layers..."
+@TOC Main
+@PREV VM_GRID
+@NEXT VM_RULERS
+
+@{b}@{u}Menu Item:	View/Layers...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-L@{uu}
+
+	Choose the @{b}View/Layers...@{ub} menu item to control the arragement and
+status of layers in the current project.
+
+	The largest and most important area in the requester is the list of
+layers present in the project.  The layers are shown in the list in the same
+order as they are displayed in the project. You may scroll through the list
+by using the scroll bar to the right of the list.  The letters to the left
+of each layer name signifies the status of the layer.  These letters may be
+"C", "E", "L", or "H".  These signify "Current", "Edit", "Lock" and "Hide",
+respectively.  The Current layer is that layer in which newly created
+objects are placed.  An Editable layer allows objects in that layer to be
+modified.  A Locked layer displayes the objects in the layer, but does not
+allow the objects to be modified.  A Hidden layer is not displayed on the
+screen at all.
+
+	At times, another character may be shown immediately to the right of
+the status letter in the layers list.  This character may be "+", indicating
+that the layer was added during this layer editing session; "-" indicating
+that this layer is marked to be deleted; or "*" indicating that the layer
+has been otherwise modified during this layer editing session.
+
+	There are four radio buttons immediately to the left of the layer
+list.  The buttons are @{b}Current@{ub}, @{b}Hide@{ub}, @{b}Lock@{ub}, and @{b}Edit@{ub}. The
+gadgets are highlighted according to the status of the currently selected
+layer in the layer list.  You may modify the status of the selected layer by
+clicking on the appropriate gadget.
+
+	You may reposition the selected layer in the layer list by using the
+gadgets below the list.  These gadgets are labeled @{b}Up@{ub}, @{b}Down@{ub}, @{b}Top@{ub}, and
+@{b}Bottom@{ub}, and they perform the actions with which they are labelled.
+
+	To rename the currently selected layer, click on the @{b}Rename@{ub}
+gadget.  The text gadget will become activated.  Type in the new name you
+wish the layer to have, then press the @{b}Return@{ub} key.  The layer will be
+renamed.
+
+	Note that layer names may have mixed case in them, but that they are
+compared as if all letters were in upper case.  Thus, if you had an existing
+layer named "MyLayer," and attempted to rename another layer as "MYLAYER;"
+it would consider them identical names, and not allow the rename.  This also
+applies to creating new layers.  This is consistent with AmigaDOS filenaming
+conventions.
+
+    To create a new layer, click on the @{b}Create@{ub} gadget.  The text gadget
+will be activated.  Type in the name of the layer you wish to create.  Again,
+ProVector will reject attempts to have multiple layers with the same name.
+
+	To delete a layer, simply click on the @{b}Delete@{ub} gadget.  You may
+undelete a deleted layer by clicking again on the @{b}Delete @{ub}gadget.
+
+	Once you are done editing the layers, click on the @{b}OK@{ub} or @{b}Cancel@{ub}
+gadget.  Note that no changes are actually performed until you click @{b}OK@{ub}.
+Note also that there is no way to @{b}undo@{ub} the deletion of a layer.  ProVector
+will warn you when you are about to delete layers.
+
+@ENDNODE
+
+
+@NODE VM_RULERS
+@TITLE "View/Rulers..."
+@TOC Main
+@PREV VM_LAYERS
+@NEXT Main
+
+@{b}@{u}Menu Item:	View/Rulers...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choose the @{b}View/Rulers...@{ub} to open the Rulers requester.  The top two
+gadgets in the Ruler requester, @{b}Hide@{ub} and @{b}Show@{ub} simply turn the display of
+rulers on and off on a project by project basis.
+
+	The value in the @{b}Units@{ub} text gadget determines the frequency of label
+tickmarks.  This value is assumed to be in the current units.
+
+	For example, a value of "1" (the default) with the current units set
+to inches will label the rulers at one inch increments; @{b}Units=.5@{ub} will label
+every half-inch;  @{b}Units=2@{ub} will label every two inches.
+
+	If the project window is sized too small to allow room for the
+labels to be displayed at the current settings, or the page size simply too
+large for the maximum window size, the rulers will show the coordinates of
+the upper-left corner of the project window, so that you will still have
+some point of reference.  You may then open the Rulers requester and set a
+larger increment for the @{b}Units:@{ub} value to accomodate the window size.
+
+	The value in the @{b}Major divisions:@{ub} text gadget is used to divide the
+distance between label tickmarks, and place smaller tickmarks at these
+intervals.  The default value is "4" which places a major tickmark at every
+quarter-inch.
+
+	The value in the @{b}Minor divisions:@{ub} text gadget is used to divide the
+distance between @{b}Major@{ub} tickmarks, and place smaller tickmarks at these
+intervals.  The default value is "4" which places a minor tickmark at every
+sixteenth of an inch.
+
+@ENDNODE
+
+
+@NODE  VM_Refresh
+@TITLE "View/Refresh"
+@TOC Main
+@PREV VM_LAYERS
+@NEXT Main
+
+@{u}@{b}Menu Item:	View/Refresh@{ub}@{uu}
+
+@{u}Hotkey:	Spacebar@{uu}
+
+	Choosing the @{b}View/Refresh@{ub} menu item will force ProVector to redraw
+or render the entire active project window.
+
+	Occasionally, canceling a tool or interrupting a refresh may leave
+the project window partially or even incorrectly rendered.  You can correct
+this by choosing @{b}View/Refresh@{ub}, or pressing the @{b}Spacebar@{ub}.  This will force a
+refresh of the project window anytime you suspect your drawing is incor-
+rectly rendered.
+
+@ENDNODE
+
+
+@NODE SM_ICONS
+@TITLE "Create Icons?"
+@TOC Main
+@PREV Main
+@NEXT SM_DISP
+
+@{b}@{u}Menu Item:	Create Icons?@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Settings/Create Icons?@{ub} menu item lets you specify whether you
+wish ProVector to create an icon associated with your project, or to simply
+save the project file.
+
+	Selecting this menu toggles a checkmark to the left of the menu
+item.  When the checkmark is displayed, icons will be created.
+
+@ENDNODE
+
+
+@NODE SM_DISP
+@TITLE "Settings/Disp Prefs..."
+@TOC Main
+@PREV SM_ICONS
+@NEXT SM_PAGE
+
+@{b}@{u}Menu Item:	Settings/Display Prefs...@{uu}@{ub}
+
+@{u}Command Key:	Right_Amiga-D@{uu}
+
+	Choosing the @{b}Settings/Disp Prefs...@{ub} menu item opens the Display
+Prefs requester.  This requester allows you to set a variety of options
+related to how ProVector displays your drawings.  These options include
+whether ProVector runs on the Workbench or a Custom screen, the Screen Mode
+if it is on a Custom screen, whether the display is Monochrome or Color,
+Dithered or Undithered, four levels of Preview (Wireframe and three fill
+options), and finally, whether various ProVector utility windows are open.
+
+	In the upper-left of the requester, a pair of radio buttons let you
+set whether ProVector opens on the @{b}Workbench@{ub} or its own @{b}Custom@{ub} screen. To
+the right of these buttons, the current Screen Mode and resolution settings
+are displayed.  When the @{b}Custom Screen@{ub} Type radio button is selected,
+ProVector will open on its own Public Screen by the name of "PROVECTOR."
+
+	Furthermore, the @{b}Select@{ub} gadget below the @{b}Screen Mode@{ub} display will
+become available (when the @{b}Workbench@{ub} radio button is selected, this gadget
+is ghosted). The @{b}Select@{ub} gadget will open the standard Amiga Screen Mode
+requester, allowing you to set the Screen Mode, Overscan, and Color Depth of
+the ProVector screen.
+
+	When the @{b}Mono@{ub} gadget is selected, ProVector will use a screen (ie,
+pen or hardware) color map consisting only of gray scales.  This produces
+less flicker when dithered colors are rendered. In addition, actual gray
+scales are rendered much more accurately.  Be aware that this does not change
+the component values (RGB, CMYK, etc.) of a drawing's palette, only the way
+in which the colors are displayed. Thus, a grey on screen could actuall be a
+bright red.
+
+	When the @{b}Dither@{ub} gadget is selected, ProVector will use dithering to
+approximate all the colors in a drawing's palette, no matter what the screen
+color map is.  When the gadget is not selected, each color is instead
+displayed in the closest available screen color.  A ProVector drawing may
+potentially have as many as 16 million colors in it; however, the
+conventional (ie. non-HAM) Amiga® display modes allow a maximum of 256
+colors.  Dithering allows ProVector to display a reasonable approximation of
+the additional colors.
+
+	The @{b}Preview@{ub} radio buttons allow you to limit the display certain
+drawing attributes to increase the rendering speed of ProVector.  @{b}Wireframe@{ub}
+is the fastest preview mode, but only renders the outlines of objects, and
+does not render line weights.  In @{b}Fill@{ub} preview mode, the solid fills and
+line weights of objects are rendered, but not the more complex fills such as
+@{" Patterns " link OM_OBJ2FILL}, @{" Masks " link EM_PASTE_INSIDE}, and @{" Gradients " link OM_Gradient} (masks and gradients appear as solid
+fills).  The Previews modes are progressively more complex.  Thus, @{b}Pattern@{ub}s
+mode will render all of the above details, plus pattern fills and masks;
+likewise @{b}Gradients@{ub} adds the rendering of gradient fills.
+
+	The Preview mode also effects object selection.  If you are in any
+Preview mode except @{b}Wireframe@{ub}, you may click the Left-Mouse Button anywhere
+within the boundaries of a filled object to select it; while if you are in
+@{b}Wireframe@{ub} mode, you must click directly upon the outline of the object to
+select it.  In @{b}Wireframe@{ub} mode, you may actually click through a filled
+object, to select the outline of an object underneath.
+
+	When the @{b}Toolbox@{ub} check box is checked, the @{" Toolbox " link Toolbox} will be
+opened.  When the it is not checked, the Toolbox will be closed.
+
+	When the @{b}Status@{ub} check box is checked, the @{" Status " link Status} window will be
+opened.  When the it is not checked, the Status window will be closed.
+
+	When the @{b}Coords@{ub} check box is checked, the @{" Coordinate " link Coords} window will
+be opened.  When the it is not checked, the Coordinate window will be closed.
+
+	When you have finished modifying your Display Prefs, select the @{b}OK@{ub}
+gadget.  Any changes to the Screen Type, Mode, or Color Depth will require
+ProVector to close its current screen and reopen its screen in the new mode.
+If any other applications have windows open on the PROVECTOR Public Screen,
+you will be prompted to "Close all visitors first," before ProVector may
+close its screen.
+
+	If you do not want the Display Prefs to take effect, select @{b}Cancel@{ub}
+instead.
+
+
+@{u}The Display Aspect Ratio@{uu}
+
+	Depending on the Screen Mode you have selected and your monitor, the
+aspect ratio of your display may be distorted either horizontally or
+vertically.  (ie. When you choose the @{b}View/100%@{ub} menu item, a one inch by one
+inch square may not be one inch long either horizontally or vertically.)
+
+	Most monitors have at least some controls that allow you to correct
+for this problem; however, they vary greatly in the amount of correction
+that is possible.
+
+	Additional correction is possible through the @{b}XTPI@{ub} and @{b}YTPI@{ub} Tool
+Types in the ProVector tool icon.  To adjust the aspect ratio of the
+ProVector display using these Tool Types, first choose the @{b}View/100%@{ub} menu
+item.  Set your grid to one inch, and turn on @{" Grid Display " link GM_DISP}.
+
+	Measure the distance between grid points; if they are not one inch
+apart, either horizontally or vertically, drag the ProVector screen down, so
+that you can see the Workbench.  Select the ProVector tool icon, and choose
+the @{b}Workbench Icons/Information...@{ub} menu item.
+
+	In the scrolling list of Tool Types, find the @{b}XTPI@{ub} and @{b}YTPI@{ub} entries.
+Both Tool Types have default values of 1400.  Increase or decrease the
+values proportionally to correct the inaccuracy of the display.  @{b}XTPI@{ub}
+(X-axis Ticks Per Inch) is used to increase or decrease the display in the
+horizontal direction.  @{b}YTPI@{ub} (Y-axis Ticks Per Inch) is used to increase or
+decrease the display in the vertical direction.
+
+	Examples of the use of these Tool Types follow (ideal values for the
+two settings may or may not be equal; these are the defaults):
+
+	@{b}XTPI = 1400
+	YTPI = 1400@{ub}
+
+	You will likely need to experiment with several values before you
+discover the best ones for your system.  Since ProVector only reads its Tool
+Types at startup, you will need to quit and restart ProVector each time you
+change the settings.
+
+@REM /*** Any ideas to clarify XTPI...? ***/
+@ENDNODE
+
+
+@NODE SM_PAGE
+@TITLE "Settings/Default Page..."
+@TOC Main
+@PREV SM_DISP
+@NEXT SM_EDIT
+
+@{u}@{b}Menu Item:	Settings/Default Page...@{ub}@{uu}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choosing the @{b}Settings/Default Page...@{ub} menu item opens a requester
+identical to @{" Project/Page Setup... " link FM_PAGE}; and is used in the same way.  However,
+here it is used to set the page layout attributes of the default project.
+These are the attributes of the "Untitled" page created by the @{" Project/New " link PM_NEW}
+menu item.
+
+	If you select the @{b}Use@{ub} gadget, all @{b}New@{ub} ("Untitled") projects will use
+these settings, until you quit ProVector.
+
+	If you select the @{b}Save@{ub} gadget, each time ProVector is loaded, these
+settings will become the defaults for all @{b}New@{ub} projects, including the
+"Untitled" project created when ProVector first opens.
+
+	When you are done modifying your Default Page, select the @{b}OK@{ub} gadget
+to confirm your changes. If you do not wish your changes to take effect,
+select @{b}Cancel@{ub} instead.
+
+@ENDNODE
+
+
+@NODE SM_EDIT
+@TITLE "Settings/Edit Prefs..."
+@TOC Main
+@PREV SM_PAGE
+@NEXT SM_FONTMGR
+
+@{u}@{b}Menu Item:	Settings/Edit Prefs...@{ub}@{uu}
+
+@{b}Command Key:	Right_Amiga-E@{ub}
+
+	Choosing the @{b}Settings/Edit Prefs...@{ub} menu item opens the Edit Prefs
+requester.  Use this requester to set global editing preferences that effect
+all projects.
+
+	When the @{b}Fast Edit@{ub} checkbox is selected, ProVector will display
+simple bounding-boxes rather than the actual object outlines during manipula-
+tions (such as @{b}Clone@{ub}, @{b}Move@{ub}, @{b}Rotate@{ub}, and @{b}Scale@{ub}).  The @{b}Ellipse@{ub} tool, and
+@{b}Regular Polygon@{ub} (Rectangle) tool also will only display bounding boxes, while
+the Drawing tool will not render a curve until all four points that compose
+it have been entered.  Lastly, Object Editing (editing individual points of
+an object) will display only straight lines between points as they are
+modified.
+
+	This can significantly increase the speed of the above operations
+when roughing out your initial drawing.  Deselecting the @{b}Fast Edit@{ub} gadget
+will restore the WYSISYG mode of operation for these operations.
+
+	When the @{b}Tools Stay@{ub} checkbox is selected, the @{b}Move@{ub}, @{b}Clone@{ub}, @{b}Rotate@{ub},
+and @{b}Scale@{ub} tools will stay active after use.  The exception to this is when
+the tools are in modes that require additional input.  For instance, if
+@{b}Scale@{ub} is set to Fixed it will deselect after each use as it does when the
+@{b}Tools Stay@{ub} chechbox is not activated.
+
+	If @{b}Tools Stay@{ub} is deselected, these tools will deactivate after
+each use.
+
+	When the @{b}Scale Lines@{ub} checkbox is selected, ProVector will scale the
+weights of the borders in objects as the objects themselves are scaled.
+ProVector chooses the larger of the horizontal and vertical scales when
+scaling the line weights.
+
+	When the @{b}Select New@{ub} checkbox is highlighted (the default), any newly
+created object will be automatically selected.  When @{b}Select New@{ub} is off, new
+objects will not be selected as they are created.
+
+	The numeric gadgets labeled @{b}Spline Accuracy@{ub} and @{b}Spline Steps@{ub}
+control how precisely ProVector renders curves.  In most circumstances,
+users will not need to adjust these values.  The actual mechanics of these
+two gadgets is explained in detail in the ProVector documentation; briefly,
+though, the lower the @{b}Spline Accuracy@{ub} and the higher the @{b}Spline Steps@{ub}, the
+more accurately splines are rendered.
+
+	Decreasing the spline rendering accuracy can speed up rendering and
+conserve memory when working with early drafts of very complex drawings.
+Increasing accuracy may be useful with certain types of output, particularly
+HP-GL, or other outputs devices that can not render true curves.  For the
+latter devices, turning off Spline Accuracy altogether (setting it to "0"
+(zero) and increasing Spline Steps to a large value (50 is a good starting
+value) will give better output.
+
+	The @{b}Undo depth@{ub} numeric gadget controls how many steps of Undo
+ProVector will allow.  Note that large values of @{b}Undo depth@{ub} will require
+large amounts of free memory.
+
+	The @{b}Curve Tolerance@{ub} numeric gadget controls the accuracy of curve
+fitting used by the @{" Freehand " link DM_FREEHAND} tool and the @{" Object/Path/Fit Curve " link OM_FITCURVE} menu
+item.  This value represents the distance in pixels from the ideal line (or
+an existing line in the case of the @{b}Fit Curve@{ub} menu item).  Lower numbers will
+result in more accurate curves; however, a larger number of points will be
+required to achieve this accuracy.  When @{b}Curve Tolerance@{ub} is set to 0, no
+curve fitting will be attempted.
+
+	The @{b}Break Angle@{ub} numeric gadget also relates to curve fitting used by
+the @{b}Freehand@{ub} tool and the @{b}Object/Path/Fit Curve@{ub} menu item.  The value of the
+@{b}Break Angle@{ub} represents the angle formed by the extension of the first line
+segment through its last point, and the next line segment.  Generally (this
+is somewhat dependent upon the image), the larger the @{b}Break Angle@{ub} value, the
+more curves are used to represent the line, and the smoother the transition
+between individual splines.  A @{b}Break Angle@{ub} value of 0 (zero) turns off
+curve-fitting altogether; the trace will be composed entirely of straight
+lines.  Thus, either too large or too small a @{b}Break Angle@{ub} value may create
+unnecessary points in the drawing.
+
+	The @{b}Magnet Strength@{ub} numeric gadget controls how strongly Magnetized
+objects attract the input points.  This value represents the distance in
+pixels within which input points will be attracted to the Magnetized objects.
+
+	When you are done modifying your Edit Prefs, select the @{b}OK@{ub} gadget to
+confirm your changes. If you do not wish your changes to take effect, select
+@{b}Cancel@{ub} instead.
+
+@ENDNODE
+
+
+@NODE SM_FONTMGR
+@TITLE "The Font Manager"
+@TOC Main
+@PREV SM_EDIT
+@NEXT SM_SAVE
+
+@{b}@{u}Menu Item:	Settings/Font Manager...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	Choosing the @{b}Settings/Font Manager...@{ub} menu item opens the Font
+Manager.  The Font Manager lets you inform ProVector of numerous aspects of
+your available typefaces; where the files are located, whether they are
+resident in your printer, or should be downloaded, etc.  The Font Manager
+currently supports PostScript Type 1 and ProVector OFNT typefaces.
+
+	The Font Manager contains a scrolling list of your available fonts.
+The current font will be highlighted.  To the left of each font name, will
+be the one of the following flags: RESI (Resident), DNLD (DownLoad), RNDR
+(Render), or OFNT (ProVector font).
+
+	Select the @{b}Add@{ub} gadget to add a new font to the list.  A file
+requester will open, allowing you to select the font from the directory it
+is stored in.
+
+	When you add a new Type 1 font, you may use the cycle gadget to
+specify whether the font is already present in your printer (@{b}Resident@{ub}), the
+entire font should be downloaded (@{b}Download@{ub}), or just the individual
+character outlines used by the text objects should be sent to the printer
+(@{b}Render@{ub}).
+
+	If a new font is a ProVector (OFNT) font, it will automatically be
+set to @{b}Render@{ub} to the printer.
+
+	You may assign a default font to be the current font whenever
+ProVector is loaded, or a new project is created (with @{b}Project/New@{ub}).  Simply
+select the font from the font list, then click on the @{b}Default@{ub} gadget.  If
+you then select the @{b}Use@{ub} gadget, the font will become the default font for
+any new projects you create during this session with ProVector.  If you
+select the @{b}Save@{ub} gadget, the font also will be the default font the next time
+you load ProVector.
+
+	If you wish to remove a font entry from the list, click on the name
+of the font in the scrolling list, then click on the @{b}Remove@{ub} gadget.  This
+will only remove the font name from the list of fonts ProVector manages.  It
+will not delete the font from you disk.
+
+	Once you are done editing your font list, you may select the Use
+gadget, for your changes to take effect in the current project.  If you
+select the @{b}Save@{ub} gadget, the changes will be saved to the default font list
+used by all new projects.
+
+	The Font Manager stores its information in the a file called
+"PV_FontList," found in the PV_Type directory.  This file may be edited with
+a conventional text editor, if you are careful to follow the format of the
+font entries already present.
+
+@ENDNODE
+
+
+@NODE SM_LOAD
+@TITLE
+@TOC Main
+@PREV SM_EDIT
+@NEXT SM_SAVE
+
+@{b}Settings/Load...@{ub} menu item not implemented
+
+@ENDNODE
+
+
+@NODE SM_SAVE
+@TITLE "Settings/Save"
+@TOC Main
+@PREV SM_EDIT
+@NEXT Main
+
+@{b}@{u}Menu Item:	Settings/Save@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Settings/Save@{ub} menu item saves the current Settings as Tool Types
+in the ProVector tool icon.  These Settings will then be the default settings
+next time you load ProVector.
+
+	Since the Settings are saved as standard Amiga® Tool Types, you may
+also edit them by selecting the ProVector® icon, then choosing the
+@{b}Icons/Information...@{ub} menu item from the Workbench.
+
+	The saved settings and their options are listed below.  See the
+corresponding menu and requester settings for the usage of the Tool Types
+that take numeric values.
+
+	In general, they have obvious relationships to ProVector menu and
+requester settings.  The @{b}Startup@{ub} Tool Type is an exception in that it has
+no corresponding menu or requester setting, and may only be set by the
+@{b}Icons/Information...@{ub} menu item from the Workbench.  This setting allows you
+to specify an alternate ARexx macro to be run when ProVector is initially
+loaded.  The default for Startup macro is "ProVector.pvrx"
+
+
+@{u}View/Rulers... Settings@{uu}
+
+    RULERS = <TRUE or FALSE>
+
+
+@{u}Settings/Create Icons? Setting@{uu}
+
+    CREATEICONS = <TRUE or FALSE>
+
+
+@{u}Settings/Display Prefs... Settings@{uu}
+
+    USEWB = <FALSE or TRUE>
+    MONO = <FALSE or TRUE>
+    DITHER = <TRUE or FALSE>
+    TOOLBOX = <TRUE or FALSE>
+    STATUS = <TRUE or FALSE>
+    COORDS = <FALSE or TRUE>
+    WIDTH = 640
+    HEIGHT = 400
+    SCREENMODE = <Screenmode listed by the ProVector ScreenMode requester>
+    DEPTH = 4
+    OSCAN = <TEXT or GRAPHICS or EXTREME or MAXIMUM>
+    AUTOSCROLL = <TRUE or FALSE>
+    ASKRES = <TRUE or FALSE>
+    PREVIEW = 1
+    XTPI = 1400
+    YTPI = 1400
+
+
+@{u}Settings/Default Page Prefs... Settings@{uu}
+
+    UNITS = <INCH or CM or PICA>
+    PORTRAIT = <TRUE or FALSE>
+    PAGETYPE = <STANDARD or LEGAL or CUSTOM or A3 or A4 or A5 or B4 or B5>
+    GRIDSIZE = 1
+
+
+@{u}Settings/Edit Prefs... Settings@{uu}
+
+    TOOLSSTAY = <FALSE or TRUE>
+    MAGNETSTR = 10
+    FREEHANDTOL =5
+    BREAKANGLE = 60
+    UNDODEPTH = 1
+    SCALELINES = <TRUE or FALSE>
+    SPLINEACC = 16
+    SPLINESTEPS = 5
+    FASTEDIT = <FALSE or TRUE>
+    SELECTNEW = <TRUE or FALSE>
+    RECTFROM = <CENTER or CORNER>
+    ELLIPSEFROM = <CENTER or CORNER>
+    SCALEFROM = <CENTER or CORNER>
+
+@{u}Settings/Font Manager... Default Font Setting@{uu}
+
+    TYPEFACE = Simple_Stroke
+
+
+@{u}Miscellaneous Settings Only Editable via Workbench @{b}Icons/Information...@{ub}@{uu}
+
+    STARTUP = ProVector.pvrx
+    LINEWEIGHT = .25
+
+@ENDNODE
+
+
+@NODE SM_SAVEAS
+@TITLE "Settings SaveAs..."
+@TOC Main
+@PREV SM_SAVE
+@NEXT Main
+
+@{b}Settings/SaveAs...@{ub} menu item not implemented
+
+@ENDNODE
+
+
+@NODE HM_HELP
+@TITLE "Help..."
+@TOC Main
+@PREV Main
+@NEXT HM_IMP
+
+@{u}@{b}Menu Item:	Help...@{ub}@{uu}
+
+@{u}Hotkey:		Help@{uu}
+
+	ProVector® uses the AmigaGuide hyper-text system to provide on-line
+help.  The Help menu has menu items to call up help for several general
+topics.
+
+	Pressing the @{b}Help@{ub} key while the Mouse Pointer is over a Toolbox tool
+will bring display context sensitive help relative to that tool.  Likewise,
+if the Mouse Pointer is highlighting a menu item, the Help key will bring up
+help specific to that menu item.
+
+	Generally, if the Mouse Pointer is over a requester that was opened
+by a menu item or tool, the Help key will bring up context-sensitive help.
+In other cases, if a ProVector window is active, the Help key will simply
+open the table of contents.
+
+
+@{u}Differences in AmigaGuide Due to OS Versions@{uu}
+
+	As mentioned above, ProVector makes use of the AmigaGuide hyper-text
+help utility supplied with the Amiga Operating System.  As of release 3.0 of
+the Amiga OS, AmigaGuide was converted to use the Amiga DataType interface.
+In the process of this conversion, it both gained new features, and lost
+some old ones.
+
+	Stylus, Inc. has chosen to take advantage of the features in the 3.0
+release of the Amiga OS.  Consequently, some features of our on-line help
+are only available, if you have OS 3.0 or greater.  Primarily you will
+notice that text, which appears @{b}bold@{ub} or @{u}underlined@{uu} in OS 3.x, will only have
+vertical lines delimiting it.  Also under OS versions less than 3.0, some
+hyper-text link gadgets may fail to find the text to which they are intended
+to link.
+
+	If a link fails, you will need to manually open the appropriate
+AmigaGuide document from the Workbench, using the AmigaGuide utility.
+
+	We are sorry for the inconvenience to OS 2.1 users; however, we
+strongly encourage you to update to release 3.1 of the OS.  The increase in
+performance alone is worth the investment.
+
+@ENDNODE
+
+
+@NODE HM_IMP
+@TITLE "Help/Import...
+@TOC Main
+@PREV HM_HELP
+@NEXT HM_EXP
+
+@{u}@{b}Menu Item:	Help/Import...@{ub}@{uu}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Help/Import...@{ub} menu item loads the AmigaGuide help for general
+importing.  From there you may link to help for specific import modules
+(PSImport, HPGLImport, etc.) found in the @{b}Project/Import  »@{ub} sub-menu.
+
+@ENDNODE
+
+
+@NODE HM_EXP
+@TITLE "Help/Export...
+@TOC Main
+@PREV HM_IMP
+@NEXT HM_MACROS
+
+@{u}@{b}Menu Item:	Help/Export...@{ub}@{uu}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Help/Export...@{ub} menu item loads the AmigaGuide help for
+general exporting (printing or export file formats).  From there you may
+link to help for specific export drivers (PostScript, Preferences, etc.)
+found in the @{b}Project/Export  »@{ub} sub-menu.
+
+@ENDNODE
+
+
+@NODE HM_MACROS
+@TITLE "Help/Macros...
+@TOC Main
+@PREV HM_EXP
+@NEXT HM_AREXX
+
+@{u}@{b}Menu Item:	Help/Macros...@{ub}@{uu}
+
+@{u}Command Key:	Not available@{uu}
+
+	The @{b}Help/Macros...@{ub} menu item loads the AmigaGuide help that covers
+general ARexx macro information.  From there you may link to information
+about the supplied macros, and the ProVector ARexx command set.
+
+@ENDNODE
+
+
+@NODE UM_REXXECUTE
+@TITLE "User/Rexxecute..."
+@TOC Main
+@PREV Main
+@NEXT Main
+
+@{b}@{u}Menu item:	User/Rexxecute...@{uu}@{ub}
+
+@{u}Command Key:	Not available@{uu}
+
+	@{b}User/Rexxecute...@{ub} is the only fixed menu item in the @{b}User@{ub} menu.
+Choosing this menu item opens a file requester listing the available ARexx
+macros.  You may run a macro by selecting one from the list, then selecting
+the @{b}OK@{ub} gadget or pressing the Return key.
+
+	ProVector users can configure the @{b}User@{ub} menu with additional menu
+items to call the ARexx macros of their choice.  See the ProVector @{" Define " link PVRX_Commands.guide/Define}
+ARexx command.
+
+The @{b}User@{ub} menu is preconfigured with several useful macros.
+
+
+	@{" Available ARexx Macros   " link PVRX.guide/Main}
+	@{" ProVector ARexx Commands " link PVRX_Commands.guide/Main}
+
+@ENDNODE
+
+
+@NODE Status
+@TITLE "The Status Window"
+@TOC Main
+@PREV Main
+@NEXT Main
+
+@{b}@{u}The Status Window@{uu}@{ub}
+
+@{u}Function Key:	F2@{uu}
+
+	The status window displays the @{b}Current Attributes@{ub}.  The Current
+Attributes are the attributes (fill and line styles, colors, etc.) inherited
+by newly created objects.
+
+	The rectangle in the upper-left represents the current fill color,
+and type (ie. @{b}Solid@{ub}, @{b}Gradient@{ub}, @{b}Pattern@{ub}, or @{b}No Fill@{ub}).
+
+	The rectangle in the upper-right represents the current line color.
+
+	The line beneath the color swatches is the current line pattern (ie.
+@{b}Solid@{ub}, @{b}Dot@{ub}, @{b}Dash@{ub}, @{b}Dot-Das@{ub}h, and @{b}No Line@{ub}).
+
+	The @{b}w@{ub} line value is the current line weight in points.
+
+	The @{b}=@{ub} line value displays numeric values entered from the
+keyboard.  These values can be passed to appropriate functions with their
+respective hotkeys.  For instance, entering "2" then the letter "w" will set
+the line weight to two points.  Entering "6" then the "[" key will set the
+fill color to Blue (presuming the default ProVector palette).  This shortcut
+is available with all of the other attribute keys, as well as "r" (@{b}Rotate@{ub})
+and "s" (@{b}Scale@{ub}).
+
+	Pressing the @{b}Esc@{ub} (Escape) key will clear an incorrect value entered
+on the @{b}=@{ub} line.
+
+	See @{" Hotkeys " link Hotkeys} for more information on the various hotkeys for
+changing object attributes.
+
+	Use the @{b}F2@{ub} Function Key to open and close the Status window.
+
+@ENDNODE
+
+
+@NODE Coords
+@TITLE "The Coordinates Window"
+@TOC Main
+@PREV Main
+@NEXT Main
+
+@{b}@{u}The Coordinates Window@{uu}@{ub}
+
+@{u}Function Key:	F3@{uu}
+
+	The Coordinates Window will give the position of the mouse pointer
+relative to the origin of the project.  The origin is normally the upper-
+left corner; however, the origin may be shifted by using the SetPageSize
+command from ARexx.  See the section on the ARexx Interface in your manual
+for more information.
+
+	The coodinates are given in the current units of the project.  When
+Rotating objects in the @{b}Free@{ub} mode (see the @{" Rotate " link OM_ROTATE} tool), the first value
+represents the degree of rotation.  When Scaling an object non-proportionally
+(see the @{" Scale " link OM_SCALE} tool), the coordinates are relative to the opposite corner
+of the object's bounding box.  When Cloning & Moving, the coordinates remain
+relative to the project's origin.
+
+	Use the @{b}F3@{ub} Function Key to open and close the Coordinates window.
+
+@ENDNODE
+
+
+@NODE Config
+@TITLE "Tool Type Summary & Other Configuration Topics"
+@TOC Main
+@PREV Main
+@NEXT Install
+
+	See the @{" Settings/Save Settings " link SM_SAVE} menu item for a summary of the
+ProVector default settings that may be configured through that command or
+Tool Types in the ProVector Tool icon.  The import and export drivers may
+also be configured through Tool Types in their respective icons.  See
+@{" External Drivers " link PV_Export.guide/Config}
+
+	The disk storage of some systems may be limited, and; therefor, it
+may be desirable to locate some of the ProVector support files on different
+volumes (ie. disks, partitions, devices, etc.).  ProVector supports several
+logical device assignments to facilitate this.  See @{" Installation Notes " link Install}.
+
+@ENDNODE
+
+
+@NODE Install
+@TITLE "Installation Notes"
+@TOC Main
+@PREV Main
+@NEXT Main
+
+@{u}@{b}Supporting Directory Paths@{ub}@{uu}
+
+	ProVector® relies on a number of files in various drawers
+(directories) for typefaces, import and export drivers, macros, etc.  The
+principal ones are the following:
+
+	@{b}PV_Drivers
+	PV_Import
+	PV_Help
+	PV_Type@{ub}
+
+	When you install ProVector on your hard drive, the Installer script
+creates a drawer named "ProVector."  By default, ProVector expects to find
+all of its support drawers in this drawer; that is, the current directory
+that ProVector itself is located in.  However, if due to disk space consid-
+erations, etc.; you wish to install these drawers elsewhere.  ProVector will
+then require one or more logical assignments to be made so that it can find
+the drawers in their knew locations.  These assignments should then be added
+to your s:User-Startup file.
+
+	If you choose an alternate locatation for these files during the
+initial installation, the Installer script will offer to add the necessary
+lines to your s:User-Startup script.  If you relocate them at a later time,
+you will need to make the changes yourself; see the documentation for the
+assign command in your AmigaDOS manual, and the examples below.
+
+	ProVector supports the following logical assignments:
+
+		@{b}PV:
+		PV_Drivers:
+		PV_Import:
+		PV_Help:
+		PV_Type:@{ub}
+
+
+	The @{b}PV:@{ub} logical assignment is a blanket assignment that will cover
+all of the following assignments.  If a @{b}PV:@{ub} assignment exists, ProVector
+will look for all of its support files and directories in @{b}PV:@{ub} rather than
+its current directory.
+
+	By default, ProVector expects to find all of its export drivers in a
+drawer named "PV_Drivers" within its current drawer.  You may move the
+export drivers to another drawer or disk, then assign @{b}PV_Drivers:@{ub} to that
+drawer or disk.
+
+	ProVector looks for all of its import modules in a drawer named
+"PV_Import" within its current drawer.  You may move the import modules to
+another drawer or disk, then assign @{b}PV_Import:@{ub} to that drawer or disk.
+
+	By default, ProVector expects to find all of its help (#?.guide)
+files in a drawer named "PV_Help" within its current drawer.  You may move
+the help files to another drawer or disk, then assign @{b}PV_Help:@{ub} to that
+drawer or disk.
+
+	ProVector no longer requires all of its fonts to be located in the
+PV_Type drawer, of course, you may still keep fonts there if you wish.  If
+you are using PostScript Type 1 fonts with ProVector, it is likely that you
+are using them with other applications as well.  Rather than requiring
+duplicate font drawers, ProVector 3 now allows you to keep your fonts in a
+common location (or locations), convenient to all of your PostScript
+applications.  The new ProVector @{" Font Manager " link SM_Manager} allows you to inform
+ProVector of the locations of your fonts.
+
+	The only file that ProVector relies on the PV_Type directory for now
+is the file, "PV_FontList."  This file, created and maintained by the Font
+Manager, contains the names and locations of your typefaces.  However, even
+this file may be relocated, if you then assign @{b}PV_Type:@{ub} to the new location.
+
+An Example Set of ProVector Assignments:
+
+	@{b};BEGIN Stylus
+	Assign PV: PROG:PV
+	Assign PV_Drivers: PROG:PV/PV_Drivers
+	Assign PV_Import: PROG:PV/PV_Import
+	Assign PV_Help: PROG:PV/PV_Help
+	Assign PV_Type: PROG:PV/PV_Type
+	;END Stylus@{ub}
+
+
+@{u}The Search Order@{uu}
+
+	For any of the four support directories, PV_Drivers, PV_Import,
+PV_Help, and PV_Type, (represented by "PV_Support" in the example below);
+the sequence ProVector uses to locate a directory is as follows:
+
+	@{b}1. PROGDIR:PV_Support
+	2. PV:PV_Support
+	3. PV_Support:@{ub}
+
+	1. That is, first it will look into the directory from which it was
+launched (@{b}PROGDIR:@{ub} is how this directory is referenced internally), thus:
+
+		@{b}PROGDIR:PV_Support@{ub}
+
+	2. Then it will look in the directory represented by the logical
+assignment @{b}PV:@{ub}, if it exists:
+
+		@{b}PV:PV_Suppport@{ub}
+
+	3. Finally, ProVector will look in the directory represented by the
+logical assignment of the directory itself, PV_Support, if it exists.
+
+		@{b}PV_Suppport:@{ub}
+
+@ENDNODE
+
+
+@NODE Hotkeys
+@TITLE "Keyboard Short-Cuts"
+@TOC Main
+@PREV Main
+@NEXT VM_TOOLBOX
+
+@{b}@{u}Keyboard Short-Cuts@{uu}@{ub}
+
+	The Command-Key shortcuts for menu items are displayed in the menus.
+There are other Hotkeys available for the tools of the Toolbox, opening the
+utility windows, setting object attributes, canceling operations, forcing
+screen refreshes, etc.  Note that the hotkeys listed below are case-
+sensitive.
+
+
+@{u}The Utility Window Keys@{uu}
+
+	@{" F1 " link VM_TOOLBOX}@{" F2 " link VM_STATUS}@{" F3 " link VM_COORDS}
+
+
+@{u}The Toolbox Hotkeys@{uu}
+
+	@{"  F  " link DM_FREEHAND}@{"  D  " link DM_BEZIER}
+	@{"  R  " link DM_RECTANGLE}@{"  E  " link DM_ELLIPSE}
+	@{"  T  " link DM_TEXT}@{"  S  " link OM_SELECT}
+	-----------
+	@{"  G  " link GM_DISP}@{"  g  " link GM_SNAP}
+	@{"  M  " link GM_MAGNET}@{"  z  " link VM_INZOOM}
+	-----------
+	@{"  c  " link OM_CLONE}@{"  m  " link OM_MOVE}
+	@{"  r  " link OM_ROTATE}@{"  s  " link OM_SCALE}
+	@{"  t  " link OM_FRONT}@{"  C  " link OM_CHANGE}
+	@{"  b  " link OM_BACK}@{"  Rx " link OM_REXX} (The Rx tool can be configured to the Control-Key
+				and macro of a user's choice)
+
+
+@{u}Miscellaneous Keys@{uu}
+
+The @{" Return " link OM_ACCEPT} Key		The @{" Backspace " link OM_BACKSPACE} Key
+The @{" Esc " link CC_CANCEL} (Escape) Key		The @{" Help " link HelpKey} Key
+The @{" Spacebar " link SPACEBAR}			The @{" Cursor " link VM_LEFT} Keys
+
+
+@{u}The Mouse Modifier Keys@{uu}
+
+	The @{" Shift " link Shift} Key		The @{" Ctrl " link Control} Key
+	The @{" Alt " link Alternate} Key
+
+
+@{u}The Attribute Keys@{uu}
+
+	@{" [ and ] " link OM_PREVFVAL} Fill Value	@{" ( and ) " link OM_PREVFILL} Fill Type
+	@{" { and } " link OM_PREVEVAL} Line Value	@{" < and > " link OM_PREVEDGE} Line Type
+	@{" - and = " link OM_PREVJOIN} Line Join	@{" w " link OM_SETWEIGHT} Line Weight
+
+@ENDNODE
+
+
+@NODE VM_TOOLBOX
+@TITLE "Toolbox Toggle"
+@TOC Hotkeys
+@PREV Hotkeys
+@NEXT VM_STATUS
+
+@{b}@{u}Key:	F1@{uu}@{ub}
+
+@{u}Action:	Toolbox Toggle@{uu}
+
+	Use the @{b}F1@{ub} key to open and close the Toolbox window.  Note that
+when no projects are open, closing the Toolbox window will quit ProVector.
+
+@ENDNODE
+
+
+@NODE VM_STATUS
+@TITLE "Status Window Toggle"
+@TOC Hotkeys
+@PREV VM_TOOLBOX
+@NEXT VM_COORDS
+
+@{b}@{u}Key:	F2@{uu}@{ub}
+
+@{u}Action:	Status Window Toggle@{uu}
+
+	Use the@{b} F2@{ub} key to open and close the @{" Status Window " link Status}.  The status
+window shows the current fill style, border color, border pattern, and line
+weight, as well as the current number entered from the keyboard for use
+with the @{b}r@{ub}, @{b}s@{ub}, @{b}w@{ub}, @{b}[@{ub}, @{b}]@{ub}, @{b}(@{ub}, @{b})@{ub}, @{b}-@{ub}, @{b}=@{ub}, @{b}<@{ub}, @{b}>@{ub}, @{b}{@{ub}, and @{b}}@{ub} @{" Hotkeys " link Hotkeys}.
+
+@ENDNODE
+
+
+@NODE VM_COORDS
+@TITLE "Coodinate Window Toggle"
+@TOC Hotkeys
+@PREV VM_STATUS
+@NEXT CC_CANCEL
+
+@{u}@{b}Key:	F3@{ub}@{uu}
+
+@{u}Action:	Coordinate Window Toggle@{uu}
+
+	Use the @{b}F3@{ub} key to open and close the Coordinate window.  The
+coordinate window shows the current position of the mouse cursor, in the
+project's coordinate system.
+
+	See the @{" Coordinate " link Coords} window, and the @{" Settings/Page Prefs.. " link SM_PAGE} for more
+information about the Coordinate Window.
+
+@ENDNODE
+
+
+@NODE OM_ACCEPT
+@TITLE "Complete Object"
+@TOC Hotkeys
+@PREV VM_COORDS
+@NEXT OM_BACKSPACE
+
+@{b}@{u}Key:	Return@{uu}@{ub}
+
+@{b}@{u}Action: Accept Entered Points/Complete Object@{uu}@{ub}
+
+	Pressing the @{b}Return@{ub} key accepts the currently entered points, and
+completes an object created with the Drawing tool.  It performs a similar
+function for the @{b}Object/Effect/Warp@{ub} menu item, and other operations.
+
+	Double-clicking the @{b}Left-Mouse Button@{ub} is an optional method of
+completing an object.
+
+@ENDNODE
+
+
+@NODE OM_BACKSPACE
+@TITLE "Cancel Point"
+@TOC Hotkeys
+@PREV OM_ACCEPT
+@NEXT CC_CANCEL
+
+@{b}@{u}Key:	Backspace@{uu}@{ub}
+
+@{u}Action:	Cancel Last Point Entered@{uu}
+
+	Pressing the @{b}Backspace@{ub} key while entering points with the Drawing
+tool will cancel (or undo) the most recently placed point.  You may use
+the @{b}Backspace@{ub} key to successively cancel all currently entered points to the
+beginning of the object.
+
+	Pressing the @{" Esc " link CC_CANCEL} (Escape) key will cancel the object altogether.
+
+@ENDNODE
+
+
+@NODE CC_CANCEL
+@TITLE "Cancel"
+@TOC Hotkeys
+@PREV OM_BACKSPACE
+@NEXT HelpKey
+
+@{b}@{u}Key:	Esc@{uu}@{ub}
+
+@{u}Action:	Cancel current operation@{uu}
+
+	Pressing the @{b}Esc@{ub} (Escape) key will cancel any toolbox operation in
+progress.  For speed and convenience, ProVector allows you to interrupt
+screen rendering (refreshing) when your next action is not dependent upon
+viewing the results of your last action.  To cause a refresh interrupt,
+simply proceed with your next operation; any action, such as selecting a new
+tool, clicking new points, choosing a menu item, etc. will cancel the
+refresh in progress, and you can carry on with your desired operation.
+
+	You may use the @{b}Esc@{ub} key in conjunction with the @{" Edit/Paste " link EM_PASTE} menu
+item, to place Clipboard objects at the original coordinates from which they
+were clipped.  Since the Cancel operation interrupts the screen redrawing as
+well, it may be necessary to press the @{" Spacebar " link Spacebar} to correctly draw the
+pasted object.
+
+@ENDNODE
+
+
+@NODE HelpKey
+@TITLE "The Help Key"
+@TOC Hotkeys
+@PREV CC_CANCEL
+@NEXT Spacebar
+
+@{b}@{u}Key:	Help@{uu}@{ub}
+
+@{u}Action:	Displays context-sensitive help@{uu}
+
+	Normally, pressing the @{b}Help@{ub} key will present context sensitive @{" Help " link HM_HELP}
+using the standard AmigaGuide hyper-text help system.
+
+	However, it has the additional ability to unlock ProVector, if an
+@{" ARexx " link User} macro should fail, leaving ProVector input locked.
+
+@ENDNODE
+
+
+@NODE Spacebar
+@TITLE "Spacebar"
+@TOC Hotkeys
+@PREV HelpKey
+@NEXT VM_LEFT
+
+@{b}@{u}Key:	Spacebar@{uu}@{ub}
+
+@{u}Action:	Screen Redraw@{uu}
+
+	Occasionally, canceling a tool or interrupting a redraw may leave
+the project window partially or even incorrectly rendered.  You can correct
+this by pressing the @{b}Spacebar@{ub}.  The @{b}Spacebar@{ub} can force a redraw of the
+project window any time you suspect your drawing is incorrectly rendered.
+
+	Operations may be canceled by pressing the @{" Esc " link CC_CANCEL} (Escape) key.
+
+@ENDNODE
+
+
+@NODE VM_LEFT
+@TITLE "The Cursor Keys"
+@TOC Hotkeys
+@PREV OM_PREVEVAL
+@NEXT VM_RIGHT
+
+@{b}@{u}Key:	Cursor Keys@{uu}@{ub}
+
+@{u}Action:	Scroll View@{uu}
+
+	Use the arrow keys or arrow gadgets to move the current magnified
+view around in the current project window.  The view is moved in the
+direction of the arrow key or gadget.
+
+@ENDNODE
+
+
+@NODE VM_RIGHT
+@TITLE "The Cursor Keys"
+@TOC Hotkeys
+@PREV VM_LEFT
+@NEXT VM_UP
+
+@{b}@{u}Key:	Cursor Keys@{uu}@{ub}
+
+@{u}Action:	Scroll View@{uu}
+
+	Use the arrow keys or arrow gadgets to move the current magnified
+view around in the current project window.  The view is moved in the
+direction of the arrow key or gadget.
+
+@ENDNODE
+
+
+@NODE VM_UP
+@TITLE "The Cursor Keys"
+@TOC Hotkeys
+@PREV VM_RIGHT
+@NEXT VM_DOWN
+
+@{b}@{u}Key:	Cursor Keys@{uu}@{ub}
+
+@{u}Action:	Scroll View@{uu}
+
+	Use the arrow keys or arrow gadgets to move the current magnified
+view around in the current project window.  The view is moved in the
+direction of the arrow key or gadget.
+
+@ENDNODE
+
+
+@NODE VM_DOWN
+@TITLE "The Cursor Keys"
+@TOC Hotkeys
+@PREV VM_UP
+@NEXT VM_HORIZ
+
+@{b}@{u}Key:	Cursor Keys@{uu}@{ub}
+
+@{u}Action:	Scroll View@{uu}
+
+	Use the arrow keys or arrow gadgets to move the current magnified
+view around in the current project window.  The view is moved in the
+direction of the arrow key or gadget.
+
+@ENDNODE
+
+
+@NODE VM_HORIZ
+@TITLE "The Proportional Scroll Bars"
+@TOC Hotkeys
+@PREV VM_DOWN
+@NEXT VM_VERT
+
+@{u}@{b}Gadget:	Proportional Scroll Bars@{ub}@{uu}
+
+@{u}Action:	Scroll View@{uu}
+
+	The scroll bars reflect the current size and position of the current
+magnified view in which the objects of the current project are displayed.
+You may move the scroll bars around to view a different part of the project.
+
+@ENDNODE
+
+
+@NODE VM_VERT
+@TITLE "The Proportional Scroll Bars"
+@TOC Hotkeys
+@PREV  VM_HORIZ
+@NEXT Hotkeys
+
+@{b}@{u}Gadget:	Proportional Scroll Bars@{uu}@{ub}
+
+@{u}Action:	Scroll View@{uu}
+
+	The scroll bars reflect the current size and position of the current
+magnified view in which the objects of the current project are displayed.
+You may move the scroll bars around to view a different part of the project.
+
+@ENDNODE
+
+
+@NODE Shift
+@TITLE "The Shift Key"
+@TOC Hotkeys
+@PREV Hotkeys
+@NEXT Alternate
+
+@{b}@{u}Key:	Shift Keys@{uu}@{ub}
+
+@{u}Action:	Qualifier@{uu}
+
+	The @{b}Shift@{ub} key may be used with the @{b}Left-Mouse Button@{ub} in either
+simple click (referred to as shift-clicking) or click-and-drag operations.
+Many of the tools in the Toolbox have control requesters that may be opened
+by shift-clicking on the tools.  The @{b}Shift@{ub} key may also be used to constrain
+the behavior of some of the tools:
+
+	When the @{b}Selection@{ub} tool is active, shift-clicking may be used to
+select multiple objects.
+
+	When the @{b}Drawing@{ub} tool is active, the @{b}Shift@{ub} key will constrain the
+entered point to either a horizontal, vertical, or 45 degree line with the
+previously entered point.
+
+	When the @{b}Rectangle@{ub} or @{b}Ellipse@{ub} tools are active, the new object will
+be constrained to a square or circle respectively.
+
+	If you press and hold the @{b}Shift@{ub} key while moving an object, the move
+will be constrained to either an exactly horizontal or exactly vertical move.
+If you release the @{b}Shift@{ub} key while moving, the move will no longer be
+constrained.
+
+	When the @{b}Rotate@{ub} tool is active, the @{b}Shift@{ub} key will constrain
+rotation to the increment specified in the @{b}Rotate Control@{ub} requester (the
+default is 15 degrees).
+
+	When the @{b}Scale@{ub} tool is active, the @{b}Shift@{ub} key will constrain scaling
+to proportional scaling.
+
+	When the the @{b}Object/Effect/Skew@{ub} menu item is active, the @{b}Shift@{ub} key
+will constrain skewing to 45 degree increments.
+
+	When the @{b}Object/Effect/Mirror@{ub} menu item is active, the @{b}Shift@{ub} key
+will constrain mirroring to 45 degree increments.
+
+	See the @{" Toolbox " link Toolbox} for more infomation.
+
+@ENDNODE
+
+
+@NODE Alternate
+@TITLE "The Alt Key"
+@TOC Hotkeys
+@PREV Shift
+@NEXT Control
+
+@{b}@{u}Key:	Alt Keys@{uu}@{ub}
+
+@{u}Action:	Qualifier@{uu}
+
+	The @{b}Alt@{ub} key may be used with the @{b}Selection@{ub} tool to alternate the
+selection state of an object.  Thus, if the object is selected, it will be
+de-selected; if the object is not selected it will be selected.  This will
+not effect any other object.
+
+	See the @{" Selection " link OM_SELECT} tool for more infomation.
+
+@ENDNODE
+
+
+@NODE Control
+@TITLE "The Control Key"
+@TOC Hotkeys
+@PREV Alternate
+@NEXT Hotkeys
+
+@{b}@{u}Key:	Ctrl Key@{uu}@{ub}
+
+@{u}Action:	Qualifier@{uu}
+
+	The @{b}Ctrl@{ub} (Control) key may be used with the @{b}Drawing@{ub} tool to create
+sub-polygons (transparent holes within objects).
+
+	See the @{" Drawing " link DM_BEZIER} tool for more information.
+
+@ENDNODE
+
+
+@NODE OM_PREVFVAL
+@TITLE "Previous Fill Value"
+@TOC Hotkeys
+@PREV Hotkeys
+@NEXT OM_PREVFILL
+
+@{u}@{b}Key:	[ or ]@{ub}@{uu}
+
+@{u}Action:	Set Next or Previous Fill Value@{uu}
+
+	@{b}[@{ub} and @{b}]@{ub} will select the previous or next Fill Value (either
+color values, gradient fills, or pattern-fill values, 0-31, depending on the
+Fill Type selected) without calling up the Fill requester.
+
+@ENDNODE
+
+
+@NODE OM_PREVFILL
+@TITLE "Previous Fill Type"
+@TOC Hotkeys
+@PREV OM_PREVFVAL
+@NEXT OM_PREVEVAL
+
+@{u}@{b}Key:	( or )@{ub}@{uu}
+
+@{u}Action:	Set Next or Previous Fill Type@{uu}
+
+	@{b}(@{ub} and @{b})@{ub} will select the previous or next Fill Type (either solid
+fill, gradient fill,or  structured pattern-fill) without calling up the Fill
+requester.
+
+@ENDNODE
+
+
+@NODE OM_PREVEVAL
+@TITLE "Next Line Value
+@TOC Hotkeys
+@PREV OM_PREVFILL
+@NEXT OM_PREVEDGE
+
+@{u}@{b}Key:	{ or }@{ub}@{uu}
+
+@{u}Action:	Set Next or Previous Line Value@{uu}
+
+	@{b}{@{ub} and @{b}}@{ub} will select the previous or next line Color (0-255).
+
+@ENDNODE
+
+
+@NODE OM_PREVEDGE
+@TITLE "Previous Line Type"
+@TOC Hotkeys
+@PREV OM_PREVEVAL
+@NEXT OM_PREVJOIN
+
+@{u}@{b}Key:	< or >@{ub}@{uu}
+
+@{u}Action:	Set Next or Previous Line Type@{uu}
+
+	@{b}<@{ub} and @{b}>@{ub} will select the previous or next line type (either
+None, Solid, Dash, Dot, or Dash_Dot without calling up the line requester.
+
+@ENDNODE
+
+
+@NODE OM_PREVJOIN
+@TITLE "Previous Join"
+@TOC Hotkeys
+@PREV OM_PREVEDGE
+@NEXT OM_SETWEIGHT
+
+@{u}@{b}Key:	- or =@{ub}@{uu}
+
+@{u}Action:	Set Next or Previous Line Join@{uu}
+
+	@{b}-@{ub} (minus sign) and @{b}=@{ub} (equals sign) will select the previous or
+next Line Join) in the order NoJoin, Mitered, Beveled, and Rounded.
+
+@ENDNODE
+
+
+@NODE OM_SETWEIGHT
+@TITLE "Set Weight Hotkey"
+@TOC Hotkeys
+@PREV OM_PREVEVAL
+@NEXT Hotkeys
+
+@{u}@{b}Key:	w@{ub}@{uu}
+
+@{u}Action:	Set Line Weight@{uu}
+
+	Use the @{b}w@{ub} key to define the current line weight or the line weight
+of a selected object(s) without having to use the Line requester.  To do
+this, first type in the new line weight (in points) that you desire (for
+example, 1.5).  This value will be displayed in the @{" Status Window " link Status} at the
+"=" prompt.
+
+	Then type the @{b}w@{ub} key.  If no object is selected this weight will be
+used when creating new objects.  If an object or objects is selected, the
+line weight of the object(s) will be changed to the new value.
+
+@ENDNODE
+
+
+@NODE Changes
+@TITLE "Summary of Changes
+@TOC Main
+@PREV Main
+@NEXT Trademarks
+
+@{u}@{b}Summary of New Features Since ProVector 2.1@{ub}@{uu}
+
+@{u}ProVector@{uu}
+
+	* Improved interface, including AmigaDOS 2.x look-and-feel, 3-D
+look, standard system gadgets and requesters, operations more consistent
+with the Workbench, etc.
+
+	* ProVector now supports the Advanced Graphics Architecture (AGA)
+chip set found in the Amiga 4000 and 1200.  When the AGA chips are detected,
+the Display Prefs requester now accepts Depth values of 1-8, allowing
+screens of from 2 to 256 colors.  (Only depths of 1-4 bitplanes are
+available with the earlier Amiga custom chips.)  The standard system (ASL)
+screenmode requester is used to access the additional display modes of the
+AGA chips.  For more information, see the @{" Settings/Disp Prefs... " link SM_DISP} menu
+item.
+
+	* Object selection and moving have been changed to be more
+consistent with the operation of Workbench.  See the @{" Selection " link OM_SELECT}, and
+@{" Move " link OM_MOVE} tools.
+
+	* Object attribute changes now immediately affect any currently
+selected objects; otherwise, attribute changes affect the Current Attributes,
+as in previous releases of ProVector.  See the @{" Object/Attributes... " link OM_ATTRS} menu
+item.
+
+	This simple change represents a "Best-of-Both" approaches,
+integrating the previous manner that ProVector handled style changes with
+the way similar programs behave.  It reduces the number of steps required in
+changing a single attribute of an object, (ie. the fill color, etc.), while
+retaining the speed and efficiency of the @{" Change " link OM_CHANGE} tool.  The Change tool
+allows you to change all the attributes of a selected object(s) in a single
+operation and a single screen refresh.  With a complex drawing, this can
+mean a dramatic increase in productivity.
+
+	* The Fill and Border requesters have been consolidated into one
+Attributes... requester.
+
+	* Zooming in now uses the full view (display area) available.  See
+the @{" Magnify " link VM_INZOOM} tool.
+
+	* The @{" Edit/Paste " link EM_PASTE} menu item now attaches the clipboard contents to
+the Mouse Pointer so that you may click to place the clip where ever you
+wish.  Pressing the @{" Esc " link CC_CANCEL} (Escape) key will paste the clip at the same
+coordinates that it was cut from.
+
+	* New wireframe editing mode for even greater speed.  See the new
+Preview options in @{" Settings/Edit Prefs... " link SM_EDIT} menu item for configuring this.
+
+	* The @{b}Project/Full Plot...@{ub} and @{b}Project/Partial Plot...@{ub} menu items
+have been removed.  The procedures for plotting and partial plotting have
+been changed, and are now controlled by the @{" Project/Export  » " link PM_FPLOT} sub-menu
+and the @{" Project/Define Output Area " link SM_OUTPUTAREA} menu item.
+
+	* The ILBM plotting driver also supports AGA color depths now.
+
+	* The HPGL driver has a new Tool Type, "INIT."  The INIT Tool Type
+can be set equal to a setup string of HP-GL commands for initializing a
+plotter or other HP-GL compatible device.  This string is not needed by all
+HP-GL devices, and a particular string of commands will be very device
+specific.
+
+	* For some time, the functions of the @{b}Polygon@{ub} tool and @{b}Smooth
+Polygon@{ub} tool have been, essentially, duplicated by the @{b}Straight-Curve@{ub} tool.
+These redundant tools have been eliminated from the Toolbox, and the @{b}Straight-
+Curve@{ub} tool has been renamed as simply the @{" Drawing " link DM_BEZIER} tool.  The straight-
+line feature of the @{b}Drawing@{ub} tool duplicates the @{b}Polygon@{ub} tool. The effect of
+the @{b}Smooth Polygon@{ub} tool can be duplicated by drawing straight lines with the
+@{b}Drawing@{ub} tool, then selecting the @{" Object/Path/Smooth " link OM_SMOOTH} menu item.
+
+	* The @{b}Closed-Filled@{ub} tool has also been removed.  See the @{" Drawing " link DM_BEZIER}
+tool for the new method of creating open or closed polygons.  (Rectangles
+and Ellipses are always closed now.)
+
+	* Improved on-line help using the AmigaDOS standard AmigaGuide,
+hyper-text help system.  A new logical device assignment, "PV_Help:" may be
+associated with the directory containing the ProVector help files (but it is
+not required).
+
+	* The @{b}Quick Move@{ub} point editing function no longer requires the shift
+key to be pressed.  When in Selection Mode, ProVector recognizes whether you
+have clicked on the point of a selected object or within the objects
+borders, and acts accordingly.
+
+	Furthermore, @{b}Quick Move@{ub} now only requires a click-and-drag action,
+rather than two distinct clicks to pick up the point and put it down.
+
+	* @{b}Make Curve@{ub} now adds sufficient points to create a new spline,
+rather than requiring the points to be already available.
+
+	* New @{b}Edit/Paste Inside@{ub} menu item inserts clipboard objects into a
+selected object which then becomes a mask superimposed on the pasted
+objects.  The 'TypeOf' command will return an object type of "Mask" from
+ARexx.  See @{" Edit/Paste Inside " link EM_PASTEIN} menu item.
+
+	* Text support has been improved in several ways.  PostScript Type 1
+fonts now have direct, native support in ProVector.  A new @{" Font Manager " link SM_Manager}
+is available for informing ProVector of the location of your fonts.
+
+	Text blocks may now contain multiple lines of text, as well as
+imbedded commands for formatting, and attribute changes within a block.  See
+the @{" Text " link DM_TEXT} tool.
+
+
+@{u}PSImport@{uu}
+
+	* PSImport now supports PostScript® text objects.  If there is a
+typeface in the ProVector font list of the same name as that used by a
+PostScript text object, the newly created IFF-DR2D text object will use the
+equivalent typeface.  If there is no matching typeface available, a
+requester will open, allowing the selection of an alternate typeface.
+
+	* Now supports Gradient fills and Clipping Paths (Mask Objects).
+
+
+@{u}Stylustracer@{uu}
+
+	* StylusTracer is a powerful, new auto-tracing program from Stylus,
+currently bundled with ProVector and PSImport in the Stylus Pro-Pak...
+
+@ENDNODE
+
+
+@NODE Trademarks
+@TITLE "Trademark & Copyright Notices"
+@TOC Main
+@PREV Changes
+@NEXT Main
+
+@{u}@{b}Trademarks@{ub}@{uu}
+
+	PSImport is a trademark of Stylus, Inc.  ProVector and Stylus, Inc.
+are registered trademarks of Stylus, Inc. AmigaDOS and Workbench, are
+trademarks of Commodore-Amiga, Inc. Amiga, CBM and Commodore are registered
+trademarks of Commodore Business Machines, Inc.  PostScript is a registered
+trademark of Adobe Systems, Inc.
+
+@ENDNODE
+
+
+@NODE NULL
+@TITLE
+@TOC
+@PREV
+@NEXT
+
+This is a null node.
+
+@ENDNODE
+
+

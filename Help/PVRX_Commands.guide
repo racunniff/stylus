@@ -1,0 +1,3435 @@
+@DATABASE PVRX_Commands.guide
+## $VER: PVRXCommands.guide 3.0 (06.Feb.95)
+
+@NODE Main "ProVector ARexx Command Help - © 1994 Stylus, Inc."
+@TOC ProVector.guide/Main
+
+@{b}@{u}Table of Contents@{uu}@{ub}
+
+	@{" ARexx® Setup                            " link Setup}
+	@{" ProVector® ARexx Overview               " link Overview}
+	@{" Commands Referenced by Related Function " link Related}
+	@{" Commands Referenced Alphabetically      " link Index}
+	@{" Return Codes                            " link Returns}
+	@{" New Commands Since ProVector 2.1        " link New}
+
+
+@{u}What Is ARexx?@{uu}
+
+	ProVector supports ARexx, the Amiga version of the REXX interprocess
+communication (IPC) language. If you have ARexx installed on your Amiga, you
+will have access to the over 155 macro commands in the ProVector ARexx
+command set, in addition to the ARexx language instructions. Using ARexx
+"macro programs" you will be able to automate many ProVector functions, as
+well as create new tools and menu items to actually expand the capabilities
+of ProVector, and customize it for particular applications.
+
+	Furthermore, ProVector will be able to directly communicate with
+other programs that support ARexx through REXX message ports.  In a typical
+example, "TraceBatch.pvrx," prompts a ProVector user to select a list of
+bitmaps, instructs StylusTracer to load, process, and trace them, then loads
+each traced output file into a separate ProVector layer.
+
+	ARexx is a high-level programming language of about the difficulty
+of BASIC. You can create many useful macros with no more trouble (often
+less) than writing an AmigaDOS batch file.
+
+@ENDNODE
+
+
+@NODE Setup
+@TITLE "Setting Up ARexx®"
+@TOC Main
+@PREV Main
+@NEXT Overview
+
+@{b}@{u}Setting Up ARexx@{uu}@{ub}
+
+	For the ProVector® ARexx interface to work, the program, "RexxMast,"
+needs to be running before ProVector® is started.  RexxMast is found in the
+"Workbench:System" drawer.  You may start it by double-clicking on its icon,
+or entering "RexxMast" from a command line.
+
+	It is suggested that you have ARexx run automatically at startup;
+either by dragging the RexxMast icon from the "Workbench:System" drawer to
+the "Workbench:WBStartup" drawer, or by adding the line, "RexxMast >NIL:" to
+your "S:User-Startup" file.
+
+
+@{u}The ProVector ARexx Search Path	@{uu}
+
+	By default, the ProVector Installer will copy all of the ProVector
+ARexx macros to a directory named "REXX" located in the same directory as
+ProVector.  However, if due to disk space considerations, or other reasons,
+you wish to locate the macros elsewhere, there are alternatives.
+
+	ProVector will look in the following three locations in order:
+
+	   @{b}1. PROGDIR:REXX
+	   2. PV:REXX
+	   3. REXX:@{ub}
+
+	@{b}PROGDIR:@{ub} represents the directory ProVector was launched from.  If
+ProVector finds a directory named "REXX" in @{b}PROGDIR:@{ub}, it will expect to find
+its macros there.
+
+	If there is no directory named "REXX" in @{b}PROGDIR:@{ub}, ProVector will
+then look in the logical device @{b}PV:@{ub} for a directory named "REXX."
+
+	If the first two searches fail, ProVector will look for the logical
+device @{b}REXX:@{ub}
+
+	Once it has found a REXX directory, ProVector will expect to find
+all of its macros there, and will not look in any other directory for
+macros, unless it is given a full path to the macro.  For example, consider
+the following two ProVector @{b}User@{ub} menu definitions:
+
+	@{b}'Define "Center"       Center.pvrx'
+	'Define "Center"       WORK:REXX/Center.pvrx'@{ub}
+
+	Assume that the macro "Center.pvrx" can only be found in WORK:REXX,
+ProVector is in WORK:PV, and the directory WORK:PV/REXX exists.  In this
+case, the first @{b}User@{ub} menu definition will fail to find the macro; the second
+definition will work.
+
+@ENDNODE
+
+
+@NODE Overview
+@TITLE "ProVector® ARexx Overview"
+@TOC Main
+@PREV Setup
+@NEXT Related
+
+@{b}@{u}ProVector ARexx Basics@{uu}@{ub}
+
+	Although you will find it relatively easy to create simple, useful
+macros that consist only of ProVector commands; this section is not intended
+as a tutorial for ARexx.  It is a reference for the ProVector specific
+commands that may be used in conjunction with ARexx.  For writing complex
+macro programs, previous knowledge of ARexx is assumed; however, you will
+find that several useful example macros are provided with the ProVector
+distribution.
+
+
+@{u}Running ARexx Macros@{uu}
+
+	ARexx macro programs can be launched by ProVector using the
+configurable @{b}User@{ub} menu, Control-key keyboard shortcuts, and the @{b}Rx@{ub} tool in
+the ProVector Toolbox.  Macros can be assigned to menu items, control keys,
+etc. using simple commands from the ProVector ARexx command set.  (See the
+"ProVector.pvrx" sample startup-macro.)
+
+	The @{b}User@{ub} menu, Control-Keys, and @{b}Rx@{ub} tool are usually configured with
+an ARexx macro that ProVector automatically runs when it is first loaded.
+By convention, the startup-macro is named "ProVector.pvrx" (see above), but
+you can configure ProVector to run any macro you wish at startup. For
+details on configuring the @{b}User@{ub} menu, Control keys, and @{b}Rx@{ub} tool, see the
+documentation on the @{b}User@{ub} menu in the reference sections of this document.
+
+
+@{u}The ProVector ARexx Message Port@{uu}
+
+	ARexx macros communicate with application programs that support REXX
+(referred to as REXX Hosts) through REXX Message Ports.  Macros launched by
+a REXX Host assume that they are to "address" their commands to the Host
+that initiated them; thus, macros executed by ProVector will assume they
+should pass their commands to ProVector.  If a REXX host wishes to
+communicate with another REXX host via an ARexx macro, the macro needs to
+know the "address" (the name of the other host application's REXX Message
+Port).  "ProVector" is the name of the ProVector REXX Message Port.
+
+	Therefore, to instruct an ARexx macro program to send its commands
+to ProVector, the macro should include the following instruction:
+
+	@{b}address "ProVector"@{ub}
+
+	The name of the ProVector REXX Message Port is case sensitive and
+must be in quotes.  If it is not quoted, the ARexx interpreter will convert
+all the letters of the name to the upper-case. No message port named
+"PROVECTOR" will be found.
+
+
+@{u}Other ProVector ARexx Conventions@{uu}
+
+	By convention, an ARexx macro program written for ProVector should
+have the suffix ".pvrx" appended to its name. When giving ProVector the name
+of a macro to execute the suffix ".pvrx" may then be omitted; ProVector will
+assume the full name of the macro includes the suffix.  An example (from the
+"ProVector.pvrx" startup macro:
+
+	@{b}'DefineKey C Center'@{ub}
+
+	Once the above command has been issued, if a user presses the
+@{b}Control-C@{ub} key combination, ProVector will look in @{b}REXX:@{ub} for a macro by the
+name of "Center" or "Center.pvrx"
+
+	Like other REXX host applications, ProVector will also assume that
+the macro is located in the @{b}REXX:@{ub} logical device; therefore, the full
+directory path to the macro may also be omitted. Of course, you may store
+macros in a directory other than @{b}REXX:@{ub} but you will then have to pass the
+complete directory path to ProVector.  If in the above example, the macro
+"Center.pvrx" was located in the directory, "DH0:MyRexx" the command would
+need to modified thus:
+
+	@{b}"DefineKey C DH0:MyRexx/Center"@{ub}
+
+
+@{u}An Example ProVector Macro@{uu}
+
+	A typical macro is reproduced below. The macro, "Center.pvrx"
+centers all selected objects on the page.  Following the macro is a
+step-by-step explanation of each clause (line). Please see the command
+reference section that follows for the complete syntax of the commands used
+in this macro.
+
+
+/* Center.pvrx */
+
+options results
+
+'Lock'
+if rc ~= 0 then exit
+
+'SelExtent' Ext
+if RC ~= 0 then call ERROR "No object selected!"
+CX = (Ext.X1 + Ext.X2) / 2
+CY = (Ext.Y1 + Ext.Y2) / 2
+
+'GetPageSize' Pdims
+CPX = (Pdims.X2 + Pdims.X1) / 2
+CPY = (Pdims.Y2 + Pdims.Y1) / 2
+
+MX = (CPX - CX); MY = (CPY - CY)
+
+'SelectList' Sel; SelN = Result
+
+do i = 0 to SelN-1
+	'Move'  Sel.i  MX MY
+end
+
+'Repair'
+
+ERROR:
+	arg ErrTxt
+	if RC ~= 0 | ErrTxt ~= "" then do
+		'GetStr ErrTxt "Cancel" "Cancel"'
+		end
+	'UnLock'
+	exit
+
+/* EOF-Center.pvrx */
+
+
+@{u}How Center.pvrx Works@{uu}
+
+	An explanation of the macro follows.  Each clause is reproduced,
+followed by the details of its purpose.
+
+ARexx clause:	@{b}/* Center.pvrx */@{ub}
+
+	All ARexx macros must begin with a comment. The start of an ARexx
+comment is marked by the characters, "/*"; "*/" marks the end of the
+comment.  These are the same comment delimiters used by the C programming
+language.
+
+ARexx clause:	@{b}options results@{ub}
+
+	This ARexx command is required at the start of a macro whenever a
+Host application command is required to return data to the macro.  This
+initializes the special ARexx variable, @{b}Result.@{ub}  Host commands may then
+use this variable to return the results of their operations to the ARexx
+macro that called them.
+
+ARexx clause:	@{b}'Lock'@{ub}
+
+	The @{b}Lock@{ub} command tells ProVector to lock out any other access
+(whether from the user or another macro).  This is to insure that ProVector
+does not recieve any conflicting instructions while the macro is being
+executed.  It is recommended that every macro send this command before it
+sends any other instructions to ProVector.
+
+	The single quotes around this command tell the ARexx interpreter to
+pass it on to the Host application rather than trying to interpret it
+itself.  This is not strictly required, but is recommended.  The ARexx
+interpreter will pass on any command it does not recognize as one of its own
+instructions; however, it is possible that a Host might have a command of
+the same name as an ARexx instruction.  The quotes will avoid confusion in
+such a case.
+
+ARexx clause:	@{b}if RC ~=0 then exit@{ub}
+
+	If the @{b}Lock@{ub} command finds that ProVector is already locked by
+another macro, it will return a value of "14" in "RC," a special ARexx
+variable.  Obviously, if ProVector is already locked this macro will not be
+able to perform its function, so if the value of "RC" is not zero, this
+clause will abort ("exit") the macro.
+
+ARexx clause:	@{b}'SelExtent' Ext@{ub}
+
+	This ProVector command determines a bounding box that encloses all
+of the selected objects, then places the coordinates of the upper-left
+corner, and the lower-right corner of the bounding box in a stem variable
+named "Ext."  This is a simple array where "Ext.X1" equals the X coordinate
+of the upper-left corner; "Ext.Y1" equals the Y coordinate of the
+upper-left; "Ext.X2" equals the X coordinate of the lower-right; and "ExtY2"
+equals the Y coordinate of the lower-right.
+
+ARexx clause:	@{b}if RC ~= 0 then call ERROR "No object selected!"@{ub}
+
+	If @{b}SelExtent@{ub} finds no objects selected it will return a value of
+"17" in the "RC" special variable.  This clause will then call the
+sub-routine ERROR, and pass the text, "No object selected!" as an argument.
+The sub-routine will open a small requester reporting the error, unlock
+ProVector, and abort the macro.
+
+ARexx clauses:	@{b}CX = (Ext.X1 + Ext.X2) / 2
+		CY = (Ext.Y1 + Ext.Y2) / 2@{ub}
+
+	These two clauses add the X coordinates together, and the Y
+coordinates together.  Dividing the two sums gives the coordinates of the
+center of bounding box.
+
+ARexx clause:	@{b}'GetPageSize' Pdims@{ub}
+
+	The @{b}GetPageSize@{ub} command returns the coordinates of the upper-right
+corner and lower-left corner of the page in the same form as the @{b}SelExtent@{ub}
+command.  In this case the coordinates are placed the "Pdims" variable.
+
+Arexx clauses:	@{b}CPX = (Pdims.X2 + Pdims.X1) / 2
+		CPY = (Pdims.Y2 + Pdims.Y1) / 2@{ub}
+
+	The center of the page is determine in the same manner that the
+center of the bounding box was previously.
+
+ARexx clause:	@{b}MX = (CPX - CX); MY = (CPY - CY)@{ub}
+
+	The respective coordinates of the page center, and bounding box
+center are subtracted to determine the current distance between the two
+centers.
+
+ARexx clause: @{b}'SelectList' Sel; SelN = Result@{ub}
+
+	This command returns a list of the selected objects in the "Sel"
+stem variable.  The number of selected objects is returned in "Result" the
+special ARexx variable initialized by the "options results" clause above.
+Since "Result" may be overwritten by another command, its value is assigned
+to the "SelN" variable.
+
+ARexx clauses:	@{b}do i = 0 to SelN-1
+			'Move'  Sel.i  MX MY
+		end@{ub}
+
+	This ARexx "Do loop" steps through the list of selected objects and
+moves each object a distance equal to the distance between the center of the
+page and the center of the bounding box.  Since each object is moved the
+same relative distance, the relationship of each object to the others is
+preserved, while collectively, they will now appear centered on the page.
+
+ARexx clause:	@{b}'Repair'@{ub}
+
+	This ProVector command refreshes (redraws) the Project Window, so
+that all the objects are rendered in their new positions.  This command is
+also recommended to finish up most ProVector macros.
+
+ARexx clauses:	@{b}ERROR:
+			arg ErrTxt
+			if RC ~= 0 | ErrTxt ~= "" then do
+				'GetStr ErrTxt "Cancel" "Cancel"'
+				end
+		'UnLock'
+		exit@{ub}
+
+	If the macro has reached this label (ERROR:) without errors, only
+the 'UnLock' and "exit" clauses will be executed.  Always remember to
+@{b}UnLock@{ub} ProVector at the end of your macro.
+
+	If this label was jumped to because an error occured, the @{b}GetStr@{ub}
+ProVector command will open a requester reporting the error that occured
+(the text of the variable "ErrTxt").  Both gadgets of the requester will be
+labeled "Cancel."
+
+@ENDNODE
+
+
+## ProVector Semaphoring Routines
+
+@NODE Lock
+@TITLE "Lock"
+@TOC Related
+@PREV Related
+@NEXT UnLock
+
+	@{b}Lock	[Wait]@{ub}
+
+		Prevents ProVector from receiving input events from the user.
+		If ProVector is already locked, RC will contain the value of
+		RE_LOCKED. A well-behaved ARexx macro will not proceed in
+		this case. Note that the user may escape from the locked
+		state by pressing the @{b}Help@{ub} key.
+
+		The @{b}Lock@{ub} ARexx command now takes an optional parameter,
+		@{b}Wait@{ub}.  If this parameter is specified, the macro will be
+		suspended until all previous Locks have been UnLocked. This
+		gives the macro the alternative of waiting until it can get
+		a successful @{b}Lock@{ub} from ProVector rather than to simply
+		@{b}exit@{ub} when @{b}Lock@{ub} failed.
+
+@ENDNODE
+
+
+@NODE UnLock
+@TITLE "UnLock"
+@TOC Related
+@PREV Lock
+@NEXT Polygon
+
+	@{b}UnLock@{ub}
+
+		Allows ProVector (and other ARexx macros) to resume normal
+		processing. If ProVector is already unlocked, RC will contain
+		the value of RE_UNLOCKED. All @{b}Lock@{ub} commands should have a
+		matching @{b}UnLock@{ub}.
+
+@ENDNODE
+
+
+## Object Creation Routines
+
+@NODE Polygon
+@TITLE "Polygon"
+@TOC Related
+@PREV UnLock
+@NEXT PolyLine
+
+	@{b}Polygon		N Array;	Obj = Result@{ub}
+
+		Creates a closed/filled polygonal object with vertices
+		[Array.0.X,Array.0.Y] ... [Array.N-1.X,Array.N-1.Y]. See
+		@{b}ChangePoints@{ub}, above, for the conventions applying to object
+		vertices, and the structure of the array (stem variable)
+		Array. The object is created with the current object
+		attributes.
+
+@ENDNODE
+
+
+@NODE PolyLine
+@TITLE "PolyLine"
+@TOC Related
+@PREV Polygon
+@NEXT Text
+
+	@{b}PolyLine	N Array;	Obj = Result@{ub}
+
+		Creates a open polygonal object with vertices
+		[Array.0.X,Array.0.Y] ... [Array.N-1.X,Array.N-1.Y]. See
+		@{b}ChangePoints@{ub}, above, for the conventions applying to object
+		vertices, and the structure of the array (stem variable)
+		Array. The object is created with the current object
+		attributes.
+
+@ENDNODE
+
+
+@NODE Text
+@TITLE "Text"
+@TOC Related
+@PREV PolyLine
+@NEXT Arc
+
+	@{b}Text		Str X Y XW YW Ang;	Obj = Result@{ub}
+
+		Creates a text object whose baseline origin is X Y,
+		character size XW, YW, and baseline angle Ang. The text
+		object is created with the current object attributes. If
+		there is no valid font currently open, RC will contain the
+		value of RE_NO_FONT.
+
+@ENDNODE
+
+
+@NODE Arc
+@TITLE "Arc"
+@TOC Related
+@PREV Text
+@NEXT Rexx
+
+	@{b}Arc		CX CY RX RY Ang1 Ang2;	Obj = Result@{ub}
+
+		Creates an elliptical arc with center [CX,CY], radii
+		RX and RY, starting from angle Ang1 and ending at angle
+		Ang2. Note that there is no actual ProVector object type
+		"Arc"; the arc is simulated with spline curve segments.
+
+@ENDNODE
+
+
+@NODE Rexx
+@TITLE "Rexx"
+@TOC Related
+@PREV Arc
+@NEXT Bitmap
+
+	@{b}Rexx		Obj CallBackRout When1 When2...;	Obj = Result@{ub}
+
+		Changes a 'normal' object into a dynamic Rexx object
+		that calls an ARexx function any time the named manipulations
+		(@{b}CLONE, MOVE, ROTATE, SIZE, CHANGE, DELETE, CUT, COPY,
+		UNGROUP@{ub}) is performed on that object. The created object
+		will have an object type of "External".
+
+@ENDNODE
+
+
+@NODE Bitmap
+@TITLE "Bitmap"
+@TOC Related
+@PREV Rexx
+@NEXT ObjectAt
+
+	@{b}Bitmap		"Path";			Obj = Result@{ub}
+
+		Reads in the ILBM bitmap found in file "Path".
+
+@ENDNODE
+
+
+## Object Selection Routines
+
+@NODE ObjectAt
+@TITLE "ObjectAt"
+@TOC Related
+@PREV Bitmap
+@NEXT SelectObj
+
+	@{b}ObjectAt	X Y;			Obj = Result@{ub}
+
+		Returns the numeric ID of the first object that exists at
+		point X Y, or 0 if no such object exists.
+
+@ENDNODE
+
+
+@NODE SelectObj
+@TITLE "SelectObj"
+@TOC Related
+@PREV ObjectAt
+@NEXT Selected
+
+	@{b}SelectObj	Obj@{ub}
+
+		Add an object to the list of selected objects.
+
+@ENDNODE
+
+
+@NODE Selected
+@TITLE "Selected"
+@TOC Related
+@PREV SelectObj
+@NEXT UnSelect
+
+	@{b}Selected	Obj;			N = Result@{ub}
+
+		Determine whether an object is selected. If Result is 0,
+		the object is not selected. If Result is 1, the
+		object @{b}is@{ub} selected.
+
+@ENDNODE
+
+
+@NODE UnSelect
+@TITLE "UnSelect"
+@TOC Related
+@PREV Selected
+@NEXT SelectList
+
+	@{b}UnSelect	Obj@{ub}
+
+		Remove an object from the list of selected objects. If
+		the object is not selected, RC will contain the value of
+		RE_NOT_SEL.
+
+@ENDNODE
+
+
+@NODE SelectList
+@TITLE "SelectList"
+@TOC Related
+@PREV UnSelect
+@NEXT SelExtent
+
+	@{b}SelectList	Var;			N = Result@{ub}
+
+		Get the list of selected objects in the variable named Var.
+		(i.e. Var.0 is a pointer to the first object in the list.)
+		Result is the number of objects in the list.
+
+@ENDNODE
+
+
+@NODE SelExtent
+@TITLE "SelExtent"
+@TOC Related
+@PREV SelectList
+@NEXT Align
+
+	@{b}SelExtent	Var@{ub}
+
+		Get the bounding box that encompasses all of the selected
+		objects. Var will become defined as a stem variable with
+		components Var.x1, Var.y1, Var.x2, and Var.y2, all of which
+		are floating point numbers. (Var.x1,Var.y1) is the upper
+		left corner of the bounding box; (Var.x2,Var.y2) is the
+		lower right corner of the bounding box. If there are no
+		selected objects, RC will contain the value of RE_NO_SELECT.
+
+@ENDNODE
+
+
+## Object Manipulation Routines
+
+@NODE Align
+@TITLE "Align"
+@TOC Related
+@PREV SelExtent
+@NEXT Clone
+
+	@{b}Align N Objs [UL|UR|LL|LR|CENT|POINTS] [RELATIVE|GRID] [HORIZ|VERT|BOTH]@{ub}
+
+		Aligns the given list (Objs) of objects. N is the number of
+		objects in the list. The arguments are directly analogous
+		to the gadgets of the Align requester. Consistent with
+		that, the POINTS argument will only work in conjunction
+		with the GRID argument. May return an RC of RE_BAD_ARG (28).
+
+@ENDNODE
+
+
+@NODE Clone
+@TITLE "Clone"
+@TOC Related
+@PREV Align
+@NEXT Delete
+
+	@{b}Clone		Obj DX DY;		Obj = Result@{ub}
+
+		Clones the named object. The cloned object is positioned
+		a distance of [DX,DY] away from the original object.
+
+@ENDNODE
+
+
+@NODE Delete
+@TITLE "Delete"
+@TOC Related
+@PREV Clone
+@NEXT Move
+
+	@{b}Delete		Obj@{ub}
+
+		Deletes the named object.
+
+@ENDNODE
+
+
+@NODE Move
+@TITLE "Move"
+@TOC Related
+@PREV Delete
+@NEXT Rotate
+
+	@{b}Move		Obj DX DY@{ub}
+
+		Moves the named object. The object is repositioned
+		a distance of [DX,DY] away from the original position.
+
+@ENDNODE
+
+
+@NODE Rotate
+@TITLE "Rotate"
+@TOC Related
+@PREV Move
+@NEXT Size
+
+	@{b}Rotate		Obj PX PY Angle@{ub}
+
+		Rotates the named object. [PX,PY] is the reference
+		point about which the rotation is performed. Angle
+		is measured in degrees.
+
+@ENDNODE
+
+
+@NODE Size
+@TITLE "Size"
+@TOC Related
+@PREV Rotate
+@NEXT Group
+
+	@{b}Size		Obj PX PY XS YS@{ub}
+
+		Resizes the named object. [PX,PY] is the reference
+		point around which the sizing is performed. [XS,YS]
+		is the scaling factor. The reference point typically
+		should be the center of the object; however, interesting
+		and useful effects can be achieved by giving other reference
+		points.
+
+@ENDNODE
+
+
+@NODE Group
+@TITLE "Group"
+@TOC Related
+@PREV Size
+@NEXT UnGroup
+
+	@{b}Group		N Objs;		Obj = Result@{ub}
+
+		Groups the named list of objects. Objs is the name
+		of the array of objects (0-based) to be grouped. N
+		is the number of objects in the list.
+
+@ENDNODE
+
+
+@NODE UnGroup
+@TITLE "UnGroup"
+@TOC Related
+@PREV Group
+@NEXT Back
+
+	@{b}UnGroup		Obj@{ub}
+
+		Ungroups an object, if it was grouped before.
+
+@ENDNODE
+
+
+@NODE Back
+@TITLE "Back"
+@TOC Related
+@PREV UnGroup
+@NEXT Front
+
+	@{b}Back		Obj@{ub}
+
+		Pushes the named object to the back of the layer.
+
+@ENDNODE
+
+
+@NODE Front
+@TITLE "Front"
+@TOC Related
+@PREV Back
+@NEXT Backward
+
+	@{b}Front		Obj@{ub}
+
+		Brings the named object to the front of the layer.
+
+@ENDNODE
+
+
+@NODE Backward
+@TITLE "Backward"
+@TOC Related
+@PREV Front
+@NEXT Forward
+
+	@{b}Backward	Obj@{ub}
+
+		Moves the object backward (toward the bottom) in the
+		project.  This is an incremental version of the Back
+		command.
+
+@ENDNODE
+
+
+@NODE Forward
+@TITLE "Forward"
+@TOC Related
+@PREV Backward
+@NEXT ReLayer
+
+	@{b}Forward		Obj@{ub}
+
+		Moves the object forward (toward the top) in the project.
+		This is an incremental version of the Front command.
+
+@ENDNODE
+
+
+@NODE ReLayer
+@TITLE "ReLayer"
+@TOC Related
+@PREV Forward
+@NEXT ChangePoints
+
+	@{b}ReLayer		Obj Layer@{ub}
+
+		Re-layers Obj to the layer named LAYER.
+
+@ENDNODE
+
+
+@NODE ChangePoints
+@TITLE "ChangePoints"
+@TOC Related
+@PREV ReLayer
+@NEXT ChangeText
+
+	@{b}ChangePoints	Obj N Array@{ub}
+
+		Changes the polygon vertices of Obj to be those found in
+		the variable Array. N is the number of vertices in
+		Array. The points of Array are stored as [Array.0.X,Array.0.Y],
+
+		[Array.1.X,Array.1.Y],..., [Array.(N-1).X,Array.(N-1).Y].
+			eg.:
+				Pts.0.X; Pts.0.Y
+				Pts.1.X; Pts.1.Y
+				Pts.2.X;...
+
+		Each X coordinate may be the string INDICATOR, in which
+		case the corresponding Y coordinate is a flag indicating
+		whether the next point represents the first in a B-spline
+		segment (Y=1), or whether the next point is the first point
+		in a new subpolygon (Y=2) or both (Y=3). If Obj is not
+		either a closed polygon or an open polygon, RC will contain
+		the value of RE_NOT_POLY.
+
+@ENDNODE
+
+
+@NODE ChangeText
+@TITLE "ChangeText"
+@TOC Related
+@PREV ChangePoints
+@NEXT ChangeType
+
+	@{b}ChangeText	Obj S@{ub}
+
+		Changes the string associated with a text object
+		to the string given. Note that ProVector argument
+		parsing requires that strings containing blanks be
+		surrounded by double quotes "like this". If Obj is
+		not a Text object, RC will contain the value of
+		RE_NOT_TEXT.
+
+@ENDNODE
+
+
+@NODE ChangeType
+@TITLE "ChangeType"
+@TOC Related
+@PREV ChangeText
+@NEXT CvtToPath
+
+	@{b}ChangeType	Obj Type@{ub}
+
+		Changes the type of the named object. Legitimate values
+		for Type are "Polyline" for an open polygonal object and
+		"Polygon" for a closed/filled polygonal object. If the
+		named object is not already of type Polygon or Polyline,
+		RC will contain the value of RE_NOT_POLY.
+
+@ENDNODE
+
+
+@NODE CvtToPath
+@TITLE "CvtToPath"
+@TOC Related
+@PREV ChangeType
+@NEXT SmoothObj
+
+	@{b}CvtToPath	NonPathObj;		PathObj = Result@{ub}
+
+		Converts Non-Path-Objects such as Text, Patterns and
+		Gradients to editable paths.
+
+@ENDNODE
+##	/*** NO UNDO actions; see SaveUndo ??? ***/
+
+
+@NODE SmoothObj
+@TITLE "SmoothObj"
+@TOC Related
+@PREV CvtToPath
+@NEXT UnSmoothObj
+
+	@{b}SmoothObj	Obj@{ub}
+
+		Deletes all spline control point information from
+		Obj, and calculates new spline control points by
+		interpolating cubic B-splines between the remaining
+		vertices.
+
+@ENDNODE
+
+
+@NODE UnSmoothObj
+@TITLE "UnSmoothObj"
+@TOC Related
+@PREV SmoothObj
+@NEXT BreakObj
+
+	@{b}UnSmoothObj	Obj@{ub}
+
+		Deletes all spline control information from Obj.
+
+@ENDNODE
+
+
+@NODE BreakObj
+@TITLE "BreakObj"
+@TOC Related
+@PREV UnSmoothObj
+@NEXT JoinObjs
+
+	@{b}BreakObj	SubObj Objs;		NObjs = Result@{ub}
+
+		Breaks the component sub-polygons of object, SubObj, down
+		into individual polygons. A list of the component
+		sub-polygons is returned as a compound variable in the Objs
+		argument. The number of component sub-polygons is returned
+		in the special ARexx variable, Result.
+
+@ENDNODE
+
+
+@NODE JoinObjs
+@TITLE "JoinObjs"
+@TOC Related
+@PREV BreakObj
+@NEXT GetAttrs
+
+	@{b}JoinObjs	N Objs;			Obj = Result@{ub}
+
+		Each polygon in the list Objs becomes a subpolygon
+		of the joined object.
+
+@ENDNODE
+
+
+## Object Attribute Commands
+
+@NODE GetAttrs
+@TITLE "GetAttrs"
+@TOC Related
+@PREV JoinObjs
+@NEXT SetAttrs
+
+	@{b}GetAttrs Obj Attrs@{ub}
+
+		Writes all of the attributes of the object (Obj) into the
+		values of the special compound variable, "Attrs."  See the
+		above @{" SetCurrAttrs " link SetCurrAttrs} for the structure of the "Attrs"
+		variable.  If the object is not a text object, the
+		Attrs.Font and Attrs.PointSize fields are ignored.
+
+@ENDNODE
+
+
+@NODE SetAttrs
+@TITLE "SetAttrs"
+@TOC Related
+@PREV GetAttrs
+@NEXT FillType
+
+	@{b}SetAttrs Obj Attrs@{ub}
+
+		Sets all of the attributes of the object (Obj) to the values
+		of the special compound variable, "Attrs."  See the above
+		@{" SetCurrAttrs " link SetCurrAttrs} for the structure of the "Attrs" variable.
+		If the object is not a text object, the Attrs.Font and
+		Attrs.PointSize fields are ignored.
+
+@ENDNODE
+
+
+@NODE FillType
+@TITLE "FillType"
+@TOC Related
+@PREV SetAttrs
+@NEXT ChangeFillType
+
+	@{b}FillType	Obj;			N = Result@{ub}
+
+		Returns the fill type of object Obj (see @{" ChangeFillType " link ChangeFillType},
+		above).
+
+@ENDNODE
+
+
+@NODE ChangeFillType
+@TITLE "ChangeFillType"
+@TOC Related
+@PREV FillType
+@NEXT FillVal
+
+	@{b}ChangeFillType	Obj N@{ub}
+
+		Changes the fill type of the named object to N. Valid
+		values for N are 1 (for a solid-color fill) or 2 (for
+		an object-oriented fill).
+
+@ENDNODE
+##	/* NO UNDO actions; see SaveUndo */
+
+
+@NODE FillVal
+@TITLE "FillVal"
+@TOC Related
+@PREV ChangeFillType
+@NEXT ChangeFillVal
+
+	@{b}FillVal		Obj;			N = Result@{ub}
+
+		Returns the fill value of object Obj (see @{" ChangeFillVal " link ChangeFillVal},
+		above).
+
+@ENDNODE
+
+
+@NODE ChangeFillVal
+@TITLE "ChangeFillVal"
+@TOC Related
+@PREV FillVal
+@NEXT EdgeType
+
+	@{b}ChangeFillVal	Obj N@{ub}
+
+		Changes the fill color (for solid-color filled objects)
+		or fill pattern (for object-oriented filled objects) value.
+		N ranges from 0 to 255 for solid-color filled objects
+		and 0 to 31 for object-oriented filled objects.
+
+@ENDNODE
+##	/* NO UNDO actions; see SaveUndo */
+
+
+@NODE EdgeType
+@TITLE "EdgeType"
+@TOC Related
+@PREV ChangeFillVal
+@NEXT ChangeEdgeType
+
+	@{b}EdgeType	Obj;			N = Result@{ub}
+
+		Returns the edge type of object Obj (see @{" ChangeEdgeType " link ChangeEdgeType},
+		above).
+
+@ENDNODE
+
+
+@NODE ChangeEdgeType
+@TITLE "ChangeEdgeType"
+@TOC Related
+@PREV EdgeType
+@NEXT EdgeVal
+
+	ChangeEdgeType	Obj N
+
+		Changes the edge type of the named object to N. Valid
+		values for N are 0 (for invisible edges), 1 (for solid-
+		line edges), 2 (for dashed-line edges), 3 (for dotted-
+		line edges) or 4 (for dot-dash-line edges).
+
+@ENDNODE
+##	/* NO UNDO actions; see SaveUndo */
+
+
+@NODE EdgeVal
+@TITLE "EdgeVal"
+@TOC Related
+@PREV ChangeEdgeType
+@NEXT ChangeEdgeVal
+
+	@{b}EdgeVal		Obj;			N = Result@{ub}
+
+		Returns the edge value of object Obj (see @{" ChangeEdgeVal " link ChangeEdgeVal},
+		above).
+
+@ENDNODE
+
+
+@NODE ChangeEdgeVal
+@TITLE "ChangeEdgeVal"
+@TOC Related
+@PREV EdgeVal
+@NEXT EdgeWidth
+
+	ChangeEdgeVal	Obj N
+
+		Changes the edge color. N ranges from 0 to 255.
+
+@ENDNODE
+##	/* NO UNDO actions; see SaveUndo */
+
+
+@NODE EdgeWidth
+@TITLE "EdgeWidth"
+@TOC Related
+@PREV ChangeEdgeVal
+@NEXT ChangeEdgeWidth
+
+	@{b}EdgeWidth	Obj;			N = Result@{ub}
+
+		Returns the edge width of object Obj (see @{" ChangeEdgeWidth " link ChangeEdgeWidth},
+		above).
+
+@ENDNODE
+
+
+@NODE ChangeEdgeWidth
+@TITLE "ChangeEdgeWidth"
+@TOC Related
+@PREV EdgeWidth
+@NEXT LineJoin
+
+	@{b}ChangeEdgeWidth	Obj N@{ub}
+
+		Changes the width of edges. N must be greater than
+		or equal to zero. N is in the same units as the project
+		dimensions.
+
+@ENDNODE
+##	/* NO UNDO actions; see SaveUndo */
+
+
+@NODE LineJoin
+@TITLE "LineJoin"
+@TOC Related
+@PREV ChangeEdgeWidth
+@NEXT ChangeLineJoin
+
+	@{b}LineJoin	Obj;			N = Result@{ub}
+
+		Gets the line join attribute of the given object.
+		See @{" SetLineJoin " link SetLineJoin}, above, for the interpretation of
+		the result.
+
+@ENDNODE
+
+
+@NODE ChangeLineJoin
+@TITLE "ChangeLineJoin"
+@TOC Related
+@PREV LineJoin
+@NEXT GetFont
+
+	@{b}ChangeLineJoin	Obj N@{ub}
+
+		Changes the line join type of the object to one of:
+			no join, when N = 0
+			miter join, when N = 1
+			bevel join, when N = 2
+			round join, when N = 3
+
+@ENDNODE
+
+
+@NODE GetFont
+@TITLE "GetFont"
+@TOC Related
+@PREV ChangeLineJoin
+@NEXT ChangeFont
+
+	@{b}GetFont		Obj;			Str = Result@{ub}
+
+		Gets the font of text object Obj. If Obj is not a Text
+		object, RC will contain the value of RE_NOT_TEXT.
+
+@ENDNODE
+
+
+@NODE ChangeFont
+@TITLE "ChangeFont"
+@TOC Related
+@PREV GetFont
+@NEXT TypeOf
+
+	@{b}ChangeFont	Obj Font@{ub}
+
+		Changes the font of a text object to the one named. The
+		font argument should be a text string which consists of the
+		filename, e.g. simple_stroke. If no directory path is
+		included in the string, ProVector will look in its current
+		directory for the "PV_Type" directory or in the logical
+		device "PV_Type:" If Obj is not a Text object, RC will
+		contain the value of RE_NOT_TEXT. If ProVector is unable to
+		open Font, RC will contain the value of RE_NO_FONT.
+
+@ENDNODE
+
+
+## Object Utility Routines
+
+@NODE TypeOf
+@TITLE "TypeOf"
+@TOC Related
+@PREV ChangeFont
+@NEXT GetPoints
+
+	@{b}TypeOf		Obj;			Type = Result@{ub}
+
+		Returns the type of the named object. Possible results
+		are "Text", "TextPath", "Group", "External", "Polygon",
+		and "Polyline". If ProVector is unable to determine the
+		type of Obj, RC will contain the value of RE_BAD_OBJ.
+
+@ENDNODE
+
+
+@NODE GetPoints
+@TITLE "GetPoints"
+@TOC Related
+@PREV TypeOf
+@NEXT GetText
+
+	@{b}GetPoints	Obj Var;			N=Result@{ub}
+
+		Returns the list of point coordinates for the object, OBJ,
+		in the compound variable, VAR.   Result contains the number
+		of points, N.
+
+@ENDNODE
+
+
+@NODE GetText
+@TITLE "GetText"
+@TOC Related
+@PREV GetPoints
+@NEXT GroupObj
+
+	@{b}GetText		Obj;			Str = Result@{ub}
+
+		Gets the string associated with text object Obj.  If Obj is
+		not a Text object, RC will contain the value of RE_NOT_TEXT.
+
+@ENDNODE
+
+
+@NODE GroupObj
+@TITLE "GroupObj"
+@TOC Related
+@PREV GetText
+@NEXT FirstObj
+
+	@{b}GroupObj	Obj;			Obj = Result@{ub}
+
+		Gets the first object in the list of objects in group
+		object Obj. If Obj is not a Group or External object,
+		RC will contain the value of RE_NOT_GROUP.
+
+@ENDNODE
+
+
+@NODE FirstObj
+@TITLE "FirstObj"
+@TOC Related
+@PREV GroupObj
+@NEXT NextObj
+
+	@{b}FirstObj	Layer;			Obj = Result@{ub}
+
+		Gets the first object in the list of objects in the named
+		Layer in the current project. If the named Layer is not
+		present, RC will contain the value of RE_NO_LAYER.
+
+@ENDNODE
+
+
+@NODE NextObj
+@TITLE "NextObj"
+@TOC Related
+@PREV FirstObj
+@NEXT ObjExtent
+
+	@{b}NextObj		Obj;			Obj = Result@{ub}
+
+		Gets the next object in the list to which this object
+		belongs.
+
+@ENDNODE
+
+
+@NODE ObjExtent
+@TITLE "ObjExtent"
+@TOC Related
+@PREV NextObj
+@NEXT LayerOf
+
+	@{b}ObjExtent	Obj Var@{ub}
+
+		Gets the bounding box of object Obj. See @{" SelectExtent " link SelectExtent},
+		above, for the format of Var after this call.
+
+@ENDNODE
+
+
+@NODE LayerOf
+@TITLE "LayerOf"
+@TOC Related
+@PREV ObjExtent
+@NEXT
+
+	@{b}LayerOf		Obj;			LayerName = Result@{ub}
+
+		Gets the name of the layer to which the object belongs.
+
+@ENDNODE
+
+
+@NODE GetMagnets
+@TITLE "GetMagnets"
+@TOC Related
+@PREV LayerOf
+@NEXT Magnetize
+
+	@{b}GetMagnets MagList;			NumMags = Result@{ub}
+
+		Gets the list of magnetized objects in MagList.0,
+		MagList.1, etc.  Result is the number of objects
+		in the list.
+
+@ENDNODE
+
+
+@NODE Magnetize
+@TITLE "Magnetize"
+@TOC Related
+@PREV GetMagnets
+@NEXT GetCurrAttrs
+
+	@{b}Magnetize	N Objs@{ub}
+
+		Clears the current list of magnetized objects,
+		and magnetizes the list of objects in the array named Objs.
+		N is the number of objects in the list.
+
+@ENDNODE
+
+
+## Project Palette Commands
+
+@NODE GetCurrAttrs
+@TITLE "GetCurrAttrs"
+@TOC Related
+@PREV Magnetize
+@NEXT SetCurrAttrs
+
+	@{b}GetCurrAttrs Attrs@{ub}
+
+		Writes all of the current attributes into the special
+		compound variable, "Attrs."  See the @{" SetCurrAttrs " link SetCurrAttrs}
+		command for the structure of the "Attrs" variable.
+
+@ENDNODE
+
+
+@NODE SetCurrAttrs
+@TITLE "SetCurrAttrs"
+@TOC Related
+@PREV GetCurrAttrs
+@NEXT NumColors
+
+	@{b}SetCurrAttrs Attrs@{ub}
+
+		Sets the current attributes to the values in
+		the stem variable "Attrs"  These attributes
+		will be used in any subsequent object creation
+		functions.
+
+		@{b}Attrs.FillType@{ub}	The current fill type.  Values:
+				0 (zero=No fill)
+				1 (for a solid-color fill)
+				2 (for an object-oriented fill)
+
+		@{b}Attrs.EdgeType@{ub}	The current edge type.  Values:
+				0 (for invisible edges)
+				1 (for solid-line edges)
+				2 (for dashed-line edges)
+				3 (for dotted-line edges)
+				4 (for dot-dash-line edges).
+
+		@{b}Attrs.FillVal@{ub}	The current fill value may range from 0 to
+				255 for solid-color filled objects and 0 to
+				31 for object-oriented filled objects.
+
+		@{b}Attrs.EdgeVa@{ub}l	The current edge color value may range from
+				0 to 255.
+
+
+		@{b}Attrs.EdgeWidth@{ub}	The current edge width must be greater than
+				or equal to zero. The width is specified in
+				inches.
+
+		@{b}Attrs.Font@{ub}	The current font should be a text string
+				which consists of the filename, e.g.
+				simplex_stroke. If no directory path is
+				included in the string, ProVector will look
+				in its current directory for the "PV_Type"
+				directory or in the logical device
+				"PV_Type:"  If ProVector is unable to open
+				the font, RC will contain the value of
+				RE_NO_FONT (20).
+
+		@{b}Attrs.LineJoin@{ub}	The current line join.  Values:
+				0 (no join)
+				1 (miter join)
+				2 (bevel join)
+				3 (round join)
+
+		@{b}Attrs.PointSize@{ub}	The current font point size must be greater
+				than zero. The value is specified in
+				points.
+
+			An example follows:
+
+			@{b}/* Attrs variable usage */
+			Address 'ProVector'
+
+			Attrs.FillType  = 2	    /* pattern fills */
+			Attrs.EdgeType  = 4	    /* dotted lines */
+			Attrs.FillVal   = 5	    /* cyan by default */
+			Attrs.EdgeVal   = 6	    /* blue by default */
+			Attrs.EdgeWidth = 0.00346   /*.25 pt. line weight */
+			Attrs.LineJoin  = 3	    /* rounded line joins */
+			Attrs.Font      = PV_Roman  /* Serif typeface */
+			Attrs.PointSize = 72	    /* 72 point type */
+
+			'SetCurrAttrs Attrs'@{ub}
+
+@ENDNODE
+
+
+@NODE NumColors
+@TITLE "NumColors"
+@TOC Related
+@PREV SetCurrAttrs
+@NEXT GetColor
+
+	@{b}NumColors 				Num = Result@{ub}
+
+		Returns the number of colors in the currrent palette.
+
+@ENDNODE
+
+
+@NODE GetColor
+@TITLE "GetColor"
+@TOC Related
+@PREV NumColors
+@NEXT SetColor
+
+	@{b}GetColor	N RGB@{ub}
+
+		Returns the color components of color #N in the
+		form RGB.R, RGB.G RGB.B.
+
+@ENDNODE
+
+
+@NODE SetColor
+@TITLE "SetColor"
+@TOC Related
+@PREV GetColor
+@NEXT GetCMYK
+
+	@{b}SetColor	N RGB@{ub}
+
+		Sets color number N to have Red,Green,Blue components
+		RGB.R, RGB.G, RGB.B. R, G and B range from 0 to 255.
+
+@ENDNODE
+
+
+@NODE GetCMYK
+@TITLE "GetCMYK"
+@TOC Related
+@PREV SetColor
+@NEXT SetCMYK
+
+	@{b}GetCMYK		N CMYK@{ub}
+
+		Returns the color components of color #N in the
+		form CMYK.C, CMYK.M, CMYK.Y, and CMYK.K.
+
+@ENDNODE
+
+
+@NODE SetCMYK
+@TITLE "Set CMYK"
+@TOC Related
+@PREV GetCMYK
+@NEXT GetGradient
+
+	@{b}SetCMYK		N CMYK@{ub}
+
+		Sets the Cyan, Magenta, Yellow, and Black components of color
+		number N to CMYK.C, CMYK.M CMYK.Y, and CMYK.K.  The value of
+		each component should be in the range from 0 to 255.
+
+@ENDNODE
+
+
+@NODE GetGradient
+@TITLE "GetGradient"
+@TOC Related
+@PREV SetCMYK
+@NEXT SetGradient
+
+	@{b}GetGradient	 N Grad@{ub}
+
+		Returns the settings of Gradient number N in the compound
+		variable GRAD.  The GRAD variable has the following
+		structure:
+
+			@{b}Grad.GradType = [0|1|2|3]
+			Grad.GradInterp = [0|1|2|3|4]
+			Grad.NumColors = N
+			Grad.GradColors.0;...Grad.GradColors.N-1
+			Grad.GradX = N
+			Grad.GradY = N
+			Grad.GradAngle = N@{ub}
+
+		The @{b}GradType@{ub} value indicates respectively one of the
+		following:  [Conic|Linear|Radial|Shape Burst]
+
+		The @{b}GradInterp@{ub} value indicates respectively one of the
+		following:  [Linear|Accelerating|Decelerating|Sinusoidal|
+				Inverse Sinusoidal]
+
+		@{b}NumColors@{ub} is the number of reference colors used in the
+		gradient.
+
+		@{b}GradColors.0;...GradColors.N-1@{ub} are the palette index values
+		of the reference colors, where N is the value of
+		Grad.NumColors.  Thus, there should be N Grad.GradColors
+		entries.
+
+		@{b}GradX, GradY@{ub} is the position of the highlight from 0 to 1;
+		(0,0) is upper left and (1,1) is lower right corner of the
+		bounding box, if your project is in the default coordinate
+		system.  These values are ignored for Linear gradients.
+
+		@{b}GradAngle@{ub} is the angle of the highlight; this is only useful
+		for Conic and Linear gradients.
+
+		See also @{" SetGradient " link SetGradient}.
+
+@ENDNODE
+
+
+@NODE SetGradient
+@TITLE "SetGradient"
+@TOC Related
+@PREV GetGradient
+@NEXT GetFill
+
+	@{b}SetGradient N Grad@{ub}
+
+		Sets Gradient number N to the values in the compound
+		variable GRAD.  See @{" GetGradient " link GetGradient} for a description
+		of the GRAD variable structure.
+
+@ENDNODE
+
+
+@NODE GetFill
+@TITLE "GetFill"
+@TOC Related
+@PREV SetGradient
+@NEXT SetFill
+
+	@{b}GetFill		N;			Obj = Result@{ub}
+
+		Returns the object that is used for object-oriented
+		fill #N.
+
+@ENDNODE
+
+
+@NODE SetFill
+@TITLE "SetFill"
+@TOC Related
+@PREV GetFill
+@NEXT NewProj
+
+	@{b}SetFill		N Obj@{ub}
+
+		Sets object-oriented fill #N to be object Obj.
+
+@ENDNODE
+
+
+## Project Manipulation Routines
+
+@NODE NewProj
+@TITLE "NewProj"
+@TOC Related
+@PREV SetFill
+@NEXT Open
+
+	@{b}NewProj;				Proj = Result@{ub}
+
+		Creates a new (unnamed) project.  The new project will
+		   become the Current project.
+
+@ENDNODE
+
+
+@NODE Open
+@TITLE "Open"
+@TOC Related
+@PREV NewProj
+@NEXT Close
+
+	@{b}Open		Name;			Proj = Result@{ub}
+
+		Opens the project whose filename is Name. A pointer to the
+		project is returned in the special ARexx variable, Result.
+
+@ENDNODE
+
+
+@NODE Close
+@TITLE "Close"
+@TOC Related
+@PREV Open
+@NEXT Save
+
+	@{b}Close		Proj@{ub}
+
+		Closes the specified project.  Requires a pointer to the
+		project (Proj).  This pointer can be the "Result" of any of
+		the following commands:  @{b}NewProj, Open, GetCurrProj,
+		FirstProj, NextProj.@{ub}
+
+@ENDNODE
+
+
+@NODE Save
+@TITLE "Save"
+@TOC Related
+@PREV Close
+@NEXT SaveAs
+
+	@{b}Save@{ub}
+
+		Saves the current project under its current name.
+
+@ENDNODE
+
+
+@NODE SaveAs
+@TITLE "SaveAs"
+@TOC Related
+@PREV Save
+@NEXT Import
+
+	@{b}SaveAs		Name@{ub}
+
+		Saves the current project under a new name.
+
+@ENDNODE
+
+
+@NODE Import
+@TITLE "Import"
+@TOC Related
+@PREV SaveAs
+@NEXT ImportDR2D
+
+	@{b}Import		Module Arg1 Arg2...@{ub}
+
+		Imports a non-DR2D graphic file into the current project
+		using the specified import Module.  Otherwise, the usage is
+		identical to @{" FullPlot " link FullPlot}.
+
+@ENDNODE
+
+
+@NODE ImportDR2D
+@TITLE "ImportDR2D"
+@TOC Related
+@PREV Import
+@NEXT FullPlot
+
+	@{b}ImportDR2D	FileName@{ub}
+
+		Imports a DR2D file into the current project.  Object
+		colors, and other attributes are mapped to the current
+		projects palette, and attribute lists.
+@REM /* Palette remapping may change... */
+
+@ENDNODE
+
+
+@NODE FullPlot
+@TITLE "FullPlot"
+@TOC Related
+@PREV ImportDR2D
+@NEXT PartialPlot
+
+	@{b}FullPlot	Driver Arg1 Arg2...@{ub}
+
+		Plots the entire current project with the driver named
+		Driver. The Driver argument should be a text string which
+		consists of the filename, e.g. "HPGL". If no directory path
+		is included in the string, ProVector will look in its
+		current directory for the "PV_Drivers" directory or in the
+		logical device @{b}PV_Drivers:@{ub} The settings of the driver's
+		Tool Types will be utilized, unless they are overridden by
+		the optional arguments (ie Arg1, etc.). These arguments
+		take the same form as the Tool Types for the drivers. See
+		the specific @{" Export Drivers " link PV_Export.guide/Main} for the Tool Type values.
+		The command now accepts a longer argument string
+		(approximately 15 arguments). The total length of the
+		argument string must be less than 256 chars, including
+		spaces inserted between the arguments.
+
+@ENDNODE
+
+
+@NODE PartialPlot
+@TITLE "PartialPlot"
+@TOC Related
+@PREV FullPlot
+@NEXT CurrProj
+
+	@{b}PartialPlot	Driver Arg1 Arg2...@{ub}
+
+		Plots the visible area (ie. the magnified view) of the
+		current project with the driver named Driver. Otherwise,
+		the usage of @{b}PartialPlot@{ub} is identical to @{" FullPlot " link FullPlot}.
+
+@ENDNODE
+
+
+@NODE CurrProj
+@TITLE "CurrProj"
+@TOC Related
+@PREV PartialPlot
+@NEXT GetCurrProj
+
+	@{b}CurrProj	Proj@{ub}
+
+		The ProVector project "Proj" becomes the current focus for
+		user input events and ARexx commands (becomes the current
+		project).
+
+@ENDNODE
+
+
+@NODE GetCurrProj
+@TITLE "GetCurrProj"
+@TOC Related
+@PREV CurrProj
+@NEXT FirstProj
+
+	@{b}GetCurrProj;				Proj = Result@{ub}
+
+		Gets the address of the current project.
+
+@ENDNODE
+
+
+@NODE FirstProj
+@TITLE "FirstProj"
+@TOC Related
+@PREV GetCurrProj
+@NEXT NextProj
+
+	@{b}FirstProj;				Proj = Result@{ub}
+
+		Returns the first project on the list of opened projects.
+
+@ENDNODE
+
+
+@NODE NextProj
+@TITLE "NextProj"
+@TOC Related
+@PREV FirstProj
+@NEXT ProjName
+
+	@{b}NextProj	Proj;			Proj = Result@{ub}
+
+		Returns the project following that project on the list of
+		opened projects.
+
+@ENDNODE
+
+
+@NODE ProjName
+@TITLE "ProjName"
+@TOC Related
+@PREV NextProj
+@NEXT CutObjects
+
+	@{b}ProjName	Proj;			Str = Result@{ub}
+
+		Returns the name of the given project.  This now returns the
+		full directory path, rather than just the filename as with
+		earlier versions of ProVector.
+
+@ENDNODE
+
+
+## Clipboard Functions
+
+@NODE CutObjects
+@TITLE "CutObjects"
+@TOC Related
+@PREV ProjName
+@NEXT CopyObjects
+
+	@{b}CutObjects	N Objs@{ub}
+
+		Copies all Objects in the array (stem variable) Objs to the
+		clipboard and deletes Objs from the project.
+
+@ENDNODE
+
+
+@NODE CopyObjects
+@TITLE "CopyObjects"
+@TOC Related
+@PREV CutObjects
+@NEXT PasteObjects
+
+	@{b}CopyObjects	N Objs@{ub}
+
+		Copies all Objects in the array (stem variable) Objs to the
+		clipboard; does @{b}not@{ub} delete Objs from the Project.
+
+@ENDNODE
+
+
+@NODE PasteObjects
+@TITLE "PasteObjects"
+@TOC Related
+@PREV CopyObjects
+@NEXT CreateLayer
+
+	@{b}PasteObjects@{ub}
+
+		Pastes any objects in the clipboard into the current project;
+		any previously selected objects become unselected, and the
+		pasted objects are selected.
+
+
+@ENDNODE
+
+
+## Layer Functions
+
+@NODE CreateLayer
+@TITLE "CreatetLayer"
+@TOC Related
+@PREV PasteObjects
+@NEXT CurrentLayer
+
+	@{b}CreateLayer	Layer@{ub}
+
+		Creates the named Layer.
+
+@ENDNODE
+
+
+@NODE CurrentLayer
+@TITLE "CurrentLayer"
+@TOC Related
+@PREV CreateLayer
+@NEXT ShowLayer
+
+	@{b}CurrentLayer	Layer;			CurrLayer = Result@{ub}
+
+		Sets the current layer for new objects to be the named Layer.
+		If there is no such layer, RC will contain the value of
+		RE_NO_LAYER.  If no argument is provided, Result will
+		contain the current layer.
+
+@ENDNODE
+
+
+@NODE ShowLayer
+@TITLE "ShowLayer"
+@TOC Related
+@PREV CurrentLayer
+@NEXT EditLayer
+
+	@{b}ShowLayer	Layer Bool@{ub}
+
+		If Bool is 0, Layer will no longer be shown. If Bool is non-0,
+		Layer will now be shown. If Layer does not exist, RC will
+		contain the value of RE_NO_LAYER.
+
+@ENDNODE
+
+
+@NODE EditLayer
+@TITLE "EditLayer"
+@TOC Related
+@PREV ShowLayer
+@NEXT DeleteLayer
+
+	@{b}EditLayer	Layer Bool@{ub}
+
+		If Bool is 0, Layer will no longer be editable. If Bool
+		is non-0, Layer will now be editable. If Layer does not
+		exist, RC will contain the value of RE_NO_LAYER.
+
+@ENDNODE
+
+
+@NODE DeleteLayer
+@TITLE "DeleteLayer"
+@TOC Related
+@PREV EditLayer
+@NEXT LayerStatus
+
+	@{b}DeleteLayer	Layer@{ub}
+
+		Deletes the named Layer. If there is no such layer, RC will
+		contain the value of RE_NO_LAYER.  @{b}Warning:  this command
+		can not be undone.@{ub}
+
+@ENDNODE
+
+
+@NODE LayerStatus
+@TITLE "LayerStatus"
+@TOC Related
+@PREV DeleteLayer
+@NEXT ChangeLayer
+
+	@{b}LayerStatus	LayerName;		EDIT|LOCK|HIDE = Result@{ub}
+
+		Returns the status of the named layer, either @{b}EDIT, LOCK,@{ub}
+		or @{b}HIDE@{ub}.  Also see the @{" CurrentLayer " link CurrentLayer} command.
+
+@ENDNODE
+
+
+@NODE ChangeLayer
+@TITLE "ChangeLayer"
+@TOC Related
+@PREV LayerStatus
+@NEXT GetLayers
+
+	@{b}ChangeLayer	Layer1 Layer2@{ub}
+
+		Renames Layer1 to Layer2.
+
+@ENDNODE
+
+
+@NODE GetLayers
+@TITLE "GetLayers"
+@TOC Related
+@PREV ChangeLayer
+@NEXT LayerBackward
+
+	@{b}GetLayers	Var;			NLayer = Result@{ub}
+
+		Gets the list of layer names in the current project into
+		Var. The layers are stored in Var.0, Var.1, ..., Var.NLayer-1
+
+@ENDNODE
+
+
+@NODE LayerBackward
+@TITLE "LayerBackward"
+@TOC Related
+@PREV GetLayers
+@NEXT LayerForward
+
+	@{b}LayerBackward	LayerName@{ub}
+
+		Moves the named layer to the back of the layer immediately
+		behind it (down one layer in the layer list).
+
+@ENDNODE
+
+
+@NODE LayerForward
+@TITLE "LayerForward"
+@TOC Related
+@PREV LayerBackward
+@NEXT LayerToBack
+
+	@{b}LayerForward@{ub}
+
+		Moves the named layer to the front of the layer immediately
+		in front of it (up one layer in the layer list).
+
+@ENDNODE
+
+
+@NODE LayerToBack
+@TITLE "LayerToBack"
+@TOC Related
+@PREV LayerForward
+@NEXT LayerToFront
+
+	@{b}LayerToBack@{ub}
+
+		Moves the named layer to the back of the all layers (to the
+		bottom of the layer list).
+
+@ENDNODE
+
+
+@NODE LayerToFront
+@TITLE "LayerToFront"
+@TOC Related
+@PREV LayerToBack
+@NEXT Screen
+
+	@{b}LayerToFront@{ub}
+
+		Moves the named layer to the to the front of all layers (to
+		the top of the layer list).
+
+@ENDNODE
+
+
+## Display Prefs Commands
+
+@NODE Screen
+@TITLE "Screen"
+@TOC Related
+@PREV LayerToFront
+@NEXT GetScreenFormat
+
+	@{b}Screen;					N = Result@{ub}
+
+		Returns the address of the current ProVector screen,
+		or 0 if ProVector is running on the WorkBench screen.
+
+
+@ENDNODE
+##/*** OBSELETE AND UNSAFE? (PubScreen better?) ***/
+
+
+@NODE GetScreenFormat
+@TITLE"GetScreenFormat"
+@TOC Related
+@PREV Screen
+@NEXT SetScreenFormat
+
+	@{b}GetScreenFormat Var@{ub}
+
+		Gets the values of the global screen and edit preferences
+		in the compound variable, VAR.  See @{" SetScreenFormat " link SetScreenFormat} for
+		the structure of the VAR variable.
+
+@ENDNODE
+
+
+@NODE SetScreenFormat
+@TITLE "SetScreenFormat"
+@TOC Related
+@PREV GetScreenFormat
+@NEXT GetScreenColor
+
+	@{b}SetScreenFormat	Var@{ub}
+
+		Sets global preferences, including screen preferences,
+		according to the contents of the variable Var.  Var
+		should be a compound object with any of the following
+		fields:
+
+			@{b}Var.Depth@{ub}		The desired screen depth,
+						from 1 to 4
+@REM /* Next one obselete? */
+			@{b}Var.Lace@{ub}		TRUE for interlaced,
+						FALSE otherwise
+			@{b}Var.Dither@{ub}		TRUE for dithered colors,
+						FALSE otherwise
+			@{b}Var.Mono@{ub}		TRUE for greyscales,
+						FALSE otherwise
+@REM /* ? */
+			@{b}Var.WBOpen@{ub}		TRUE if you want the
+						WorkBench to be opened,
+						FALSE otherwise
+			@{b}Var.UseWB@{ub}		TRUE if you want ProVector
+						to run on the WorkBench
+						screen, FALSE otherwise
+			@{b}Var.Preview@{ub}		0 = Wireframe
+						1 = Fills
+						2 = Patterns
+						3 = Gradients
+@REM /* ? */
+			@{b}Var.Bright@{ub}		The desired brightness of
+						the screen, from 1 to 5
+			@{b}Var.Rulers@{ub}		If TRUE, rulers are
+						displayed; if FALSE, rulers
+						are hidden.
+			@{b}Var.FastEdit@{ub}		If TRUE, @{b}Fast Edit@{ub} mode is enabled.
+						if FALSE, more WYSIWYG mode
+						used.
+			@{b}Var.ScaleLines@{ub}		TRUE if you want lines to
+						be scaled with their objects,
+						FALSE otherwise
+			@{b}Var.ToolsStay@{ub}		If TRUE, @{b}Tools Stay@{ub} mode is
+						enabled. if FALSE, affected
+						tools deselect after use.
+			@{b}Var.SelectNew@{ub}		If TRUE, newly created
+						objects will be selected.
+						If FALSE, they will not be
+						selected.
+			@{b}Var.SplineAcc@{ub}		The spline accuracy, from
+						0 to 255 (in pixels)
+			@{b}Var.SplineSteps@{ub}		The number of intermediate
+						spline steps, from 0 to 255
+			@{b}Var.UndoDepth@{ub}		The desired depth of the
+						Undo stack, from 0 to 255
+			@{b}Var.FreehandTol@{ub}		The desired tolerance of
+						the @{b}Freehand@{ub} tool, from 0
+						to 255. This value is
+						measured in pixels.
+			@{b}Var.BreakAngle@{ub}		An angle, 0-360.  Works in conjunction
+						with @{b}FreehandTol@{ub}.
+			@{b}Var.MagStr@{ub}		The desired magnet strength,
+						from 0 to 255. This value
+						is measured in pixels.
+
+	See the @{" Disp Prefs " link ProVector.guide/SM_DISP} requester for more information on the
+	Var.Depth-Var.Bright fields.
+
+	See the	@{" Edit Prefs " link ProVector.guide/SM_EDIT} requester for more information on the
+	Var.FastEdit-Var.MagStr fields.
+
+
+@ENDNODE
+
+
+@NODE GetScreenColor
+@TITLE "GetScreenColor"
+@TOC Related
+@PREV SetScreenFormat
+@NEXT SetScreenColor
+
+@{b}DISCLAIMER:  ALTHOUGH THE FOLLOWING PROCEDURES ARE SAFE FROM A SOFTWARE
+PERSPECTIVE; IT MAY CAUSE THE PROVECTOR SCREEN DISPLAY TO RADICALLY DIFFER
+FROM THE ACTUAL COLOR VALUES OF THE OBJECTS IN A DRAWING.  CONSEQUENTLY,
+PRINTED/PLOTTED OUTPUT IS LIKELY TO HAVE UNSATISFACTORY COLOR VARIATION.@{ub}
+
+	@{b}GetScreenColor	N RGB@{ub}
+
+		Gets screen color #N.  RGB is of the form RGB.R, RGB.G
+		and RGB.B where each ranges from 0 to 15.  @{b}Just remember
+		that if you don't restore the screen colors properly, all
+		bets are off on the accuracy of the display vs. output!@{ub}
+
+		See also @{" SetScreenColor " link SetScreenColor}
+
+@ENDNODE
+
+
+@NODE SetScreenColor
+@TITLE "SetScreenColor"
+@TOC Related
+@PREV GetScreenColor
+@NEXT GetPageSize
+
+@{b}DISCLAIMER:  ALTHOUGH THE FOLLOWING PROCEDURE ARE SAFE FROM A SOFTWARE
+PERSPECTIVE; IT MAY CAUSE THE PROVECTOR SCREEN DISPLAY TO RADICALLY DIFFER
+FROM THE ACTUAL COLOR VALUES OF THE OBJECTS IN A DRAWING.  CONSEQUENTLY,
+PRINTED/PLOTTED OUTPUT IS LIKELY TO HAVE UNSATISFACTORY COLOR VARIATION.@{ub}
+
+	@{b}SetScreenColor	N RGB@{ub}
+
+		Sets screen color #N to RGB value RGB.R RGB.G RGB.B.  Each
+		of RGB.R, RGB.G and RGB.B can range from 0 to 15.  @{b}Just
+		remember that if you don't restore the screen colors
+		properly, all bets are off on the accuracy of the display
+		vs. output!@{ub}
+
+		See also @{" GetScreenColor " link GetScreenColor}
+
+@ENDNODE
+
+
+##Page Prefs Commands
+
+@NODE GetPageSize
+@TITLE "GetPageSize"
+@TOC Related
+@PREV SetScreenColor
+@NEXT SetPageSize
+
+	@{b}GetPageSize	Var@{ub}
+
+		Gets the dimensions of the current project's page. The
+		array is in the format Var.X1, Var.Y1, Var.X2, Var.Y2.
+
+@ENDNODE
+
+
+@NODE SetPageSize
+@TITLE "SetPageSize"
+@TOC Related
+@PREV GetPageSize
+@NEXT GetPageDims
+
+	@{b}SetPageSize	Var@{ub}
+
+		Sets the dimensions of the current project's page. The
+		array is in the format Var.X1, Var.Y1, Var.X2, Var.Y2.
+
+@ENDNODE
+
+
+@NODE GetPageDims
+@TITLE "GetPageDims"
+@TOC Related
+@PREV SetPageSize
+@NEXT SetPageDims
+
+	@{b}GetPageDims	Var@{ub}
+
+		Gets the dimensions of the page in the fields Var.Width
+		and Var.Height.
+
+@ENDNODE
+
+
+@NODE SetPageDims
+@TITLE "SetPageDims"
+@TOC Related
+@PREV GetPageDims
+@NEXT GetPortrait
+
+	@{b}SetPageDims	Var@{ub}
+
+		Sets the dimensions of the page from the fields Var.Width
+		and Var.Height.
+
+@ENDNODE
+
+
+@NODE GetPortrait
+@TITLE "GetPortrait'
+@TOC Related
+@PREV SetPageDims
+@NEXT SetPortrait
+
+	@{b}GetPortrait;			Bool = Result@{ub}
+
+		Returns whether the current project is in Portrait mode
+		(Bool = TRUE) or Landscape mode (Bool = FALSE).
+
+@ENDNODE
+
+
+@NODE SetPortrait
+@TITLE "SetPortrait"
+@TOC Related
+@PREV GetPortrait
+@NEXT GetPageType
+
+	@{b}SetPortrait	Bool@{ub}
+
+		Sets the desired page to be Portrait (Bool = TRUE) or
+		Landscape (Bool = FALSE)
+
+@ENDNODE
+
+
+@NODE GetPageType
+@TITLE "GetPageType"
+@TOC Related
+@PREV SetPortrait
+@NEXT SetPageType
+
+	@{b}GetPageType;			Type = Result@{ub}
+
+		Gets the current page type. The type will be one of
+		@{b}Standard, Legal, Custom, A4, A5, B3, B4@{ub}, or @{b}B5@{ub}.
+
+@ENDNODE
+
+
+@NODE SetPageType
+@TITLE "SetPageType"
+@TOC Related
+@PREV GetPageType
+@NEXT GetUnits
+
+	@{b}SetPageType	Type@{ub}
+
+		Sets the desired page type. Type should be one of
+		@{b}Standard, Legal, Custom, A4, A5, B3, B4@{ub}, or @{b}B5@{ub}.
+
+@ENDNODE
+
+
+@NODE GetUnits
+@TITLE "GetUnits"
+@TOC Related
+@PREV SetPageType
+@NEXT SetUnits
+
+	@{b}GetUnits;			Units = Result@{ub}
+
+		Gets the current units of the current project. The result
+		will be @{b}Inch, CM@{ub}, or @{b}Pica@{ub}.
+
+@ENDNODE
+
+
+@NODE SetUnits
+@TITLE "SetUnits"
+@TOC Related
+@PREV GetUnits
+@NEXT GridDisplay
+
+	@{b}SetUnits	Units@{ub}
+
+		Sets the desired units of the current project. Units should
+		be @{b}Inch, CM@{ub}, or @{b}Pica@{ub}.
+
+@ENDNODE
+
+
+@NODE GridDisplay
+@TITLE "GridDisplay"
+@TOC Related
+@PREV SetUnits
+@NEXT GridSnap
+
+	@{b}GridDisplay	Bool@{ub}
+
+		If Bool is 0, @{b}GridDisplay@{ub} is turned off. If Bool is
+		non-0, @{b}GridDisplay@{ub} is turned on.
+
+@ENDNODE
+
+
+@NODE GridSnap
+@TITLE "GridSnap"
+@TOC Related
+@PREV GridDisplay
+@NEXT GetGridSize
+
+	GridSnap	Bool
+
+		If Bool is 0, @{b}GridSnap@{ub} is turned off. If Bool is
+		non-0, @{b}GridSnap@{ub} is turned on.
+
+@ENDNODE
+
+
+@NODE GetGridSize
+@TITLE "GetGridSize
+@TOC Related
+@PREV GridSnap
+@NEXT SetGridSize
+
+	@{b}GetGridSize;				Size = Result@{ub}
+
+		Gets the current grid size.
+
+@ENDNODE
+
+
+@NODE SetGridSize
+@TITLE "SetGridSize"
+@TOC Related
+@PREV GetGridSize
+@NEXT GetView
+
+	@{b}SetGridSize	Size@{ub}
+
+		Sets the grid size to Size.
+
+@ENDNODE
+
+
+@NODE GetView
+@TITLE "GetView"
+@TOC Related
+@PREV SetGridSize
+@NEXT SetView
+
+	@{b}GetView		Var@{ub}
+
+		Gets the current viewport into Var, in the same format
+		as @{" SetView " link SetView}.
+
+@ENDNODE
+
+
+@NODE SetView
+@TITLE "SetView"
+@TOC Related
+@PREV GetView
+@NEXT GetCurveFit
+
+	@{b}SetView		Var@{ub}
+
+		Sets the current viewport into the current project.
+		Similar in function to the Zoom In/Zoom out tool.
+		Var.X1, Var.Y1, Var.X2, Var.Y2
+
+@ENDNODE
+
+
+## EditPrefs Commands
+
+@NODE GetCurveFit
+@TITLE "GetCurveFit"
+@TOC Related
+@PREV SetView
+@NEXT SetCurveFit
+
+	@{b}GetCurveFit;			Fit = Result@{ub}
+
+		Gets the tolerance of the @{b}Freehand@{ub} tool. Fit is in pixels.
+
+@ENDNODE
+
+
+@NODE SetCurveFit
+@TITLE "SetCurveFit"
+@TOC Related
+@PREV GetCurveFit
+@NEXT GetMagStrength
+
+	@{b}SetCurveFit	Fit@{ub}
+
+		Sets the tolerance of the @{b}Freehand tool@{ub}. Fit is in pixels.
+
+@ENDNODE
+
+
+@NODE GetMagStrength
+@TITLE "GetMagStrength"
+@TOC Related
+@PREV SetCurveFit
+@NEXT SetMagStrength
+
+	@{b}GetMagStrength;				Strength = Result@{ub}
+
+		Gets the strength of magnetized objects. Strength is in
+		pixels.
+
+@ENDNODE
+
+
+@NODE SetMagStrength
+@TITLE "SetMagStrength"
+@TOC Related
+@PREV GetMagStrength
+@NEXT Define
+
+	@{b}SetMagStrength	Strength@{ub}
+
+		Sets the strength of magnetized objects. Strength is in
+		pixels.
+
+@ENDNODE
+
+
+## Custom Interface Commands
+
+@NODE Define
+@TITLE "Define"
+@TOC Related
+@PREV SetMagStrength
+@NEXT UnDef
+
+	@{b}Define		"Menu" Macro;		N = Result@{ub}
+
+		Defines a user menu entry with menu text "Menu" and
+		ARexx function to be called 'Macro'. The number returned
+		is the position of the new entry in the user menu. This
+		command is normally used in a startup macro.  See the
+		"ProVector.pvrx" macro for examples.
+
+@ENDNODE
+
+
+@NODE UnDef
+@TITLE "UnDef"
+@TOC Related
+@PREV Define
+@NEXT DefineKey
+
+	@{b}UnDef		"Menu"@{ub}
+
+		Undefines the user menu entry named "Menu".
+
+			eg. 'Undef "Mirror"'
+
+@ENDNODE
+
+
+@NODE DefineKey
+@TITLE "DefineKey"
+@TOC Related
+@PREV UnDef
+@NEXT RxDefine
+
+	@{b}DefineKey	Char [ Macro ]@{ub}
+
+		Defines the action to be performed when the user types
+		'Control-Char'. If the Macro is not given, any previous
+		Rexx action associated with Char is cleared. If Char
+		is not a valid character, RC will contain the value of
+		RE_BAD_CHAR. The following 'Control-Key' combinations
+		should be avoided because of conflicts with the keymapping
+		of the Amiga:
+
+			@{b}Ctrl-H = BackSpace
+			Ctrl-J = LineFeed
+			Ctrl-M = Carriage Return
+			Ctrl-] = Escape@{ub}
+
+@ENDNODE
+
+
+@NODE RxDefine
+@TITLE "RxDefine"
+@TOC Related
+@PREV DefineKey
+@NEXT Prompt
+
+	@{b}RxDefine	Macro@{ub}
+
+		Defines the action (Macro) to be performed when the user
+		clicks on the @{b}Rx@{ub} tool.
+
+@ENDNODE
+
+
+@NODE Prompt
+@TITLE "Prompt"
+@TOC Related
+@PREV RxDefine
+@NEXT EndPrompt
+
+	@{b}Prompt		String@{ub}
+
+		Pops up a small window with the text String displayed in it.
+		The window sticks around until the next @{b}EndPrompt@{ub} call.
+
+@ENDNODE
+
+
+@NODE EndPrompt
+@TITLE "EndPrompt"
+@TOC Related
+@PREV Prompt
+@NEXT GetBool
+
+	@{b}EndPrompt@{ub}
+
+		Closes the prompt window.
+
+@ENDNODE
+
+
+@NODE GetBool
+@TITLE "GetBool"
+@TOC Related
+@PREV EndPrompt
+@NEXT GetStr
+
+	@{b}GetBool		Prompt OK Cancel;@{ub}
+
+		Prompts the user to select OK or Cancel; if the user hits
+		return or clicks on the box labeled with text OK, RC will
+		contain 0. Otherwise, RC will contain the value of RE_CANCEL.
+
+@ENDNODE
+
+
+@NODE GetStr
+@TITLE "GetStr"
+@TOC Related
+@PREV GetBool
+@NEXT GetUserData
+
+	@{b}GetStr		Prompt OK Cancel;	Str = Result@{ub}
+
+		Prompts the user to enter a string; if the user hits
+		return or clicks on the box labeled with text OK, RC will
+		contain 0. Otherwise, RC will contain the value of RE_CANCEL.
+
+@ENDNODE
+
+
+@NODE GetUserData
+@TITLE "GetUserData"
+@TOC Related
+@PREV GetStr
+@NEXT GetInputPoints
+
+	@{b}GetUserData	Rubberband Min Max OK_Macro Cancel_Macro@{ub}
+
+		The Rubberband argument can also be "0" (zero) for no
+		rubberband, besides "1" for line-drawing and "2" for a
+		rectangular rubberband. See @{" GetInputPoints " link GetInputPoints}.
+
+@ENDNODE
+
+
+@NODE GetInputPoints
+@TITLE "GetInputPoints"
+@TOC Related
+@PREV GetUserData
+@NEXT MoveProj
+
+	@{b}GetInputPoints	Var;			N = Result@{ub}
+
+		Gets the points the user entered as a result of @{b}GetUserData@{ub}.
+		Should only be called from the macro that is called as the
+		result of a successful @{b}GetUserData@{ub} call. If there is no user
+		data available, RC will contain the value of RE_NO_DATA.
+
+@ENDNODE
+
+
+## Window Utility Commands
+
+@NODE MoveProj
+@TITLE "MoveProj"
+@TOC Related
+@PREV GetInputPoints
+@NEXT SizeProj
+
+	@{b}MoveProj	Proj X Y@{ub}
+
+		Moves the window associated with the given project
+		[X,Y] pixels. @{b}Warning:@{ub}  This command does not check that
+		the coordinates arguments keep the window within the
+		limits of the screen display. If the window is moved off
+		the screen in any direction, it will likely crash the
+		system. @{b}Please use with care!@{ub}
+
+@ENDNODE
+
+
+@NODE SizeProj
+@TITLE "SizeProj"
+@TOC Related
+@PREV MoveProj
+@NEXT BackProj
+
+	@{b}SizeProj	Proj X Y@{ub}
+
+		Resizes the window associated with the given Project
+		by [X,Y] pixels. @{b}Warning@{ub}:  This command does not check that
+		the coordinates arguments keep the window within the limits
+		of the screen display. If the window is moved off the
+		screen in any direction, it will likely crash the system.
+		@{b}Please use with care!@{ub}
+
+@ENDNODE
+
+
+@NODE BackProj
+@TITLE "BackProj"
+@TOC Related
+@PREV SizeProj
+@NEXT FrontProj
+
+	@{b}BackProj	Proj@{ub}
+
+		Pushes the window associated with the given project
+		behind all other windows in the same screen.
+
+
+@ENDNODE
+
+
+@NODE FrontProj
+@TITLE "FrontProj"
+@TOC Related
+@PREV BackProj
+@NEXT MoveTools
+
+	@{b}FrontProj	Proj@{ub}
+
+		Brings the window associated with the given project to
+		the front of all other windows in the same screen.
+
+@ENDNODE
+
+
+@NODE MoveTools
+@TITLE "MoveTools"
+@TOC Related
+@PREV FrontProj
+@NEXT ToolBox
+
+	@{b}MoveTools	DX DY@{ub}
+
+		Moves the toolbox incrementally by [DX,DY] pixels. @{b}Warning:@{ub}
+		This command does not check that the coordinates arguments
+		keep the window within the limits of the screen display. If
+		the window is moved off the screen in any direction, it
+		will likely crash the system. @{b}Please use with care!@{ub}
+
+@ENDNODE
+
+
+@NODE ToolBox
+@TITLE "ToolBox"
+@TOC Related
+@PREV MoveTools
+@NEXT MoveStatus
+
+	@{b}ToolBox		Bool@{ub}
+
+		If Bool is 0, the toolbox is closed. If Bool is non-0,
+		the toolbox is reopened.
+
+@ENDNODE
+
+
+@NODE MoveStatus
+@TITLE "MoveStatus"
+@TOC Related
+@PREV Toolbox
+@NEXT Status
+
+	@{b}MoveStatus	X Y@{ub}
+
+		Moves the status window to position [X,Y]. @{b}Warning:@{ub}  This
+		command does not check that the coordinates arguments keep
+		the window within the limits of the screen display. If the
+		window is moved off the screen in any direction, it will
+		likely crash the system. @{b}Please use with care!@{ub}
+
+@ENDNODE
+
+
+@NODE Status
+@TITLE "Status"
+@TOC Related
+@PREV MoveStatus
+@NEXT MoveCoords
+
+	@{b}Status		Bool@{ub}
+
+		If Bool is 0, the status window is closed. If
+		Bool is non-0, the status window is re-opened.
+
+@ENDNODE
+
+
+@NODE MoveCoords
+@TITLE "MoveCoords"
+@TOC Related
+@PREV Status
+@NEXT SetCoords
+
+	@{b}MoveCoords	X Y@{ub}
+
+		Moves the Coordinate Window to position [X,Y]. @{b}Warning:@{ub}
+		This command does not check that the coordinates arguments
+		keep the window within the limits of the screen display. If
+		the window is moved off the screen in any direction, it
+		will likely crash the system. @{b}Please use with care!@{ub}
+
+@ENDNODE
+
+
+@NODE SetCoords
+@TITLE "SetCoords"
+@TOC Related
+@PREV MoveCoords
+@NEXT PushUndo
+
+	@{b}SetCoords	Bool@{ub}
+
+		If Bool is 0, the Coordinate Window is closed. If
+		Bool is non-0, the Coordinate Window is re-opened.
+
+@ENDNODE
+
+
+## Misc Functions
+
+@NODE PushUndo
+@TITLE "PushUndo"
+@TOC Related
+@PREV SetCoords
+@NEXT SaveUndo
+
+	@{b}PushUndo@{ub}
+
+		Pushes a new (empty) list of objects onto the undo stack.
+		@{" SaveUndo " link SaveUndo} is used to add objects to this list. This command
+		should be given before a macro actually modifies a drawing.
+		If used more than once within a macro, @{b}PushUndo@{ub} will allow
+		multiple undo's @{b}within@{ub} the macro (ie. numerous changes to
+		the drawing by the macro, may be incrementally undone).
+
+		Multiple @{b}PushUndo@{ub}'s exceeding the current undo depth (see
+		the @{" Edit Prefs " link ProVector.guide/SM_EDIT} requester) will push the previous undo's
+		right off the stack, eliminating them from system memory.
+		This could be useful as a way of freeing memory taken up by
+		complex undo's. If this is not desirable, the undo depth may
+		be changed from REXX with the @{" SetScreenFormat " link SetScreenFormat} command.
+
+@ENDNODE
+
+
+@NODE SaveUndo
+@TITLE "SaveUndo"
+@TOC Related
+@PREV PushUndo
+@NEXT DamageAll
+
+	@{b}SaveUndo	Obj@{ub}
+
+		Adds the object, Obj, to the current undo list. See
+		@{" PushUndo " link PushUndo} above. This should be done immediately before
+		Obj is modified. Many commands do their own undo, so that
+		only @{b}PushUndo@{ub} is required. In general, commands that
+		require @{b}SaveUndo@{ub} are those that modify the objects'
+		attributes (e.g. @{b}ChangeFillVal, ChangeEdgeType,@{ub} etc.) or
+		individual points (e.g. @{b}ChangePoints@{ub}).  Commands that do
+		not require @{b}SaveUndo@{ub} are the Object Creation Commands,
+		and the Object Manipulation Commands that have a direct
+		correspondence with a Tool from the Toolbox or with a menu
+		item.
+
+		Once @{b}Pushundo@{ub} has been issued, the following commands, may
+		be performed and Undone with no further action necessary:
+
+			@{b}Polygon@{ub}
+@REM /* ??? */
+			@{b}PolyLine@{ub}
+@REM /* ??? */
+			@{b}Text@{ub}
+@REM /* ??? */
+			@{b}Arc@{ub}
+@REM /* ??? */
+			@{b}Rexx@{ub}
+@REM /* ??? */
+			@{b}Bitmap@{ub}
+@REM /* ??? */
+			@{b}Delete
+			Clone
+			SmoothObj
+			UnSmoothObj
+			Move
+			Size
+			Rotate
+			Group
+			UnGroup
+			Forward
+			Backward
+			Front
+			Back
+			BreakObj
+			JoinObjs
+			Align
+			ReLayer@{ub}
+
+
+		A @{b}SaveUndo@{ub} must be performed prior to each use of the
+		following commands:
+
+			@{b}ChangePoints
+			ChangeType
+			ChangeFillType
+			ChangeEdgeType
+			ChangeFillVal
+			ChangeEdgeVal
+			ChangeEdgeWidth
+			ChangeText
+			ChangeFont
+			ChangeLineJoin@{ub}
+
+		The @{b}DeleteLayer@{ub} command cannot be undone.
+
+@ENDNODE
+
+
+@NODE DamageAll
+@TITLE "DamageAll"
+@TOC Related
+@PREV SaveUndo
+@NEXT Repair
+
+	@{b}DamageAll@{ub}
+
+		Flags all objects as damaged.  @{b}DamageAll@{ub} followed by
+		@{" Repair " link Repair} will force a redraw of the complete project.
+
+@ENDNODE
+
+
+@NODE Repair
+@TITLE "Repair"
+@TOC Related
+@PREV DamageAll
+@NEXT CheckObjs
+
+	@{b}Repair@{ub}
+
+		Repairs areas of the screen damaged by object manipulations.
+
+@ENDNODE
+
+
+@NODE CheckObjs
+@TITLE "CheckObjs"
+@TOC Related
+@PREV Repair
+@NEXT Main
+
+	@{b}CheckObjs	Bool;		Old = Result@{ub}
+
+		Turns on or off extensive range checking of the object ID's
+		passed to ProVector via ARexx programs.  Bool should be "0"
+		or "1" (FALSE or TRUE, respectively).  The result is the
+		previous value of the flag.  This flag will persist for the
+		duration of the ProVector session (ie. if your macro sets it
+		TRUE (1), it will be TRUE for subsequent macros as well).
+		The default is FALSE (0).
+
+		When @{b}CheckObjs@{ub} is TRUE, and a bad object is passed to a
+		ProVector command, RC will be set to RE_BAD_OBJ (21).
+		Otherwise, the bad object is simply passed on with
+		unpredictable results (possibly crashing).
+
+		While macros will be safer with @{b}CheckObjs@{ub} TRUE, they will be
+		signifcantly slower.  We recommended using @{b}CheckObjs@{ub} for
+		debugging new macros; then once they are working reliably,
+		turn it off.
+
+@ENDNODE
+
+
+@NODE WorkBench
+@TITLE "WorkBench"
+@TOC Related
+@PREV UNLINK
+@NEXT UNLINK
+
+@REM /*** This command is no longer supported? ***/
+	WorkBench	Bool
+
+		If Bool is 0, the WorkBench is closed. If Bool is
+		non-0, the WorkBench is reopened.
+
+@ENDNODE
+
+
+@NODE Returns
+@TITLE "Return Code Definitions"
+@TOC Main
+@PREV Main
+@NEXT Main
+
+@{b}@{u}Return Code Definitions@{uu}@{ub}
+
+	The following variable assignments show the numeric values the
+various commands return in "RC," the special ARexx variable. You could put
+these assignments into an ARexx program and test against the symbolic
+values, or you could simply test against the given number.
+
+
+	@{b}RE_NO_COMMAND=10@{ub}		/* Unknown command */
+	@{b}RE_ARG_COUNT=11@{ub}			/* Wrong number of arguments */
+	@{b}RE_NO_PROJECT=12@{ub}		/* No project window open */
+	@{b}RE_NO_VAR=13@{ub}			/* Variable not found */
+	@{b}RE_LOCKED=14@{ub}			/* ProVector is already locked */
+	@{b}RE_UNLOCKED=15@{ub}			/* ProVector is already unlocked */
+	@{b}RE_NOT_SEL=16@{ub}			/* Object is not selected */
+	@{b}RE_NO_SELECT=17@{ub}			/* No objects are selected */
+	@{b}RE_NOT_POLY=18@{ub}			/* Not a polygonal object */
+	@{b}RE_NOT_TEXT=19@{ub}			/* Not a text object */
+	@{b}RE_NO_FONT=20@{ub}			/* Font not found */
+	@{b}RE_BAD_OBJ=21@{ub}			/* Bad object type */
+	@{b}RE_NOT_GROUP=22@{ub}			/* Not a group object */
+	@{b}RE_NO_LAYER=23@{ub}			/* Layer not found */
+	@{b}RE_NO_DATA=24@{ub}			/* No input data available */
+	@{b}RE_CANCEL=25@{ub}			/* User cancelled GetStr call */
+	@{b}RE_BAD_CHAR=26@{ub}			/* Bad define of keyboard shortcut */
+	@{b}RE_BAD_PROJ=27@{ub}			/* Bad project ID */
+
+@ENDNODE
+
+
+@NODE Related
+@TITLE "Index by Related Functions"
+@TOC Main
+@PREV Main
+@NEXT Index
+
+@{b}@{u}The ProVector ARexx Command Set@{uu}@{ub}
+
+	The ProVector command set is listed below, grouped by related
+function.  Selecting a command displays the purpose and syntax of each
+command, along with the values returned in the special ARexx variables,
+"Result" and "RC" where appropriate.  The numeric equivalents of the "RC"
+return codes are listed in @{" Return Code Definitions " link Returns}.
+
+
+@{u}Semaphoring Commands@{uu}
+
+		@{" Lock " link Lock}
+		@{" UnLock " link UnLock}
+
+
+@{u}Object Creation Commands@{uu}
+
+		@{" Polygon " link Polygon}
+		@{" PolyLine " link PolyLine}
+		@{" Text " link Text}
+		@{" Arc " link Arc}
+		@{" Rexx " link Rexx}
+		@{" Bitmap " link Bitmap}
+
+
+@{u}Object Selection Commands@{uu}
+
+		@{" ObjectAt " link ObjectAt}
+		@{" SelectObj " link SelectObj}
+		@{" Selected " link Selected}
+		@{" UnSelect " link UnSelect}
+		@{" SelectList " link SelectList}
+		@{" SelExtent " link SelExtent}
+
+
+@{u}Object Manipulation Commands@{uu}
+
+		@{" Align " link Align}
+		@{" Clone " link Clone}
+		@{" Delete " link Delete}
+		@{" Move " link Move}
+		@{" Rotate " link Rotate}
+		@{" Size " link Size}
+		@{" Group " link Group}
+		@{" UnGroup " link UnGroup}
+		@{" Back " link Back}
+		@{" Front " link Front}
+		@{" Backward " link Backward}
+		@{" Forward " link Forward}
+		@{" ReLayer " link ReLayer}
+		@{" ChangePoints " link ChangePoints}
+		@{" ChangeText " link ChangeText}
+		@{" ChangeType " link ChangeType}
+		@{" CvtToPath " link CvtToPath}
+		@{" SmoothObj " link SmoothObj}
+		@{" UnSmoothObj " link UnSmoothObj}
+		@{" BreakObj " link BreakObj}
+		@{" JoinObjs " link JoinObjs}
+
+
+@{u}Object Attribute Commands@{uu}
+
+		@{" GetAttrs " link GetAttrs}
+		@{" SetAttrs " link SetAttrs}
+		@{" FillType " link FillType}
+		@{" ChangeFillType " link ChangeFillType}
+		@{" FillVal " link FillVal}
+		@{" ChangeFillVal " link ChangeFillVal}
+		@{" EdgeType " link EdgeType}
+		@{" ChangeEdgeType " link ChangeEdgeType}
+		@{" EdgeVal " link EdgeVal}
+		@{" ChangeEdgeVal " link ChangeEdgeVal}
+		@{" EdgeWidth " link EdgeWidth}
+		@{" ChangeEdgeWidth " link ChangeEdgeWidth}
+		@{" LineJoin " link LineJoin}
+		@{" ChangeLineJoin " link ChangeLineJoin}
+		@{" GetFont " link GetFont}
+		@{" ChangeFont " link ChangeFont}
+
+
+@{u}Object Utility Commands@{uu}
+
+		@{" TypeOf " link TypeOf}
+		@{" GetPoints " link GetPoints}
+		@{" GetText " link GetText}
+		@{" GroupObj " link GroupObj}
+		@{" FirstObj " link FirstObj}
+		@{" NextObj " link NextObj}
+		@{" ObjExtent " link ObjExtent}
+		@{" LayerOf " link LayerOf}
+		@{" GetMagnets " link GetMagnets}
+		@{" Magnetize " link Magnetize}
+
+
+@{u}Project Palette Commands@{uu}
+
+		@{" GetCurrAttrs " link GetCurrAttrs}
+		@{" SetCurrAttrs " link SetCurrAttrs}
+		@{" NumColors " link NumColors}
+		@{" GetColor " link GetColor}
+		@{" SetColor " link SetColor}
+		@{" GetCMYK " link GetCMYK}
+		@{" SetCMYK " link SetCMYK}
+		@{" GetGradient " link GetGradient}
+		@{" SetGradient " link SetGradient}
+		@{" GetFill " link GetFill}
+		@{" SetFill " link SetFill}
+@REM "GetFill" & "SetFill" better named "GetPattObj..."
+
+
+@{u}Project Manipulation Commands@{uu}
+
+		@{" NewProj " link NewProj}
+		@{" Open " link Open}
+		@{" Close " link Close}
+		@{" Save " link Save}
+		@{" SaveAs " link SaveAs}
+		@{" Import " link Import}
+		@{" ImportDR2D " link ImportDR2D}
+		@{" FullPlot " link FullPlot}
+		@{" PartialPlot " link PartialPlot}
+		@{" CurrProj " link CurrProj}
+		@{" GetCurrProj " link GetCurrProj}
+		@{" FirstProj " link FirstProj}
+		@{" NextProj " link NextProj}
+		@{" ProjName " link ProjName}
+
+
+@{u}Clipboard Commands@{uu}
+
+		@{" CutObjects " link CutObjects}
+		@{" CopyObjects " link CopyObjects}
+		@{" PasteObjects " link PasteObjects}
+
+
+@{u}Layer Commands@{uu}
+
+		@{" CreateLayer " link CreateLayer}
+		@{" CurrentLayer " link CurrentLayer}
+		@{" ShowLayer " link ShowLayer}
+		@{" EditLayer " link EditLayer}
+		@{" DeleteLayer " link DeleteLayer}
+		@{" LayerStatus " link LayerStatus}
+		@{" ChangeLayer " link ChangeLayer}
+		@{" GetLayers " link GetLayers}
+		@{" LayerBackward " link LayerBackward}
+		@{" LayerForward " link LayerForward}
+		@{" LayerToBack " link LayerToBack}
+		@{" LayerToFront " link LayerToFront}
+
+
+@REM  "Screen" obselete w/ Public screens?
+@{u}Display Prefs Commands@{uu}
+
+		@{" Screen " link Screen}
+		@{" GetScreenFormat " link GetScreenFormat}
+		@{" SetScreenFormat " link SetScreenFormat}
+		@{" GetScreenColor " link GetScreenColor}  @{b}*Use With Care@{ub}
+		@{" SetScreenColor " link SetScreenColor}  @{b}*Use With Care@{ub}
+
+	NOTE:  The GetScreenFormat/SetScreenFormat commands control a large
+	compound variable that has become a catch-all for a number of
+	non-screen preferences, in particular, all of the Edit Prefs
+	settings may be accessed through these commands.
+
+
+@{u}Page Prefs Commands@{uu}
+
+		@{" GetPageSize " link GetPageSize}
+		@{" SetPageSize " link SetPageSize}
+		@{" GetPageDims " link GetPageDims}
+		@{" SetPageDims " link SetPageDims}
+		@{" GetPortrait " link GetPortrait}
+		@{" SetPortrait " link SetPortrait}
+		@{" GetPageType " link GetPageType}
+		@{" SetPageType " link SetPageType}
+		@{" GetUnits " link GetUnits}
+		@{" SetUnits " link SetUnits}
+		@{" GridDisplay " link GridDisplay}
+		@{" GridSnap " link GridSnap}
+		@{" GetGridSize " link GetGridSize}
+		@{" SetGridSize " link SetGridSize}
+		@{" GetView " link GetView}
+		@{" SetView " link SetView}
+
+
+@{u}Edit Prefs Commands@{uu}
+
+		@{" GetCurveFit " link GetCurveFit}
+		@{" SetCurveFit " link SetCurveFit}
+		@{" GetMagStrength " link GetMagStrength}
+		@{" SetMagStrength " link SetMagStrength}
+
+	NOTE:  All Edit Prefs requester settings (including the above) may
+	be accessed through the @{" GetScreenFormat " link GetScreenFormat} and @{" SetScreenFormat " link SetScreenFormat }
+	commands above.
+
+
+@{u}Custom Interface Commands@{uu}
+
+		@{" Define " link Define}
+		@{" UnDef " link UnDef}
+		@{" DefineKey " link DefineKey}
+		@{" RxDefine " link RxDefine}
+		@{" Prompt " link Prompt}
+		@{" EndPrompt " link EndPrompt}
+		@{" GetBool " link GetBool}
+		@{" GetStr " link GetStr}
+		@{" GetUserData " link GetUserData}
+		@{" GetInputPoints " link GetInputPoints}
+
+
+@{u}Window Utility Commands@{uu}
+
+		@{" MoveProj " link MoveProj}
+		@{" SizeProj " link SizeProj}
+		@{" BackProj " link BackProj}
+		@{" FrontProj " link FrontProj}
+		@{" MoveTools " link MoveTools}
+		@{" ToolBox " link ToolBox}
+		@{" MoveStatus " link MoveStatus}
+		@{" Status " link Status}
+		@{" MoveCoords " link MoveCoords}
+		@{" SetCoords " link SetCoords}
+
+
+@{u}Miscellaneous Commands@{uu}
+
+		@{" PushUndo " link PushUndo}
+		@{" SaveUndo " link SaveUndo}
+		@{" DamageAll" link DamageAll}
+		@{" Repair " link Repair}
+ 		@{" CheckObjs " link CheckObjs}
+
+@REM		@{" Workbench " link Workbench}
+
+@ENDNODE
+
+
+@NODE Index
+@TITLE "Aphabetical Index of Commands"
+@TOC Main
+@PREV Related
+@NEXT New
+
+@{b}@{u}The ProVector ARexx Command Set@{uu}@{ub}
+
+	The ProVector command set is listed alphabeticallly below.
+Selecting a command displays the purpose and syntax of each command, along
+with the values returned in the special ARexx variables, "Result" and "RC"
+where appropriate.  The numeric equivalents of the "RC" return codes are
+listed in @{" Return Code Definitions " link Returns}.
+
+
+     A
+	@{" Align " link Align}
+	@{" Arc " link Arc}
+     B
+	@{" Back " link Back}
+	@{" BackProj " link BackProj}
+	@{" Backward " link Backward}
+	@{" BreakObj " link BreakObj}
+	@{" Bitmap " link Bitmap}
+     C
+	@{" ChangeEdgeType " link ChangeEdgeType}
+	@{" ChangeEdgeVal " link ChangeEdgeVal}
+	@{" ChangeEdgeWidth " link ChangeEdgeWidth}
+	@{" ChangeFillType " link ChangeFillType}
+	@{" ChangeFillVal " link ChangeFillVal}
+	@{" ChangeFont " link ChangeFont}
+	@{" ChangeLayer " link ChangeLayer}
+	@{" ChangeLineJoin " link ChangeLineJoin}
+	@{" ChangePoints " link ChangePoints}
+	@{" ChangeText " link ChangeText}
+	@{" ChangeType " link ChangeType}
+	@{" CheckObjs " link CheckObjs}
+	@{" Clone " link Clone}
+	@{" Close " link Close}
+	@{" CopyObjects " link CopyObjects}
+	@{" CreateLayer " link CreateLayer}
+	@{" CurrentLayer " link CurrentLayer}
+	@{" CurrProj " link CurrProj}
+	@{" CutObjects " link CutObjects}
+	@{" CvtToPath " link CvtToPath}
+     D
+	@{" DamageAll" link DamageAll}
+	@{" Define " link Define}
+	@{" DefineKey " link DefineKey}
+	@{" Delete " link Delete}
+	@{" DeleteLayer " link DeleteLayer}
+     E
+	@{" EdgeType " link EdgeType}
+	@{" EdgeVal " link EdgeVal}
+	@{" EdgeWidth " link EdgeWidth}
+	@{" EditLayer " link EditLayer}
+	@{" EndPrompt " link EndPrompt}
+     F
+	@{" FillType " link FillType}
+	@{" FillVal " link FillVal}
+	@{" FirstObj " link FirstObj}
+	@{" FirstProj " link FirstProj}
+	@{" Forward " link Forward}
+	@{" FullPlot " link FullPlot}
+	@{" Front " link Front}
+	@{" FrontProj " link FrontProj}
+     G
+	@{" GetAttrs " link GetAttrs}
+	@{" GetBool " link GetBool}
+	@{" GetColor " link GetColor}
+	@{" GetCMYK " link GetCMYK}
+	@{" GetCurrAttrs " link GetCurrAttrs}
+	@{" GetCurrProj " link GetCurrProj}
+	@{" GetCurveFit " link GetCurveFit}
+	@{" GetFill " link GetFill}
+	@{" GetFont " link GetFont}
+	@{" GetGradient " link GetGradient}
+	@{" GetGridSize " link GetGridSize}
+	@{" GetInputPoints " link GetInputPoints}
+	@{" GetLayers " link GetLayers}
+	@{" GetMagnets " link GetMagnets}
+	@{" GetMagStrength " link GetMagStrength}
+	@{" GetPageDims " link GetPageDims}
+	@{" GetPageSize " link GetPageSize}
+	@{" GetPageType " link GetPageType}
+	@{" GetPoints " link GetPoints}
+	@{" GetPortrait " link GetPortrait}
+	@{" GetScreenColor " link GetScreenColor}  @{b}*Use With Care@{ub}
+	@{" GetScreenFormat " link GetScreenFormat}
+	@{" GetStr " link GetStr}
+	@{" GetText " link GetText}
+	@{" GetUnits " link GetUnits}
+	@{" GetUserData " link GetUserData}
+	@{" GetView " link GetView}
+	@{" GridDisplay " link GridDisplay}
+	@{" GridSnap " link GridSnap}
+	@{" Group " link Group}
+	@{" GroupObj " link GroupObj}
+     I
+	@{" Import " link Import}
+	@{" ImportDR2D " link ImportDR2D}
+     J
+	@{" JoinObjs " link JoinObjs}
+     L
+	@{" LayerBackward " link LayerBackward}
+	@{" LayerForward " link LayerForward}
+	@{" LayerOf " link LayerOf}
+	@{" LayerStatus " link LayerStatus}
+	@{" LayerToFront " link LayerToFront}
+	@{" LayerToBack " link LayerToBack}
+	@{" LineJoin " link LineJoin}
+	@{" Lock " link Lock}
+     M
+	@{" Magnetize " link Magnetize}
+	@{" Move " link Move}
+	@{" MoveCoords " link MoveCoords}
+	@{" MoveProj " link MoveProj}
+	@{" MoveStatus " link MoveStatus}
+	@{" MoveTools " link MoveTools}
+     N
+	@{" NextObj " link NextObj}
+	@{" NextProj " link NextProj}
+	@{" NewProj " link NewProj}
+	@{" NumColors " link NumColors}
+     O
+	@{" ObjectAt " link ObjectAt}
+	@{" ObjExtent " link ObjExtent}
+	@{" Open " link Open}
+     P
+	@{" PasteObjects " link PasteObjects}
+	@{" PartialPlot " link PartialPlot}
+	@{" Polygon " link Polygon}
+	@{" PolyLine " link PolyLine}
+	@{" ProjName " link ProjName}
+	@{" Prompt " link Prompt}
+	@{" PushUndo " link PushUndo}
+     R
+	@{" ReLayer " link ReLayer}
+	@{" Repair " link Repair}
+	@{" Rexx " link Rexx}
+	@{" RxDefine " link RxDefine}
+	@{" Rotate " link Rotate}
+     S
+	@{" Save " link Save}
+	@{" SaveAs " link SaveAs}
+	@{" SaveUndo " link SaveUndo}
+	@{" Screen " link Screen}
+	@{" Selected " link Selected}
+	@{" SelectList " link SelectList}
+	@{" SelExtent " link SelExtent}
+	@{" SelectObj " link SelectObj}
+	@{" SetAttrs " link SetAttrs}
+	@{" SetColor " link SetColor}
+	@{" SetCMYK " link SetCMYK}
+	@{" SetCoords " link SetCoords}
+	@{" SetCurrAttrs " link SetCurrAttrs}
+	@{" SetCurveFit " link SetCurveFit}
+	@{" SetFill " link SetFill}
+	@{" SetGradient " link SetGradient}
+	@{" SetGridSize " link SetGridSize}
+	@{" SetMagStrength " link SetMagStrength}
+	@{" SetPageDims " link SetPageDims}
+	@{" SetPageSize " link SetPageSize}
+	@{" SetPageType " link SetPageType}
+	@{" SetPortrait " link SetPortrait}
+	@{" SetScreenColor " link SetScreenColor}  @{b}*Use With Care@{ub}
+	@{" SetScreenFormat " link SetScreenFormat}
+	@{" SetUnits " link SetUnits}
+	@{" SetView " link SetView}
+	@{" ShowLayer " link ShowLayer}
+	@{" Size " link Size}
+	@{" SizeProj " link SizeProj}
+	@{" SmoothObj " link SmoothObj}
+	@{" Status " link Status}
+     T
+	@{" Text " link Text}
+	@{" ToolBox " link ToolBox}
+	@{" TypeOf " link TypeOf}
+     U
+	@{" UnDef " link UnDef}
+	@{" UnGroup " link UnGroup}
+	@{" UnLock " link UnLock}
+	@{" UnSelect " link UnSelect}
+	@{" UnSmoothObj " link UnSmoothObj}
+@REM     W
+@REM	@{" Workbench " link Workbench}
+
+@ENDNODE
+
+
+@NODE New
+@TITLE "New Commands Since ProVector 2.1"
+@TOC Main
+@PREV Index
+@NEXT Related
+
+@{u}New Commands@{uu}
+
+	@{" CvtToPath " link CvtToPath}
+	@{" GetCMYK " link GetCMYK}
+	@{" SetCMYK " link SetCMYK}
+	@{" GetGradient " link GetGradient}
+	@{" SetGradient " link SetGradient}
+	@{" Import " link Import}
+	@{" ImportDR2D " link ImportDR2D}
+	@{" LayerBackward " link LayerBackward}
+	@{" LayerForward " link LayerForward}
+	@{" LayerStatus " link LayerStatus}
+	@{" LayerToBack " link LayerToBack}
+	@{" LayerToFront " link LayerToFront}
+	@{" DamageAll" link DamageAll}
+
+
+@{u}Improved Commands@{uu}
+
+	@{" CurrentLayer " link CurrentLayer}
+	@{" GetScreenFormat " link GetScreenFormat}
+	@{" SetScreenFormat " link SetScreenFormat}
+
+@ENDNODE
