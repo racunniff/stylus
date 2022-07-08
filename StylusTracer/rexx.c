@@ -1,5 +1,13 @@
 #include "globals.h"
 
+#if defined(NO_AREXX) // [
+void InitRexx( void ) {}
+void StartRexx( void ) {}
+void CallRexx( char *Str ) {}
+void CheckRexx( void ) {}
+void TermRexx( void ) {}
+#else // ] [
+
 static char
     PortName[] = "STYLUSTRACER",
     ReplyName[] = "STYLUSTRACER_R";
@@ -8,6 +16,7 @@ static struct RexxMsg
 static int
     NumReplys;
 
+extern char *SelectPath( char *Path );
 static int FindProg( char *ProgName, char *Buff )
 {
     long
@@ -75,7 +84,7 @@ void CallRexx( char *Str )
     Forbid();
     RxPort = FindPort( "REXX" );
     if( RxPort ) {
-	PutMsg( RxPort, RMsg );
+	PutMsg( RxPort, (struct Message *) RMsg );
 	NumReplys++;
     }
     Permit();
@@ -145,13 +154,13 @@ void CheckRexx( void )
     /* Make this function reentrant */
     SaveMsg = RxMsg;
 
-    for( RMsg = GetMsg( &ReplyPort ); RMsg; RMsg = GetMsg( &ReplyPort ) ) {
+    for( RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ); RMsg; RMsg = GetMsg( &ReplyPort ) ) {
 	DeleteArgstring( RMsg->rm_Args[0] );
 	DeleteRexxMsg( RMsg );
 	NumReplys--;
     }
 
-    for( RMsg = GetMsg( &AV_Port ); RMsg; RMsg = GetMsg( &AV_Port ) ) {
+    for( RMsg = (struct RexxMsg *) GetMsg( &AV_Port ); RMsg; RMsg = GetMsg( &AV_Port ) ) {
 	RxMsg = RMsg;
 	t = RMsg->rm_Args[0];
 	s = nalloc( strlen(t) + 1 );
@@ -282,5 +291,7 @@ void TermRexx( void )
     CloseLibrary( RexxSysBase );
     RexxSysBase = 0;
 }
+
+#endif // ]
 
 /*** EOF rexx.c ***/

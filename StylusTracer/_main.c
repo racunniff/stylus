@@ -50,6 +50,8 @@ extern struct ExecBase *SysBase;
 extern int __fmode;
 #endif
 
+#define __exit exit
+
 extern char __stdiowin[];
 extern char __stdiov37[];
 

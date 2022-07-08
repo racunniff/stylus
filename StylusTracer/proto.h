@@ -216,6 +216,9 @@ void StartRexx( void );
 /* rle.c */
 int RLEncode( unsigned char *, unsigned char *, int );
 
+/* savebmp.c */
+void SaveBMP( Image *Img, char *FileName );
+
 /* scale.c */
 int Scale( void *, int, int, void *, int, int );
 

@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
 #include <ctype.h>
 #include <setjmp.h>
 #include <math.h>
@@ -12,6 +11,9 @@
 #include "system.h"
 #include "request.h"
 #include "interface.h"
+
+#define stricmp strcasecmp
+#define strnicmp strncasecmp
 
 /* Defines for kickstart versions */
 #define	VERSION_2_0	36L

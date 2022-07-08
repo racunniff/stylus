@@ -1,5 +1,5 @@
 O=Obj/
-OFILES=	$(O)_main.o $(O)ai.o $(O)average.o $(O)bilevel.o $(O)bits.o \
+OFILES=	$(O)ai.o $(O)average.o $(O)bilevel.o $(O)bits.o \
 	$(O)channels.o $(O)colorwheel.o \
 	$(O)command.o  $(O)convolve.o $(O)copyright.o $(O)curvefit.o \
 	$(O)display.o $(O)dr2d.o $(O)esmooth.o $(O)extract.o $(O)fatline.o \
@@ -12,7 +12,7 @@ OFILES=	$(O)_main.o $(O)ai.o $(O)average.o $(O)bilevel.o $(O)bits.o \
 	$(O)screenmodes.o $(O)shadedepth.o $(O)tagfile.o $(O)thin.o \
 	$(O)thinner.o $(O)tiff.o $(O)tiff_fax.o $(O)tiff_lzw.o $(O)trace.o \
 	$(O)xform.o $(O)halftone.o $(O)linetrace.o $(O)nalloc.o $(O)savebmp.o
-DFILES=	$(O)_main.o $(O)average.o $(O)bilevel.o $(O)bits.o \
+DFILES=	$(O)average.o $(O)bilevel.o $(O)bits.o \
 	$(O)channels.o $(O)colorwheel.o \
 	$(O)commdemo.o  $(O)convolve.o $(O)copydemo.o $(O)curvefit.o \
 	$(O)display.o $(O)esmooth.o $(O)extract.o $(O)fatline.o \
@@ -30,9 +30,9 @@ DFILES=	$(O)_main.o $(O)average.o $(O)bilevel.o $(O)bits.o \
 HFILES=image.h command.h globals.h proto.h system.h trace.h
 #CFLAGS=-c -O -W1,-ff -DFFP -IInclude3:
 #CFLAGS_NOOPT=-c -W1,-ff -DFFP -IInclude3:
-CC=m68k-amigaos-gcc
+CC=m68k-amigaos-gcc -m68020 -m68881 -noixemul -lm
 OUT=-o
-CFLAGS=-c -DFFP -I../Include
+CFLAGS=-c -DF881 -DNO_AREXX -I../Include
 #CFLAGS=opt math=ffp idir=Include3: def=FFP
 #CFLAGS_NOOPT=math=ffp idir=Include3: def=FFP
 AS=m68k-amigaos-as
@@ -42,11 +42,11 @@ StylusTracer:	$(OFILES)
 
 all:	StylusTracer	StylusTracerDEMO
 
+clean:
+	rm -f $(OFILES)
+
 StylusTracerDEMO:	$(DFILES)
 	$(CC) -o StylusTracer $(DFILES) -lm
-
-$(O)_main.o:	_main.c
-	$(CC) $(CFLAGS) $(OUT)$(O)_main.o _main.c
 
 $(O)ai.o:	ai.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)ai.o ai.c

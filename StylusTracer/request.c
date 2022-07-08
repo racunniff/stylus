@@ -10,6 +10,8 @@
 #include "all_protos.h"
 #include <stdlib.h>
 
+#define stricmp strcasecmp
+
 #define	HELPKEY	95
 
 extern void
