@@ -5,11 +5,11 @@
 #include <intuition/intuition.h>
 #include <graphics/gfxmacros.h>
 #include <graphics/displayinfo.h>
-#include <clib/all_protos.h>
+/*#include <clib/all_protos.h>*/
 #include <rexx/storage.h>
 #include <rexx/rxslib.h>
 #include <libraries/dos.h>
-#include <ios1.h>
+/*#include <ios1.h>*/
 
 extern struct Window
     *Win;

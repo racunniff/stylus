@@ -7,7 +7,6 @@
 
 #include "trace.h"
 #include "image.h"
-#include "proto.h"
 #include "command.h"
 #include "system.h"
 #include "request.h"
@@ -111,7 +110,7 @@ extern char
 #define	CURS_LINE	4	/* Line from first point */
 #define	CURS_PAINT	5	/* Rectangle around cursor */
 
-extern unsigned short chip
+extern unsigned short __attribute__((chip))
     FillPats[256][64];
 
 extern int
@@ -142,5 +141,8 @@ extern struct OutMod
     DR2Dmod,
     AImod,
     PrevMod;
+
+/* Put this at the end because it refers to structures defined in here */
+#include "proto.h"
 
 /*** EOF globals.h ***/

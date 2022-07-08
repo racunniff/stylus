@@ -33,19 +33,20 @@ HFILES=image.h command.h globals.h
 #IN=
 #CFLAGS=-c -O -W1,-ff -DFFP -IInclude3:
 #CFLAGS_NOOPT=-c -W1,-ff -DFFP -IInclude3:
-CC=sc
-OUT=objname=
-CFLAGS=opt math=ffp idir=Include3: def=FFP
-CFLAGS_NOOPT=math=ffp idir=Include3: def=FFP
-AS=asm
+CC=m68k-amigaos-gcc
+OUT=-o
+CFLAGS=-c -DFFP
+#CFLAGS=opt math=ffp idir=Include3: def=FFP
+#CFLAGS_NOOPT=math=ffp idir=Include3: def=FFP
+AS=m68k-amigaos-as
 
 StylusTracer:	$(OFILES)
-	slink with ST.with
+	$(CC) -o StylusTracer $(OFILES) -lm
 
 all:	StylusTracer	StylusTracerDEMO
 
 StylusTracerDEMO:	$(DFILES)
-	slink with STD.with
+	$(CC) -o StylusTracer $(DFILES) -lm
 
 $(O)_main.o:	_main.c
 	$(CC) $(CFLAGS) $(OUT)$(O)_main.o _main.c
@@ -60,8 +61,7 @@ $(O)bilevel.o:	bilevel.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)bilevel.o bilevel.c
 
 $(O)bits.o:		bits.s
-	$(AS) bits.s
-	rename bits.o $(O)bits.o
+	$(AS) -o $(O)bits.o bits.s
 
 $(O)centerline.o:	centerline.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)centerline.o centerline.c

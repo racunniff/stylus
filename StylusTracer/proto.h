@@ -105,7 +105,7 @@ void IBits6( void *, void *, int );
 void IBits7( void *, void *, int );
 
 /* icons.c */
-void DrawIcons( void );
+void DrawIcons( void );
 int CheckIcons( struct IntuiMessage * );
 void UpdateFill( void );
 int IconHelp( int x, int y );

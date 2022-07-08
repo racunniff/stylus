@@ -23,7 +23,7 @@
 
 #include <stdio.h>
 #include <fcntl.h>
-#include <ios1.h>
+/*#include <ios1.h>*/
 #include <string.h>
 #include <stdlib.h>
 #include <time.h>
