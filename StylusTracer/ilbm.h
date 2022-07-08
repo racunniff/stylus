@@ -19,9 +19,11 @@ typedef long LONG;
 typedef unsigned short UWORD;
 typedef short WORD;
 typedef unsigned char UBYTE;
-typedef char BYTE;
 
-#define	MAKE_ID(a,b,c,d)	((((long)a)<<24)|(((long)b)<<16)|((c)<<8)|(d))
+#ifndef MAKE_ID
+    typedef char BYTE;
+    #define	MAKE_ID(a,b,c,d)	((((long)a)<<24)|(((long)b)<<16)|((c)<<8)|(d))
+#endif
 
 /* Generic chunk IDs */
 #define FORM_ID	MAKE_ID('F','O','R','M')

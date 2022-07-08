@@ -9,7 +9,9 @@ struct DRHDstruct {
 		p_xmax, p_ymax;	/*   coordinates of the drawing area */
 };
 
-#define ID_CMAP	0x434D4150	/* Color map */
+#ifndef ID_CMAP
+    #define ID_CMAP	0x434D4150	/* Color map */
+#endif
 
 #define ID_LAYR	0x4C415952
 

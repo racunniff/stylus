@@ -9,7 +9,7 @@
 static void RGBtoHSL( int, int, int, int *, int *, int * );
 static void HSLtoRGB( int, int, int, int *, int *, int * );
 
-extern unsigned short chip
+extern unsigned short __attribute__((chip))
     WheelBits[],
     ColorWheelBits[];
 
@@ -430,7 +430,7 @@ static void RGBtoHSL( int r, int g, int b, int *h, int *s, int *l )
 }
 
 /* Two bitplane mono version of colorwheel */
-unsigned short chip
+unsigned short __attribute__((chip))
     WheelBits[] = {
 	0x0000, 0x0000, 0x0080, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 	0xffff, 0x8000, 0x0000, 0x0000, 0x0000, 0x000f, 0xffff, 0xf800,
@@ -556,7 +556,7 @@ unsigned short chip
 	0x0000, 0x0000, 0x0000, 0x0000, 
 };
 
-unsigned short chip ColorWheelBits[] = {
+unsigned short __attribute__((chip)) ColorWheelBits[] = {
 	0x0000, 0x0000, 0x0080, 0x0000, 0x0000, 0x7fff, 0x0000, 0x0000,
 	0xff7f, 0x8000, 0x0000, 0x7fff, 0x0000, 0x000f, 0x0000, 0x7800,
 	0x0000, 0x7fff, 0x0000, 0x0075, 0x5011, 0x5700, 0x0000, 0x7fff,

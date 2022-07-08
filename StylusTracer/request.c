@@ -7,7 +7,7 @@
 #include <libraries/gadtools.h>
 #include <libraries/asl.h>
 #include <dos/dosasl.h>
-#include <proto/all.h>
+#include "all_protos.h"
 #include <stdlib.h>
 
 #define	HELPKEY	95
@@ -30,6 +30,7 @@ extern struct GfxBase
     *GfxBase;
 extern int
     HelpCmd,
+    ServerMode,
     SysVers;
 
 extern void
@@ -154,8 +155,6 @@ int GetRequest( ReqGadget *GList, int NumGads )
 	*Msg;
     static struct TagItem
 	Tags[32];
-    extern int
-	ServerMode;
 
     if( ServerMode )	return 0;
 

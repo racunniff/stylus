@@ -5,7 +5,7 @@
 #include <intuition/intuition.h>
 #include <graphics/gfxmacros.h>
 #include <graphics/displayinfo.h>
-/*#include <clib/all_protos.h>*/
+#include "all_protos.h"
 #include <rexx/storage.h>
 #include <rexx/rxslib.h>
 #include <libraries/dos.h>

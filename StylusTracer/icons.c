@@ -31,7 +31,7 @@ struct Image
     IconImages[NUM_IMG];
 int
     IconState[NUM_ICON],
-    DoingDropper = 0;
+    DoingDropper = 0,
     DoingZoom = 0,
     ActiveState,
     ActiveIcon = -1,

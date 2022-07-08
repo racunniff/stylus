@@ -27,15 +27,12 @@ DFILES=	$(O)_main.o $(O)average.o $(O)bilevel.o $(O)bits.o \
 	$(O)linetrace.o $(O)nalloc.o
 
 #HFILES=image.h command.h system.h globals.h
-HFILES=image.h command.h globals.h
-#CC=cc
-#OUT= -o 
-#IN=
+HFILES=image.h command.h globals.h proto.h system.h trace.h
 #CFLAGS=-c -O -W1,-ff -DFFP -IInclude3:
 #CFLAGS_NOOPT=-c -W1,-ff -DFFP -IInclude3:
 CC=m68k-amigaos-gcc
 OUT=-o
-CFLAGS=-c -DFFP
+CFLAGS=-c -DFFP -I../Include
 #CFLAGS=opt math=ffp idir=Include3: def=FFP
 #CFLAGS_NOOPT=math=ffp idir=Include3: def=FFP
 AS=m68k-amigaos-as

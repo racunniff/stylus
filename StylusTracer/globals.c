@@ -95,7 +95,7 @@ struct Screen
 struct Window
     *MyIntWin = 0;
 
-unsigned short chip
+unsigned short __attribute__((chip))
     FillPats[256][64];
 
 int
