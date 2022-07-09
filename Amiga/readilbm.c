@@ -696,11 +696,7 @@ Error :
 
 #ifdef ILBM_TO_C
 
-main( argc, argv )
-int
-    argc;
-char
-    *argv[];
+int main( int argc, char **argv )
 {
     struct Image
 	Img;

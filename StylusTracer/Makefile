@@ -17,7 +17,7 @@ DFILES=	$(O)average.o $(O)bilevel.o $(O)bits.o \
 	$(O)commdemo.o  $(O)convolve.o $(O)copydemo.o $(O)curvefit.o \
 	$(O)display.o $(O)esmooth.o $(O)extract.o $(O)fatline.o \
 	$(O)flood.o $(O)globals.o $(O)gsmooth.o $(O)ibits.o \
-	$(O)icons.o $(O)demoface.o \
+	$(O)icons.o $(O)ilbm.o $(O)demoface.o \
 	$(O)centerline.o $(O)linefit.o $(O)main.o $(O)map.o $(O)medcut.o \
 	$(O)median.o $(O)menus.o $(O)minmax.o $(O)paint.o $(O)polysmooth.o \
 	$(O)preview.o \
@@ -31,6 +31,7 @@ HFILES=image.h command.h globals.h proto.h system.h trace.h
 #CFLAGS=-c -O -W1,-ff -DFFP -IInclude3:
 #CFLAGS_NOOPT=-c -W1,-ff -DFFP -IInclude3:
 CC=m68k-amigaos-gcc -m68020 -m68881 -noixemul -lm
+LINK=m68k-amigaos-gcc -s -m68020 -m68881 -noixemul -lm
 OUT=-o
 CFLAGS=-c -DF881 -DNO_AREXX -I../Include
 #CFLAGS=opt math=ffp idir=Include3: def=FFP
@@ -38,15 +39,18 @@ CFLAGS=-c -DF881 -DNO_AREXX -I../Include
 AS=m68k-amigaos-as
 
 StylusTracer:	$(OFILES)
-	$(CC) -o StylusTracer $(OFILES) -lm
+	$(LINK) -o StylusTracer $(OFILES) -lm
 
-all:	StylusTracer	StylusTracerDEMO
+all:	StylusTracer	StylusTracerDEMO ilbm2c
 
 clean:
 	rm -f $(OFILES)
 
 StylusTracerDEMO:	$(DFILES)
-	$(CC) -o StylusTracer $(DFILES) -lm
+	$(LINK) -o StylusTracerDEMO $(DFILES) -lm
+
+ilbm2c:	$(O)readilbm.o $(O)bits.o $(O)ibits.o
+	$(LINK) -o ilbm2c $(O)readilbm.o $(O)bits.o $(O)ibits.o
 
 $(O)ai.o:	ai.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)ai.o ai.c
@@ -73,7 +77,7 @@ $(O)command.o:	command.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)command.o command.c
 
 $(O)commdemo.o:	command.c	$(HFILES)
-	$(CC) def=DEMO_COPY $(CFLAGS) $(OUT)$(O)commdemo.o command.c
+	$(CC) -DDEMO_COPY $(CFLAGS) $(OUT)$(O)commdemo.o command.c
 
 $(O)convolve.o:	convolve.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)convolve.o convolve.c
@@ -82,7 +86,7 @@ $(O)copyright.o:	copyright.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)copyright.o copyright.c
 
 $(O)copydemo.o:	copyright.c	$(HFILES)
-	$(CC) def=DEMO_COPY $(CFLAGS) $(OUT)$(O)copydemo.o copyright.c
+	$(CC) -DDEMO_COPY $(CFLAGS) $(OUT)$(O)copydemo.o copyright.c
 
 $(O)curvefit.o:	curvefit.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)curvefit.o curvefit.c
@@ -132,11 +136,11 @@ $(O)ilbm.o:		ilbm.c		$(HFILES)
 $(O)ilbmwrite.o:	ilbmwrite.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)ilbmwrite.o ilbmwrite.c
 
-$(O)interface.o:	interface.c	$(HFILES)
+$(O)interface.o:	interface.c	$(HFILES) about.h
 	$(CC) $(CFLAGS) $(OUT)$(O)interface.o interface.c
 
 $(O)demoface.o:	interface.c	$(HFILES)
-	$(CC) def=DEMO_COPY $(CFLAGS) $(OUT)$(O)demoface.o interface.c
+	$(CC) -DDEMO_COPY $(CFLAGS) $(OUT)$(O)demoface.o interface.c
 
 $(O)linetrace.o:	linetrace.c $(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)linetrace.o linetrace.c
@@ -173,6 +177,9 @@ $(O)polysmooth.o:	polysmooth.c	$(HFILES)
 
 $(O)preview.o:	preview.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)preview.o preview.c
+
+$(O)readilbm.o: ../Amiga/readilbm.c
+	$(CC) $(CFLAGS) $(OUT)$(O)readilbm.o ../Amiga/readilbm.c -DILBM_TO_C
 
 $(O)request.o: request.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)request.o request.c
