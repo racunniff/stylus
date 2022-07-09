@@ -32,12 +32,12 @@ struct TagFile {
  * Offset:	0  1  2  3
  * Contents:	04 03 02 01
  *
- * then #define LITTLE_ENDIAN and the tags and sizes will be appropriately
+ * then #define STYLUS_LITTLE_ENDIAN and the tags and sizes will be appropriately
  * swapped before writing/after reading.  You must do the same to your
  * data.
  */
 
-#ifdef	LITTLE_ENDIAN
+#ifdef	STYLUS_LITTLE_ENDIAN
 	static void SwabLong( long *a )
 	{
 	    unsigned char
@@ -59,6 +59,8 @@ void *OpenTagFile( char *FileName, char *Mode )
 	*File;
     long
 	Tag, Size;
+    int
+        errLine = -1;
 
     File = fopen( FileName, Mode );
     if( !File ) {
@@ -66,22 +68,31 @@ void *OpenTagFile( char *FileName, char *Mode )
     }
 
     Res = nalloc( sizeof(struct TagContext) );
-    if( !Res )	goto ErrorExit;
+    if( !Res ) {
+        errLine = __LINE__;
+        goto ErrorExit;
+    }
 
     Res->ContextStack = nalloc( sizeof(struct TagContext) );
-    if( !Res->ContextStack )	goto ErrorExit;
+    if( !Res->ContextStack ) {
+        errLine = __LINE__;
+        goto ErrorExit;
+    }
 
     Res->File = File;
     if( *Mode == 'r' ) {
 	Res->Writing = 0;
 	if( fread( (void *)&Tag, sizeof(long), 1, File ) != 1 ) {
+            errLine = __LINE__;
 	    goto ErrorExit;
 	}
 	SwabLong( &Tag );
 	if( Tag != ID_FORM ) {
+            errLine = __LINE__;
 	    goto ErrorExit;
 	}
 	if( fread( (void *)&Size, sizeof(long), 1, File ) != 1 ) {
+            errLine = __LINE__;
 	    goto ErrorExit;
 	}
 	SwabLong( &Size );
@@ -92,11 +103,13 @@ void *OpenTagFile( char *FileName, char *Mode )
 	Size = 0;
 	SwabLong( &Tag );
 	if( fwrite( (void *)&Tag, sizeof(long), 1, File ) != 1 ) {
+            errLine = __LINE__;
 	    goto ErrorExit;
 	}
 	SwabLong( &Tag );
 	SwabLong( &Size );
 	if( fwrite( (void *)&Size, sizeof(long), 1, File ) != 1 ) {
+            errLine = __LINE__;
 	    goto ErrorExit;
 	}
 	SwabLong( &Size );
@@ -111,7 +124,11 @@ void *OpenTagFile( char *FileName, char *Mode )
 
 ErrorExit:
     /* Clean up and return failure */
-    Error( FileErr, FileOK );
+    {
+        char msg[sizeof(FileErr)+16];
+        snprintf(msg, sizeof(msg)-1, "%s %d", FileErr, errLine);
+        Error( msg, FileOK );
+    }
     if( Res ) {
 	if( Res->ContextStack )	nfree( (void *)Res->ContextStack );
 	nfree( (void *)Res );
