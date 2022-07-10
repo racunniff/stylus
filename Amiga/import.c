@@ -1,5 +1,5 @@
 #include "globals.h"
-#include <dos.h>
+#include <dos/dos.h>
 #include <dos/dostags.h>
 
 #define	PV_2_1_BUG

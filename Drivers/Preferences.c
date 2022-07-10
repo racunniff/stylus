@@ -44,7 +44,7 @@ long
     GetReq = 1,
     XMax, YMax, XDPI, YDPI,
     Depth, NumColor, DoDither = 1, Landscape = 0, DoPatts = 1, Advance = 1;
-unsigned short chip
+unsigned short __attribute__((chip))
     FillPat[8] = {0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF};
 unsigned short
     *ActualRaster[8];
@@ -1183,7 +1183,7 @@ void BM_SetPolyType( Driver D, int Typ, int Val, int FCol )
     int
 	c, m, y, k,
 	r, g, b, n;
-    static unsigned short chip
+    static unsigned short __attribute__((chip))
 	Fill[32];
 
     geta4();

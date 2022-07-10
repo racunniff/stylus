@@ -302,7 +302,7 @@ void AmiPolyType( Driver D, int Typ, int Val, int FCol )
 	*P;
     struct RastPort
 	*RP;
-    static unsigned short chip
+    static unsigned short __attribute__((chip))
 	Fill[8*DP_SIZE];
     int
 	t, c, m, y, k;

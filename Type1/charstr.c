@@ -1,4 +1,4 @@
-#include "type1/type1.h"
+#include "type1.h"
 
 #define	TYPE1DEBUG	0
 

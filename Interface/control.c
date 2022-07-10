@@ -378,7 +378,7 @@ static void SetGrid( int Event, ReqGadget *GList, int i, int x, int y )
 }
 
 /* TBD: Should be in machdep... */
-static unsigned short chip
+static unsigned short __attribute__((chip))
     /* Unselected button */
     MX_Data1[2][9] = {
 	{ 0x3FF8,0x6000,0xC7E0,0xCFF0,0xCFF0,0xCFF0,0xC7E0,0x6000,0x2000 },

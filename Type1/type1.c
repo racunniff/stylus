@@ -1,4 +1,4 @@
-#include "type1/type1.h"
+#include "type1.h"
 
 /* Interesting things found in a font dict */
 int

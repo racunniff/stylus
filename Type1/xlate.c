@@ -1,5 +1,5 @@
 /* Type 1 font support */
-#include "type1/type1.h"
+#include "type1.h"
 #include "ofnt.h"
 
 #define	STATPATH	4000

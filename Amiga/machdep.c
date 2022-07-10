@@ -4,7 +4,7 @@
 extern long
     SysVers;
 
-static unsigned short chip
+static unsigned short __attribute__((chip))
     RectBuff[8][16];
 static struct BitMap
     RectBM;
@@ -356,7 +356,7 @@ void ColorFill( void *Win, int C, int M, int Y, int K )
 {
     struct Window
 	*MyWindow;
-    static unsigned short chip
+    static unsigned short __attribute__((chip))
 	TempFill[8*DP_SIZE];
     unsigned char
 	CMYK[4],
@@ -573,9 +573,9 @@ void ResizeWindow( void )
 
 void DrawDigit( int Which, float PX, float PY )
 {
-    static unsigned short chip
+    static unsigned short __attribute__((chip))
 	Tiny1Bits[5] = {0x2000, 0x2000, 0x2000, 0x2000, 0x2000 };
-    static unsigned short chip
+    static unsigned short __attribute__((chip))
 	TinyNBits[5] = {0x8800, 0xC800, 0xA800, 0x9800, 0x8800 };
     static struct BitMap
 	Tiny1, TinyN;
@@ -838,7 +838,7 @@ void DrawAbout(	int Event,
     ModifyGad( GList, 3 );
 }
 
-static unsigned short chip
+static unsigned short __attribute__((chip))
     TinyBits1[17][5] = {
 	{ 0x0000, 0x6000, 0x6000, 0x6000, 0x0000 },	/* 0 */
 	{ 0xD000, 0xD000, 0xD000, 0xD000, 0xD000 },	/* 1 */
@@ -858,7 +858,7 @@ static unsigned short chip
 	{ 0xF000, 0xF000, 0xF000, 0xF000, 0xB000 },	/* . */
 	{ 0xF000, 0xF000, 0x0000, 0xF000, 0xF000 },	/* - */
     };
-static unsigned short chip
+static unsigned short __attribute__((chip))
     TinyBits2[17][10];
 
 static struct Image

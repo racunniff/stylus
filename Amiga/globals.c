@@ -231,6 +231,8 @@ struct MsgPort
     *MyMsgPort;				/* The Intuition message port	*/
 struct TextAttr
     ScrFont = { "topaz.font", 8, FS_NORMAL, FPF_DESIGNED | FPF_ROMFONT };
+struct Process
+    *DrawProcess;
 
 short
     ScrPens[] = { -1 };
@@ -298,6 +300,32 @@ static void FindProgs( char *Dir, char **Found )
     Found[n] = 0;
 
     UnLock( DirLock );
+}
+
+void geta4( void )
+{
+    // TBD: Used to do something, now does nothing
+}
+
+void FatalError( char *msg )
+{
+    static struct IntuiText
+        Body = { 0, 1, JAM2, 12, 6, 0, 0, 0 },
+        OK = { 0, 1, JAM2, 6, 3, 0, "OK", 0 };
+
+#if 0
+    IntuitionBase = (struct IntuitionBase *)
+                OpenLibrary( "intuition.library", 29L );
+#endif
+
+    Body.IText = msg;
+    AutoRequest( 0L, &Body, &OK, &OK, 0, 0, 250, 60 );
+
+#if 0
+    CloseLibrary( (struct Library *)IntuitionBase );
+#endif
+
+    return;
 }
 
 
@@ -372,6 +400,7 @@ void GlobInit( int argc, char **argv )
 	nexit( 1 );
     }
 
+    DrawProcess = (struct Process *)FindTask( 0 );
     GfxBase = (struct GfxBase *)OpenLibrary( "graphics.library", 37L );
     IntuitionBase = (struct IntuitionBase *)OpenLibrary( "intuition.library",
 					37L );
@@ -2467,7 +2496,7 @@ void PopGadget( void )
 }
 
 
-static unsigned short chip
+static unsigned short __attribute__((chip))
     SnoozePointer[] = {
 #ifdef CLOUDS
 	0x0000, 0x0000,				/* Two words of nulls */

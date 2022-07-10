@@ -9,7 +9,9 @@ AMIOBJS=$(D)amidriver.o	$(D)bitmap.o	$(D)clipboard.o \
 	$(D)menus.o 	$(D)nalloc.o	$(BD)output.o \
 	$(D)preferences.o $(D)project.o	$(D)readilbm.o \
 	$(BD)request.o 	$(BD)rexxfuncs.o $(D)rulers.o \
-	$(D)status.o 	$(D)textedit.o	$(D)_main.o
+	$(D)status.o 	$(D)textedit.o	$(D)bits.o \
+	$(D)ibits.o
+# $(D)_main.o
 
 # Interface/*.c
 INTOBJS=$(D)command.o	$(D)control.o	$(D)echo.o \
@@ -37,9 +39,9 @@ T1OBJS=	$(D)charstr.o	$(D)parser.o	$(D)type1io.o \
 OBJS=	$(AMIOBJS) $(INTOBJS) $(OBJOBJS) $(VPOBJS) $(T1OBJS)
 
 HDRS=	Include/command.h \
-	Include/driver.h	Include/fixmath.h	Include/font.h \
-	Include/globals.h	Include/icon1.h \
-	Include/icon2.h		Include/iff.h \
+	Include/driver.h	Include/pvmath.h	Include/font.h \
+	Include/globals.h	Bitmaps/icon1.h \
+	Bitmaps/icon2.h		Include/iff.h \
 	Include/machdep.h	Include/object.h \
 	Include/ofnt.h \
 	Include/request.h	Include/screen.h \
@@ -48,12 +50,15 @@ HDRS=	Include/command.h \
 	Include/import.h
 # Include/rexxfuncs.h Include/about.h
 
-OUT=objname=
-OPTO=opt
-CC=sc
-CFLAGS_NOFPF=idir=Include code=far data=far nostkchk idir=Viewport $(FPD) $(OPTO)
-CFLAGS_NOOPT=idir=Include code=far data=far nostkchk idir=Viewport $(FPD) $(FPF)
-CFLAGS=idir=Include code=far data=far nostkchk idir=Viewport $(FPD) $(FPF) $(OPTO)
+OUT=-o
+OPTO=-O2
+CC=m68k-amigaos-gcc -c
+AS=m68k-amigaos-as
+LINK=m68k-amigaos-gcc
+CFLAGS_NOFPF=-IInclude -IViewport -ITextfield/Include $(FPD) $(OPTO)
+CFLAGS_NOOPT=-IInclude -IViewport -ITextfield/Include $(FPD) $(FPF)
+CFLAGS=-IInclude -IViewport -ITextfield/Include -IBitmaps $(FPD) $(FPF) $(OPTO)
+LFLAGS=$(FPF) -noixemul -lm
 
 FIXPT:
 	make "BD=O/FX/" "D=O/FX/" "FPD=def=FIXPT" "FPF=utillib" ProVector
@@ -62,22 +67,22 @@ DEMO:
 FFP:
 	make "BD=O/FF/" "D=O/FF/" "FPD=def=FFP" "FPF=math=ffp" ProVector.FFP
 F881:
-	make "BD=O/F8/" "D=O/F8/" "FPD=def=F881" "FPF=cpu=68040 math=68881" ProVector.881
+	make "BD=O/F8/" "D=O/F8/" "FPD=-DF881" "FPF=-m68040 -m68881" ProVector.881
 DEBUG:
 	make "BD=O/DEBUG/" "D=O/DEBUG/" "FPD=-DFIXPT" "OPTO=-g" ProVector.DEBUG
 
 touch:	touchFIXPT touchFFP touchDEMO
 
 touchFIXPT:
-	touch O/FX/\#?
+	touch O/FX/*
 touchFFP:
-	touch O/FF/\#?
+	touch O/FF/*
 touchDEMO:
-	touch O/DM/\#?
+	touch O/DM/*
 touchF881:
-	touch O/F8/\#?
+	touch O/F8/*
 touchDEBUG:
-	touch O/DEBUG/\#?
+	touch O/DEBUG/*
 
 all:
 	make FIXPT
@@ -86,15 +91,15 @@ all:
 	make DEMO
 
 ProVector:	$(OBJS)
-	slink with O/FIXPT.with NODEBUG
+	$(LINK) -s -o ProVector $(OBJS) $(LFLAGS)
 ProVectorDemo:	$(OBJS)
-	slink with O/DEMO.with NODEBUG
+	$(LINK) -s -o ProVectorDemo $(OBJS) $(LFLAGS)
 ProVector.FFP:	$(OBJS)
-	slink with O/FFP.with NODEBUG
+	$(LINK) -s -o ProVector.FFP $(OBJS) $(LFLAGS)
 ProVector.881:	$(OBJS)
-	slink with O/F881.with NODEBUG
+	$(LINK) -s -o ProVector.881 $(OBJS) $(LFLAGS)
 ProVector.DEBUG:	$(OBJS)
-	slink with O/DEBUG.with ADDSYM
+	$(LINK) -g -o ProVector.881 $(OBJS) $(LFLAGS)
 
 backup:
 	zoo a $(DST)PVSource.zoo Object/*
@@ -128,6 +133,9 @@ $(D)amidriver.o:	$(MACH)amidriver.c	$(HDRS)
 
 $(D)bitmap.o:		$(MACH)bitmap.c		$(HDRS)
 	$(CC) $(CFLAGS) $(OUT)$(D)bitmap.o $(MACH)bitmap.c
+
+$(D)bits.o:		$(MACH)bits.s
+	$(AS) $(OUT)$(D)bits.o $(MACH)bits.s
 
 $(D)clipboard.o:	$(MACH)clipboard.c	$(HDRS)
 	$(CC) $(CFLAGS) $(OUT)$(D)clipboard.o $(MACH)clipboard.c
@@ -191,6 +199,9 @@ $(D)fontmgr.o:		Object/fontmgr.c	$(HDRS)
 
 $(D)help.o:		$(MACH)help.c		$(HDRS)
 	$(CC) $(CFLAGS) $(OUT)$(D)help.o $(MACH)help.c
+
+$(D)ibits.o:		$(MACH)ibits.c		$(HDRS)
+	$(CC) $(CFLAGS) $(OUT)$(D)ibits.o $(MACH)ibits.c
 
 $(D)import.o:		$(MACH)import.c		$(HDRS)
 	$(CC) $(CFLAGS) $(OUT)$(D)import.o $(MACH)import.c

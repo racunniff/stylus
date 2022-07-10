@@ -1,3 +1,14 @@
+#if 1 // defined(NO_AREXX) // [
+
+void InitRexx( void ) {}
+void CallRex( char *Str ) {}
+void CheckRexx( void ) {}
+int RexxLocked( void ) { return 0; }
+void UnlockRexx( void ) {}
+void TermRexx( void ) {}
+
+#else // ] [
+
 #include <exec/types.h>
 #include <rexx/storage.h>
 #include <rexx/rxslib.h>
@@ -3792,5 +3803,7 @@ void TermRexx( void )
     CloseLibrary( (struct Library *)RexxSysBase );
     RexxSysBase = 0;
 }
+
+#endif // ]
 
 /*** EOF rexxfuncs.c ***/

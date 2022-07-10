@@ -726,7 +726,7 @@ int main( int argc, char **argv )
     fprintf( OutFile, "int %s_W = %d;\n", argv[3], Img.Width );
     fprintf( OutFile, "int %s_H = %d;\n", argv[3], Img.Height );
     fprintf( OutFile, "int %s_D = %d;\n", argv[3], Img.Depth );
-    fprintf( OutFile, "unsigned short chip %s_bits[] = {\n\t", argv[3] );
+    fprintf( OutFile, "unsigned short __attribute__((chip)) %s_bits[] = {\n\t", argv[3] );
 
     for( i = 0; i < ImageSize/2; i++ ) {
 	fprintf( OutFile, "0x%04x,", Img.ImageData[i] );

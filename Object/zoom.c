@@ -24,9 +24,6 @@ int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
     fixnum
 	DX, DY, Size,
 	MouseX, MouseY;
-    void
-	GetPoint(),
-	DoZoom();
 
     switch( Cmd ) {
     case MOUSE_CLICK :
@@ -108,8 +105,6 @@ int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
 
 void ZoomOut( void )
 {
-    void
-	DoZoom();
     fixnum
 	XDiff,
 	YDiff;

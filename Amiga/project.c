@@ -201,10 +201,9 @@ void ProjTerm( void )
 Project *CreateProject( char *DirName, char *FileName )
 {
     char
-	*Base, *BaseName();
+	*Base;
     ObjectList
-	Obj,
-	CopyObject();
+	Obj;
     Project
 	*Res;
     void

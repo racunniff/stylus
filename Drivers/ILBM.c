@@ -108,7 +108,7 @@ FILE
     *SaveHeader( char *, int, int, int, long );
 void
     *WindowPtr;
-unsigned short chip
+unsigned short __attribute__((chip))
     FillPat[8] = {0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF};
 unsigned short
     *ActualRaster[8];
@@ -1203,7 +1203,7 @@ void BM_SetPolyType( Driver D, int Typ, int Val, int FCol )
 	c, m, y, k;
     struct RastPort
 	*RP;
-    static unsigned short chip
+    static unsigned short __attribute__((chip))
 	Fill[32];
 
     geta4();

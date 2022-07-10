@@ -170,7 +170,7 @@ static void DrawColor(	struct RastPort *RP, int X, int Y,
 			struct ColorList *CL, int Which,
 			int ForeColor, int BackColor, int DrawSwatch )
 {
-    static unsigned short __chip
+    static unsigned short __attribute__((chip))
 	FillPat[4*8];
     unsigned char
 	*Color,

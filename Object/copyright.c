@@ -1,7 +1,7 @@
-#define	VERSION	"3.12"
-#define	VVERS	"4.03"
-#define	VERDATE	"(30.11.96)"	/* (D.M.Y) */
-#define	COPYRIGHT "Copyright \251 1989-1996 by Stylus, Inc."
+#define	VERSION	"3.2"
+#define	VVERS	"5.00"
+#define	VERDATE	"(10.07.22)"	/* (D.M.Y) */
+#define	COPYRIGHT "Copyright \251 1989-2022 by FKA Stylus, Inc."
 
 #ifdef DEMO_COPY
 #	define	DEMOSTR	" (DEMO)"

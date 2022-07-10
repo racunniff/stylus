@@ -1,8 +1,8 @@
 #include <ctype.h>
 
 #include "globals.h"
-#include "type1/names.h"
-#include "type1/charstr.h"
+#include "names.h"
+#include "charstr.h"
 
 /* Types */
 #define	TY_NAME		0

@@ -1,5 +1,5 @@
 /* Routines for reading PFBs and eexec'd files */
-#include "type1/type1.h"
+#include "type1.h"
 
 static int
     IsPFB,		/* 1 iff file is PFB */

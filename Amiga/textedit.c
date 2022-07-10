@@ -10,11 +10,11 @@
 #include <graphics/text.h>
 #include <utility/tagitem.h>
 #include <utility/hooks.h>
-#include <gadgets/textfield.h>
+#include "gadgets/textfield.h"
 #include <ctype.h>
 
 #include <clib/alib_protos.h>
-#include <proto/textfield.h>
+#include "proto/textfield.h"
 
 static void MainLoop( void );
 static int OldEditText( char *Text, int MaxLen );

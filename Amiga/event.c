@@ -172,7 +172,10 @@ void EventLoop( struct MsgPort *Port )
 	*nalloc();
 
     while( !Done ) {
-	RMask = (1 << PV_Port.mp_SigBit) | (1 << ReplyPort.mp_SigBit);
+	RMask = 1 << PV_Port.mp_SigBit;
+#if 0 // !defined(NO_AREXX)
+	RMask |= 1 << ReplyPort.mp_SigBit;
+#endif
 	IMask = 1 << Port->mp_SigBit;
 
 	res = Wait( RMask | IMask | AmigaGuideBit );
