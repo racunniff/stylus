@@ -1218,6 +1218,8 @@ void OpenToolBox( int First )
 	w, h;
     unsigned short
 	*bits;
+    struct Image
+        Img;
 
     if( YMag == 1 ) {
 	w = icon1_W;	h = icon1_H;	bits = icon1_bits;
@@ -1265,9 +1267,15 @@ void OpenToolBox( int First )
 
     SetWindowTitles( GadWindow, (char *)0, Copyright );
 
-    DrawBitmap( GadWindow->RPort, GadWindow->BorderLeft, GadWindow->BorderTop,
-		bits, w, h,
-		0, FG_COLOR );
+    Img.LeftEdge = Img.TopEdge = 0;
+    Img.Width = w;
+    Img.Height = h;
+    Img.Depth = 1;
+    Img.ImageData = bits;
+    Img.PlanePick = 1;
+    Img.PlaneOnOff = 0;
+    Img.NextImage = 0;
+    DrawImage( GadWindow->RPort, &Img, GadWindow->BorderLeft, GadWindow->BorderTop );
 
     ResetGadStates();
 

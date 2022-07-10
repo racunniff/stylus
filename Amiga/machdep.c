@@ -149,9 +149,20 @@ void WinBitmap( void *Win, int x, int y, unsigned short *bits,
 {
     struct RastPort
 	*rp;
+    struct Image
+        Img;
 
     rp = ((struct Window *)Win)->RPort;
-    DrawBitmap( rp, x, y, bits, w, h, fg, bg );
+    Img.LeftEdge = Img.TopEdge = 0;
+    Img.Width = w;
+    Img.Height = h;
+    Img.Depth = 1;
+    Img.ImageData = bits;
+    Img.PlanePick = 1;
+    Img.PlaneOnOff = 0;
+    Img.NextImage = 0;
+
+    DrawImage( rp, &Img, x, y );
 }
 
 
@@ -828,11 +839,31 @@ void DrawAbout(	int Event,
 {
     struct Window
 	*Win;
+    struct Image
+        Img;
+    static int
+        AboutInit = 0;
+
+    if (!AboutInit) {
+        int size = (about_W * about_H + 15) / 16;
+        unsigned short *bits = about_bits;
+        while (size--) {
+            *bits++ ^= 0xFFFF;
+        }
+        AboutInit = 1;
+    }
 
     Win = GetGadWin( GList );
-    DrawBitmap( Win->RPort, 6, MyIntScr->BarHeight + YMag,
-		about_bits, about_W, about_H,
-		FG_COLOR, 0 );
+    Img.LeftEdge = Img.TopEdge = 0;
+    Img.Width = about_W;
+    Img.Height = about_H;
+    Img.Depth = 1;
+    Img.ImageData = about_bits;
+    Img.PlanePick = 1;
+    Img.PlaneOnOff = 0;
+    Img.NextImage = 0;
+    DrawImage( Win->RPort, &Img, 6, MyIntScr->BarHeight + YMag );
+
     ModifyGad( GList, 1 );
     ModifyGad( GList, 2 );
     ModifyGad( GList, 3 );
@@ -863,42 +894,42 @@ static unsigned short __attribute__((chip))
 
 static struct Image
     TinyFont1[17] = {
-	{ 0, 0, 4, 5, 1, TinyBits1[0], 1, 0, 0 },	/* 0 */
-	{ 0, 0, 4, 5, 1, TinyBits1[1], 1, 0, 0 },	/* 1 */
-	{ 0, 0, 4, 5, 1, TinyBits1[2], 1, 0, 0 },	/* 2 */
-	{ 0, 0, 4, 5, 1, TinyBits1[3], 1, 0, 0 },	/* 3 */
-	{ 0, 0, 4, 5, 1, TinyBits1[4], 1, 0, 0 },	/* 4 */
-	{ 0, 0, 4, 5, 1, TinyBits1[5], 1, 0, 0 },	/* 5 */
-	{ 0, 0, 4, 5, 1, TinyBits1[6], 1, 0, 0 },	/* 6 */
-	{ 0, 0, 4, 5, 1, TinyBits1[7], 1, 0, 0 },	/* 7 */
-	{ 0, 0, 4, 5, 1, TinyBits1[8], 1, 0, 0 },	/* 8 */
-	{ 0, 0, 4, 5, 1, TinyBits1[9], 1, 0, 0 },	/* 9 */
-	{ 0, 0, 5, 5, 1, TinyBits1[10], 1, 0, 0 },	/* W */
-	{ 0, 0, 4, 5, 1, TinyBits1[11], 1, 0, 0 },
-	{ 0, 0, 4, 5, 1, TinyBits1[12], 1, 0, 0 },
-	{ 0, 0, 4, 5, 1, TinyBits1[13], 1, 0, 0 },
-	{ 0, 0, 4, 5, 1, TinyBits1[14], 1, 0, 0 },
-	{ 0, 0, 4, 5, 1, TinyBits1[15], 1, 0, 0 },
-	{ 0, 0, 4, 5, 1, TinyBits1[16], 1, 0, 0 },
+	{ 0, 0, 16, 5, 1, TinyBits1[0], 1, 0, 0 },	/* 0 */
+	{ 0, 0, 16, 5, 1, TinyBits1[1], 1, 0, 0 },	/* 1 */
+	{ 0, 0, 16, 5, 1, TinyBits1[2], 1, 0, 0 },	/* 2 */
+	{ 0, 0, 16, 5, 1, TinyBits1[3], 1, 0, 0 },	/* 3 */
+	{ 0, 0, 16, 5, 1, TinyBits1[4], 1, 0, 0 },	/* 4 */
+	{ 0, 0, 16, 5, 1, TinyBits1[5], 1, 0, 0 },	/* 5 */
+	{ 0, 0, 16, 5, 1, TinyBits1[6], 1, 0, 0 },	/* 6 */
+	{ 0, 0, 16, 5, 1, TinyBits1[7], 1, 0, 0 },	/* 7 */
+	{ 0, 0, 16, 5, 1, TinyBits1[8], 1, 0, 0 },	/* 8 */
+	{ 0, 0, 16, 5, 1, TinyBits1[9], 1, 0, 0 },	/* 9 */
+	{ 0, 0, 16, 5, 1, TinyBits1[10], 1, 0, 0 },	/* W */
+	{ 0, 0, 16, 5, 1, TinyBits1[11], 1, 0, 0 },
+	{ 0, 0, 16, 5, 1, TinyBits1[12], 1, 0, 0 },
+	{ 0, 0, 16, 5, 1, TinyBits1[13], 1, 0, 0 },
+	{ 0, 0, 16, 5, 1, TinyBits1[14], 1, 0, 0 },
+	{ 0, 0, 16, 5, 1, TinyBits1[15], 1, 0, 0 },
+	{ 0, 0, 16, 5, 1, TinyBits1[16], 1, 0, 0 },
     },
     TinyFont2[17] = {
-	{ 0, 0, 4, 10, 1, TinyBits2[0], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[1], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[2], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[3], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[4], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[5], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[6], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[7], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[8], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[9], 1, 0, 0 },
-	{ 0, 0, 5, 10, 1, TinyBits2[10], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[11], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[12], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[13], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[14], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[15], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[16], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[0], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[1], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[2], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[3], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[4], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[5], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[6], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[7], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[8], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[9], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[10], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[11], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[12], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[13], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[14], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[15], 1, 0, 0 },
+	{ 0, 0, 16, 10, 1, TinyBits2[16], 1, 0, 0 },
     };
 static int
     TF2_Init = 0;
@@ -948,13 +979,13 @@ void TinyWinText( void *W, int X, int Y, char *Str )
 	if( Ch ) {
 	    i = Ch - CharSet;
 	    if( YMag == 1 ) {
-		DrawBitmap( ((struct Window *)W)->RPort, X, Y,
+                WinBitmap( W, X, Y,
 			    TinyFont1[i].ImageData,
 			    TinyFont1[i].Width, TinyFont1[i].Height,
 			    FG_COLOR, 0 );
 	    }
 	    else {
-		DrawBitmap( ((struct Window *)W)->RPort, X, Y,
+                WinBitmap( W, X, Y,
 			    TinyFont2[i].ImageData,
 			    TinyFont2[i].Width, TinyFont2[i].Height,
 			    FG_COLOR, 0 );
