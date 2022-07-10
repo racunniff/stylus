@@ -6,7 +6,7 @@ extern struct Library *TextFieldBase;
 extern Class *TextFieldClass;
 Class *TEXTFIELD_GetClass(void);
 char *TEXTFIELD_GetCopyright(void);
-#if defined(LATTICE)
+#if 1//defined(LATTICE)
     #include "pragmas/textfield_pragmas.h"
 #else
     // GCC

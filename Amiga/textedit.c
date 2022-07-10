@@ -10,11 +10,14 @@
 #include <graphics/text.h>
 #include <utility/tagitem.h>
 #include <utility/hooks.h>
-#include "gadgets/textfield.h"
+#if defined(USE_TEXTFIELD)
+    #include "gadgets/textfield.h"
+    #include "proto/textfield.h"
+#endif
+
 #include <ctype.h>
 
 #include <clib/alib_protos.h>
-#include "proto/textfield.h"
 
 static void MainLoop( void );
 static int OldEditText( char *Text, int MaxLen );
@@ -75,6 +78,7 @@ static APTR
 static int
     Saved;
 
+#if defined(USE_TEXTFIELD)
 static struct TagItem
     prop2edit[] = {
 	{ PGA_Top, TEXTFIELD_Top },
@@ -94,6 +98,7 @@ static struct TagItem
 	{ GA_ID, TEXTFIELD_Down },
 	{ TAG_DONE }
     };
+#endif
 
 extern struct Library
     *IFFParseBase,
@@ -127,6 +132,7 @@ int EditText( char **Buffer )
 	return 0;
     }
 
+#if defined(USE_TEXTFIELD)
     buffptr = Buffer;
     Saved = 0;
 
@@ -324,9 +330,11 @@ Error :
     }
     if( EditMenu )	FreeMenus( EditMenu );
     return Saved;
+#endif
 }
 
 
+#if defined(USE_TEXTFIELD)
 static void MainLoop( void )
 {
     static ReqGadget
@@ -420,6 +428,7 @@ static void MainLoop( void )
 	}
     }
 }
+#endif
 
 static int OldEditText( char *Text, int MaxLen )
 {

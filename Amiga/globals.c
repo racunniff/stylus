@@ -405,7 +405,9 @@ void GlobInit( int argc, char **argv )
     IntuitionBase = (struct IntuitionBase *)OpenLibrary( "intuition.library",
 					37L );
     IFFParseBase = OpenLibrary( "iffparse.library", 37L );
+#if defined(USE_TEXTFIELD)
     TextFieldBase = OpenLibrary( "gadgets/textfield.gadget", 0 );
+#endif
 
     if( !GfxBase || !IntuitionBase || !IFFParseBase ) {
 	GlobTerm();
@@ -2044,7 +2046,9 @@ void GlobTerm( void )
     CloseDisplay();
     if( MenuBar )	DeleteStrip( MenuBar );
     MenuBar = 0;
+#if defined(USE_TEXTFIELD)
     if( TextFieldBase )	CloseLibrary( TextFieldBase );
+#endif
     if( IFFParseBase )	CloseLibrary( IFFParseBase );
     if( GfxBase )	CloseLibrary( (struct Library *)GfxBase );
     if( IntuitionBase )	CloseLibrary( (struct Library *)IntuitionBase );

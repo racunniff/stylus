@@ -75,7 +75,7 @@
 #include <clib/space_protos.h>
 #include <clib/speedbar_protos.h>
 #include <clib/string_protos.h>
-#include <clib/texteditor_protos.h>
+//#include <clib/texteditor_protos.h>
 #include <clib/timer_protos.h>
 #include <clib/translator_protos.h>
 #include <clib/usergroup_protos.h>
