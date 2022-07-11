@@ -92,7 +92,7 @@ static void swab2(void *val)
     t = pVal[0]; pVal[0] = pVal[1]; pVal[1] = t;
 }
 
-static void swab2a(void *val, int n)
+static void swab2v(void *val, int n)
 {
     uint8_t t, *pVal = (uint8_t *)val;
     for (int i = 0; i < n; i++) {
@@ -104,7 +104,7 @@ static void swab2a(void *val, int n)
 #else
 #define swab4(a)
 #define swab2(a)
-#define swab2a(a)
+#define swab2v(a, n)
 #endif
 
 
@@ -443,7 +443,7 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
 	    } /* End switch */
 
             /* Swap bytes if needed */
-            swab2a(PlanePtr, ByteWidth / 2);
+            swab2v(PlanePtr, ByteWidth / 2);
 	} /* End forall planes */
 
 	/* Convert to chunky */
