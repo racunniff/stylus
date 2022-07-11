@@ -1,3 +1,24 @@
+/*
+ * Copyright (c) 2022 Ross Cunniff
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
 #include "globals.h"
 
 #include <intuition/classes.h>
@@ -10,11 +31,14 @@
 #include <graphics/text.h>
 #include <utility/tagitem.h>
 #include <utility/hooks.h>
-#include <gadgets/textfield.h>
+#if defined(USE_TEXTFIELD)
+    #include "gadgets/textfield.h"
+    #include "proto/textfield.h"
+#endif
+
 #include <ctype.h>
 
 #include <clib/alib_protos.h>
-#include <proto/textfield.h>
 
 static void MainLoop( void );
 static int OldEditText( char *Text, int MaxLen );
@@ -75,6 +99,7 @@ static APTR
 static int
     Saved;
 
+#if defined(USE_TEXTFIELD)
 static struct TagItem
     prop2edit[] = {
 	{ PGA_Top, TEXTFIELD_Top },
@@ -94,6 +119,7 @@ static struct TagItem
 	{ GA_ID, TEXTFIELD_Down },
 	{ TAG_DONE }
     };
+#endif
 
 extern struct Library
     *IFFParseBase,
@@ -127,6 +153,7 @@ int EditText( char **Buffer )
 	return 0;
     }
 
+#if defined(USE_TEXTFIELD)
     buffptr = Buffer;
     Saved = 0;
 
@@ -324,9 +351,11 @@ Error :
     }
     if( EditMenu )	FreeMenus( EditMenu );
     return Saved;
+#endif
 }
 
 
+#if defined(USE_TEXTFIELD)
 static void MainLoop( void )
 {
     static ReqGadget
@@ -420,6 +449,7 @@ static void MainLoop( void )
 	}
     }
 }
+#endif
 
 static int OldEditText( char *Text, int MaxLen )
 {

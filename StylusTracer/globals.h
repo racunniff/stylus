@@ -1,3 +1,24 @@
+/*
+ * Copyright (c) 2022 Ross Cunniff
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -7,11 +28,13 @@
 
 #include "trace.h"
 #include "image.h"
-#include "proto.h"
 #include "command.h"
 #include "system.h"
 #include "request.h"
 #include "interface.h"
+
+#define stricmp strcasecmp
+#define strnicmp strncasecmp
 
 /* Defines for kickstart versions */
 #define	VERSION_2_0	36L
@@ -111,7 +134,7 @@ extern char
 #define	CURS_LINE	4	/* Line from first point */
 #define	CURS_PAINT	5	/* Rectangle around cursor */
 
-extern unsigned short chip
+extern unsigned short __attribute__((chip))
     FillPats[256][64];
 
 extern int
@@ -142,5 +165,8 @@ extern struct OutMod
     DR2Dmod,
     AImod,
     PrevMod;
+
+/* Put this at the end because it refers to structures defined in here */
+#include "proto.h"
 
 /*** EOF globals.h ***/

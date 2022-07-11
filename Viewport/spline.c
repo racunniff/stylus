@@ -1,3 +1,24 @@
+/*
+ * Copyright (c) 2022 Ross Cunniff
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
 #include "globals.h"
 
 /* TBD: Protos... */
@@ -11,15 +32,15 @@ typedef struct {
     fixnum	x, y;
 } XYPoint;
 
-static void cfree( void **ptr )
+static void ind_free( void **ptr )
 {
     if( *ptr )	nfree( *ptr );
     *ptr = 0;
 }
 
-#define	STACK_CHECK
+//#define	DO_STACK_CHECK
 
-#ifdef STACK_CHECK
+#ifdef DO_STACK_CHECK
 extern unsigned long
     __base;			/* LC dependent */
 #endif
@@ -33,7 +54,7 @@ static CloseEnough(	XYPoint *p000, XYPoint *p001,
     fixnum
 	delta1, delta2;
 
-#ifdef STACK_CHECK
+#ifdef DO_STACK_CHECK
     if( (((unsigned long)&delta1) - __base) < 2048 ) {
 	Overflow = 1;
 	return 1;
@@ -330,9 +351,9 @@ static int CalcOpen( fixnum *Joints, int Count, fixnum *BPoints )
 		(XVec == (fixnum *)0) || (YRes == (fixnum *)0)	||
 		(Mat == (fixnum *)0) )
     {
-	cfree( (void **)&XVec );	cfree( (void **)&YVec );
-	cfree( (void **)&XRes );	cfree( (void **)&YRes );
-	cfree( (void **)&Mat );
+	ind_free( (void **)&XVec );	ind_free( (void **)&YVec );
+	ind_free( (void **)&XRes );	ind_free( (void **)&YRes );
+	ind_free( (void **)&Mat );
 
 	return -1;
     }
@@ -378,9 +399,9 @@ static int CalcOpen( fixnum *Joints, int Count, fixnum *BPoints )
 	BPoints[ N+9 ] = Joints[ I*2 + 3 ];
     }
 
-    cfree( (void **)&XVec );	cfree( (void **)&YVec );
-    cfree( (void **)&XRes );	cfree( (void **)&YRes );
-    cfree( (void **)&Mat );
+    ind_free( (void **)&XVec );	ind_free( (void **)&YVec );
+    ind_free( (void **)&XRes );	ind_free( (void **)&YRes );
+    ind_free( (void **)&Mat );
 
     return (Count - 1) * 3;
 }
@@ -404,9 +425,9 @@ static int CalcClosed( fixnum *Joints, int Count, fixnum *BPoints )
 		(XVec == (fixnum *)0) || (YRes == (fixnum *)0)	||
 		(Mat == (fixnum *)0) )
     {
-	cfree( (void **)&XVec );	cfree( (void **)&YVec );
-	cfree( (void **)&XRes );	cfree( (void **)&YRes );
-	cfree( (void **)&Mat );
+	ind_free( (void **)&XVec );	ind_free( (void **)&YVec );
+	ind_free( (void **)&XRes );	ind_free( (void **)&YRes );
+	ind_free( (void **)&Mat );
 
 	return -1;
     }
@@ -453,9 +474,9 @@ static int CalcClosed( fixnum *Joints, int Count, fixnum *BPoints )
 	BPoints[ N+9 ] = Joints[ (I*2 + 3) % (Count * 2) ];
     }
 
-    cfree( (void **)&XVec );	cfree( (void **)&YVec );
-    cfree( (void **)&XRes );	cfree( (void **)&YRes );
-    cfree( (void **)&Mat );
+    ind_free( (void **)&XVec );	ind_free( (void **)&YVec );
+    ind_free( (void **)&XRes );	ind_free( (void **)&YRes );
+    ind_free( (void **)&Mat );
 
     return Count * 3;
 }
@@ -475,7 +496,7 @@ fixnum *vp_interpolate( fixnum *Joints, int Count, int close )
     else		NumB = CalcOpen( Joints, Count, BPoints );
 
     if( NumB < 0 ) {
-	cfree( (void **)&BPoints );
+	ind_free( (void **)&BPoints );
 	return (fixnum *)0;
     }
 

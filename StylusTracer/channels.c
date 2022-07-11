@@ -1,7 +1,31 @@
+/*
+ * Copyright (c) 2022 Ross Cunniff
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
 #include <stdlib.h>
 #include <stdio.h>
+#include "globals.h"
 
-#define	AMIGA
+#ifndef AMIGA
+    #define	AMIGA
+#endif
 #define	MEMBUF
 
 #ifdef AMIGA
@@ -9,7 +33,6 @@
 #	include <exec/memory.h>
 #	include <libraries/dos.h>
 #	include <proto/dos.h>
-	void *AllocMem( long, long ), FreeMem( void *, long );
 #	define	OPEN(fn)	Open( fn, MODE_OLDFILE )
 #	define	CREATE(fn)	Open( fn, MODE_NEWFILE )
 #	define	FILEBAD(f)	(!(f))
@@ -17,9 +40,9 @@
 #	define	READ(f,b,s)	Read( f, b, s )
 #	define	WRITE(f,b,s)	Write( f, b, s )
 #	define	SEEK(f,o)	Seek( f, o, OFFSET_BEGINNING )
-#	define	CLOSE(f)	Close( f )
-#	define	ALLOC(size)	AllocMem( size, MEMF_PUBLIC )
-#	define	FREE(b,size)	FreeMem( b, size )
+#	define	FCLOSE(f)	Close( f )
+#	define	MALLOC(size)	AllocMem( size, MEMF_PUBLIC )
+#	define	MFREE(b,size)	FreeMem( b, size )
 	static char *Dir = "t:Chan";
 #else
 #	include <fcntl.h>
@@ -30,9 +53,9 @@
 #	define	READ(f,b,s)	read( f, b, s )
 #	define	WRITE(f,b,s)	write( f, b, s )
 #	define	SEEK(f,o)	lseek( f, o, 0 )
-#	define	CLOSE(f)	close( f )
-#	define	ALLOC(size)	malloc( size )
-#	define	FREE(b,size)	free( b )
+#	define	FCLOSE(f)	close( f )
+#	define	MALLOC(size)	malloc( size )
+#	define	MFREE(b,size)	free( b )
 	static char *Dir = "/tmp/Chan";
 #endif
 
@@ -73,7 +96,7 @@ void *CreateChannel( int Width, int Height )
 	BlockSize = LinesPerBlock * Width;
 	NumBlock = (Height + LinesPerBlock - 1) / LinesPerBlock;
     }
-    Res = ALLOC( sizeof(struct Chan) + (NumBlock-1)*sizeof(char *) );
+    Res = MALLOC( sizeof(struct Chan) + (NumBlock-1)*sizeof(char *) );
     if( Res ) {
 	Res->Width = Width;
 	Res->Height = Height;
@@ -81,13 +104,13 @@ void *CreateChannel( int Width, int Height )
 	Res->BlockSize = BlockSize;
 	Res->LinesPerBlock = LinesPerBlock;
 	for( i = 0; i < NumBlock; i++ ) {
-	    Res->Lines[i] = ALLOC(BlockSize);
+	    Res->Lines[i] = MALLOC(BlockSize);
 	    if( !Res->Lines[i] ) {
 		Error( "Not enough memory", "OK" );
 		for( i--; i >= 0; i-- ) {
-		    FREE(Res->Lines[i],BlockSize);
+		    MFREE(Res->Lines[i],BlockSize);
 		}
-		FREE(Res,sizeof(struct Chan)+(NumBlock-1)*sizeof(char *) );
+		MFREE(Res,sizeof(struct Chan)+(NumBlock-1)*sizeof(char *) );
 		Res = 0;
 		break;
 	    }
@@ -109,9 +132,9 @@ void DestroyChannel( void *Chan )
 
     C = Chan;
     for( i = 0; i < C->NumBlock; i++ ) {
-	FREE(C->Lines[i],C->BlockSize);
+	MFREE(C->Lines[i],C->BlockSize);
     }
-    FREE(C,sizeof(struct Chan)+(C->NumBlock-1)*sizeof(char *) );
+    MFREE(C,sizeof(struct Chan)+(C->NumBlock-1)*sizeof(char *) );
 }
 
 
@@ -224,7 +247,7 @@ void *CreateChannel( int Width, int Height )
 
     /* Allocate buffer blocks */
     for( i = 0; i < NumBuff; i++ ) {
-	Curr = ALLOC( sizeof(struct BuffBlock) + Res->BuffSize - 1 );
+	Curr = MALLOC( sizeof(struct BuffBlock) + Res->BuffSize - 1 );
 	if( !Curr ) {
 	    DestroyChannel( (void *)Res );
 	    return 0;
@@ -262,7 +285,7 @@ void *CreateChannel( int Width, int Height )
 
 #if 0
     /* Close it (we don't want to keep it open all the time...) */
-    CLOSE(Res->FileDes);
+    FCLOSE(Res->FileDes);
     Res->FileDes = BADFILE;
 #endif
 
@@ -281,13 +304,13 @@ void DestroyChannel( void *Chan )
     if( !Channel )	return;
 
     if( !FILEBAD(Channel->FileDes) ) {
-	CLOSE( Channel->FileDes );
+	FCLOSE( Channel->FileDes );
 	unlink( Channel->FileName );
     }
 
     for( Curr = Channel->LRUhead; Curr; Curr = Next ) {
 	Next = Curr->LRUnext;
-	FREE( Curr, sizeof(struct BuffBlock) + Channel->BuffSize - 1 );
+	MFREE( Curr, sizeof(struct BuffBlock) + Channel->BuffSize - 1 );
     }
     if( Channel->FileName )	nfree( Channel->FileName );
     nfree( Channel );
@@ -325,7 +348,7 @@ void ReleaseRows( void *Chan )
 
 #if 0
     if( !FILEBAD(Channel->FileDes) ) {
-	CLOSE( Channel->FileDes );
+	FCLOSE( Channel->FileDes );
     }
     Channel->FileDes = BADFILE;
 #endif

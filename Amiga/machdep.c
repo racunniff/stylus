@@ -1,10 +1,31 @@
+/*
+ * Copyright (c) 2022 Ross Cunniff
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
 #include "globals.h"
 
 /* TBD: Move this into machdep.h */
 extern long
     SysVers;
 
-static unsigned short chip
+static unsigned short __attribute__((chip))
     RectBuff[8][16];
 static struct BitMap
     RectBM;
@@ -149,9 +170,20 @@ void WinBitmap( void *Win, int x, int y, unsigned short *bits,
 {
     struct RastPort
 	*rp;
+    struct Image
+        Img;
 
     rp = ((struct Window *)Win)->RPort;
-    DrawBitmap( rp, x, y, bits, w, h, fg, bg );
+    Img.LeftEdge = Img.TopEdge = 0;
+    Img.Width = w;
+    Img.Height = h;
+    Img.Depth = 1;
+    Img.ImageData = bits;
+    Img.PlanePick = 1;
+    Img.PlaneOnOff = 0;
+    Img.NextImage = 0;
+
+    DrawImage( rp, &Img, x, y );
 }
 
 
@@ -356,7 +388,7 @@ void ColorFill( void *Win, int C, int M, int Y, int K )
 {
     struct Window
 	*MyWindow;
-    static unsigned short chip
+    static unsigned short __attribute__((chip))
 	TempFill[8*DP_SIZE];
     unsigned char
 	CMYK[4],
@@ -573,9 +605,9 @@ void ResizeWindow( void )
 
 void DrawDigit( int Which, float PX, float PY )
 {
-    static unsigned short chip
+    static unsigned short __attribute__((chip))
 	Tiny1Bits[5] = {0x2000, 0x2000, 0x2000, 0x2000, 0x2000 };
-    static unsigned short chip
+    static unsigned short __attribute__((chip))
 	TinyNBits[5] = {0x8800, 0xC800, 0xA800, 0x9800, 0x8800 };
     static struct BitMap
 	Tiny1, TinyN;
@@ -828,17 +860,37 @@ void DrawAbout(	int Event,
 {
     struct Window
 	*Win;
+    struct Image
+        Img;
+    static int
+        AboutInit = 0;
+
+    if (!AboutInit) {
+        int size = (about_W * about_H + 15) / 16;
+        unsigned short *bits = about_bits;
+        while (size--) {
+            *bits++ ^= 0xFFFF;
+        }
+        AboutInit = 1;
+    }
 
     Win = GetGadWin( GList );
-    DrawBitmap( Win->RPort, 6, MyIntScr->BarHeight + YMag,
-		about_bits, about_W, about_H,
-		FG_COLOR, 0 );
+    Img.LeftEdge = Img.TopEdge = 0;
+    Img.Width = about_W;
+    Img.Height = about_H;
+    Img.Depth = 1;
+    Img.ImageData = about_bits;
+    Img.PlanePick = 1;
+    Img.PlaneOnOff = 0;
+    Img.NextImage = 0;
+    DrawImage( Win->RPort, &Img, 6, MyIntScr->BarHeight + YMag );
+
     ModifyGad( GList, 1 );
     ModifyGad( GList, 2 );
     ModifyGad( GList, 3 );
 }
 
-static unsigned short chip
+static unsigned short __attribute__((chip))
     TinyBits1[17][5] = {
 	{ 0x0000, 0x6000, 0x6000, 0x6000, 0x0000 },	/* 0 */
 	{ 0xD000, 0xD000, 0xD000, 0xD000, 0xD000 },	/* 1 */
@@ -858,7 +910,7 @@ static unsigned short chip
 	{ 0xF000, 0xF000, 0xF000, 0xF000, 0xB000 },	/* . */
 	{ 0xF000, 0xF000, 0x0000, 0xF000, 0xF000 },	/* - */
     };
-static unsigned short chip
+static unsigned short __attribute__((chip))
     TinyBits2[17][10];
 
 static struct Image
@@ -918,6 +970,12 @@ void TinyWinText( void *W, int X, int Y, char *Str )
 	TF2_Init = 1;
 	for( i = 0; i < 17; i++ ) {
 	    for( j = 0; j < 5; j++ ) {
+                if (TinyFont1[i].Width == 5) {
+                    TinyFont1[i].ImageData[j] ^= 0xF800;
+                }
+                else {
+                    TinyFont1[i].ImageData[j] ^= 0xF000;
+                }
 		TinyFont2[i].ImageData[2*j  ] = TinyFont1[i].ImageData[j];
 		TinyFont2[i].ImageData[2*j+1] = TinyFont1[i].ImageData[j];
 	    }
@@ -948,13 +1006,13 @@ void TinyWinText( void *W, int X, int Y, char *Str )
 	if( Ch ) {
 	    i = Ch - CharSet;
 	    if( YMag == 1 ) {
-		DrawBitmap( ((struct Window *)W)->RPort, X, Y,
+                WinBitmap( W, X, Y,
 			    TinyFont1[i].ImageData,
 			    TinyFont1[i].Width, TinyFont1[i].Height,
 			    FG_COLOR, 0 );
 	    }
 	    else {
-		DrawBitmap( ((struct Window *)W)->RPort, X, Y,
+                WinBitmap( W, X, Y,
 			    TinyFont2[i].ImageData,
 			    TinyFont2[i].Width, TinyFont2[i].Height,
 			    FG_COLOR, 0 );
