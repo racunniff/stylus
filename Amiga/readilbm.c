@@ -1,11 +1,32 @@
+/*
+ * Copyright (c) 2022 Ross Cunniff
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
 	/***************************************************************\
 	*								*
 	*	FILE:							*
 	*		readilbm.c					*
 	*	AUTHOR:							*
-	*		Gorky Pulviczek					*
+	*		Ross Cunniff   					*
 	*	HISTORY:						*
-	*		8/2/87 - created by GAP				*
+	*		8/2/87 - created by RC 				*
 	*	DESCRIPTION:						*
 	*		This file contains a routine for reading	*
 	*		an ILBM file into memory.  If the symbol	*
@@ -35,16 +56,68 @@
 	*								*
 	\***************************************************************/
 
+#ifdef ILBM_TO_C
+    #define EXEC_TYPES_H 1
+    #include <stdint.h>
+    struct Image {
+        int16_t LeftEdge;
+        int16_t TopEdge;
+        int16_t Width;
+        int16_t Height;
+        int16_t Depth;
+        uint16_t *ImageData;
+        uint8_t PlanePick, PlaneOnOff;
+        struct Image *NextImage;
+    };
+    #define MEMF_CHIP (1<<1)
+    #define MEMF_CLEAR (1<<16)
+    #define AllocMem(a,b) malloc(a)
+    #define FreeMem(a,b) free(a)
+    #define HIRES               0x8000
+    #define LACE                0x0004
+    #define HAM                 0x0800
+    #define EXTRA_HALFBRITE     0x0080
+#endif
+
+#ifdef LITTLE_ENDIAN
+static void swab4(void *val)
+{
+    uint8_t t, *pVal = (uint8_t *)val;
+    t = pVal[0]; pVal[0] = pVal[3]; pVal[3] = t;
+    t = pVal[1]; pVal[1] = pVal[2]; pVal[2] = t;
+}
+static void swab2(void *val)
+{
+    uint8_t t, *pVal = (uint8_t *)val;
+    t = pVal[0]; pVal[0] = pVal[1]; pVal[1] = t;
+}
+
+static void swab2v(void *val, int n)
+{
+    uint8_t t, *pVal = (uint8_t *)val;
+    for (int i = 0; i < n; i++) {
+        t = pVal[0]; pVal[0] = pVal[1]; pVal[1] = t;
+        pVal += 2;
+    }
+}
+
+#else
+#define swab4(a)
+#define swab2(a)
+#define swab2v(a, n)
+#endif
+
+
 #include "iff.h"
 
 #ifdef ILBM_TO_C
 #	define	nalloc	malloc
 #	define	nfree	free
 #	define	Error( a, b )	fprintf( stderr, a, b ); fprintf( stderr, "\n" )
-#	include <exec/types.h>
-#	include <exec/memory.h>
-#	include <intuition/intuition.h>
-#	include <clib/exec_protos.h>
+//#	include <exec/types.h>
+//#	include <exec/memory.h>
+//#	include <intuition/intuition.h>
+//#	include <clib/exec_protos.h>
 #	include <stdio.h>
 #	include <stdlib.h>
 #	include <string.h>
@@ -116,7 +189,7 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
     *Modes = 0;
 
     /* Open the file */
-    InputFile = fopen( InputName, "r" );
+    InputFile = fopen( InputName, "rb" );
     if( InputFile == (FILE *)0 ) {
 	/*Error( "Can't open %s", InputName );*/
 	return -1;
@@ -128,6 +201,8 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
 	fclose( InputFile );
 	return -1;
     }
+    swab4(&FormHdr.CH_Size);
+
     if( strncmp( FormHdr.CH_ID, FORM_ID, 4 ) != 0 ) {
 	Error( "Bad FORM header.", (char *)0 );
 	fclose( InputFile );
@@ -156,6 +231,7 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
 	    fclose( InputFile );
 	    return -1;
 	}
+        swab4(&Header.CH_Size);
 
 	/* Interpret the header */
 	if( strncmp( Header.CH_ID, CAMG_ID, 4 ) == 0 ) {
@@ -165,6 +241,7 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
 		fclose( InputFile );
 		return -1;
 	    }
+            swab4(&CAMG_Modes.CA_Modes);
 	    *Modes = CAMG_Modes.CA_Modes & (HIRES | LACE | HAM | EXTRA_HALFBRITE);
         }
 	else if( strncmp( Header.CH_ID, CMAP_ID, 4 ) == 0 ) {
@@ -180,6 +257,13 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
 		fclose( InputFile );
 		return -1;
 	    }
+            swab2(&BitmapDesc.BM_Width);
+            swab2(&BitmapDesc.BM_Height);
+            swab2(&BitmapDesc.BM_XPos);
+            swab2(&BitmapDesc.BM_YPos);
+            swab2(&BitmapDesc.BM_Trans);
+            swab2(&BitmapDesc.BM_PageWidth);
+            swab2(&BitmapDesc.BM_PageHeight);
 	}
 	else if( strncmp( Header.CH_ID, BODY_ID, 4 ) != 0 ) {
 	    /* Read in a random chunk */
@@ -265,7 +349,7 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
 	goto Error;
     }
 
-    FileImage->ImageData = (SHORT *)PlanePtr;
+    FileImage->ImageData = (int16_t *)PlanePtr;
 
     /* For each row, do */
 #ifdef ILBM_TO_C
@@ -357,6 +441,9 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
 		Error( "Bad compression", (char *)0 );
 		goto Error;
 	    } /* End switch */
+
+            /* Swap bytes if needed */
+            swab2v(PlanePtr, ByteWidth / 2);
 	} /* End forall planes */
 
 	/* Convert to chunky */
@@ -696,11 +783,7 @@ Error :
 
 #ifdef ILBM_TO_C
 
-main( argc, argv )
-int
-    argc;
-char
-    *argv[];
+int main( int argc, char **argv )
 {
     struct Image
 	Img;
@@ -726,11 +809,32 @@ char
 	FreeMem( Img.ImageData, ImageSize );
 	exit( 1 );
     }
+    fputs( "/*\n", OutFile);
+    fputs( " * Copyright (c) 2022 Ross Cunniff\n", OutFile);
+    fputs( " *\n", OutFile);
+    fputs( " * Permission is hereby granted, free of charge, to any person obtaining a copy\n", OutFile);
+    fputs( " * of this software and associated documentation files (the \"Software\"), to deal\n", OutFile);
+    fputs( " * in the Software without restriction, including without limitation the rights\n", OutFile);
+    fputs( " * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n", OutFile);
+    fputs( " * copies of the Software, and to permit persons to whom the Software is\n", OutFile);
+    fputs( " * furnished to do so, subject to the following conditions:\n", OutFile);
+    fputs( " *\n", OutFile);
+    fputs( " * The above copyright notice and this permission notice shall be included in\n", OutFile);
+    fputs( " * all copies or substantial portions of the Software.\n", OutFile);
+    fputs( " *\n", OutFile);
+    fputs( " * THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n", OutFile);
+    fputs( " * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n", OutFile);
+    fputs( " * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n", OutFile);
+    fputs( " * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n", OutFile);
+    fputs( " * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n", OutFile);
+    fputs( " * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\n", OutFile);
+    fputs( " * THE SOFTWARE.\n", OutFile);
+    fputs( " */\n", OutFile);
 
     fprintf( OutFile, "int %s_W = %d;\n", argv[3], Img.Width );
     fprintf( OutFile, "int %s_H = %d;\n", argv[3], Img.Height );
     fprintf( OutFile, "int %s_D = %d;\n", argv[3], Img.Depth );
-    fprintf( OutFile, "unsigned short chip %s_bits[] = {\n\t", argv[3] );
+    fprintf( OutFile, "unsigned short __attribute__((chip)) %s_bits[] = {\n\t", argv[3] );
 
     for( i = 0; i < ImageSize/2; i++ ) {
 	fprintf( OutFile, "0x%04x,", Img.ImageData[i] );

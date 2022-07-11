@@ -1,3 +1,25 @@
+/*
+ * Copyright (c) 2022 Ross Cunniff
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
+
 	/***************************************************************\
 	*								*
 	*	FILE:							*
@@ -12,9 +34,7 @@
 	*								*
 	\***************************************************************/
 
-#ifndef EXEC_TYPES_H
-#include <exec/types.h>			/* Include def's for ULONG, etc. */
-#endif
+#include <stdint.h>
 
 /* Generic chunk IDs */
 #define FORM_ID	"FORM"
@@ -40,20 +60,20 @@
 /* The structure of an IFF header */
 typedef struct {
     char CH_ID[ 4 ];			/* The ID string		*/
-    LONG CH_Size;			/* The size of the chunk	*/
+    int32_t CH_Size;			/* The size of the chunk	*/
 } ChunkHdr;
 
 /* The structure of the BitMapHeaDer chunk */
 typedef struct {
-    UWORD BM_Width, BM_Height;		/* The size of the bitmap	*/
-    WORD BM_XPos, BM_YPos;		/* The position of the bitmap	*/
-    UBYTE BM_Depth;			/* The number of bitplanes	*/
-    UBYTE BM_Mask;			/* Where the planes are to show	*/
-    UBYTE BM_Compression;		/* The compression type		*/
-    UBYTE BM_PadByte;			/* Just padding, not used	*/
-    UWORD BM_Trans;			/* ???				*/
-    UBYTE BM_XAspect, BM_YAspect;	/* The aspect ratio		*/
-    WORD BM_PageWidth, BM_PageHeight;	/* The size of the screen	*/
+    uint16_t BM_Width, BM_Height;	/* The size of the bitmap	*/
+    int16_t BM_XPos, BM_YPos;		/* The position of the bitmap	*/
+    uint8_t BM_Depth;			/* The number of bitplanes	*/
+    uint8_t BM_Mask;			/* Where the planes are to show	*/
+    uint8_t BM_Compression;		/* The compression type		*/
+    uint8_t BM_PadByte;			/* Just padding, not used	*/
+    uint16_t BM_Trans;			/* ???				*/
+    uint8_t BM_XAspect, BM_YAspect;	/* The aspect ratio		*/
+    int16_t BM_PageWidth, BM_PageHeight; /* The size of the screen	*/
 } BMHD_Chunk;
 
 /* Possible compression modes for BM_Compression */
@@ -62,31 +82,31 @@ typedef struct {
 
 /* The structure of a GRAB chunk */
 typedef struct {
-    UWORD GRAB_X, GRAB_Y;		/* Where the hotspot is		*/
+    uint16_t GRAB_X, GRAB_Y;		/* Where the hotspot is		*/
 } GRAB_Chunk;
 
 /* The structure of a Commodore-Amiga chunk */
 typedef struct {
-    ULONG CA_Modes;			/* Display modes		*/
+    uint32_t CA_Modes;			/* Display modes		*/
 } CAMG_Chunk;
 
 /* The structure of a Color Range chunk */
 typedef struct {
-    WORD CR_Pad1;			/* Pad word			*/
-    WORD CR_Rate;			/* Rate of cycling		*/
-    WORD CR_Active;			/* Cycling on/off		*/
-    UBYTE CR_Low, CR_High;		/* Low color, high color	*/
+    int16_t CR_Pad1;			/* Pad word			*/
+    int16_t CR_Rate;			/* Rate of cycling		*/
+    int16_t CR_Active;			/* Cycling on/off		*/
+    uint8_t CR_Low, CR_High;		/* Low color, high color	*/
 } CRange_Chunk;
 
 /* The structure of the 8-bit sampled sound chunk header */
 typedef struct {
-    ULONG V8_OneShotHiSamples;
-    ULONG V8_RepeatHiSamples;
-    ULONG V8_SamplesPerHiCycle;
-    UWORD V8_SamplesPerSec;
-    UBYTE V8_CtOctave;
-    UBYTE V8_Compression;
-    ULONG V8_Volume;
+    uint32_t V8_OneShotHiSamples;
+    uint32_t V8_RepeatHiSamples;
+    uint32_t V8_SamplesPerHiCycle;
+    uint16_t V8_SamplesPerSec;
+    uint8_t V8_CtOctave;
+    uint8_t V8_Compression;
+    uint32_t V8_Volume;
 } Voice8_Header;
 
 /* Possible values for V8_Compression */

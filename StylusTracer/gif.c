@@ -1,3 +1,24 @@
+/*
+ * Copyright (c) 2022 Ross Cunniff
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
 #include "globals.h"
 
 #define	UNISYS_SUCKS
@@ -85,7 +106,7 @@ static int
     ReadImageDesc( FILE *, ImageDescriptor * ),
     ReadGifExtension( FILE * ),
     DisplayImage( FILE *, ImageDescriptor *, Image * ),
-    GetCode( GifFile * );
+    GetGifCode( GifFile * );
 #endif
 
 static void *OpenImage( char *, Image *);
@@ -576,7 +597,7 @@ static int DisplayImage(	FILE *Infile,
 
     /* Get to the first *REAL* byte in the image */
     do {
-	FirstInChar = OldCode = GetCode( &InData );
+	FirstInChar = OldCode = GetGifCode( &InData );
 	if( OldCode < 0 ) {
 	    goto Success;
 	}
@@ -594,7 +615,7 @@ static int DisplayImage(	FILE *Infile,
     INCREMENT( W, H, L, CurrX, CurrY, Img->Data0, CurrRow );
 
     /* Main loop for decompression */
-    while( (Code = GetCode( &InData )) >= 0 ) {
+    while( (Code = GetGifCode( &InData )) >= 0 ) {
 
 	if( Code == ClearCode ) {
 	    /* Reset decompression parameters */
@@ -612,7 +633,7 @@ static int DisplayImage(	FILE *Infile,
 
 	    /* Get back in synch with input stream */
 	    do {
-		FirstInChar = OldCode = GetCode( &InData );
+		FirstInChar = OldCode = GetGifCode( &InData );
 		if( OldCode < 0 ) {
 		    goto Success;
 		}
@@ -689,13 +710,13 @@ Error :
 
 	/***************************************************************\
 	*								*
-	*	GetCode( InData ) - Get the next code from the input	*
+	*	GetGifCode( InData ) - Get the next code from the input	*
 	*	stream, modifying the number of bits per code if	*
 	*	necessary.						*
 	*								*
 	\***************************************************************/
 
-static int GetCode( GifFile *InData )
+static int GetGifCode( GifFile *InData )
 {
     static unsigned char
 	NewCount,		/* New count, if buffer empty		*/

@@ -1,3 +1,24 @@
+/*
+ * Copyright (c) 2022 Ross Cunniff
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
 #include "globals.h"
 
 #define	MAKE_ID(a,b,c,d)	((((long)a)<<24)|(((long)b)<<16)|((c)<<8)|(d))
@@ -32,12 +53,12 @@ struct TagFile {
  * Offset:	0  1  2  3
  * Contents:	04 03 02 01
  *
- * then #define LITTLE_ENDIAN and the tags and sizes will be appropriately
+ * then #define STYLUS_LITTLE_ENDIAN and the tags and sizes will be appropriately
  * swapped before writing/after reading.  You must do the same to your
  * data.
  */
 
-#ifdef	LITTLE_ENDIAN
+#ifdef	STYLUS_LITTLE_ENDIAN
 	static void SwabLong( long *a )
 	{
 	    unsigned char
@@ -59,6 +80,8 @@ void *OpenTagFile( char *FileName, char *Mode )
 	*File;
     long
 	Tag, Size;
+    int
+        errLine = -1;
 
     File = fopen( FileName, Mode );
     if( !File ) {
@@ -66,22 +89,31 @@ void *OpenTagFile( char *FileName, char *Mode )
     }
 
     Res = nalloc( sizeof(struct TagContext) );
-    if( !Res )	goto ErrorExit;
+    if( !Res ) {
+        errLine = __LINE__;
+        goto ErrorExit;
+    }
 
     Res->ContextStack = nalloc( sizeof(struct TagContext) );
-    if( !Res->ContextStack )	goto ErrorExit;
+    if( !Res->ContextStack ) {
+        errLine = __LINE__;
+        goto ErrorExit;
+    }
 
     Res->File = File;
     if( *Mode == 'r' ) {
 	Res->Writing = 0;
 	if( fread( (void *)&Tag, sizeof(long), 1, File ) != 1 ) {
+            errLine = __LINE__;
 	    goto ErrorExit;
 	}
 	SwabLong( &Tag );
 	if( Tag != ID_FORM ) {
+            errLine = __LINE__;
 	    goto ErrorExit;
 	}
 	if( fread( (void *)&Size, sizeof(long), 1, File ) != 1 ) {
+            errLine = __LINE__;
 	    goto ErrorExit;
 	}
 	SwabLong( &Size );
@@ -92,11 +124,13 @@ void *OpenTagFile( char *FileName, char *Mode )
 	Size = 0;
 	SwabLong( &Tag );
 	if( fwrite( (void *)&Tag, sizeof(long), 1, File ) != 1 ) {
+            errLine = __LINE__;
 	    goto ErrorExit;
 	}
 	SwabLong( &Tag );
 	SwabLong( &Size );
 	if( fwrite( (void *)&Size, sizeof(long), 1, File ) != 1 ) {
+            errLine = __LINE__;
 	    goto ErrorExit;
 	}
 	SwabLong( &Size );
@@ -111,7 +145,11 @@ void *OpenTagFile( char *FileName, char *Mode )
 
 ErrorExit:
     /* Clean up and return failure */
-    Error( FileErr, FileOK );
+    {
+        char msg[sizeof(FileErr)+16];
+        snprintf(msg, sizeof(msg)-1, "%s %d", FileErr, errLine);
+        Error( msg, FileOK );
+    }
     if( Res ) {
 	if( Res->ContextStack )	nfree( (void *)Res->ContextStack );
 	nfree( (void *)Res );

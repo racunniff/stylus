@@ -1,0 +1,73 @@
+FROM lib:c.o,*
+O/DM/copyright.o,*
+lib:rexxglue.o,*
+lib:rexxvars.o,*
+O/FX/_main.o,*
+O/FX/nalloc.o,*
+O/FX/align.o,*
+O/FX/blend.o,*
+O/FX/amidriver.o,*
+O/FX/bitmap.o,*
+O/FX/clipboard.o,*
+O/FX/closewin.o,*
+O/FX/colorlist.o,*
+O/FX/command.o,*
+O/FX/control.o,*
+O/FX/convert.o,*
+O/FX/curvefit.o,*
+O/FX/damage.o,*
+O/FX/default.o,*
+O/FX/dither.o,*
+O/FX/echo.o,*
+O/FX/editpoly.o,*
+O/DM/event.o,*
+O/FX/effect.o,*
+O/FX/fillreq.o,*
+O/FX/fontmgr.o,*
+O/FX/gad_tab.o,*
+O/FX/gadget.o,*
+O/DM/globals.o,*
+O/FX/help.o,*
+O/FX/import.o,*
+O/FX/layers.o,*
+O/FX/machdep.o,*
+O/DM/main.o,*
+O/FX/magnet.o,*
+O/FX/menus.o,*
+O/DM/objclip.o,*
+O/FX/objcmd.o,*
+O/FX/objdisp.o,*
+O/FX/objread.o,*
+O/DM/objwrite.o,*
+O/FX/objrouts.o,*
+O/FX/objundo.o,*
+O/DM/output.o,*
+O/FX/preferences.o,*
+O/FX/project.o,*
+O/FX/readilbm.o,*
+O/DM/request.o,*
+O/DM/rexxfuncs.o,*
+O/FX/rulers.o,*
+O/FX/select.o,*
+O/FX/status.o,*
+O/FX/textedit.o,*
+O/FX/zoom.o,*
+O/FX/fontdsp.o,*
+O/FX/arc.o,*
+O/FX/clip.o,*
+O/FX/fixmath.o,*
+O/FX/spline.o,*
+O/FX/viewport.o,*
+O/FX/charstr.o,*
+O/FX/parser.o,*
+O/FX/type1io.o,*
+O/FX/lexer.o,*
+O/FX/type1.o,*
+O/FX/xlate.o,*
+O/FX/fatline.o
+TO ProVectorDemo
+LIBRARY lib:scm.lib,lib:scnb.lib,lib:amiga.lib
+DEFINE __CXM33=__UCXM33
+DEFINE __CXD33=__UCXD33
+DEFINE __CXM22=__UCXM22
+DEFINE __CXD22=__UCXD22
