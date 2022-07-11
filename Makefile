@@ -30,7 +30,7 @@ AMIOBJS=$(D)amidriver.o	$(D)bitmap.o	$(D)clipboard.o \
 	$(D)preferences.o $(D)project.o	$(D)readilbm.o \
 	$(BD)request.o 	$(BD)rexxfuncs.o $(D)rulers.o \
 	$(D)status.o 	$(D)textedit.o	$(D)bits.o \
-	$(D)ibits.o
+	$(D)ibits.o     $(D)amimain.o
 # $(D)_main.o
 
 # Interface/*.c
@@ -150,6 +150,9 @@ $(D)blend.o:		Object/blend.c		$(HDRS)
 
 $(D)amidriver.o:	$(MACH)amidriver.c	$(HDRS)
 	$(CC) $(CFLAGS) $(OUT)$(D)amidriver.o $(MACH)amidriver.c
+
+$(D)amimain.o:	$(MACH)amimain.c	$(HDRS)
+	$(CC) $(CFLAGS) $(OUT)$(D)amimain.o $(MACH)amimain.c
 
 $(D)bitmap.o:		$(MACH)bitmap.c		$(HDRS)
 	$(CC) $(CFLAGS) $(OUT)$(D)bitmap.o $(MACH)bitmap.c

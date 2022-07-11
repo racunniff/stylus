@@ -27,6 +27,8 @@ char *BaseName( char * );
 
 main( int argc, char **argv )
 {
+    argc = AmigaMain( argc, &argv );
+
     GlobInit( argc, argv );
 
     GadHighlight( DM_BEZIER, 1 );

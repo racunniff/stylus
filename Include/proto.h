@@ -35,6 +35,10 @@ void
     AmiLineType( Driver, int, int, int, int ),
     AmiPolyType( Driver, int, int, int );
 
+/*** From Amiga/amimain.c ***/
+int
+    AmigaMain( int, char ***);
+
 /*** From Amiga/bitmap.c ***/
 int
     ReadBitmap( char *, int, ObjBitmap ** );
