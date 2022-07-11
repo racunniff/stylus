@@ -22,7 +22,7 @@
 #define	VERSION	"3.2"
 #define	VVERS	"5.00"
 #define	VERDATE	"(10.07.22)"	/* (D.M.Y) */
-#define	COPYRIGHT "Copyright \251 1989-2022 by FKA Stylus, Inc."
+#define	COPYRIGHT "Copyright \251 1989-2022 Ross Cunniff"
 
 #ifdef DEMO_COPY
 #	define	DEMOSTR	" (DEMO)"
