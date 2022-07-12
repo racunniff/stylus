@@ -337,6 +337,17 @@ $(D)type1.o:		Type1/type1.c		$(HDRS)
 $(D)xlate.o:		Type1/xlate.c		$(HDRS)
 	$(CC) $(CFLAGS) $(OUT)$(D)xlate.o Type1/xlate.c
 
+ilbm2c:	O/UX/readilbm.o O/UX/bits.o O/UX/ibits.o
+	cc -o ilbm2c O/UX/readilbm.o O/UX/bits.o O/UX/ibits.o
+
+O/UX/bits.o:	Amiga/bits.c
+	cc -c Amiga/bits.c -o O/UX/bits.o
+
+O/UX/ibits.o:	Amiga/ibits.c
+	cc -c Amiga/ibits.c -o O/UX/ibits.o
+
+O/UX/readilbm.o: Amiga/readilbm.c
+	cc -c Amiga/readilbm.c -o O/UX/readilbm.o -DILBM_TO_C -IInclude -Wno-format-extra-args -DLITTLE_ENDIAN
 
 clean:
 	delete $(D)#?.o
