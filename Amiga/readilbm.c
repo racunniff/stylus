@@ -783,32 +783,85 @@ Error :
 
 #ifdef ILBM_TO_C
 
+void usage( void )
+{
+    fprintf( stderr, "Usage: ILBMtoC infile outfile [-crop w h] [-name name]\n" );
+    exit( 1 );
+}
+
 int main( int argc, char **argv )
 {
     struct Image
 	Img;
     int
-	i, Modes,
+	i, j, n,
+        plane, Modes,
 	ImageSize;
+    char
+        *InName = NULL,
+        *OutName = NULL,
+        *NameBase = "image";
+    int
+        CropW = -1, CropH = -1,
+        ImageW, ImageH,
+        WordW, Stride;
     FILE
 	*OutFile;
+    uint16_t
+        *ImagePtr;
 
-    if( argc != 4 ) {
-	fprintf( stderr, "Usage: ILBMtoC infile outfile name\n" );
+    for( i = 1; i < argc; i++ ) {
+        if( *argv[i] == '-' ) {
+            if( strcmp( argv[i], "-name" ) == 0 ) {
+                if( i >= (argc - 1) ) usage();
+                NameBase = argv[++i];
+            }
+            else if( strcmp( argv[i], "-crop") == 0 ) {
+                if( i >= (argc - 2) ) usage();
+                CropW = atoi(argv[++i]);
+                CropH = atoi(argv[++i]);
+            }
+            else {
+                usage();
+            }
+        }
+        else if( InName ) {
+            OutName = argv[i];
+        }
+        else if( !OutName ) {
+            InName = argv[i];
+        }
+        else {
+            usage();
+        }
+    }
+
+    if( ReadILBM( InName, &Img, &ImageSize, &Modes, 0 ) < 0 ) {
+	fprintf( stderr, "Error reading %s\n", InName );
 	exit( 1 );
     }
 
-    if( ReadILBM( argv[1], &Img, &ImageSize, &Modes, 0 ) < 0 ) {
-	fprintf( stderr, "Error reading %s\n", argv[1] );
-	exit( 1 );
-    }
-
-    OutFile = fopen( argv[2], "w" );
+    OutFile = fopen( OutName, "w" );
     if( !OutFile ) {
-	fprintf( stderr, "Unable to write %s\n", argv[2] );
+	fprintf( stderr, "Unable to write %s\n", OutName );
 	FreeMem( Img.ImageData, ImageSize );
 	exit( 1 );
     }
+
+    ImageW = Img.Width;
+    ImageH = Img.Height;
+
+    if( (CropW > 0) && (ImageW >= CropW) ) {
+        ImageW = CropW;
+    }
+    if( (CropH > 0) && (ImageH >= CropH) ) {
+        ImageH = CropH;
+    }
+
+    Stride = (Img.Width + 15) / 16; // In 16-bit words
+    WordW = (ImageW + 15) / 16; // In 16-bit words
+
+
     fputs( "/*\n", OutFile);
     fputs( " * Copyright (c) 2022 Ross Cunniff\n", OutFile);
     fputs( " *\n", OutFile);
@@ -831,19 +884,25 @@ int main( int argc, char **argv )
     fputs( " * THE SOFTWARE.\n", OutFile);
     fputs( " */\n", OutFile);
 
-    fprintf( OutFile, "int %s_W = %d;\n", argv[3], Img.Width );
-    fprintf( OutFile, "int %s_H = %d;\n", argv[3], Img.Height );
-    fprintf( OutFile, "int %s_D = %d;\n", argv[3], Img.Depth );
-    fprintf( OutFile, "unsigned short __attribute__((chip)) %s_bits[] = {\n\t", argv[3] );
+    fprintf( OutFile, "int %s_W = %d;\n", NameBase, ImageW );
+    fprintf( OutFile, "int %s_H = %d;\n", NameBase, ImageH );
+    fprintf( OutFile, "int %s_D = %d;\n", NameBase, Img.Depth );
+    fprintf( OutFile, "unsigned short __attribute__((chip)) %s_bits[] = {\n\t", NameBase );
 
-    for( i = 0; i < ImageSize/2; i++ ) {
-	fprintf( OutFile, "0x%04x,", Img.ImageData[i] );
-	if( (i % 8) == 7 ) {
-	    fprintf( OutFile, "\n\t" );
-	}
-	else {
-	    fprintf( OutFile, " " );
-	}
+    ImagePtr = Img.ImageData;
+    for( i = n = 0; i < ImageH; i++ ) {
+        for( plane = 0; plane < Img.Depth; plane++ ) {
+            for( j = 0; j < WordW; j++, n++ ) {
+                fprintf( OutFile, "0x%04x,", ImagePtr[j] );
+                if( (n % 8) == 7 ) {
+                    fprintf( OutFile, "\n\t" );
+                }
+                else {
+                    fprintf( OutFile, " " );
+                }
+            }
+            ImagePtr += Stride;
+        }
     }
 
     fprintf( OutFile, "\n};\n" );
