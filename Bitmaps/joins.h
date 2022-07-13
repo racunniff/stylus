@@ -19,9 +19,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-int JoinBM_W = 54;
-int JoinBM_H = 72;
-int JoinBM_D = 1;
+#define JoinBM_W 54
+#define JoinBM_H 72
+#define JoinBM_D 1
 unsigned short __attribute__((chip)) JoinBM_bits[] = {
 	0x0000, 0x0000, 0x0000, 0x03ff, 0x003f, 0xf3ff, 0xc000, 0x03ff,
 	0x000f, 0xfcff, 0xf000, 0x03ff, 0x0003, 0xff3f, 0xfc00, 0x03ff,

@@ -19,9 +19,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-int ColorWheel_W = 81;
-int ColorWheel_H = 81;
-int ColorWheel_D = 4;
+#define ColorWheel_W 81
+#define ColorWheel_H 81
+#define ColorWheel_D 4
 unsigned short __attribute__((chip)) ColorWheel_bits[] = {
 	0x0000, 0x0000, 0x0080, 0x0000, 0x0000, 0x7fff, 0x0000, 0x0000,
 	0xff7f, 0x8000, 0x0000, 0x7fff, 0x0000, 0x000f, 0x0000, 0x7800,

@@ -92,19 +92,9 @@ static void swab2(void *val)
     t = pVal[0]; pVal[0] = pVal[1]; pVal[1] = t;
 }
 
-static void swab2v(void *val, int n)
-{
-    uint8_t t, *pVal = (uint8_t *)val;
-    for (int i = 0; i < n; i++) {
-        t = pVal[0]; pVal[0] = pVal[1]; pVal[1] = t;
-        pVal += 2;
-    }
-}
-
 #else
 #define swab4(a)
 #define swab2(a)
-#define swab2v(a, n)
 #endif
 
 
@@ -435,6 +425,7 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
 		    Error( READ_ERROR, (char *)12 );
 		    goto Error;
 		}
+
 		break;
 
 	    default :
@@ -442,8 +433,6 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
 		goto Error;
 	    } /* End switch */
 
-            /* Swap bytes if needed */
-            swab2v(PlanePtr, ByteWidth / 2);
 	} /* End forall planes */
 
 	/* Convert to chunky */
@@ -752,6 +741,7 @@ int ReadILBM(	char *InputName,	/* Input file name		*/
 #endif
     } /* End forall rows */
 
+
     for( i = 0; i < BitmapDesc.BM_Depth; i++ ) {
 	nfree( BitPlanes[i] );
     }
@@ -807,7 +797,7 @@ int main( int argc, char **argv )
         WordW, Stride;
     FILE
 	*OutFile;
-    uint16_t
+    uint8_t
         *ImagePtr;
 
     for( i = 1; i < argc; i++ ) {
@@ -858,7 +848,7 @@ int main( int argc, char **argv )
         ImageH = CropH;
     }
 
-    Stride = (Img.Width + 15) / 16; // In 16-bit words
+    Stride = 2*((Img.Width + 15) / 16); // In bytes
     WordW = (ImageW + 15) / 16; // In 16-bit words
 
 
@@ -884,16 +874,16 @@ int main( int argc, char **argv )
     fputs( " * THE SOFTWARE.\n", OutFile);
     fputs( " */\n", OutFile);
 
-    fprintf( OutFile, "int %s_W = %d;\n", NameBase, ImageW );
-    fprintf( OutFile, "int %s_H = %d;\n", NameBase, ImageH );
-    fprintf( OutFile, "int %s_D = %d;\n", NameBase, Img.Depth );
+    fprintf( OutFile, "#define %s_W %d\n", NameBase, ImageW );
+    fprintf( OutFile, "#define %s_H %d\n", NameBase, ImageH );
+    fprintf( OutFile, "#define %s_D %d\n", NameBase, Img.Depth );
     fprintf( OutFile, "unsigned short __attribute__((chip)) %s_bits[] = {\n\t", NameBase );
 
-    ImagePtr = Img.ImageData;
+    ImagePtr = (uint8_t *) Img.ImageData;
     for( i = n = 0; i < ImageH; i++ ) {
         for( plane = 0; plane < Img.Depth; plane++ ) {
             for( j = 0; j < WordW; j++, n++ ) {
-                fprintf( OutFile, "0x%04x,", ImagePtr[j] );
+                fprintf( OutFile, "0x%02x%02x,", ImagePtr[2*j], ImagePtr[2*j+1] );
                 if( (n % 8) == 7 ) {
                     fprintf( OutFile, "\n\t" );
                 }

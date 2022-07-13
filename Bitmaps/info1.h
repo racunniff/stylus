@@ -19,9 +19,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-#define icon_normal_W  48
-#define icon_normal_H  48
-#define icon_normal_D  2
+#define icon_normal_W 48
+#define icon_normal_H 48
+#define icon_normal_D 2
 unsigned short __attribute__((chip)) icon_normal_bits[] = {
 	0xaaaa, 0xaaaa, 0xaaaa, 0x5555, 0x5555, 0x5555, 0xaabf, 0xbfaf,
 	0xbfaa, 0x5577, 0x775d, 0xf755, 0xaabb, 0xbbab, 0xbbaa, 0x5577,

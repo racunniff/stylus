@@ -19,9 +19,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-int MonoWheel_W = 81;
-int MonoWheel_H = 81;
-int MonoWheel_D = 2;
+#define MonoWheel_W 81
+#define MonoWheel_H 81
+#define MonoWheel_D 2
 unsigned short __attribute__((chip)) MonoWheel_bits[] = {
 	0x0000, 0x0000, 0x0080, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 	0xffff, 0x8000, 0x0000, 0x0000, 0x0000, 0x000f, 0xffff, 0xf800,

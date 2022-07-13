@@ -19,9 +19,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-int DashBM_W = 64;
-int DashBM_H = 70;
-int DashBM_D = 1;
+#define DashBM_W 64
+#define DashBM_H 70
+#define DashBM_D 1
 unsigned short __attribute__((chip)) DashBM_bits[] = {
 	0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 	0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,

@@ -59,16 +59,21 @@ T1OBJS=	$(D)charstr.o	$(D)parser.o	$(D)type1io.o \
 OBJS=	$(AMIOBJS) $(INTOBJS) $(OBJOBJS) $(VPOBJS) $(T1OBJS)
 
 HDRS=	Include/command.h \
-	Include/driver.h	Include/pvmath.h	Include/font.h \
-	Include/globals.h	Bitmaps/icon1.h \
-	Bitmaps/icon2.h		Include/iff.h \
-	Include/machdep.h	Include/object.h \
+	Include/driver.h \
+	Include/pvmath.h \
+	Include/font.h \
+	Include/globals.h \
+	Include/iff.h \
+	Include/import.h \
+	Include/machdep.h \
+	Include/object.h \
 	Include/ofnt.h \
-	Include/request.h	Include/screen.h \
-	Include/viewport.h	Include/vp_list.h \
 	Include/preferences.h \
-	Include/import.h
-# Include/rexxfuncs.h Include/about.h
+	Include/request.h \
+	Include/screen.h \
+	Include/viewport.h \
+	Include/vp_list.h
+# Include/rexxfuncs.h
 
 OUT=-o
 OPTO=-O2
@@ -205,7 +210,7 @@ $(BD)event.o:		$(MACH)event.c		$(HDRS)
 $(D)effect.o:		Interface/effect.c	$(HDRS)
 	$(CC) $(CFLAGS) $(OUT)$(D)effect.o Interface/effect.c
 
-$(D)fillreq.o:		Interface/fillreq.c	$(HDRS)
+$(D)fillreq.o:		Interface/fillreq.c	$(HDRS) Bitmaps/caps.h Bitmaps/colorwheel.h Bitmaps/dashes.h Bitmaps/joins.h Bitmaps/monowheel.h
 	$(CC) $(CFLAGS) $(OUT)$(D)fillreq.o Interface/fillreq.c
 
 $(D)gad_tab.o:		Object/gad_tab.c	$(HDRS)
@@ -233,7 +238,7 @@ $(D)import.o:		$(MACH)import.c		$(HDRS)
 $(D)layers.o:		Object/layers.c		$(HDRS)
 	$(CC) $(CFLAGS_NOOPT) $(OUT)$(D)layers.o Object/layers.c
 
-$(D)machdep.o:		$(MACH)machdep.c	$(HDRS)
+$(D)machdep.o:		$(MACH)machdep.c	$(HDRS) Bitmaps/about.h
 	$(CC) $(CFLAGS) $(OUT)$(D)machdep.o $(MACH)machdep.c
 
 $(D)magnet.o:		Object/magnet.c		$(HDRS)
@@ -273,7 +278,7 @@ $(BD)output.o:		$(MACH)output.c		$(HDRS)
 $(D)preferences.o:	$(MACH)preferences.c	$(HDRS)
 	$(CC) $(CFLAGS) $(OUT)$(D)preferences.o $(MACH)preferences.c
 
-$(D)project.o:		$(MACH)project.c	$(HDRS)
+$(D)project.o:		$(MACH)project.c	$(HDRS) Bitmaps/info1.h Bitmaps/info2.h
 	$(CC) $(CFLAGS) $(OUT)$(D)project.o $(MACH)project.c
 
 $(BD)request.o:		$(MACH)request.c	$(HDRS)
@@ -337,6 +342,8 @@ $(D)type1.o:		Type1/type1.c		$(HDRS)
 $(D)xlate.o:		Type1/xlate.c		$(HDRS)
 	$(CC) $(CFLAGS) $(OUT)$(D)xlate.o Type1/xlate.c
 
+# Bitmap generation
+
 ilbm2c:	O/UX/readilbm.o O/UX/bits.o O/UX/ibits.o
 	cc -o ilbm2c O/UX/readilbm.o O/UX/bits.o O/UX/ibits.o
 
@@ -348,6 +355,39 @@ O/UX/ibits.o:	Amiga/ibits.c
 
 O/UX/readilbm.o: Amiga/readilbm.c
 	cc -c Amiga/readilbm.c -o O/UX/readilbm.o -DILBM_TO_C -IInclude -Wno-format-extra-args -DLITTLE_ENDIAN
+
+Bitmaps/about.h:	Bitmaps/Images/about.ilbm ilbm2c
+	./ilbm2c $< $@ -name about -crop 368 180
+
+Bitmaps/caps.h:		Bitmaps/Images/Caps.ILBM ilbm2c
+	./ilbm2c $< $@ -name CapBM -crop 368 180
+
+Bitmaps/colorwheel.h:	Bitmaps/Images/ColorWheel.ILBM ilbm2c
+	./ilbm2c $< $@ -name ColorWheel -crop 81 81
+
+Bitmaps/dashes.h:	Bitmaps/Images/Dashes.ILBM ilbm2c
+	./ilbm2c $< $@ -name DashBM -crop 64 70
+
+Bitmaps/icon1.h:	Bitmaps/Images/icon1.dat.ilbm ilbm2c
+	./ilbm2c $< $@ -name icon1 -crop 62 130
+
+Bitmaps/icon2.h:	Bitmaps/Images/icon2.dat.ilbm ilbm2c
+	./ilbm2c $< $@ -name icon2 -crop 62 222
+
+Bitmaps/info1.h:	Bitmaps/Images/dr2d.icon1.ilbm ilbm2c
+	./ilbm2c $< $@ -name icon_normal -crop 48 48
+
+Bitmaps/info2.h:	Bitmaps/Images/dr2d.icon2.ilbm ilbm2c
+	./ilbm2c $< $@ -name icon_hilite -crop 48 48
+
+Bitmaps/joins.h:	Bitmaps/Images/Joins.ILBM ilbm2c
+	./ilbm2c $< $@ -name JoinBM -crop 54 72
+
+Bitmaps/monowheel.h:	Bitmaps/Images/MonoWheel.ILBM ilbm2c
+	./ilbm2c $< $@ -name MonoWheel -crop 81 81
+
+Bitmaps/stabout.h:	Bitmaps/Images/StAbout.ILBM ilbm2c
+	./ilbm2c $< $@ -name about -crop
 
 clean:
 	delete $(D)#?.o

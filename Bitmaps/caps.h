@@ -19,9 +19,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-int CapBM_W = 54;
-int CapBM_H = 54;
-int CapBM_D = 1;
+#define CapBM_W 54
+#define CapBM_H 54
+#define CapBM_D 1
 unsigned short __attribute__((chip)) CapBM_bits[] = {
 	0x0000, 0x0000, 0x0000, 0x03ff, 0x0000, 0x0000, 0x0000, 0x03ff,
 	0x003f, 0xffff, 0xffe0, 0x03ff, 0x003f, 0xffff, 0xffe0, 0x03ff,
