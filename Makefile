@@ -387,7 +387,7 @@ Bitmaps/monowheel.h:	Bitmaps/Images/MonoWheel.ILBM ilbm2c
 	./ilbm2c $< $@ -name MonoWheel -crop 81 81
 
 Bitmaps/stabout.h:	Bitmaps/Images/StAbout.ILBM ilbm2c
-	./ilbm2c $< $@ -name about -crop
+	./ilbm2c $< $@ -name about -crop 214 180
 
 clean:
 	delete $(D)#?.o

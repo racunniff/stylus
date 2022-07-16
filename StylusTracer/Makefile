@@ -156,7 +156,7 @@ $(O)ilbm.o:		ilbm.c		$(HFILES)
 $(O)ilbmwrite.o:	ilbmwrite.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)ilbmwrite.o ilbmwrite.c
 
-$(O)interface.o:	interface.c	$(HFILES) about.h
+$(O)interface.o:	interface.c	$(HFILES)  about.h
 	$(CC) $(CFLAGS) $(OUT)$(O)interface.o interface.c
 
 $(O)demoface.o:	interface.c	$(HFILES)
@@ -251,3 +251,6 @@ $(O)ybr.o:	ybr.c	$(HFILES)
 
 $(O)xform.o:	xform.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)xform.o xform.c
+
+about.h:	../Bitmaps/stabout.h
+	cp ../Bitmaps/stabout.h about.h
