@@ -86,15 +86,15 @@ CFLAGS=-IInclude -IViewport -ITextfield/Include -IBitmaps $(FPD) $(FPF) $(OPTO)
 LFLAGS=$(FPF) -noixemul -lm
 
 FIXPT:
-	make "BD=O/FX/" "D=O/FX/" "FPD=def=FIXPT" "FPF=utillib" ProVector
+	$(MAKE) "BD=O/FX/" "D=O/FX/" "FPD=def=FIXPT" "FPF=utillib" ProVector
 DEMO:
-	make "BD=O/DM/" "D=O/FX/" "FPD=def=FIXPT def=DEMO_COPY" "FPF=utillib" ProVectorDemo
+	$(MAKE) "BD=O/DM/" "D=O/FX/" "FPD=def=FIXPT def=DEMO_COPY" "FPF=utillib" ProVectorDemo
 FFP:
-	make "BD=O/FF/" "D=O/FF/" "FPD=def=FFP" "FPF=math=ffp" ProVector.FFP
+	$(MAKE) "BD=O/FF/" "D=O/FF/" "FPD=def=FFP" "FPF=math=ffp" ProVector.FFP
 F881:
-	make "BD=O/F8/" "D=O/F8/" "FPD=-DF881" "FPF=-m68040 -m68881" ProVector.881
+	$(MAKE) "BD=O/F8/" "D=O/F8/" "FPD=-DF881" "FPF=-m68040 -m68881" ProVector.881
 DEBUG:
-	make "BD=O/DEBUG/" "D=O/DEBUG/" "FPD=-DFIXPT" "OPTO=-g" ProVector.DEBUG
+	$(MAKE) "BD=O/DEBUG/" "D=O/DEBUG/" "FPD=-DFIXPT" "OPTO=-g" ProVector.DEBUG
 
 touch:	touchFIXPT touchFFP touchDEMO
 
