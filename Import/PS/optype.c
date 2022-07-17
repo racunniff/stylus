@@ -25,6 +25,12 @@
 
 /*** Type, attribute, and conversion operators ***/
 
+/* Protos */
+static int GetFloat (char *str, int len, float *fvalue);
+static int GetInt( char *str, int len, long *lvalue );
+static int StrToHex( char *str, long *lvalue );
+static int HexToStr( long orig_value, long base, char *str, int len );
+
 /*ARGSUSED*/
 int OpType( int Op )
 {

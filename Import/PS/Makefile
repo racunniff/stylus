@@ -1,15 +1,13 @@
 OPTG=
-OPTO=opt
-BLOPTS=NODEBUG
-#WITH=PSImport.FFP
-#FFP=def=FFP math=ffp
+OPTO=-O2
 WITH=PSImport.with
-FFP=
-CC=sc
-CFLAGS=$(OPTO) $(OPTG) $(FFP)
+FFP=-m68040 -m68881
+CC=m68k-amigaos-gcc -c
+LD=m68k-amigaos-gcc
+CFLAGS=$(OPTO) $(OPTG) $(FFP) -I../../Include
 CFLAGS_NOOPT=$(OPTG) $(FFP)
-OUT=objname=
-LIBS=-lm
+OUT=-o 
+LIBS=-noixemul -lm
 HDRS=errors.h globals.h opcodes.h streams.h vars.h graphics.h
 O=O/
 OBJS=	$(O)dict.o $(O)exec.o $(O)init.o $(O)lexer.o $(O)main.o \
@@ -28,7 +26,7 @@ SRCS=dict.c exec.c init.c lexer.c main.c names.c opcodes.c streams.c \
 	opfile.c request.c copyright.c
 
 PSImport:	$(OBJS)
-	slink WITH $(WITH) $(BLOPTS)
+	$(LD) -o PSImport $(OBJS) $(LIBS)
 
 $(O)copyright.o:	copyright.c
 	$(CC) $(CFLAGS) $(OUT)$(O)copyright.o copyright.c
