@@ -84,7 +84,6 @@ OBJOBJS=$(D)align.o \
 VPOBJS=	$(D)arc.o \
 	$(D)clip.o \
 	$(D)fatline.o \
-	$(D)fixmath.o \
 	$(D)fontdsp.o \
 	$(D)spline.o \
 	$(D)viewport.o
@@ -119,8 +118,6 @@ OPTO=-O2
 CC=m68k-amigaos-gcc
 AS=m68k-amigaos-as
 LINK=m68k-amigaos-gcc
-CFLAGS_NOFPF=-IInclude -IViewport -ITextfield/Include $(FPD) $(OPTO)
-CFLAGS_NOOPT=-IInclude -IViewport -ITextfield/Include $(FPD) $(FPF)
 CFLAGS=-IInclude -IViewport -ITextfield/Include -IBitmaps $(FPD) $(FPF) $(OPTO)
 FPF=-m68040 -m68881
 D=O/F8/
@@ -140,17 +137,8 @@ ProVector:	$(OBJS)
 ProVector.DEBUG:	$(OBJS)
 	$(LINK) -g -o $@ $^  $(LFLAGS)
 
-$(D)nalloc.o:		$(MACH)nalloc.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)copyright.o:	Object/copyright.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)align.o:		Object/align.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)blend.o:		Object/blend.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
+########################################################################
+# Machine-specific objects
 
 $(D)amidriver.o:	$(MACH)amidriver.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
@@ -173,10 +161,99 @@ $(D)closewin.o:		$(MACH)closewin.c	$(HDRS)
 $(D)colorlist.o:	$(MACH)colorlist.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
+$(D)dither.o:		$(MACH)dither.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)event.o:		$(MACH)event.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)gadget.o:		$(MACH)gadget.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)globals.o:		$(MACH)globals.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)help.o:		$(MACH)help.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)ibits.o:		$(MACH)ibits.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)import.o:		$(MACH)import.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)machdep.o:		$(MACH)machdep.c	$(HDRS) Bitmaps/about.h
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)menus.o:		$(MACH)menus.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)nalloc.o:		$(MACH)nalloc.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)output.o:		$(MACH)output.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)preferences.o:	$(MACH)preferences.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)project.o:		$(MACH)project.c	$(HDRS) Bitmaps/info1.h Bitmaps/info2.h
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)readilbm.o:		$(MACH)readilbm.c	$(HDRS) Include/iff.h
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)request.o:		$(MACH)request.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)rexxfuncs.o:	$(MACH)rexxfuncs.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)rulers.o:		$(MACH)rulers.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)status.o:		$(MACH)status.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)textedit.o:		$(MACH)textedit.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+########################################################################
+# Interface/*
+
 $(D)command.o:		Interface/command.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)control.o:		Interface/control.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)echo.o:		Interface/echo.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)editpoly.o:		Interface/editpoly.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)effect.o:		Interface/effect.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)fillreq.o:		Interface/fillreq.c	$(HDRS) \
+                        Bitmaps/caps.h Bitmaps/colorwheel.h Bitmaps/dashes.h \
+                       Bitmaps/joins.h Bitmaps/monowheel.h
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)main.o:		Interface/main.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+########################################################################
+# Object/*
+
+$(D)align.o:		Object/align.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)blend.o:		Object/blend.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)copyright.o:	Object/copyright.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)convert.o:		Object/convert.c	$(HDRS)
@@ -191,62 +268,16 @@ $(D)damage.o:		Object/damage.c		$(HDRS)
 $(D)default.o:		Object/default.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(D)dither.o:		$(MACH)dither.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)echo.o:		Interface/echo.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)readilbm.o:		$(MACH)readilbm.c	$(HDRS) Include/iff.h
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)editpoly.o:		Interface/editpoly.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)event.o:		$(MACH)event.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)effect.o:		Interface/effect.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)fillreq.o:		Interface/fillreq.c	$(HDRS) Bitmaps/caps.h Bitmaps/colorwheel.h Bitmaps/dashes.h Bitmaps/joins.h Bitmaps/monowheel.h
+$(D)fontmgr.o:		Object/fontmgr.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)gad_tab.o:		Object/gad_tab.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(D)gadget.o:		$(MACH)gadget.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)globals.o:		$(MACH)globals.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)fontmgr.o:		Object/fontmgr.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)help.o:		$(MACH)help.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)ibits.o:		$(MACH)ibits.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)import.o:		$(MACH)import.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-# SAS 6.51 optimization bug causes various ugly things with layers.c
 $(D)layers.o:		Object/layers.c		$(HDRS)
-	$(CC) $(CFLAGS_NOOPT) -c -o $@ $<
-
-$(D)machdep.o:		$(MACH)machdep.c	$(HDRS) Bitmaps/about.h
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)magnet.o:		Object/magnet.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)main.o:		Interface/main.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)menus.o:		$(MACH)menus.c		$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)objclip.o:		Object/objclip.c	$(HDRS)
@@ -255,14 +286,10 @@ $(D)objclip.o:		Object/objclip.c	$(HDRS)
 $(D)objcmd.o:		Object/objcmd.c		$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-#Used to crash LC!
 $(D)objdisp.o:		Object/objdisp.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)objread.o:		Object/objread.c	$(HDRS)
-	$(CC) $(CFLAGS_NOOPT) -c -o $@ $<
-
-$(D)objwrite.o:	Object/objwrite.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)objrouts.o:		Object/objrouts.c	$(HDRS)
@@ -271,47 +298,34 @@ $(D)objrouts.o:		Object/objrouts.c	$(HDRS)
 $(D)objundo.o:		Object/objundo.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(D)output.o:		$(MACH)output.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)preferences.o:	$(MACH)preferences.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)project.o:		$(MACH)project.c	$(HDRS) Bitmaps/info1.h Bitmaps/info2.h
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)request.o:		$(MACH)request.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)rexxfuncs.o:	$(MACH)rexxfuncs.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)rulers.o:		$(MACH)rulers.c		$(HDRS)
+$(D)objwrite.o:	Object/objwrite.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)select.o:		Object/select.c		$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-# Try noopt to get around F020 guru
-$(D)status.o:		$(MACH)status.c		$(HDRS)
-	$(CC) $(CFLAGS_NOOPT) -c -o $@ $<
-
-$(D)textedit.o:		$(MACH)textedit.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
 $(D)zoom.o:		Object/zoom.c		$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(D)fontdsp.o:		Viewport/fontdsp.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
+########################################################################
+# Viewport/*
 
 $(D)arc.o:		Viewport/arc.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)charstr.o:		Type1/charstr.c		$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)clip.o:		Viewport/clip.c		$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
+$(D)fatline.o:		Viewport/fatline.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
 $(D)fixmath.o:		Viewport/fixmath.c	$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)fontdsp.o:		Viewport/fontdsp.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)spline.o:		Viewport/spline.c	$(HDRS)
@@ -320,28 +334,26 @@ $(D)spline.o:		Viewport/spline.c	$(HDRS)
 $(D)viewport.o:		Viewport/viewport.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(D)fatline.o:		Viewport/fatline.c	$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
+########################################################################
+# Type1/*
 
-$(D)charstr.o:		Type1/charstr.c		$(HDRS)
+$(D)lexer.o:		Type1/lexer.c		$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)parser.o:		Type1/parser.c		$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(D)type1io.o:		Type1/type1io.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(D)lexer.o:		Type1/lexer.c		$(HDRS)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
 $(D)type1.o:		Type1/type1.c		$(HDRS)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(D)type1io.o:		Type1/type1io.c		$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(D)xlate.o:		Type1/xlate.c		$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-# Bitmap generation
+########################################################################
+# Bitmap generation - NOTE: NOT cross-compiled!
 
 ilbm2c:	O/UX/readilbm.o O/UX/bits.o O/UX/ibits.o
 	cc -o ilbm2c O/UX/readilbm.o O/UX/bits.o O/UX/ibits.o
