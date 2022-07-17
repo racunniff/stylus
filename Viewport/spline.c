@@ -678,11 +678,11 @@ int _vp_usercoords( int vp, float *Joints, int Count, int16 **Res )
 	    else {
 		pt = Joints[2*I] + _VP_List[vp].vp_xoff;
 		temp = FDIV( FSUB( pt, _VP_List[vp].vp_x1 ), _VP_List[vp].vp_xdiff );
-		rx = _VP_List[vp].dev_x1 + FTOD( _VP_List[vp].dev_xdiff * temp );
+		rx = _VP_List[vp].dev_x1 + ( _VP_List[vp].dev_xdiff * temp );
 
 		pt = Joints[2*I+1] + _VP_List[vp].vp_yoff;
 		temp = FDIV( FSUB( pt, _VP_List[vp].vp_y1 ), _VP_List[vp].vp_ydiff );
-		ry = _VP_List[vp].dev_y1 + FTOD( _VP_List[vp].dev_ydiff * temp );
+		ry = _VP_List[vp].dev_y1 + ( _VP_List[vp].dev_ydiff * temp );
 		FLOATtoIEEE( rx, Dest+2*I );
 		FLOATtoIEEE( ry, Dest+2*I+1 );
 	    }

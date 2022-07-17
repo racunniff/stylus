@@ -769,7 +769,7 @@ void DoMViewMenu( int Which )
     case VM_GRID :
 	G = ExtUnits( Proj->Units, Proj->GridSize );
 
-	(void)sprintf( Request, G_FORMAT, FTOD(G) );
+	(void)sprintf( Request, G_FORMAT, (G) );
 	if( GetString( "Grid size:", "OK", "Cancel", Request, 80 ) ) {
 	    Temp = atof( Request );
 	    if( Temp < (1.0/1024.0) ) {
@@ -936,12 +936,12 @@ void DoObjectMenu( int Which )
 	switch( Obj->OL_Header.OH_Kind ) {
 	case O_TEXT :
 	    TY = ExtUnits( U_PICA, Obj->OL_Data.O_Text->T_YSize );
-	    TextPointSize = 0.5 + 12*FTOD(TY);
+	    TextPointSize = 0.5 + 12*(TY);
 	    CurrFont = Obj->OL_Data.O_Text->T_Font;
 	    break;
 	case O_TEXTPATH :
 	    TY = ExtUnits( U_PICA, Obj->OL_Data.O_TextPath->T_YSize );
-	    TextPointSize = 0.5 + 12*FTOD(TY);
+	    TextPointSize = 0.5 + 12*(TY);
 	    CurrFont = Obj->OL_Data.O_TextPath->T_Font;
 	    break;
 	}

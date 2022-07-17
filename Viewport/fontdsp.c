@@ -556,7 +556,7 @@ int fnt_strpath(	int vp,
 	    continue;
 	}
 	tx = flat[2*currp] - currx;	ty = flat[2*currp+1] - curry;
-	dist = (sqrt( FTOD( FMUL(tx,tx) + FMUL(ty,ty) ) ));
+	dist = (sqrt( ( FMUL(tx,tx) + FMUL(ty,ty) ) ));
 
 	if( dist >= width ) {
 	    /* Render the character(s) */

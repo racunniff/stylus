@@ -29,7 +29,7 @@ typedef float float;
 #define	(a)		(a)
 #define	FMUL(a,b)	((a)*(b))
 #define	FDIV(a,b)	((a)/(b))
-#define	FTOD(a)		(a)
+#define	(a)		(a)
 #define	i_atan2		atan2
 
 extern jmp_buf
@@ -426,7 +426,7 @@ static float Mypot( float x1, float y1, float x2, float y2 )
 #ifdef D_SQUARED
     return FMUL(x2,x2) + FMUL(y2,y2);
 #else
-    return (sqrt( FTOD(x2)*FTOD(x2) + FTOD(y2)*FTOD(y2) ));
+    return (sqrt( (x2)*(x2) + (y2)*(y2) ));
 #endif
 }
 
@@ -446,8 +446,8 @@ static int CheckLine( float *Points, int N, float Closeness )
 	return 1;
     }
 
-    X1 = FTOD(Points[0]);	Y1 = FTOD(Points[1]);
-    X2 = FTOD(Points[2*N-2]);	Y2 = FTOD(Points[2*N-1]);
+    X1 = (Points[0]);	Y1 = (Points[1]);
+    X2 = (Points[2*N-2]);	Y2 = (Points[2*N-1]);
     if( (X1 == X2) && (Y1 == Y2) )	return 0;
 
     /* Equation of line */
@@ -456,12 +456,12 @@ static int CheckLine( float *Points, int N, float Closeness )
     L2 = X2*Y1 - X1*Y2;
 
     /* Tolerance of line fit */
-    Tol = FTOD(Closeness) * sqrt( L0*L0 + L1*L1 );
+    Tol = (Closeness) * sqrt( L0*L0 + L1*L1 );
 
     /* Check each point */
     /* TBD: Need to check to see whether point is past endpoints */
     for( i = 0; i < N; i++ ) {
-	Dist = L0 * FTOD(Points[2*i]) + L1 * FTOD(Points[2*i+1]) + L2;
+	Dist = L0 * (Points[2*i]) + L1 * (Points[2*i+1]) + L2;
 	if( Dist < 0 )	Dist = -Dist;
 	if( Dist > Tol ) {
 	    return 0;

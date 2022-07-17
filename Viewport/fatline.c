@@ -419,7 +419,7 @@ static void DrawLine(	int vp,
     }
 
     lenx = lx2 - lx1;	leny = ly2 - ly1;
-    d1 = FTOD(lenx);	d2 = FTOD(leny);
+    d1 = (lenx);	d2 = (leny);
     length = FDIV( ( sqrt( d1*d1 + d2*d2) ), w);
     tx1=x1; ty1=y1; tx4=x4; ty4=y4;
 
@@ -480,8 +480,8 @@ static int Intersect( float *L1, float *L2, float *rx, float *ry )
 	cr;
 
     for( i = 0; i < 4; i++ ) {
-	L1D[i] = FTOD(L1[i]);
-	L2D[i] = FTOD(L2[i]);
+	L1D[i] = (L1[i]);
+	L2D[i] = (L2[i]);
     }
 
     a1 = L1D[3] - L1D[1]; b1 = L1D[0] - L1D[2];

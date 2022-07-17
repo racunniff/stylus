@@ -108,8 +108,8 @@ void SetArc( void )
 	    {   4, 40,  80, 12, G_LABEL, "Draw from:" },
 	};
 
-    sprintf( FromBuff, "%-7.2f", FTOD(Angle1) );
-    sprintf( ToBuff, "%-7.2f", FTOD(Angle2) );
+    sprintf( FromBuff, "%-7.2f", (Angle1) );
+    sprintf( ToBuff, "%-7.2f", (Angle2) );
 
     GList[5].Flags &= ~S_SELECTED;
 
@@ -179,9 +179,9 @@ void SetSize( void )
 	    { 168,  4,  64,12, G_LABEL, "From:" },
 	};
 
-    sprintf( SizeBuff, "%g", FTOD(SizeFactor) );
-    sprintf( XBuff, "%g", FTOD(SizePX) );
-    sprintf( YBuff, "%g", FTOD(SizePY) );
+    sprintf( SizeBuff, "%g", (SizeFactor) );
+    sprintf( XBuff, "%g", (SizePX) );
+    sprintf( YBuff, "%g", (SizePY) );
 
     if( SizeType & SIZE_NUM )	GList[SC_TYPE].IVal = SC_FIXED;
     else			GList[SC_TYPE].IVal = SC_FREE;
@@ -283,9 +283,9 @@ void SetRot( void )
 	    { 168,  4,  64,12, G_LABEL, "From:" },
 	};
 
-    sprintf( AngleBuff, "%-7.2f", FTOD(RotAngle) );
-    sprintf( XBuff, "%g", FTOD(RotPX) );
-    sprintf( YBuff, "%g", FTOD(RotPY) );
+    sprintf( AngleBuff, "%-7.2f", (RotAngle) );
+    sprintf( XBuff, "%g", (RotPX) );
+    sprintf( YBuff, "%g", (RotPY) );
 
     GList[RC_CLONE].Flags &= ~S_SELECTED;
 

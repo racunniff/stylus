@@ -633,13 +633,13 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
     case 2 :
 	PostX -= MOVE_INC;
-	sprintf( XMoveBuff, G_FORMAT, FTOD(PostX) );
+	sprintf( XMoveBuff, G_FORMAT, (PostX) );
 	s = strchr( XMoveBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 1 );
 	break;
     case 3 :
 	PostX += MOVE_INC;
-	sprintf( XMoveBuff, G_FORMAT, FTOD(PostX) );
+	sprintf( XMoveBuff, G_FORMAT, (PostX) );
 	s = strchr( XMoveBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 1 );
 	break;
@@ -649,13 +649,13 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
     case 5 :
 	PostY -= MOVE_INC;
-	sprintf( YMoveBuff, G_FORMAT, FTOD(PostY) );
+	sprintf( YMoveBuff, G_FORMAT, (PostY) );
 	s = strchr( YMoveBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 4 );
 	break;
     case 6 :
 	PostY += MOVE_INC;
-	sprintf( YMoveBuff, G_FORMAT, FTOD(PostY) );
+	sprintf( YMoveBuff, G_FORMAT, (PostY) );
 	s = strchr( YMoveBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 4 );
 	break;
@@ -665,13 +665,13 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
     case 8 :
 	PostZ -= MOVE_INC;
-	sprintf( ZMoveBuff, G_FORMAT, FTOD(PostZ) );
+	sprintf( ZMoveBuff, G_FORMAT, (PostZ) );
 	s = strchr( ZMoveBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 7 );
 	break;
     case 9 :
 	PostZ += MOVE_INC;
-	sprintf( ZMoveBuff, G_FORMAT, FTOD(PostZ) );
+	sprintf( ZMoveBuff, G_FORMAT, (PostZ) );
 	s = strchr( ZMoveBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 7 );
 	break;
@@ -681,13 +681,13 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
     case 11 :
 	RotX -= ROT_INC;
-	sprintf( XRotBuff, G_FORMAT, FTOD(RotX) );
+	sprintf( XRotBuff, G_FORMAT, (RotX) );
 	s = strchr( XRotBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 10 );
 	break;
     case 12 :
 	RotX += ROT_INC;
-	sprintf( XRotBuff, G_FORMAT, FTOD(RotX) );
+	sprintf( XRotBuff, G_FORMAT, (RotX) );
 	s = strchr( XRotBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 10 );
 	break;
@@ -697,13 +697,13 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
     case 14 :
 	RotY -= ROT_INC;
-	sprintf( YRotBuff, G_FORMAT, FTOD(RotY) );
+	sprintf( YRotBuff, G_FORMAT, (RotY) );
 	s = strchr( YRotBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 13 );
 	break;
     case 15 :
 	RotY += ROT_INC;
-	sprintf( YRotBuff, G_FORMAT, FTOD(RotY) );
+	sprintf( YRotBuff, G_FORMAT, (RotY) );
 	s = strchr( YRotBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 13 );
 	break;
@@ -713,13 +713,13 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
     case 17 :
 	RotZ -= ROT_INC;
-	sprintf( ZRotBuff, G_FORMAT, FTOD(RotZ) );
+	sprintf( ZRotBuff, G_FORMAT, (RotZ) );
 	s = strchr( ZRotBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 16 );
 	break;
     case 18 :
 	RotZ += ROT_INC;
-	sprintf( ZRotBuff, G_FORMAT, FTOD(RotZ) );
+	sprintf( ZRotBuff, G_FORMAT, (RotZ) );
 	s = strchr( ZRotBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 16 );
 	break;
@@ -729,13 +729,13 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
     case 22 :
 	EyeZ = (3*EyeZ)/4;
-	sprintf( EyeBuff, G_FORMAT, FTOD(EyeZ) );
+	sprintf( EyeBuff, G_FORMAT, (EyeZ) );
 	s = strchr( EyeBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 21 );
 	break;
     case 23 :
 	EyeZ = (4*EyeZ)/3;
-	sprintf( EyeBuff, G_FORMAT, FTOD(EyeZ) );
+	sprintf( EyeBuff, G_FORMAT, (EyeZ) );
 	s = strchr( EyeBuff, ' ' ); if( s ) *s = 0;
 	ModifyGad( GList, 21 );
 	break;
@@ -745,13 +745,13 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	RotX = RotY = RotZ = 0.;
 	PostX = PostY = PostZ = 0.;
 	EyeZ = 1.;
-	sprintf( XRotBuff, G_FORMAT, FTOD(RotX) );
-	sprintf( YRotBuff, G_FORMAT, FTOD(RotY) );
-	sprintf( ZRotBuff, G_FORMAT, FTOD(RotZ) );
-	sprintf( XMoveBuff, G_FORMAT, FTOD(PostX) );
-	sprintf( YMoveBuff, G_FORMAT, FTOD(PostY) );
-	sprintf( ZMoveBuff, G_FORMAT, FTOD(PostZ) );
-	sprintf( EyeBuff, G_FORMAT, FTOD(EyeZ) );
+	sprintf( XRotBuff, G_FORMAT, (RotX) );
+	sprintf( YRotBuff, G_FORMAT, (RotY) );
+	sprintf( ZRotBuff, G_FORMAT, (RotZ) );
+	sprintf( XMoveBuff, G_FORMAT, (PostX) );
+	sprintf( YMoveBuff, G_FORMAT, (PostY) );
+	sprintf( ZMoveBuff, G_FORMAT, (PostZ) );
+	sprintf( EyeBuff, G_FORMAT, (EyeZ) );
 	s = strchr( XRotBuff, ' ' ); if( s ) *s = 0;
 	s = strchr( YRotBuff, ' ' ); if( s ) *s = 0;
 	s = strchr( ZRotBuff, ' ' ); if( s ) *s = 0;
@@ -830,13 +830,13 @@ void DoPerspective( void )
     PreX = PreY = 0.;
     WarpW -= WarpX; WarpH -= WarpY;
 
-    sprintf( XRotBuff, G_FORMAT, FTOD(RotX) );
-    sprintf( YRotBuff, G_FORMAT, FTOD(RotY) );
-    sprintf( ZRotBuff, G_FORMAT, FTOD(RotZ) );
-    sprintf( XMoveBuff, G_FORMAT, FTOD(PostX) );
-    sprintf( YMoveBuff, G_FORMAT, FTOD(PostY) );
-    sprintf( ZMoveBuff, G_FORMAT, FTOD(PostZ) );
-    sprintf( EyeBuff, G_FORMAT, FTOD(EyeZ) );
+    sprintf( XRotBuff, G_FORMAT, (RotX) );
+    sprintf( YRotBuff, G_FORMAT, (RotY) );
+    sprintf( ZRotBuff, G_FORMAT, (RotZ) );
+    sprintf( XMoveBuff, G_FORMAT, (PostX) );
+    sprintf( YMoveBuff, G_FORMAT, (PostY) );
+    sprintf( ZMoveBuff, G_FORMAT, (PostZ) );
+    sprintf( EyeBuff, G_FORMAT, (EyeZ) );
     s = strchr( XRotBuff, ' ' ); if( s ) *s = 0;
     s = strchr( YRotBuff, ' ' ); if( s ) *s = 0;
     s = strchr( ZRotBuff, ' ' ); if( s ) *s = 0;

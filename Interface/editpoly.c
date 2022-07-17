@@ -808,18 +808,18 @@ CheckCommand :
     case BADJUST_GAD :
 	Points = O_Points;
 
-	PX0 = FTOD(Points[2*Index]);	PY0 = FTOD(Points[2*Index+1]);
+	PX0 = (Points[2*Index]);	PY0 = (Points[2*Index+1]);
 	FindNeighbors( Points, Size, Index, &B1, &B2, &A1, &A2 );
-	PX1 = FTOD(Points[B1]);		PY1 = FTOD(Points[B1+1]);
-	PX2 = FTOD(Points[B2]);		PY2 = FTOD(Points[B2+1]);
+	PX1 = (Points[B1]);		PY1 = (Points[B1+1]);
+	PX2 = (Points[B2]);		PY2 = (Points[B2+1]);
 
 	DX3 = PX1 - PX2;	DY3 = PY1 - PY2;
 	DX3 = DX3 * DX3;	DY3 = DY3 * DY3;
 
 	if( DX3 == 0.0 && DY3 == 0.0 ) {
 	    FindNeighbors( Points, Size, Index-1, &B1, &B2, &A1, &A2 );
-	    PX1 = FTOD(Points[B1]);		PY1 = FTOD(Points[B1+1]);
-	    PX2 = FTOD(Points[B2]);		PY2 = FTOD(Points[B2+1]);
+	    PX1 = (Points[B1]);		PY1 = (Points[B1+1]);
+	    PX2 = (Points[B2]);		PY2 = (Points[B2+1]);
 
 	    DX3 = PX1 - PX2;	DY3 = PY1 - PY2;
 	    DX3 = DX3 * DX3;	DY3 = DY3 * DY3;
@@ -857,18 +857,18 @@ CheckCommand :
     case AADJUST_GAD :
 	Points = O_Points;
 
-	PX0 = FTOD(Points[2*Index]);	PY0 = FTOD(Points[2*Index+1]);
+	PX0 = (Points[2*Index]);	PY0 = (Points[2*Index+1]);
 	FindNeighbors( Points, Size, Index, &B1, &B2, &A1, &A2 );
-	PX1 = FTOD(Points[A1]);		PY1 = FTOD(Points[A1+1]);
-	PX2 = FTOD(Points[A2]);		PY2 = FTOD(Points[A2+1]);
+	PX1 = (Points[A1]);		PY1 = (Points[A1+1]);
+	PX2 = (Points[A2]);		PY2 = (Points[A2+1]);
 
 	DX3 = PX1 - PX2;	DY3 = PY1 - PY2;
 	DX3 = DX3 * DX3;	DY3 = DY3 * DY3;
 
 	if( DX3 == 0.0 && DY3 == 0.0 ) {
 	    FindNeighbors( Points, Size, Index+1, &B1, &B2, &A1, &A2 );
-	    PX1 = FTOD(Points[A1]);		PY1 = FTOD(Points[A1+1]);
-	    PX2 = FTOD(Points[A2]);		PY2 = FTOD(Points[A2+1]);
+	    PX1 = (Points[A1]);		PY1 = (Points[A1+1]);
+	    PX2 = (Points[A2]);		PY2 = (Points[A2+1]);
 
 	    DX3 = PX1 - PX2;	DY3 = PY1 - PY2;
 	    DX3 = DX3 * DX3;	DY3 = DY3 * DY3;
@@ -907,10 +907,10 @@ CheckCommand :
     case MADJUST_GAD :
 	Points = O_Points;
 
-	PX0 = FTOD(Points[2*Index]);	PY0 = FTOD(Points[2*Index+1]);
+	PX0 = (Points[2*Index]);	PY0 = (Points[2*Index+1]);
 	FindNeighbors( Points, Size, Index, &B1, &B2, &A1, &A2 );
-	PX1 = FTOD(Points[B1]);		PY1 = FTOD(Points[B1+1]);
-	PX2 = FTOD(Points[A1]);		PY2 = FTOD(Points[A1+1]);
+	PX1 = (Points[B1]);		PY1 = (Points[B1+1]);
+	PX2 = (Points[A1]);		PY2 = (Points[A1+1]);
 
 	DX1 = PX0 - PX1;	DY1 = PY0 - PY1;
 	DX1 = DX1 * DX1;	DY1 = DY1 * DY1;

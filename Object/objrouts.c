@@ -706,7 +706,7 @@ void CopyOne( ObjectList Obj, float PX, float PY, int Interactive )
 		(Obj->OL_Data.O_Extern->Flags & EXT_CLONE)	) {
 	sprintf( ExtrnCmd, "%s CLONE %d %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY) );
+			(PX), (PY) );
 	CallRex( ExtrnCmd );
 	return;
     }
@@ -1252,7 +1252,7 @@ void MoveOne( ObjectList Obj, float PX, float PY, int Top, int Interactive )
 		(Obj->OL_Data.O_Extern->Flags & EXT_MOVE)	) {
 	sprintf( ExtrnCmd, "%s MOVE %d %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY) );
+			(PX), (PY) );
 	CallRex( ExtrnCmd );
 	return;
     }
@@ -1349,7 +1349,7 @@ void RotOne(	ObjectList Obj,	float PX, float PY, float Angle,
 		(Obj->OL_Data.O_Extern->Flags & EXT_ROTATE)	) {
 	sprintf( ExtrnCmd, "%s ROTATE %d %g %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY), FTOD(Angle) );
+			(PX), (PY), (Angle) );
 	CallRex( ExtrnCmd );
 	return;
     }
@@ -1492,7 +1492,7 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 		(Obj->OL_Data.O_Extern->Flags & EXT_SIZE)	) {
 	sprintf( ExtrnCmd, "%s SIZE %d %g %g %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY), FTOD(SX), FTOD(SY) );
+			(PX), (PY), (SX), (SY) );
 	CallRex( ExtrnCmd );
 	return;
     }
@@ -1572,8 +1572,8 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	Y3 = FMUL( SY, FMUL(T->T_YSize,isin(T->T_Rot+90.)) );
 
 	T->T_Rot = i_atan2( Y2, X2 );
-	T->T_XSize = TXSign * XSign * (sqrt(FTOD(FMUL(X2,X2)+FMUL(Y2,Y2))));
-	T->T_YSize = TYSign * YSign * (sqrt(FTOD(FMUL(X3,X3)+FMUL(Y3,Y3))));
+	T->T_XSize = TXSign * XSign * (sqrt((FMUL(X2,X2)+FMUL(Y2,Y2))));
+	T->T_YSize = TYSign * YSign * (sqrt((FMUL(X3,X3)+FMUL(Y3,Y3))));
 
 	if( T->T_Font ) {
 	    fnt_bounds(	T->T_XPos, T->T_YPos,
@@ -1652,7 +1652,7 @@ void SkewOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 		(Obj->OL_Data.O_Extern->Flags & EXT_SKEW)	) {
 	sprintf( ExtrnCmd, "%s SKEW %d %g %g %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY), FTOD(SX), FTOD(SY) );
+			(PX), (PY), (SX), (SY) );
 	CallRex( ExtrnCmd );
 	return;
     }
@@ -1749,7 +1749,7 @@ void MirrorOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 		(Obj->OL_Data.O_Extern->Flags & EXT_MIRROR)	) {
 	sprintf( ExtrnCmd, "%s MIRROR %d %g %g %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY), FTOD(SX), FTOD(SY) );
+			(PX), (PY), (SX), (SY) );
 	CallRex( ExtrnCmd );
 	return;
     }

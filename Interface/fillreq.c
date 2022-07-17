@@ -125,7 +125,7 @@ int GetStyles( ObjectHeader *Vals )
     ReqList[FILL_TYPE].IVal = Styles->OH_FStyle;
 
     /* Initialize line weight */
-    w = 12.0 * FTOD( ExtUnits( U_PICA, Styles->OH_Weight ) );
+    w = 12.0 * ( ExtUnits( U_PICA, Styles->OH_Weight ) );
     sprintf( (char *)ReqList[WEIGHT_VAL].PVal, G_FORMAT, w );
     TruncSpace( ReqList[WEIGHT_VAL].PVal );
 
@@ -820,7 +820,7 @@ static void DoUndo(	int Event, ReqGadget *ReqList, int which,
     ModifyGad( ReqList, FILL_TYPE );
 
     /* Initialize line weight */
-    w = 12.0 * FTOD( ExtUnits( U_PICA, Styles->OH_Weight ) );
+    w = 12.0 * ( ExtUnits( U_PICA, Styles->OH_Weight ) );
     sprintf( (char *)ReqList[WEIGHT_VAL].PVal, G_FORMAT, w );
     TruncSpace( ReqList[WEIGHT_VAL].PVal );
     ModifyGad( ReqList, WEIGHT_VAL );
@@ -1899,9 +1899,9 @@ static void GradSwatch( void )
 static void GradToReq( void )
 {
     /* Set up parameters... */
-    sprintf( GPBuff[0], G_FORMAT, 100.0*FTOD(Subject->GradParms[0]) );
-    sprintf( GPBuff[1], G_FORMAT, 100.0*FTOD(Subject->GradParms[1]) );
-    sprintf( GPBuff[2], G_FORMAT, FTOD(Subject->GradParms[2]) );
+    sprintf( GPBuff[0], G_FORMAT, 100.0*(Subject->GradParms[0]) );
+    sprintf( GPBuff[1], G_FORMAT, 100.0*(Subject->GradParms[1]) );
+    sprintf( GPBuff[2], G_FORMAT, (Subject->GradParms[2]) );
     TruncSpace( GPBuff[0] );
     TruncSpace( GPBuff[1] );
     TruncSpace( GPBuff[2] );
@@ -2009,8 +2009,8 @@ static void SwatchSelect( int Event, ReqGadget *GL, int Which, int X, int Y )
     if( Proj->P_YMIN > Proj->P_YMAX )	PY = 1.0 - PY;
 
     if( Event & (S_LEFT|S_RIGHT) ) {
-	TX = FTOD(Subject->GradParms[0]);
-	TY = FTOD(Subject->GradParms[1]);
+	TX = (Subject->GradParms[0]);
+	TY = (Subject->GradParms[1]);
 	ang = atan2( TY - PY, PX - TX  ) * 180.0 / M_PI;
 	if( ang < 0 )	ang = 360.0 + ang;
 	sprintf( GPBuff[2], G_FORMAT, ang );

@@ -202,9 +202,9 @@ static void PlotOneSection(	Driver D,
 
     if( SaveXMin < SaveXMax ) {
 	if( XMin < SaveXMin )
-	    TXMin = DXMin + (FTOD(SaveXMin-XMin)/FTOD(XMax-XMin))*(DXMax-DXMin);
+	    TXMin = DXMin + ((SaveXMin-XMin)/(XMax-XMin))*(DXMax-DXMin);
 	if( XMax > SaveXMax )
-	    TXMax = DXMin + (FTOD(SaveXMax-XMin)/FTOD(XMax-XMin))*(DXMax-DXMin);
+	    TXMax = DXMin + ((SaveXMax-XMin)/(XMax-XMin))*(DXMax-DXMin);
 
 	DXMin = TXMin;	DXMax = TXMax;
 
@@ -213,9 +213,9 @@ static void PlotOneSection(	Driver D,
     }
     else {
 	if( XMin > SaveXMin )
-	    TXMin = DXMin + (FTOD(SaveXMin-XMin)/FTOD(XMax-XMin))*(DXMax-DXMin);
+	    TXMin = DXMin + ((SaveXMin-XMin)/(XMax-XMin))*(DXMax-DXMin);
 	if( XMax < SaveXMax )
-	    TXMax = DXMin + (FTOD(SaveXMax-XMin)/FTOD(XMax-XMin))*(DXMax-DXMin);
+	    TXMax = DXMin + ((SaveXMax-XMin)/(XMax-XMin))*(DXMax-DXMin);
 
 	DXMin = TXMin;	DXMax = TXMax;
 
@@ -224,9 +224,9 @@ static void PlotOneSection(	Driver D,
     }
     if( SaveYMin < SaveYMax ) {
 	if( YMin < SaveYMin )
-	    TYMin = DYMin + (FTOD(SaveYMin-YMin)/FTOD(YMax-YMin))*(DYMax-DYMin);
+	    TYMin = DYMin + ((SaveYMin-YMin)/(YMax-YMin))*(DYMax-DYMin);
 	if( YMax > SaveYMax )
-	    TYMax = DYMin + (FTOD(SaveYMax-YMin)/FTOD(YMax-YMin))*(DYMax-DYMin);
+	    TYMax = DYMin + ((SaveYMax-YMin)/(YMax-YMin))*(DYMax-DYMin);
 
 	DYMin = TYMin;	DYMax = TYMax;
 
@@ -235,9 +235,9 @@ static void PlotOneSection(	Driver D,
     }
     else {
 	if( YMin > SaveYMin )
-	    TYMin = DYMin + (FTOD(SaveYMin-YMin)/FTOD(YMax-YMin))*(DYMax-DYMin);
+	    TYMin = DYMin + ((SaveYMin-YMin)/(YMax-YMin))*(DYMax-DYMin);
 	if( YMax < SaveYMax )
-	    TYMax = DYMin + (FTOD(SaveYMax-YMin)/FTOD(YMax-YMin))*(DYMax-DYMin);
+	    TYMax = DYMin + ((SaveYMax-YMin)/(YMax-YMin))*(DYMax-DYMin);
 
 	DYMin = TYMin;	DYMax = TYMax;
 

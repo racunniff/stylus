@@ -551,14 +551,14 @@ static void MakePPRF( void )
     }
     s += strlen( s ) + 1;
 
-    sprintf( s, "GridSize=%g", FTOD(Proj->GridSize) );
+    sprintf( s, "GridSize=%g", (Proj->GridSize) );
     s += strlen( s ) + 1;
 
     sprintf( s, "PlotBounds=%g,%g,%g,%g",
-			FTOD(Proj->PlotMinX),
-			FTOD(Proj->PlotMinY),
-			FTOD(Proj->PlotMaxX),
-			FTOD(Proj->PlotMaxY)	);
+			(Proj->PlotMinX),
+			(Proj->PlotMinY),
+			(Proj->PlotMaxX),
+			(Proj->PlotMaxY)	);
     s += strlen( s ) + 1;
 
     PPRFsize = s - PPRFstrings;

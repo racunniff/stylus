@@ -107,7 +107,6 @@
 /* The following are some macros for fixed-point math */
 /* Keep these until they're fully purged */
 #define		FTOI(n)		((int)((n) + (((n) < 0) ? -0.5 : 0.5)))
-#define		FTOD(n)		(n)
 #define		FADD(a,b)	((a) + (b))
 #define		FSUB(a,b)	((a) - (b))
 #define		FMUL(a,b)	((a) * (b))
