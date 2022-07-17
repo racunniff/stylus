@@ -1882,8 +1882,8 @@ static void GradSwatch( void )
 	(*SaveColors)[4];
     static float
 	Points[8] = {
-	    ITOF(0), ITOF(0),	ITOF(0), ITOF(1),
-	    ITOF(1), ITOF(1),	ITOF(1), ITOF(0),
+	    0., 0.,	0., 1.,
+	    1., 1.,	1., 0.,
 	};
 
     FullMask( GradWin );
@@ -1973,16 +1973,16 @@ Proj->MD.MyScreen->TmpRas = &MyTmpRas;
     if( GradVP < 0 ) {
 	GradVP = vp_create( &Drv, X1+2, Y1+1, X2-2, Y2-1 );
 	if( Proj->P_XMIN < Proj->P_XMAX ) {
-	    PX1 = ITOF(0);	PX2 = ITOF(1);
+	    PX1 = 0.;	PX2 = 1.;
 	}
 	else {
-	    PX1 = ITOF(1);	PX2 = ITOF(0);
+	    PX1 = 1.;	PX2 = 0.;
 	}
 	if( Proj->P_YMIN < Proj->P_YMAX ) {
-	    PY1 = ITOF(0);	PY2 = ITOF(1);
+	    PY1 = 0.;	PY2 = 1.;
 	}
 	else {
-	    PY1 = ITOF(1);	PY2 = ITOF(0);
+	    PY1 = 1.;	PY2 = 0.;
 	}
 	vp_scale( GradVP, PX1, PY1, PX2, PY2 );
     }

@@ -120,10 +120,10 @@ void SetArc( void )
     if( GetRequest( GList, 8 ) ) {
 	Angle1 = DTOF(atof(FromBuff));
 	Angle2 = DTOF(atof(ToBuff));
-	while( Angle1 < 0 )		Angle1 += ITOF(360);
-	while( Angle2 < 0 )		Angle2 += ITOF(360);
-	while( Angle1 >= ITOF(360) )	Angle1 -= ITOF(360);
-	while( Angle2 >= ITOF(360) )	Angle2 -= ITOF(360);
+	while( Angle1 < 0 )		Angle1 += 360.;
+	while( Angle2 < 0 )		Angle2 += 360.;
+	while( Angle1 >= 360. )	Angle1 -= 360.;
+	while( Angle2 >= 360. )	Angle2 -= 360.;
 	if( GList[5].Flags & S_SELECTED )	DoCircle = 1;
 	else					DoCircle = 0;
 	if( GList[6].IVal )	EllipseType = FROM_CORNER;
@@ -315,8 +315,8 @@ void SetRot( void )
 	if( GList[RC_FROM].IVal == RC_POINT )	RotType |= FROM_POINT;
 	if( GList[RC_FROM].IVal == RC_SELECT )	RotType |= FROM_SELECT;
 	if( GList[RC_CLONE].Flags & S_SELECTED ) RotType |= CLONE_OBJ;
-	if( (RotType & ROT_FIXED) && (RotAngle < ITOF(1)) ) {
-	    RotAngle = ITOF(1);
+	if( (RotType & ROT_FIXED) && (RotAngle < 1.) ) {
+	    RotAngle = 1.;
 	}
     }
 }

@@ -72,11 +72,11 @@ int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
 	DY = FABS(Y2-Y1);
 	if( DX < DY ) {
 	    DX = FDIV(DX,DY);
-	    DY = ITOF(1);
+	    DY = 1.;
 	}
 	else {
 	    DY = FDIV(DY,DX);
-	    DX = ITOF(1);
+	    DX = 1.;
 	}
 	PropPoly[0] = MouseX - DX;	PropPoly[1] = MouseY - DY;
 	PropPoly[2] = MouseX + DX;	PropPoly[3] = MouseY - DY;
@@ -86,14 +86,14 @@ int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
 	NumAnchPoly = 4;
 
 	SetEcho( Proj->Paper, LOC_PPOLY, MouseX, MouseY,
-					 MouseX+ITOF(1), MouseY+ITOF(1) );
+					 MouseX+1., MouseY+1. );
 	WhichPoint = 1;
 	return 0;
 
     case 1 :
 	WhichPoint = 0;
 	GadHighlight( VM_INZOOM, 0 );
-	SetEcho( Proj->Paper, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	SetEcho( Proj->Paper, LOC_NONE, 0., 0., 0., 0. );
 	RestoreEcho();
 	if( Cmd == CANCEL ) {
 	    return 1;
@@ -130,8 +130,8 @@ void ZoomOut( void )
 	XDiff,
 	YDiff;
 
-    XDiff = FDIV( (Proj->PaperMaxX - Proj->PaperMinX), ITOF(2) );
-    YDiff = FDIV( (Proj->PaperMaxY - Proj->PaperMinY), ITOF(2) );
+    XDiff = FDIV( (Proj->PaperMaxX - Proj->PaperMinX), 2. );
+    YDiff = FDIV( (Proj->PaperMaxY - Proj->PaperMinY), 2. );
     DoZoom(	Proj->PaperMinX - XDiff,
 		Proj->PaperMinY - YDiff,
 		Proj->PaperMaxX + XDiff,

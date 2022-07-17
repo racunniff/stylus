@@ -527,32 +527,32 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
 	    /* Draw current band(s) */
 	    switch( Grad->GradType ) {
 	    case G_CONIC :
-		t1 = Angle + (ITOF(1)-t)*180;
+		t1 = Angle + (1.-t)*180;
 		StaticPoints[2] = ObjX + FMUL(RadX,icos(t1));
 		StaticPoints[3] = ObjY - FMUL(RadY,isin(t1));
-		t1 = Angle + (ITOF(1)-tn)*180;
+		t1 = Angle + (1.-tn)*180;
 		StaticPoints[4] = ObjX + FMUL(RadX,icos(t1));
 		StaticPoints[5] = ObjY - FMUL(RadY,isin(t1));
 		vp_bez( VP, StaticPoints, 3, 1,
-			0, 0, 0, ITOF(0),
+			0, 0, 0, 0.,
 			F_CMYK, CMYK_TO_I(c,m,y,k) );
-		t1 = Angle - (ITOF(1)-t)*180;
+		t1 = Angle - (1.-t)*180;
 		StaticPoints[2] = ObjX + FMUL(RadX,icos(t1));
 		StaticPoints[3] = ObjY - FMUL(RadY,isin(t1));
-		t1 = Angle - (ITOF(1)-tn)*180;
+		t1 = Angle - (1.-tn)*180;
 		StaticPoints[4] = ObjX + FMUL(RadX,icos(t1));
 		StaticPoints[5] = ObjY - FMUL(RadY,isin(t1));
 		vp_bez( VP, StaticPoints, 3, 1,
-			0, 0, 0, ITOF(0),
+			0, 0, 0, 0.,
 			F_CMYK, CMYK_TO_I(c,m,y,k) );
 		break;
 	    case G_LINEAR :
-		t1 = ITOF(1) - t;
+		t1 = 1. - t;
 		StaticPoints[0] = FMUL(t1,X1) + FMUL(t,X2);
 		StaticPoints[1] = Y1;
 		StaticPoints[2] = StaticPoints[0];
 		StaticPoints[3] = Y2;
-		t1 = ITOF(1) - tn;
+		t1 = 1. - tn;
 		StaticPoints[4] = FMUL(t1,X1) + FMUL(tn,X2);
 		StaticPoints[5] = Y2;
 		StaticPoints[6] = StaticPoints[4];
@@ -566,11 +566,11 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
 		    StaticPoints[2*p+1] = ObjY;
 		}
 		vp_bez( VP, StaticPoints, 4, 1,
-			0, 0, 0, ITOF(0),
+			0, 0, 0, 0.,
 			F_CMYK, CMYK_TO_I(c,m,y,k) );
 		break;
 	    case G_RADIAL :
-		t1 = ITOF(1) - t;
+		t1 = 1. - t;
 		for( p = 0; p < 20; p++ ) {
 		    if( GET_IND(StaticPoints,p) ) {
 			Static1[2*p  ] = StaticPoints[2*p  ];
@@ -584,11 +584,11 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
 		    }
 		}
 		vp_bez( VP, Static1, 20, 1,
-			0, 0, 0, ITOF(0),
+			0, 0, 0, 0.,
 			F_CMYK, CMYK_TO_I(c,m,y,k) );
 		break;
 	    case G_SHAPE :
-	    	t1 = ITOF(1) - t;
+	    	t1 = 1. - t;
 		for( p = 0; p < NumPoints; p++ ) {
 		    if( GET_IND(Points,p) ) {
 			NewPts[2*p  ] = Points[2*p  ];
@@ -600,7 +600,7 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
 		    }
 		}
 		vp_bez( VP, NewPts, NumPoints, 1,
-			0, 0, 0, ITOF(0),
+			0, 0, 0, 0.,
 			F_CMYK, CMYK_TO_I(c,m,y,k) );
 		break;
 	    default :
@@ -643,7 +643,7 @@ static int fnt_bez(	int vp, float *Joints, int Count, int close,
 	r;
 
     if( WYSIWYG < 1 ) {
-	EdgeWidth = ITOF(0);
+	EdgeWidth = 0.;
 	EdgeType = E_SOLID;
 	/* TBD: Make edge black... */
 	EdgeVal = 0;
@@ -789,7 +789,7 @@ void DisplayOne( int VP, Driver D, ObjectList Object, int CheckEsc, int CheckBou
 	else {
 	    vp_bez( VP,		Object->OL_Data.O_Points,
 				Object->OL_Header.OH_Size, 0,
-				E_SOLID, 0, J_NONE, ITOF(0),
+				E_SOLID, 0, J_NONE, 0.,
 				F_NONE, 0 );
 	}
 	break;
@@ -874,7 +874,7 @@ void DisplayOne( int VP, Driver D, ObjectList Object, int CheckEsc, int CheckBou
 	if( (FillType != F_NONE) && (WYSIWYG > 0) ) {
 	    vp_bez( VP, Object->OL_Data.O_Mask->Path,
 			Object->OL_Header.OH_Size,
-			1, E_NONE, 0, 0, ITOF(0),
+			1, E_NONE, 0, 0, 0.,
 			FillType, FillVal );
 	}
 	if( (D->DeviceCaps & DC_CLIPS) && (WYSIWYG > 1) && !DrawingFill ) {
@@ -903,7 +903,7 @@ void DisplayOne( int VP, Driver D, ObjectList Object, int CheckEsc, int CheckBou
 	}
 	else {
 	    vp_bez( VP, Object->OL_Data.O_Mask->Path, Object->OL_Header.OH_Size,
-			1, E_SOLID, 0, J_NONE, ITOF(0),
+			1, E_SOLID, 0, J_NONE, 0.,
 			F_NONE, 0 );
 	}
 	CurrObj = OldCurrObj;

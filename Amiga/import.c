@@ -457,7 +457,7 @@ static int ImportCommand( struct ImportMessage *Msg )
 	Orig.OL_Data.O_Points = Points;
 	IMPtoPV( &CurrAttrs, &Orig );
 
-	Obj = CopyObject( &Orig, ITOF(0), ITOF(0) );
+	Obj = CopyObject( &Orig, 0., 0. );
 
 AddObject :
 	if( BuffObjs ) {

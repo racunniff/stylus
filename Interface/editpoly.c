@@ -136,7 +136,7 @@ int EditPoly( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
     case CURVE_GAD :
 	EndEditPoly( 1 );
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void  *)O );
 	vp_gtov( Proj->Paper, MouseX, MouseY, &X, &Y );
 	GridSnap( &X, &Y );
@@ -170,7 +170,7 @@ int EditPoly( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
     case SPLIT_GAD :
 	EndEditPoly( 1 );
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	vp_gtov( Proj->Paper, MouseX, MouseY, &X, &Y );
 	GridSnap( &X, &Y );
@@ -180,7 +180,7 @@ int EditPoly( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
     case MOVE_GAD :
 	EndEditPoly( 1 );
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	vp_gtov( Proj->Paper, MouseX, MouseY, &X, &Y );
 	GridSnap( &X, &Y );
@@ -236,7 +236,7 @@ DoSplitGad :
     case BEFORE_GAD :
 	EndEditPoly( 1 );
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	vp_gtov( Proj->Paper, MouseX, MouseY, &X, &Y );
 	GridSnap( &X, &Y );
@@ -278,7 +278,7 @@ DoSplitGad :
     case AFTER_GAD :
 	EndEditPoly( 1 );
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	vp_gtov( Proj->Paper, MouseX, MouseY, &X, &Y );
 	GridSnap( &X, &Y );
@@ -323,7 +323,7 @@ DoSplitGad :
 
 void EndEditPoly( int UnStack )
 {
-    SetEcho( Proj->Paper, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+    SetEcho( Proj->Paper, LOC_NONE, 0., 0., 0., 0. );
     CurrAction = 0;
     if( Proj->FileName && *Proj->FileName ) {
 	ProjTitle( Proj->FileName );
@@ -421,7 +421,7 @@ static int GetAction( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
 
     case O_TEXT :
 	if( !CheckMenu )	return 1;
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	(void)EditText( &Obj->OL_Data.O_Text->T_String );
 	PushUndo();
@@ -471,7 +471,7 @@ static int GetAction( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
     if( !Done ) {
 	if( Obj->OL_Header.OH_Kind == O_TEXTPATH ) {
 	    if( !CheckMenu )	return 1;
-	    O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	    O = CopyObject( Obj, 0., 0. );
 	    AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	    (void)EditText( &Obj->OL_Data.O_TextPath->T_String );
 	    PushUndo();
@@ -636,15 +636,15 @@ CheckCommand :
     CurrAction = Cmd;
     switch( Cmd ) {
     case CURVE_GAD :
-	SetEcho( Proj->Paper, LOC_CURVE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	SetEcho( Proj->Paper, LOC_CURVE, 0., 0., 0., 0. );
 	break;
     case MOVE_GAD :
     case SPLIT_GAD :
 	if( (Cmd != SPLIT_GAD) && NeedSplit ) {
-	    SetEcho( Proj->Paper, LOC_ANCH, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	    SetEcho( Proj->Paper, LOC_ANCH, 0., 0., 0., 0. );
 	}
 	else {
-	    SetEcho( Proj->Paper, LOC_POINT, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	    SetEcho( Proj->Paper, LOC_POINT, 0., 0., 0., 0. );
 	}
 	break;
 
@@ -675,7 +675,7 @@ CheckCommand :
 
     case CUT_GAD :
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
@@ -722,7 +722,7 @@ CheckCommand :
 
     case JOIN_GAD :
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
@@ -769,7 +769,7 @@ CheckCommand :
 	    return 1;
 	}
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 	NumPoints--;
@@ -836,7 +836,7 @@ CheckCommand :
 	D1 = 1.0 + D1 / sqrt( DX3 + DY3 );
 
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
@@ -886,7 +886,7 @@ CheckCommand :
 	D1 = 1.0 + D1 / sqrt( DX3 + DY3 );
 
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
@@ -926,7 +926,7 @@ CheckCommand :
 	D1 = D1 / (D1 + sqrt( DX2 + DY2 ));
 
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
@@ -945,7 +945,7 @@ CheckCommand :
 
     case SPLINE_GAD :
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 	PX0 = O_Points[2*Index  ]; PY0 = O_Points[2*Index+1];
@@ -1050,7 +1050,7 @@ CheckCommand :
 
     case USPLINE_GAD :
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
@@ -1135,7 +1135,7 @@ CheckCommand :
 static void SetEcho2( float X, float Y, float X1, float Y1 )
 {
     if( (X == X1) && (Y == Y1) ) {
-	SetEcho( Proj->Paper, LOC_LINE, X, Y, ITOF(0), ITOF(0) );
+	SetEcho( Proj->Paper, LOC_LINE, X, Y, 0., 0. );
     }
     else {
 	SetEcho( Proj->Paper, LOC_2LINE, X, Y, X1, Y1 );

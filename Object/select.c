@@ -387,8 +387,8 @@ static int PolySelected(	float *Poly, int n, float X, float Y,
 
     n = _vp_flatten( Proj->Paper, Poly, n, CheckInside, &Poly );
 
-    vp_vtog( Proj->Paper, ITOF(0), ITOF(0), &tx, &y1 );
-    vp_vtog( Proj->Paper, ITOF(0), weight, &tx, &y2 );
+    vp_vtog( Proj->Paper, 0., 0., &tx, &y1 );
+    vp_vtog( Proj->Paper, 0., weight, &tx, &y2 );
     Dist = y2 - y1;	if( Dist < 0 )	Dist = -Dist;
     if( Dist < DISTANCE )	Dist = DISTANCE;
 

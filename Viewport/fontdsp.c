@@ -184,7 +184,7 @@ static int fnt_extent(	int vp, int ch, float sine, float cosine,
     n = font->Data[ch].NumPoints;
     Points = font->Data[ch].Points;
     if( !n ) {
-	x = ITOF(0);
+	x = 0.;
 	y = font->Desc.FontBot;
 	tx = font->Desc.FontWidth;
 	ty = font->Desc.FontTop;
@@ -242,14 +242,14 @@ static int CharRender(	int vp, int ch, float sine, float cosine,
 
     /* See if the edge is OK */
     if( (_f_EdgeType != E_NONE) &&
-	((_f_EdgeWidth > ITOF(0)) || (_f_EdgeVal != _f_FillVal)) )
+	((_f_EdgeWidth > 0.) || (_f_EdgeVal != _f_FillVal)) )
     {
 	return 0;
     }
 
     /* For now, can only render non-slanted, non-rotated characters */
-    if( (sine != ITOF(0)) || (cosine != ITOF(1)) ||
-	(slantsine != ITOF(0)) || (slantcosine != ITOF(1)) )
+    if( (sine != 0.) || (cosine != 1.) ||
+	(slantsine != 0.) || (slantcosine != 1.) )
     {
 	return 0;
     }
@@ -311,8 +311,8 @@ static int fnt_render(	int vp, int ch, float sine, float cosine,
     r = 0;
 
     /* Scale, slant, rotate, and translate the char */
-    xmin = ymin = ITOF(1000000);
-    xmax = ymax = ITOF(-1000000);
+    xmin = ymin = 1000000.;
+    xmax = ymax = -1000000.;
     for( i = 0; i < n; i++ ) {
 	if( GET_IND( Points, i ) ) {
 	    NewPoints[2*i] = Points[2*i];
@@ -521,7 +521,7 @@ int fnt_strpath(	int vp,
     ch = *str++;
 
     /* Get next escape sequences */
-    adjust = ITOF(0);
+    adjust = 0.;
     while( *str == '\\' ) {
 	str++;
 	Cmd = GetEscape( &str, Parm );
@@ -566,13 +566,13 @@ int fnt_strpath(	int vp,
 	    while( dist >= width ) {
 		if( xscale < 0 ) {
 		    r = (*Renderer)( vp, ch, sine, cosine,
-				ITOF(0), ITOF(1),
+				0., 1.,
 				flat[2*currp], flat[2*currp+1],
 				xscale, yscale, font, render );
 		}
 		else {
 		    r = (*Renderer)( vp, ch, sine, cosine,
-				ITOF(0), ITOF(1),
+				0., 1.,
 				currx, curry,
 				xscale, yscale, font, render );
 		}
@@ -590,7 +590,7 @@ int fnt_strpath(	int vp,
 		    goto EndRender;
 		}
 
-		adjust = ITOF(0);
+		adjust = 0.;
 		while( *str == '\\' ) {
 		    str++;
 		    Cmd = GetEscape( &str, Parm );
@@ -664,7 +664,7 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 
     sine = isin( angle );	cosine = icos( angle );
     rotsine = sine;		rotcosine = cosine;
-    slantsine = ITOF(0);	slantcosine = ITOF(1);
+    slantsine = 0.;	slantcosine = 1.;
 
     xinc = -FMUL(ysize,sine);	yinc = FMUL(ysize,cosine);
     startx = xpos;		starty = ypos;
@@ -676,7 +676,7 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
     yscale = FDIV(ysize, fh );
     aspect = FDIV(xsize,ysize);
 
-    hspace = vspace = wspace = ITOF(0);
+    hspace = vspace = wspace = 0.;
 
     while( *str ) {
 	ch = *str++;
@@ -725,8 +725,8 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 		case ID2('s','l') :
 		    /* Slant */
 		    slantangle = DTOF( atof( Parm ) );
-		    if( slantangle < ITOF(-75) )	slantangle = ITOF(-75);
-		    if( slantangle > ITOF(75) )		slantangle = ITOF(75);
+		    if( slantangle < -75. )	slantangle = -75.;
+		    if( slantangle > 75. )		slantangle = 75.;
 		    slantsine = isin(slantangle);
 		    slantcosine = icos(slantangle);
 		    break;
@@ -863,7 +863,7 @@ void fnt_bounds(	float xpos, float ypos, float angle,
     _fnt_ymin = _fnt_ymax = ypos;
 
     Renderer = fnt_extent;
-    (void)fnt_str( 0, xpos, ypos, ITOF(0), xscale, yscale, str, font, 0 );
+    (void)fnt_str( 0, xpos, ypos, 0., xscale, yscale, str, font, 0 );
     Renderer = fnt_render;
 
     /* Order in points is: xmin ymin xmax ymin xmax ymax xmin ymax */

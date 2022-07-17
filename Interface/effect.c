@@ -36,7 +36,7 @@ static float
 static float
     Matrix[4][4],			/* The pre-persp. matrix */
     CentX, CentY,			/* Center of selection */
-    EyeZ = ITOF(1),			/* Eye Z distance */
+    EyeZ = 1.,			/* Eye Z distance */
     PreX, PreY,				/* Pre-motion */
     RotX, RotY, RotZ,			/* Rotation */
     PostX, PostY, PostZ;		/* Post-motion */
@@ -153,7 +153,7 @@ void DoFitCurve( void )
 	}
 
 	/* Save the undo state */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 
 	/* Flatten the path */
@@ -342,7 +342,7 @@ int XForm( float Point[3], float Mat[4][4] )
 	+FMUL(Point[2],Mat[2][2])+Mat[2][3];
     W = FMUL(Point[0],Mat[3][0])+FMUL(Point[1],Mat[3][1])
 	+FMUL(Point[2],Mat[3][2])+Mat[3][3];
-    if( W == ITOF(0) )	return 0;
+    if( W == 0. )	return 0;
     Point[0] = FDIV(X,W);
     Point[1] = FDIV(Y,W);
     Point[2] = FDIV(Z,W);
@@ -359,13 +359,13 @@ void PerspPoint( float *X, float *Y )
 
     Pnt[0] = *X;
     Pnt[1] = *Y;
-    Pnt[2] = ITOF(0);
+    Pnt[2] = 0.;
     if( !XForm( Pnt, Matrix ) ) {
-	Pnt[0] = Pnt[1] = Pnt[2] = ITOF(0);
+	Pnt[0] = Pnt[1] = Pnt[2] = 0.;
     }
 
     den = Pnt[2] + EyeZ;		/* Point distance */
-    if( den == ITOF(0) ) {
+    if( den == 0. ) {
 	/* Oops - divide by zero! */
 	*X = CentX;
 	*Y = CentY;
@@ -408,11 +408,11 @@ static void Identity( float Res[4][4] )
 
     for( i = 0; i < 4; i++ ) {
 	for( j = 0; j < 4; j++ ) {
-	    Res[i][j] = ITOF(0);
+	    Res[i][j] = 0.;
 	}
     }
     for( i = 0; i < 4; i++ ) {
-	Res[i][i] = ITOF(1);
+	Res[i][i] = 1.;
     }
 }
 
@@ -478,7 +478,7 @@ static void SetMatrix( void )
 	UMat[4][4];
 
     /* Move to origin */
-    XLate( TMat, PreX-CentX, PreY-CentY, ITOF(0) );
+    XLate( TMat, PreX-CentX, PreY-CentY, 0. );
 
     /* Rotate about X, then Y, then Z */
     RotateX( UMat, RotX );
@@ -582,7 +582,7 @@ static void HighPersp( ObjectList Obj )
 		PerspPoint( Bez+4, Bez+5 );
 		PerspPoint( Bez+6, Bez+7 );
 		PerspPoint( Bez+8, Bez+9 );
-		vp_bez( Proj->Paper, Bez, 5, 0, 1, 255, 0, ITOF(0), 0, 0 );
+		vp_bez( Proj->Paper, Bez, 5, 0, 1, 255, 0, 0., 0, 0 );
 		i += 4;
 	    }
 	}
@@ -617,7 +617,7 @@ static void RefreshPersp( void )
 
 
 #define	MOVE_INC	DTOF(0.25)
-#define	ROT_INC		ITOF(5)
+#define	ROT_INC		5.
 
 static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 {
@@ -742,9 +742,9 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 
     case 25:
 	/* Reset values */
-	RotX = RotY = RotZ = ITOF(0);
-	PostX = PostY = PostZ = ITOF(0);
-	EyeZ = ITOF(1);
+	RotX = RotY = RotZ = 0.;
+	PostX = PostY = PostZ = 0.;
+	EyeZ = 1.;
 	sprintf( XRotBuff, G_FORMAT, FTOD(RotX) );
 	sprintf( YRotBuff, G_FORMAT, FTOD(RotY) );
 	sprintf( ZRotBuff, G_FORMAT, FTOD(RotZ) );
@@ -827,7 +827,7 @@ void DoPerspective( void )
     SelectExtent( &WarpX, &WarpY, &WarpW, &WarpH );
     CentX = (WarpX+WarpW) / 2;
     CentY = (WarpY+WarpH) / 2;
-    PreX = PreY = ITOF(0);
+    PreX = PreY = 0.;
     WarpW -= WarpX; WarpH -= WarpY;
 
     sprintf( XRotBuff, G_FORMAT, FTOD(RotX) );
@@ -923,8 +923,8 @@ void WarpPoint( float *X, float *Y )
     /* [TX,TY] are the parametric coordinates of [X,Y] */
     TX = FDIV(*X-WarpX,WarpW);
     TY = FDIV(*Y-WarpY,WarpH);
-    TX1 = ITOF(1) - TX;
-    TY1 = ITOF(1) - TY;
+    TX1 = 1. - TX;
+    TY1 = 1. - TY;
 
     if( TX <= DTOF(0.3333333) ) {
 	_vp_deboor( WarpPoly+32, TY1, &AX, &AY );
@@ -958,8 +958,8 @@ void WarpPoint( float *X, float *Y )
 	NY = 3*(TY-DTOF(0.6666667));
     }
 
-    TX1 = ITOF(1) - NX;
-    TY1 = ITOF(1) - NY;
+    TX1 = 1. - NX;
+    TY1 = 1. - NY;
 
     X1 = FMUL(TX1,AX) + FMUL(NX,BX);
     Y1 = FMUL(TX1,AY) + FMUL(NX,BY);
@@ -980,7 +980,7 @@ static void ShowWarpPoly( void )
     InverseVid();
     Highlighting = 1;
     SetLinePat( 0xF0F0 );
-    vp_bez( Proj->Paper, WarpPoly, 20, 0, 1, 255, 0, ITOF(0), 0, 0 );
+    vp_bez( Proj->Paper, WarpPoly, 20, 0, 1, 255, 0, 0., 0, 0 );
     SetLinePat( 0xFFFF );
     Highlighting = 0;
 
@@ -1052,7 +1052,7 @@ static void WarpSub( float *Points, int n, int Closed )
 	    WarpPoint( Bez + 4, Bez + 5 );
 	    WarpPoint( Bez + 6, Bez + 7 );
 	    WarpPoint( Bez + 8, Bez + 9 );
-	    vp_bez( Proj->Paper, Bez, 5, 0, 1, 255, 0, ITOF(0), 0, 0 );
+	    vp_bez( Proj->Paper, Bez, 5, 0, 1, 255, 0, 0., 0, 0 );
 	}
     }
 }
@@ -1228,14 +1228,14 @@ void WarpHandler( int VP, int Cmd, int X, int Y )
 		PointAnchPoly = WhichMove;
 		break;
 	    }
-	    SetEcho( Proj->Paper, Echo, ITOF(0),ITOF(0),ITOF(0),ITOF(0) );
+	    SetEcho( Proj->Paper, Echo, 0.,0.,0.,0. );
 	}
 	break;
 
     case MOUSE_RELEASE :
 	if( !Moving )	break;
 
-	SetEcho( Proj->Paper, LOC_NONE, ITOF(0),ITOF(0),ITOF(0),ITOF(0) );
+	SetEcho( Proj->Paper, LOC_NONE, 0.,0.,0.,0. );
 
 	vp_gtov( Proj->Paper, X, Y, &PX, &PY );
 	GridSnap( &PX, &PY );
@@ -1282,7 +1282,7 @@ void WarpHandler( int VP, int Cmd, int X, int Y )
 
     case CANCEL :
 	if( Moving ) {
-	    SetEcho( Proj->Paper, LOC_NONE, ITOF(0),ITOF(0),ITOF(0),ITOF(0) );
+	    SetEcho( Proj->Paper, LOC_NONE, 0.,0.,0.,0. );
 	    Moving = WhichMove = 0;
 	}
 	else {
@@ -1617,10 +1617,10 @@ void DoBlend( void )
     }
 
     /* Actually do the blend */
-    t0 = ITOF(GList[B_START].IVal)/100;
-    tot = ITOF(GList[B_END].IVal - GList[B_START].IVal) / 100;
+    t0 = GList[B_START].IVal/100.;
+    tot = (GList[B_END].IVal - GList[B_START].IVal) / 100.;
     if( Steps > 3 )	inc = tot / (Steps-3);
-    else		inc = ITOF(0);
+    else		inc = 0.;
 
     w1 = Obj1->OL_Header.OH_Weight;
     w2 = Obj2->OL_Header.OH_Weight;

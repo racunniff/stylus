@@ -93,7 +93,7 @@ void ScaleFrom( float *X, float *Y )
 void PointToAngle( float *X, float *Y )
 {
     *X = i_atan2( *Y - AnchorY1, *X - AnchorX1 ) - AnchorX2;
-    if( ((RotType & ROT_MASK) == ROT_INCR) && (RotAngle != ITOF(0)) ) {
+    if( ((RotType & ROT_MASK) == ROT_INCR) && (RotAngle != 0.) ) {
 	*X = RotAngle * FTOI( FDIV( *X, RotAngle ) );
     }
 }
@@ -151,7 +151,7 @@ void ShiftMove( float *X, float *Y )
 
     TX = *X - ShiftX;	TY = *Y - ShiftY;
     Angle = i_atan2( TY, TX );
-    while( Angle < ITOF(0) )	Angle += ITOF(360);
+    while( Angle < 0. )	Angle += 360.;
 
     Octant = FTOI(Angle+DTOF(22.5))/45;
     switch( Octant ) {
@@ -250,7 +250,7 @@ static void DisplayPoly( float *p, int n, int k )
 		for( j = 2; j < 10; j += 2 ) {
 		    DoXForm( EchoPoly + j, EchoPoly + j + 1 );
 		}
-		vp_bez( Proj->Paper, EchoPoly, 5, 0, 1, 255, 0, ITOF(0), 0, 0 );
+		vp_bez( Proj->Paper, EchoPoly, 5, 0, 1, 255, 0, 0., 0, 0 );
 		i += 3;
 	    }
 	}
@@ -407,8 +407,8 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
     case LOC_SIZE :
 	DX = X;	DY = Y;
 	PointToScale( &DX, &DY );
-	XForm[0] = DX;		XForm[1] = ITOF(0);
-	XForm[2] = ITOF(0);	XForm[3] = DY;
+	XForm[0] = DX;		XForm[1] = 0.;
+	XForm[2] = 0.;	XForm[3] = DY;
 	XForm[4] = -FMUL(AnchorX1,DX) + AnchorX1;
 	XForm[5] = -FMUL(AnchorY1,DY) + AnchorY1;
 
@@ -461,16 +461,16 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 		DisplayXForm( Curr->SL_Object );
 	    }
 	}
-	if( Coords ) UpdateCoords( Angle, ITOF(0), 0 );
+	if( Coords ) UpdateCoords( Angle, 0., 0 );
 	break;
 
     case LOC_HSIZE :
 	DX = X;
 	PointToScale( &DX, &Y );
-	XForm[0] = DX;		XForm[1] = ITOF(0);
-	XForm[2] = ITOF(0);	XForm[3] = ITOF(1);
+	XForm[0] = DX;		XForm[1] = 0.;
+	XForm[2] = 0.;	XForm[3] = 1.;
 	XForm[4] = -FMUL(AnchorX1,DX) + AnchorX1;
-	XForm[5] = ITOF(0);
+	XForm[5] = 0.;
 
 	if( FastEdit ) {
 	    DisplayPoly( EchoPoly, 4, 1 );
@@ -486,9 +486,9 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
     case LOC_VSIZE :
 	DY = Y;
 	PointToScale( &X, &DY );
-	XForm[0] = ITOF(1);	XForm[1] = ITOF(0);
-	XForm[2] = ITOF(0);	XForm[3] = DY;
-	XForm[4] = ITOF(0);
+	XForm[0] = 1.;	XForm[1] = 0.;
+	XForm[2] = 0.;	XForm[3] = DY;
+	XForm[4] = 0.;
 	XForm[5] = -FMUL(AnchorY1,DY) + AnchorY1;
 
 	if( FastEdit ) {
@@ -519,8 +519,8 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	    if( FSIGN(DX) == FSIGN(DY) )	TY = TX;
 	    else				TY = -TX;
 	}
-	XForm[0] = TX;	XForm[1] = ITOF(0);
-	XForm[2] = ITOF(0);	XForm[3] = TY;
+	XForm[0] = TX;	XForm[1] = 0.;
+	XForm[2] = 0.;	XForm[3] = TY;
 	XForm[4] = -FMUL(AnchorX1,TX) + AnchorX1;
 	XForm[5] = -FMUL(AnchorY1,TY) + AnchorY1;
 
@@ -543,8 +543,8 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 					X + AnchorX2, Y + AnchorY2,	0 );
 	}
 	else {
-	    XForm[0] = ITOF(1);	XForm[1] = ITOF(0);
-	    XForm[2] = ITOF(0);	XForm[3] = ITOF(1);
+	    XForm[0] = 1.;	XForm[1] = 0.;
+	    XForm[2] = 0.;	XForm[3] = 1.;
 	    XForm[4] = X - AnchorX1;
 	    XForm[5] = Y - AnchorY1;
 
@@ -559,14 +559,14 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	if( AnchorY1 != AnchorY2 )
 	    TX = FDIV(X - AnchorX1,AnchorY1-AnchorY2);
 	else
-	    TX = ITOF(0);
+	    TX = 0.;
 	if( AnchorX1 != AnchorX2 )
 	    TY = FDIV(Y - AnchorY1,AnchorX1-AnchorX2);
 	else
-	    TY = ITOF(0);
+	    TY = 0.;
 
-	XForm[0] = ITOF(1);	XForm[1] = TY;
-	XForm[2] = TX;		XForm[3] = ITOF(1);
+	XForm[0] = 1.;	XForm[1] = TY;
+	XForm[2] = TX;		XForm[3] = 1.;
 	XForm[4] = -FMUL(TX,AnchorY2);
 	XForm[5] = -FMUL(TY,AnchorX2);
 	if( FastEdit ) {
@@ -589,10 +589,10 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 
 	XForm[0] = Cos2 - Sin2;
 	XForm[2] = 2*SinCos;
-	XForm[4] = FMUL(-Cos2+Sin2+ITOF(1),AnchorX1) - 2*FMUL(SinCos,AnchorY1);
+	XForm[4] = FMUL(-Cos2+Sin2+1.,AnchorX1) - 2*FMUL(SinCos,AnchorY1);
 	XForm[1] = 2*SinCos;
 	XForm[3] = Sin2 - Cos2;
-	XForm[5] = FMUL(-Sin2+Cos2+ITOF(1),AnchorY1) - 2*FMUL(SinCos,AnchorX1);
+	XForm[5] = FMUL(-Sin2+Cos2+1.,AnchorY1) - 2*FMUL(SinCos,AnchorX1);
 
 	SetLinePat( 0xF0F0 );
 	vp_line( Proj->Paper, 2*AnchorX1-X, 2*AnchorY1-Y, X, Y );
@@ -606,7 +606,7 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 		DisplayXForm( Curr->SL_Object );
 	    }
 	}
-	if( Coords ) UpdateCoords( Angle, ITOF(0), 0 );
+	if( Coords ) UpdateCoords( Angle, 0., 0 );
 	break;
 
     case LOC_CHAR :
@@ -623,7 +623,7 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	    EchoPoly[5] = Y;
 	    EchoPoly[6] = Curve4 + X - Curve2;
 	    EchoPoly[7] = Curve5 + Y - Curve3;
-	    vp_bez( Proj->Paper, EchoPoly, 5, 0, 1, 255, 0, ITOF(0), 0, 0 );
+	    vp_bez( Proj->Paper, EchoPoly, 5, 0, 1, 255, 0, 0., 0, 0 );
 	}
 	else {
 	    EchoPoly[6] = Curve0 + X - Curve2;
@@ -632,7 +632,7 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	    EchoPoly[9] = EchoPoly[13] = Y;
 	    EchoPoly[14] = Curve4 + X - Curve2;
 	    EchoPoly[15] = Curve5 + Y - Curve3;
-	    vp_bez( Proj->Paper, EchoPoly, 10, 0, 1, 255, 0, ITOF(0), 0, 0 );
+	    vp_bez( Proj->Paper, EchoPoly, 10, 0, 1, 255, 0, 0., 0, 0 );
 	}
 	if( Coords )	UpdateCoords( X, Y, 1 );
 	break;
@@ -640,27 +640,27 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
     case LOC_ANCH :
 	EchoPoly[8] = EchoPoly[12] = X;
 	EchoPoly[9] = EchoPoly[13] = Y;
-	vp_bez( Proj->Paper, EchoPoly, 10, 0, 1, 255, 0, ITOF(0), 0, 0 );
+	vp_bez( Proj->Paper, EchoPoly, 10, 0, 1, 255, 0, 0., 0, 0 );
 	if( Coords )	UpdateCoords( X, Y, 1 );
 	break;
 
     case LOC_POINT :
 	EchoPoly[2*PolyPos] = X;
 	EchoPoly[2*PolyPos+1] = Y;
-	vp_bez( Proj->Paper, EchoPoly, NumPoly, 0, 1, 255, 0, ITOF(0), 0, 0 );
+	vp_bez( Proj->Paper, EchoPoly, NumPoly, 0, 1, 255, 0, 0., 0, 0 );
 	if( Coords )	UpdateCoords( X, Y, 1 );
 	break;
 
     case LOC_BEZ12 :
 	EchoPoly[4] = EchoPoly[6] = X;
 	EchoPoly[5] = EchoPoly[7] = Y;
-	vp_bez( Proj->Paper, EchoPoly, 5, 0, 1, 255, 0, ITOF(0), 0, 0 );
+	vp_bez( Proj->Paper, EchoPoly, 5, 0, 1, 255, 0, 0., 0, 0 );
 	if( Coords )	UpdateCoords( X, Y, 1 );
 	break;
 
     case LOC_BEZ2 :
 	EchoPoly[6] = X;	EchoPoly[7] = Y;
-	vp_bez( Proj->Paper, EchoPoly, 5, 0, 1, 255, 0, ITOF(0), 0, 0 );
+	vp_bez( Proj->Paper, EchoPoly, 5, 0, 1, 255, 0, 0., 0, 0 );
 	if( Coords )	UpdateCoords( X, Y, 1 );
 	break;
     }
@@ -704,10 +704,10 @@ void SetEcho( int VP, int Echo, float X1, float Y1, float X2, float Y2 )
     case LOC_PPOLY :
     case LOC_PSIZE :
 	if( FABS(X2 - X1) < EPSILON ) {
-	    X2 = X1 + ITOF(1);
+	    X2 = X1 + 1.;
 	}
 	if( FABS(Y2 - Y1) < EPSILON ) {
-	    Y2 = Y1 + ITOF(1);
+	    Y2 = Y1 + 1.;
 	}
 	/* FALLTHROUGH */
     case LOC_POLY :
@@ -725,9 +725,9 @@ void SetEcho( int VP, int Echo, float X1, float Y1, float X2, float Y2 )
 		    EchoPoly[0] = X1;		EchoPoly[1] = Y1;
 		}
 		else {
-		    EchoPoly[0] = X1 - ITOF(1);	EchoPoly[1] = Y1 - ITOF(1);
+		    EchoPoly[0] = X1 - 1.;	EchoPoly[1] = Y1 - 1.;
 		}
-		EchoPoly[4] = X1 + ITOF(1);	EchoPoly[5] = Y1 + ITOF(1);
+		EchoPoly[4] = X1 + 1.;	EchoPoly[5] = Y1 + 1.;
 	    }
 	    else {
 		SelectExtent( EchoPoly, EchoPoly+1, EchoPoly+4, EchoPoly+5 );
@@ -792,7 +792,7 @@ void SetEcho( int VP, int Echo, float X1, float Y1, float X2, float Y2 )
 
     case LOC_NONE  :
 	if( (EchoType != LOC_NONE) && (EFlags & 0x01) ) {
-	    UpdateEcho( CurrX, CurrY, ITOF(0), ITOF(0), EchoType, 0x01 );
+	    UpdateEcho( CurrX, CurrY, 0., 0., EchoType, 0x01 );
 	    FromCorner = 0;
 	}
 	EchoType = LOC_NONE;
@@ -1014,7 +1014,7 @@ void SaveEcho( void )
     GAX1 = AnchorX1;	GAY1 = AnchorY1;
     GAX2 = AnchorX2;	GAY2 = AnchorY2;
 
-    SetEcho( Proj->Paper, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+    SetEcho( Proj->Paper, LOC_NONE, 0., 0., 0., 0. );
 }
 
 
@@ -1025,7 +1025,7 @@ void RestoreEcho( void )
     switch( EchoSave ) {
     case LOC_BOX :	case LOC_LINE :
     case LOC_SIZE :
-	SetEcho( Proj->Paper, EchoSave, GAX, GAY, ITOF(0), ITOF(0) );
+	SetEcho( Proj->Paper, EchoSave, GAX, GAY, 0., 0. );
 	break;
 
     case LOC_2LINE :

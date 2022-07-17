@@ -21,9 +21,9 @@
  */
 #include "globals.h"
 
-#define MIN_ANGLE ITOF(11)
-#define MAX_ANGLE ITOF(349)
-#define RIGHT_ANGLE	ITOF(90)
+#define MIN_ANGLE 11.
+#define MAX_ANGLE 349.
+#define RIGHT_ANGLE	90.
 
 
 static void DrawJoin( int vp,
@@ -464,7 +464,7 @@ static void CircleJoin(	int vp,
 
     if( np && (pp % 2) && (lp[pp] != rp) )	return;
 
-    (void)vp_arc( x, y, r, r, ITOF(0), ITOF(0), Poly, 1 );
+    (void)vp_arc( x, y, r, r, 0., 0., Poly, 1 );
     vp_spline( vp, Poly, 20 );
 }
 

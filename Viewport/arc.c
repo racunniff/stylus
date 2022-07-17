@@ -62,23 +62,23 @@ int vp_arc(	float cx, float cy,	/* Center point */
 	q1, q2;		/* Quadrants of the angles */
 
     /* Normalize the angles to 0-359.999... */
-    while( a1 < 0 )		a1 += ITOF(360);
-    while( a2 < 0 )		a2 += ITOF(360);
-    while( a1 >= ITOF(360) )	a1 -= ITOF(360);
-    while( a2 >= ITOF(360) )	a2 -= ITOF(360);
+    while( a1 < 0 )		a1 += 360.;
+    while( a2 < 0 )		a2 += 360.;
+    while( a1 >= 360. )	a1 -= 360.;
+    while( a2 >= 360. )	a2 -= 360.;
 
     /* Get the quadrants */
-    q1 = FTOI( (a1 - ITOF(45)) / 90 );	q2 = FTOI( (a2 - ITOF(45)) / 90 );
+    q1 = FTOI( (a1 - 45.) / 90 );	q2 = FTOI( (a2 - 45.) / 90 );
 
     /* Normalize quadrants to 0-3 (above calculation sometimes yields -1...) */
     q1 = (q1 + 4) % 4;		q2 = (q2 + 4) % 4;
 
     /* Kludge to get around corner case at 0 */
     if( (q1 == 3) && (a1 < 180) ) {
-	a1 += ITOF(360);
+	a1 += 360.;
     }
     if( (q2 == 3) && (a2 < 180) ) {
-	a2 += ITOF(360);
+	a2 += 360.;
     }
 
     if( q1 == q2 ) {
@@ -110,10 +110,10 @@ int vp_arc(	float cx, float cy,	/* Center point */
 	    }
 
 	    /* Get a2 as delta angle, a1 as angle within quadrant */
-	    a2 = a2 - a1;	a1 = a1 - ITOF(90*q1);
+	    a2 = a2 - a1;	a1 = a1 - 90.*q1;
 
 	    /* Calculate percentages */
-	    p1 = a1 / 90;	p2 = a2 / (ITOF(90)-a1);
+	    p1 = a1 / 90;	p2 = a2 / (90.-a1);
 
 	    /* Cut the spline according to percentages */
 	    CutSpline( res + 2*n+2, p1, 1 );
@@ -141,7 +141,7 @@ int vp_arc(	float cx, float cy,	/* Center point */
     }
 
     /* Get a1 as angle within quadrant, p1 as percentage */
-    a1 = a1 - ITOF(90*q1);	p1 = a1 / 90;
+    a1 = a1 - 90.*q;	p1 = a1 / 90;
 
     /* Cut the spline */
     CutSpline( res + 2*n + 2, p1, 1 );
@@ -173,7 +173,7 @@ int vp_arc(	float cx, float cy,	/* Center point */
     }
 
     /* Get a2 as angle within quadrant, p2 as percentage */
-    a2 = a2 - ITOF(90*q2);	p2 = a2 / 90;
+    a2 = a2 - 90.*q2;	p2 = a2 / 90;
 
     /* Cut the spline */
     CutSpline( res + 2*n + 2, p2, 0 );
@@ -195,7 +195,7 @@ static void CutSpline( float *spl, float pct, int after )
 	Q2x, Q2y,
 	Rx, Ry;
 
-    pct1 = ITOF(1) - pct;
+    pct1 = 1. - pct;
     P1x = FMUL(spl[0],pct1) + FMUL(spl[2],pct);
     P1y = FMUL(spl[1],pct1) + FMUL(spl[3],pct);
     P2x = FMUL(spl[2],pct1) + FMUL(spl[4],pct);

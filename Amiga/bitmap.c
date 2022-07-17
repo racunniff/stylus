@@ -64,7 +64,7 @@ int ReadBitmap( char *FullPath, int Interactive, ObjBitmap **FromFile )
 
     OBits = nalloc( sizeof( ObjBitmap ) );
 
-    OBits->XPos = OBits->YPos = ITOF(0);
+    OBits->XPos = OBits->YPos = 0.;
 
     while( 1 ) {
 	/* See if this image already exists... */

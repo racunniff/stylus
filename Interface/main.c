@@ -79,7 +79,7 @@ void HandleEvent( int event, int mx, int my, int item )
     case CANCEL :
 	EndAction();	
 	if( !Proj )	break;
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	DoCommand( CANCEL, 0, 0, CurrGadget );
 	break;
@@ -546,7 +546,7 @@ void DoEditMenu( int Which, int MouseX, int MouseY )
 	if( !Proj->Selected )			break;
 	Val = ObjectModes.OH_FColor;
 	if( Proj->LinePatts[Val] )		FreeList(Proj->LinePatts[Val]);
-	Obj = CopyObject( Proj->Selected->SL_Object, ITOF(0), ITOF(0) );
+	Obj = CopyObject( Proj->Selected->SL_Object, 0., 0. );
 	if( CheckFillStyle( Obj ) ) {
 	    Error( "Can't have nested patterns", (char *)0 );
 	}
@@ -564,7 +564,7 @@ void DoEditMenu( int Which, int MouseX, int MouseY )
 	if( !Proj->LinePatts[Val] )			break;
 
 	/* Add the object to the object list */
-	Obj = CopyObject( Proj->LinePatts[Val], ITOF(0), ITOF(0) );
+	Obj = CopyObject( Proj->LinePatts[Val], 0., 0. );
 	Obj->OL_Header.OH_Layer = Proj->CurrLayer;
 	Obj->OL_Prev = Proj->LastList[Proj->CurrLayer];
 	Obj->OL_Next = 0;
@@ -739,13 +739,13 @@ void DoMViewMenu( int Which )
 	    break;
 	}
 	G = DTOF(atof(Request) / 100.0);
-	if( (G < EPSILON) || (G > ITOF(1600)) )	break;
+	if( (G < EPSILON) || (G > 1600.) )	break;
 
 	WW = FDIV((Proj->P_XMAX - Proj->P_XMIN),G);
 	HH = FDIV((Proj->P_YMAX - Proj->P_YMIN),G);
 	if( WW < 0 )	WW = -WW;
 	if( HH < 0 )	HH = -HH;
-	if( G > ITOF(1) ) {
+	if( G > 1. ) {
 	    /* Zoom in... */
 	    X = (Proj->P_XMAX + Proj->P_XMIN) / 2;
 	    Y = (Proj->P_YMAX + Proj->P_YMIN) / 2;
@@ -1124,7 +1124,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1147,7 +1147,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1168,7 +1168,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1204,7 +1204,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1240,7 +1240,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1260,7 +1260,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
     case KM_PREVEDGE :
@@ -1279,7 +1279,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1315,7 +1315,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
     case KM_PREVFVAL :
@@ -1352,7 +1352,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1372,7 +1372,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
     case KM_PREVEVAL :
@@ -1392,7 +1392,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
     }

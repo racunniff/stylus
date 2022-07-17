@@ -25,7 +25,7 @@
 /*#define	D_SQUARED*/
 
 typedef float float;
-#define	ITOF(a)		((float)a)
+#define	a.		((float)a)
 #define	DTOF(a)		(a)
 #define	FMUL(a,b)	((a)*(b))
 #define	FDIV(a,b)	((a)/(b))
@@ -142,23 +142,23 @@ int FitCurve( float *Poly, float **DPoints, int N, int Closed )
     MIN_SIZE = CurveFit;
     MIN_2 = FMUL(CurveFit,CurveFit);
     FUZZ = CurveFit / 2;
-    if( FUZZ == ITOF(0) ) {
+    if( FUZZ == 0. ) {
 	return -1;
     }
 
     NumRes = ResAlloc = 0;
     Res = 0;
     CurrAng = i_atan2( Poly[3]-Poly[1], Poly[2]-Poly[0] );
-    Break = ITOF(BreakAngle);
+    Break = BreakAngle.;
     for( i = 2, p0 = 0; i < N; i++ ) {
 	PrevAng = CurrAng;
 	CurrAng = i_atan2( Poly[2*i+1]-Poly[2*i-1], Poly[2*i]-Poly[2*i-2] );
 	Ang = CurrAng - PrevAng;
-	if( Ang > ITOF(180) ) {
-	    Ang = ITOF(360) - Ang;
+	if( Ang > 180. ) {
+	    Ang = 360. - Ang;
 	}
-	else if( Ang < ITOF(-180) ) {
-	    Ang = ITOF(360) + Ang;
+	else if( Ang < -180. ) {
+	    Ang = 360. + Ang;
 	}
 	if( Ang < 0 )	Ang = -Ang;
 	if( Ang >= Break ) {
@@ -227,8 +227,8 @@ static void GetParam(	float *Poly, int start, int end,
 	x = Where[i-1] - Where[start];
 	d = Where[i] - Where[start];
 	x = FDIV(t-x,d-x);
-	*tx = FMUL(x0,ITOF(1)-x) + FMUL(x1,x);
-	*ty = FMUL(y0,ITOF(1)-x) + FMUL(y1,x);
+	*tx = FMUL(x0,1.-x) + FMUL(x1,x);
+	*ty = FMUL(y0,1.-x) + FMUL(y1,x);
     }
 }
 
@@ -352,10 +352,10 @@ static int Correct(	float *Poly, float *Lengths,
     c1x = Poly[2*p0]; c1y = Poly[2*p0+1];
     c4x = Poly[2*p3]; c4y = Poly[2*p3+1];
     t0 = Lengths[p0]; len = Lengths[p3] - t0;
-    max = 0; maxdist = ITOF(0);
+    max = 0; maxdist = 0.;
     for( i = p0+1; i < p3; i++ ) {
 	t = FDIV(Lengths[i]-t0,len);
-	t1 = ITOF(1) - t;
+	t1 = 1. - t;
 
 	p00t_x = FMUL(t1,c1x) + FMUL(t,c2x);
 	p00t_y = FMUL(t1,c1y) + FMUL(t,c2y);
@@ -395,7 +395,7 @@ static int Correct(	float *Poly, float *Lengths,
 	t = FDIV(Lengths[i]-t0,len);
 	t += FDIV(Lengths[i+1]-t0,len);
 	t /= 2;
-	t1 = ITOF(1) - t;
+	t1 = 1. - t;
 	p00t_x = FMUL(t1,c1x) + FMUL(t,c2x);
 	p00t_y = FMUL(t1,c1y) + FMUL(t,c2y);
 	p0t1_x = FMUL(t1,c2x) + FMUL(t,c3x);

@@ -167,8 +167,8 @@ void ObjExtent( ObjectList Obj,	float *XMin, float *YMin,
 	*PPoints;
 
     if( Top ) {
-	*XMin = *YMin = ITOF(1000000);
-	*XMax = *YMax = ITOF(-1000000);
+	*XMin = *YMin = 1000000.;
+	*XMax = *YMax = -1000000.;
     }
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -480,7 +480,7 @@ void UnsmoothOne( ObjectList Obj, int Undo )
     case O_O_BEZ :
 	if( Undo ) {
 	    /* Copy the points for undo */
-	    O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	    O = CopyObject( Obj, 0., 0. );
 	}
 
 	Points = Obj->OL_Data.O_Points;
@@ -567,7 +567,7 @@ void SmoothOne( ObjectList Obj, int Undo )
     case O_C_BEZ :
     case O_O_BEZ :
 	if( Undo ) {
-	    O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	    O = CopyObject( Obj, 0., 0. );
 	}
 
 	/* First unsmooth the object */
@@ -1259,7 +1259,7 @@ void MoveOne( ObjectList Obj, float PX, float PY, int Top, int Interactive )
 
     if( Top ) {
 	/* Save old data */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -1356,7 +1356,7 @@ void RotOne(	ObjectList Obj,	float PX, float PY, float Angle,
 
     if( Top ) {
 	/* Save old data */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     if( Top && (RotType & CLONE_OBJ) ) {
@@ -1499,7 +1499,7 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 
     if( Top ) {
 	/* Save old data */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     if( Top && (SizeType & CLONE_OBJ) ) {
@@ -1568,8 +1568,8 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 
 	X2 = FMUL( SX, FMUL(T->T_XSize,icos(T->T_Rot)) );
 	Y2 = FMUL( SY, FMUL(T->T_XSize,isin(T->T_Rot)) );
-	X3 = FMUL( SX, FMUL(T->T_YSize,icos(T->T_Rot+ITOF(90))) );
-	Y3 = FMUL( SY, FMUL(T->T_YSize,isin(T->T_Rot+ITOF(90))) );
+	X3 = FMUL( SX, FMUL(T->T_YSize,icos(T->T_Rot+90.)) );
+	Y3 = FMUL( SY, FMUL(T->T_YSize,isin(T->T_Rot+90.)) );
 
 	T->T_Rot = i_atan2( Y2, X2 );
 	T->T_XSize = TXSign * XSign * DTOF(sqrt(FTOD(FMUL(X2,X2)+FMUL(Y2,Y2))));
@@ -1665,7 +1665,7 @@ void SkewOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 
     if( Top ) {
 	/* Save old data for undo */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -1764,14 +1764,14 @@ void MirrorOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
     /* Establish transformation */
     AX = Cos2 - Sin2;
     BX = 2*SinCos;
-    CX = FMUL(-Cos2+Sin2+ITOF(1),PX) - 2*FMUL(SinCos,PY);
+    CX = FMUL(-Cos2+Sin2+1.,PX) - 2*FMUL(SinCos,PY);
     AY = 2*SinCos;
     BY = Sin2 - Cos2;
-    CY = FMUL(-Sin2+Cos2+ITOF(1),PY) - 2*FMUL(SinCos,PX);
+    CY = FMUL(-Sin2+Cos2+1.,PY) - 2*FMUL(SinCos,PX);
 
     if( Top ) {
 	/* Save old data for undo */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -2006,7 +2006,7 @@ void WarpOne( ObjectList Obj, int Top, int Interactive )
 
     if( Top ) {
 	/* Save old data for undo */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     Points = 0;
@@ -2088,7 +2088,7 @@ void PerspOne( ObjectList Obj, int Clone, int Top, int Interactive )
 
     if( Top || Clone ) {
 	/* Save old data for undo */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	if( Clone ) {
 	    Curr = O; O = Obj; Obj = Curr;
 	    Layer = Proj->CurrLayer;

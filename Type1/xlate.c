@@ -82,7 +82,7 @@ void PV_BeginFont( Font *WhichFont, char *Name )
 
     for( i = 0; i < 224; i++ ) {
 	WhichFont->Data[i].NumPoints = 0;
-	WhichFont->Data[i].Width = ITOF(0);
+	WhichFont->Data[i].Width = 0.;
 	WhichFont->Data[i].Points = 0;
     }
 
