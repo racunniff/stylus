@@ -741,8 +741,8 @@ void DoMViewMenu( int Which )
 	G = (atof(Request) / 100.0);
 	if( (G < EPSILON) || (G > 1600.) )	break;
 
-	WW = FDIV((Proj->P_XMAX - Proj->P_XMIN),G);
-	HH = FDIV((Proj->P_YMAX - Proj->P_YMIN),G);
+	WW = (Proj->P_XMAX - Proj->P_XMIN) / G;
+	HH = (Proj->P_YMAX - Proj->P_YMIN) / G;
 	if( WW < 0 )	WW = -WW;
 	if( HH < 0 )	HH = -HH;
 	if( G > 1. ) {

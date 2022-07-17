@@ -269,8 +269,8 @@ static void MakeRegular( float X1, float Y1, float DX, float DY, float *Poly )
     else {
 	DA = 360. / NumSides;
 	for( i = 0, Angle = 0.; i < NumSides; i++, Angle += DA ) {
-	    Poly[2*i] = X1 + FMUL(DX, icos(Angle));
-	    Poly[2*i+1] = Y1 - FMUL(DY, isin(Angle));
+	    Poly[2*i] = X1 + DX*icos(Angle);
+	    Poly[2*i+1] = Y1 - DY*isin(Angle);
 	}
     }
 }

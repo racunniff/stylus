@@ -272,31 +272,31 @@ static void Forward( float *Mat, int Num, float *XVec, float *YVec )
 
     for( I = 0; I < Num - 2; I++ ) {
 	/* Fill up the band and the last column */
-	Ratio = FDIV( INDEX( Mat, I+1, 1 ), INDEX( Mat, I, 2 ) );
+	Ratio = INDEX( Mat, I+1, 1 ) / INDEX( Mat, I, 2 );
 	INDEX( Mat, I+1, 1 ) = 0.;
 	INDEX( Mat, I+1, 2 ) =		INDEX( Mat, I+1, 2 )
-				-	FMUL( Ratio, INDEX( Mat, I, 3 ) );
+				-	Ratio*INDEX( Mat, I, 3 );
 	INDEX( Mat, I+1, 4 ) =		INDEX( Mat, I+1, 4 )
-				-	FMUL( Ratio, INDEX( Mat, I, 4 ) );
+				-	Ratio*INDEX( Mat, I, 4 );
 	XVec[ I+1 ] = XVec[ I+1 ] - FMUL( Ratio, XVec[ I ] );
 	YVec[ I+1 ] = YVec[ I+1 ] - FMUL( Ratio, YVec[ I ] );
 
 	/* Fix the last row */
-	Ratio = FDIV( INDEX( Mat, I, 0 ), INDEX( Mat, I, 2 ) );
+	Ratio = INDEX( Mat, I, 0 ) / INDEX( Mat, I, 2 );
 	INDEX( Mat, I, 0 ) = 0.;
 	INDEX( Mat, I+1, 0 ) =		INDEX( Mat, I+1, 0 )
-				-	FMUL( Ratio, INDEX( Mat, I, 3 ) );
+				-	Ratio*INDEX( Mat, I, 3 );
 	INDEX( Mat, Num-1, 0 ) = 	INDEX( Mat, Num-1, 0 )
-				-	FMUL( Ratio, INDEX( Mat, I, 4 ) );
+				-	Ratio*INDEX( Mat, I, 4 );
 	XVec[ Num - 1 ] = XVec[ Num-1 ] - FMUL( Ratio, XVec[ I ] );
 	YVec[ Num - 1 ] = YVec[ Num-1 ] - FMUL( Ratio, YVec[ I ] );
     }
 
     /* Fix the last number in the last column */
-    Ratio = FDIV( INDEX( Mat, Num-2, 0 ), INDEX( Mat, Num-2, 2 ) );
+    Ratio = INDEX( Mat, Num-2, 0 ) / INDEX( Mat, Num-2, 2 );
     INDEX( Mat, Num-2, 0 ) = 0.;
     INDEX( Mat, Num-1, 0 ) =		INDEX( Mat, Num-1, 0 )
-				-	FMUL( Ratio, INDEX( Mat, Num-2, 4 ) );
+				-	Ratio*INDEX( Mat, Num-2, 4 );
     XVec[ Num - 1 ] = XVec[ Num-1 ] - FMUL( Ratio, XVec[ Num-2 ] );
     YVec[ Num - 1 ] = YVec[ Num-1 ] - FMUL( Ratio, YVec[ Num-2 ] );
 }
@@ -311,8 +311,8 @@ static void Backward(	float *Mat, int Num,
     int
 	I;
 
-    XRes[ Num - 1 ] = FDIV( XVec[ Num - 1 ], INDEX( Mat, Num-1, 0 ) );
-    YRes[ Num - 1 ] = FDIV( YVec[ Num - 1 ], INDEX( Mat, Num-1, 0 ) );
+    XRes[ Num - 1 ] = XVec[ Num - 1 ] / INDEX( Mat, Num-1, 0 );
+    YRes[ Num - 1 ] = YVec[ Num - 1 ] / INDEX( Mat, Num-1, 0 );
 
     for( I = Num - 2; I >= 0; I-- ) {
 	Sum  = XRes[Num - 1] * INDEX( Mat, I, 4 );
@@ -851,8 +851,8 @@ void _vp_fatline(	int vp, float *PPoints, int N, int close,
 
 	    Rad = FMUL( EdgeWidth/2, PV_SQRT_2 );
 
-	    CosA = FMUL( icos( Ang ), Rad );
-	    SinA = FMUL( isin( Ang ), Rad );
+	    CosA = icos( Ang ) * Rad;
+	    SinA = isin( Ang ) * Rad;
 
 	    Poly[0] = Ends[0] + CosA;
 	    Poly[1] = Ends[1] + SinA;
@@ -869,8 +869,8 @@ void _vp_fatline(	int vp, float *PPoints, int N, int close,
 				PPoints[2*N-2] - PPoints[2*N-4] );
 	    Ang += 45.;
 
-	    CosA = FMUL( icos( Ang ), Rad );
-	    SinA = FMUL( isin( Ang ), Rad );
+	    CosA = icos( Ang ) * Rad;
+	    SinA = isin( Ang ) * Rad;
 
 	    Poly[0] = Ends[2] + CosA;
 	    Poly[1] = Ends[3] + SinA;

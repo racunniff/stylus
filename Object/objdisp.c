@@ -528,20 +528,20 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
 	    switch( Grad->GradType ) {
 	    case G_CONIC :
 		t1 = Angle + (1.-t)*180;
-		StaticPoints[2] = ObjX + FMUL(RadX,icos(t1));
-		StaticPoints[3] = ObjY - FMUL(RadY,isin(t1));
+		StaticPoints[2] = ObjX + RadX*icos(t1);
+		StaticPoints[3] = ObjY - RadY*isin(t1);
 		t1 = Angle + (1.-tn)*180;
-		StaticPoints[4] = ObjX + FMUL(RadX,icos(t1));
-		StaticPoints[5] = ObjY - FMUL(RadY,isin(t1));
+		StaticPoints[4] = ObjX + RadX*icos(t1);
+		StaticPoints[5] = ObjY - RadY*isin(t1);
 		vp_bez( VP, StaticPoints, 3, 1,
 			0, 0, 0, 0.,
 			F_CMYK, CMYK_TO_I(c,m,y,k) );
 		t1 = Angle - (1.-t)*180;
-		StaticPoints[2] = ObjX + FMUL(RadX,icos(t1));
-		StaticPoints[3] = ObjY - FMUL(RadY,isin(t1));
+		StaticPoints[2] = ObjX + RadX*icos(t1);
+		StaticPoints[3] = ObjY - RadY*isin(t1);
 		t1 = Angle - (1.-tn)*180;
-		StaticPoints[4] = ObjX + FMUL(RadX,icos(t1));
-		StaticPoints[5] = ObjY - FMUL(RadY,isin(t1));
+		StaticPoints[4] = ObjX + RadX*icos(t1);
+		StaticPoints[5] = ObjY - RadY*isin(t1);
 		vp_bez( VP, StaticPoints, 3, 1,
 			0, 0, 0, 0.,
 			F_CMYK, CMYK_TO_I(c,m,y,k) );

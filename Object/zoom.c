@@ -130,8 +130,8 @@ void ZoomOut( void )
 	XDiff,
 	YDiff;
 
-    XDiff = FDIV( (Proj->PaperMaxX - Proj->PaperMinX), 2. );
-    YDiff = FDIV( (Proj->PaperMaxY - Proj->PaperMinY), 2. );
+    XDiff = (Proj->PaperMaxX - Proj->PaperMinX) / 2.;
+    YDiff = (Proj->PaperMaxY - Proj->PaperMinY) / 2.;
     DoZoom(	Proj->PaperMinX - XDiff,
 		Proj->PaperMinY - YDiff,
 		Proj->PaperMaxX + XDiff,

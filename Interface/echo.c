@@ -375,8 +375,8 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	SinCos,
 	CosX, SinX;
 
-#define XPOINT(CX,X,Y)	((CX) + FMUL((X), CosX) - FMUL((Y), SinX))
-#define YPOINT(CY,X,Y)	((CY) - FMUL((Y), CosX) - FMUL((X), SinX))
+#define XPOINT(CX,X,Y)	((CX) + (X)*CosX - (Y)*SinX)
+#define YPOINT(CY,X,Y)	((CY) - (Y)*CosX - (X)*SinX)
 
     InverseVid();	SetLinePat( 0xFFFF );
     Highlighting = 1;

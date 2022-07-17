@@ -377,8 +377,8 @@ void PerspPoint( float *X, float *Y )
     dy = Pnt[1] - CentY;
 
     /* Calculate result */
-    *X = FDIV(FMUL(EyeZ,dx),den) + CentX;
-    *Y = FDIV(FMUL(EyeZ,dy),den) + CentY;
+    *X = (EyeZ*dx)/den + CentX;
+    *Y = (EyeZ*dy)/den + CentY;
 }
 
 

@@ -1566,10 +1566,10 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	SX *= XSign;		SY *= YSign;
 	T->T_XSize *= TXSign;	T->T_YSize *= TYSign;
 
-	X2 = FMUL( SX, FMUL(T->T_XSize,icos(T->T_Rot)) );
-	Y2 = FMUL( SY, FMUL(T->T_XSize,isin(T->T_Rot)) );
-	X3 = FMUL( SX, FMUL(T->T_YSize,icos(T->T_Rot+90.)) );
-	Y3 = FMUL( SY, FMUL(T->T_YSize,isin(T->T_Rot+90.)) );
+	X2 = SX*T->T_XSize*icos(T->T_Rot);
+	Y2 = SY*T->T_XSize*isin(T->T_Rot);
+	X3 = SX*T->T_YSize*icos(T->T_Rot+90.);
+	Y3 = SY*T->T_YSize*isin(T->T_Rot+90.);
 
 	T->T_Rot = i_atan2( Y2, X2 );
 	T->T_XSize = TXSign * XSign * (sqrt((FMUL(X2,X2)+FMUL(Y2,Y2))));

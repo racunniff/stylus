@@ -420,7 +420,7 @@ static void DrawLine(	int vp,
 
     lenx = lx2 - lx1;	leny = ly2 - ly1;
     d1 = (lenx);	d2 = (leny);
-    length = FDIV( ( sqrt( d1*d1 + d2*d2) ), w);
+    length = sqrtf( d1*d1 + d2*d2) / w;
     tx1=x1; ty1=y1; tx4=x4; ty4=y4;
 
     while( length > 0 ) {
@@ -510,10 +510,10 @@ static void MakeFatLine(	float x1, float y1, float x2, float y2,
     angle = i_atan2( y2 - y1, x2 - x1 );
     width /= 2;
 
-    *dy = sin1 = FMUL(width, isin( angle + RIGHT_ANGLE ));
-    sin2 = FMUL( width, isin( angle - RIGHT_ANGLE ) );
-    *dx = cos1 = FMUL( width, icos( angle + RIGHT_ANGLE ) );
-    cos2 = FMUL( width, icos( angle - RIGHT_ANGLE ) );
+    *dy = sin1 = width*isin( angle + RIGHT_ANGLE );
+    sin2 = width*isin( angle - RIGHT_ANGLE );
+    *dx = cos1 = width*icos( angle + RIGHT_ANGLE );
+    cos2 = width*icos( angle - RIGHT_ANGLE );
 
     res[0] = x1 + cos1;		res[1] = y1 + sin1;
     res[2] = x2 + cos1;		res[3] = y2 + sin1;
