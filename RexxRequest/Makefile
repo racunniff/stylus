@@ -1,13 +1,11 @@
 HDRS=request.h
-OBJS=_main.o main.o nalloc.o request.o rexx.o
+OBJS=main.o nalloc.o request.o rexx.o
 
-CC=sc
-CFLAGS=opt
+CC=m68k-amigaos-gcc
+CFLAGS=-O2 -I../Include
 
 RexxRequest:	$(OBJS)
-	slink with rx.with
-
-_main.o		: _main.c
+	$(CC) -o $@ $^ 
 
 main.o		: main.c	$(HDRS)
 

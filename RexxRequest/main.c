@@ -22,8 +22,8 @@
 #include "request.h"
 
 char
-    WhatString[] = "$VER: RexxRequest 1.5 (10.9.96)",
-    Copyright[] = "Copyright \251 1995-1996 by Stylus, Inc.";
+    WhatString[] = "$VER: RexxRequest 3.0 (17.7.2022)",
+    Copyright[] = "Copyright \251 1995-2022 by Ross Cunniff";
 
 /* Global variables */
 struct MsgPort

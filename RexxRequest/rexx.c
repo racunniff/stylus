@@ -36,9 +36,30 @@
 static char
     PortName[] = "REXXREQUEST";
 
-extern STRPTR CreateArgstring( char *, int );
-extern void InitPort( struct MsgPort *, char * );
-extern void FreePort( struct MsgPort * );
+// Emulation routines for AREXX
+void PvInitPort( struct MsgPort *PortPtr, char *PortName )
+{
+    uint8_t
+        Sig;
+
+    Sig = AllocSignal(-1);
+
+    PortPtr->mp_Node.ln_Name = PortName;
+    PortPtr->mp_Node.ln_Pri = 0;
+    PortPtr->mp_Node.ln_Type = NT_MSGPORT;
+    PortPtr->mp_Flags = PA_SIGNAL;
+    PortPtr->mp_SigBit = Sig;
+    PortPtr->mp_SigTask = FindTask( (STRPTR)0 );
+    NewList( &PortPtr->mp_MsgList );
+}
+
+void PvFreePort(struct MsgPort *PortPtr)
+{
+    PortPtr->mp_Node.ln_Type = 0xff;
+    PortPtr->mp_MsgList.lh_Head = (struct Node *)-1;
+    FreeSignal(PortPtr->mp_SigBit);
+}
+
 
 int InitRexx( void )
 {
@@ -60,7 +81,7 @@ int InitRexx( void )
 	return 0;
     }
 
-    InitPort( &AV_Port, PortName );
+    PvInitPort( &AV_Port, PortName );
     AddPort( &AV_Port );
     return 1;
 }
@@ -683,7 +704,7 @@ void TermRexx( void )
     if( !RexxSysBase )		return;
 
     RemPort( &AV_Port );
-    FreePort( &AV_Port );
+    PvFreePort( &AV_Port );
     CloseLibrary( RexxSysBase );
     RexxSysBase = 0;
 }

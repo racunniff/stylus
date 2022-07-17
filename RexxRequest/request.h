@@ -31,8 +31,7 @@
 #include <rexx/storage.h>
 #include <rexx/rxslib.h>
 #include <libraries/dos.h>
-#include <ios1.h>
-#include <clib/all_protos.h>
+#include "all_protos.h"
 
 /* Type flags */
 #define F_TYPE		0x0000000F	/* Mask for gadget type	*/
