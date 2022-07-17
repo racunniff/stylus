@@ -22,7 +22,7 @@
 #include <exec/types.h>
 #include <dos/var.h>
 
-#include <clib/all_protos.h>
+#include "all_protos.h"
 #include <stdlib.h>
 #include <string.h>
 #include "hpgl.h"

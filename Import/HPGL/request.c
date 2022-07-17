@@ -28,7 +28,7 @@
 #include <graphics/gfxmacros.h>
 #include <graphics/gfxbase.h>
 
-#include <include3:clib/all_protos.h>
+#include "all_protos.h"
 
 #include <libraries/dos.h>
 #include <libraries/dosextens.h>

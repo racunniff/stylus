@@ -90,7 +90,7 @@ int
     MaxParms = 0,
     CurrCommand;
 FILE
-    *InFile = stdin;
+    *InFile;
 
 /* TBD: We have '\n' defined as a terminator... */
 unsigned char

@@ -1,10 +1,12 @@
 amiga-gcc
 Obj
+*.o
 O/F8
 O/UX
 RexxRequest/RexxRequest
 StylusTracer/StylusTracer
 StylusTracer/StylusTracerDEMO
 Import/PS/PSImport
+Import/HPGL/HPGLImport
 ProVector.881
 ilbm2c

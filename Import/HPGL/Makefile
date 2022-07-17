@@ -2,12 +2,14 @@ HFILES=hpgl.h
 O=O/
 OFILES=$(O)circle.o $(O)globals.o $(O)interp.o $(O)main.o \
 	$(O)parse.o $(O)poly.o $(O)request.o $(O)xlate.o
-CC=sc
-CFLAGS=
-OUT=objname=
+CC=m68k-amigaos-gcc -c
+LD=m68k-amigaos-gcc
+LIBS=-noixemul -lm
+CFLAGS=$(OPTO) $(OPTG) $(FFP) -I../../Include
+OUT=-o
 
 HPGLImport:	$(OFILES)
-	slink WITH HPGLImport.with NODEBUG
+	$(LD) -o HPGLImport $(OFILES) $(LIBS)
 
 $(O)circle.o:	circle.c
 	$(CC) $(CFLAGS) $(OUT)$(O)circle.o circle.c
