@@ -24,7 +24,7 @@
 
 /*#define	D_SQUARED*/
 
-typedef float fixnum;
+typedef float float;
 #define	ITOF(a)		((float)a)
 #define	DTOF(a)		(a)
 #define	FMUL(a,b)	((a)*(b))
@@ -35,7 +35,7 @@ typedef float fixnum;
 extern jmp_buf
     ErrorLoc;
 
-static fixnum
+static float
     *Res,
     MIN_SIZE,
     MIN_2,
@@ -46,35 +46,35 @@ static int
 
 /* Forward declarations */
 static void
-    InitialGuess(	fixnum, fixnum,
-			fixnum, fixnum,
-			fixnum, fixnum,
-			fixnum, fixnum,
-			fixnum *, fixnum *,
-			fixnum *, fixnum *	);
+    InitialGuess(	float, float,
+			float, float,
+			float, float,
+			float, float,
+			float *, float *,
+			float *, float *	);
 static int
-    Correct(	fixnum *, fixnum *, int, int,
-		fixnum, fixnum,
-		fixnum, fixnum, int * );
+    Correct(	float *, float *, int, int,
+		float, float,
+		float, float, int * );
 
-static fixnum
-    Mypot( fixnum, fixnum, fixnum, fixnum );
+static float
+    Mypot( float, float, float, float );
 static void
-    FitBez( fixnum *, int );
+    FitBez( float *, int );
 static int
-    CheckLine( fixnum *, int, fixnum );
+    CheckLine( float *, int, float );
 
 static void AddInd( void )
 {
-    fixnum
+    float
 	*Temp;
 
     if( NumRes >= ResAlloc ) {
 	if( ResAlloc ) {
 	    ResAlloc *= 2;
-	    Temp = nalloc( ResAlloc * 2 * sizeof(fixnum) );
+	    Temp = nalloc( ResAlloc * 2 * sizeof(float) );
 	    if( Temp ) {
-		memcpy( Temp, Res, 2*NumRes*sizeof(fixnum) );
+		memcpy( Temp, Res, 2*NumRes*sizeof(float) );
 		nfree( Res );
 	    }
 	    Res = Temp;
@@ -97,17 +97,17 @@ static void AddInd( void )
 }
 
 
-static void AddOnePt( fixnum X, fixnum Y )
+static void AddOnePt( float X, float Y )
 {
-    fixnum
+    float
 	*Temp;
 
     if( NumRes >= ResAlloc ) {
 	if( ResAlloc ) {
 	    ResAlloc *= 2;
-	    Temp = nalloc( ResAlloc * 2 * sizeof(fixnum) );
+	    Temp = nalloc( ResAlloc * 2 * sizeof(float) );
 	    if( Temp ) {
-		memcpy( Temp, Res, 2*NumRes*sizeof(fixnum) );
+		memcpy( Temp, Res, 2*NumRes*sizeof(float) );
 		nfree( Res );
 	    }
 	    Res = Temp;
@@ -132,9 +132,9 @@ static void AddOnePt( fixnum X, fixnum Y )
 }
 
 
-int FitCurve( fixnum *Poly, fixnum **DPoints, int N, int Closed )
+int FitCurve( float *Poly, float **DPoints, int N, int Closed )
 {
-    fixnum
+    float
 	Break, Ang, PrevAng, CurrAng;
     int
 	i, p0;
@@ -191,13 +191,13 @@ int FitCurve( fixnum *Poly, fixnum **DPoints, int N, int Closed )
 }
 
 
-static void GetParam(	fixnum *Poly, int start, int end,
-			fixnum *Where, fixnum t,
-			fixnum *tx, fixnum *ty )
+static void GetParam(	float *Poly, int start, int end,
+			float *Where, float t,
+			float *tx, float *ty )
 {
     int
 	i;
-    fixnum
+    float
 	x0, y0, x1, y1,
 	d, x;
 
@@ -233,9 +233,9 @@ static void GetParam(	fixnum *Poly, int start, int end,
 }
 
 
-static void FitBez( fixnum *Poly, int N )
+static void FitBez( float *Poly, int N )
 {
-    fixnum
+    float
 	c2x, c2y, c3x, c3y,
 	d2x, d2y, d3x, d3y,
 	clen,
@@ -244,7 +244,7 @@ static void FitBez( fixnum *Poly, int N )
 	p0, p100,
 	i, maxpt;
 
-    Where = nalloc( N * sizeof(fixnum) );
+    Where = nalloc( N * sizeof(float) );
     if( !Where ) {
 	Error( "FitBez: no mem", "OK" );
 	longjmp( ErrorLoc, 1 );
@@ -300,14 +300,14 @@ static void FitBez( fixnum *Poly, int N )
 }
 
 
-static void InitialGuess(	fixnum p1x, fixnum p1y,
-				fixnum p2x, fixnum p2y,
-				fixnum p3x, fixnum p3y,
-				fixnum p4x, fixnum p4y,
-				fixnum *c2x, fixnum *c2y,
-				fixnum *c3x, fixnum *c3y )
+static void InitialGuess(	float p1x, float p1y,
+				float p2x, float p2y,
+				float p3x, float p3y,
+				float p4x, float p4y,
+				float *c2x, float *c2y,
+				float *c3x, float *c3y )
 {
-    fixnum
+    float
 	x1x, x1y, x2x, x2y;
 
     if( (p2x == p3x) && (p2y == p3y) ) {
@@ -332,15 +332,15 @@ static void InitialGuess(	fixnum p1x, fixnum p1y,
 }
 
 
-static int Correct(	fixnum *Poly, fixnum *Lengths,
+static int Correct(	float *Poly, float *Lengths,
 			int p0, int p3,
-			fixnum c2x, fixnum c2y,
-			fixnum c3x, fixnum c3y,
+			float c2x, float c2y,
+			float c3x, float c3y,
 			int *maxpt )
 {
     int
 	i, max;
-    fixnum
+    float
 	t0, t1, len, t,
 	p00t_x, p00t_y, p0t1_x, p0t1_y,
 	pt11_x, pt11_y, p0tt_x, p0tt_y,
@@ -419,7 +419,7 @@ static int Correct(	fixnum *Poly, fixnum *Lengths,
 }
 
 
-static fixnum Mypot( fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
+static float Mypot( float x1, float y1, float x2, float y2 )
 {
     x2 -= x1;	y2 -= y1;
 
@@ -431,7 +431,7 @@ static fixnum Mypot( fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
 }
 
 
-static int CheckLine( fixnum *Points, int N, fixnum Closeness )
+static int CheckLine( float *Points, int N, float Closeness )
 {
     int
 	i;

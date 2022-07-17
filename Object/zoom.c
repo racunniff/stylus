@@ -24,7 +24,7 @@
 static int
     WhichPoint = 0;
 
-int Between( fixnum p, fixnum x1, fixnum x2 )
+int Between( float p, float x1, float x2 )
 {
     if( x1 < x2 ) {
 	return (x1 <= p) && (p <= x2);
@@ -37,12 +37,12 @@ int Between( fixnum p, fixnum x1, fixnum x2 )
 
 int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
 {
-    static fixnum
+    static float
 	PropPoly[8],
 	TMinX, TMinY,
 	X1, Y1,
 	X2, Y2;
-    fixnum
+    float
 	DX, DY, Size,
 	MouseX, MouseY;
 
@@ -126,7 +126,7 @@ int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
 
 void ZoomOut( void )
 {
-    fixnum
+    float
 	XDiff,
 	YDiff;
 

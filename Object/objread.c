@@ -170,7 +170,7 @@ static int ReadDRHD( ObjectList *Obj, RP Reader, void *Where, int *NumBytes )
 {
     struct DRHDstruct
         DRHDheader;
-    fixnum
+    float
 	DX, DY;
     int
 	n;
@@ -210,7 +210,7 @@ static int ReadPPRF( ObjectList *Obj, RP Reader, void *Where, int *NumBytes )
 {
     int
 	PageType, n;
-    fixnum
+    float
 	t, W, H;
     char
 	c, *s;
@@ -811,7 +811,7 @@ static int ReadPoly( ObjectList *Obj, RP Reader, void *Where, int *NumBytes )
 
     Curr = (ObjectList)nalloc( sizeof( struct _ol ) );
     Curr->OL_Prev = Curr->OL_Next = 0;
-    Curr->OL_Data.O_Points = (fixnum *)nalloc( np * 2 * sizeof(fixnum) );
+    Curr->OL_Data.O_Points = (float *)nalloc( np * 2 * sizeof(float) );
     LPoints = nalloc( np * 2 * sizeof(long) );
 
     /* Read the data */
@@ -900,8 +900,8 @@ static int ReadTPTH( ObjectList *Obj, RP Reader, void *Where, int *NumBytes )
     }
 
     /* Read the path */
-    Curr->OL_Data.O_TextPath->T_Path = (fixnum *)
-			nalloc( 2*sizeof(fixnum)*TPTHheader.NumPoints );
+    Curr->OL_Data.O_TextPath->T_Path = (float *)
+			nalloc( 2*sizeof(float)*TPTHheader.NumPoints );
     LPoints = nalloc( 2*sizeof(long)*TPTHheader.NumPoints );
 
     n = (*Reader)(	LPoints,
@@ -1043,7 +1043,7 @@ static int ReadOMSK( ObjectList *Obj, RP Reader, void *Where, int *NumBytes )
 
     n = OMSKheader.NumPoints;
     Curr->OL_Data.O_Mask = nalloc( sizeof(ObjMask) );
-    Curr->OL_Data.O_Mask->Path = nalloc(2*n*sizeof(fixnum));
+    Curr->OL_Data.O_Mask->Path = nalloc(2*n*sizeof(float));
     LPoints = nalloc( 2*n*sizeof(long) );
     Curr->OL_Header.OH_Size = OMSKheader.NumPoints;
 

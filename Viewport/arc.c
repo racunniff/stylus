@@ -26,15 +26,15 @@
 #define ALPHA		0.5522847498308
 
 static void
-    CutSpline( fixnum *, fixnum, int );
+    CutSpline( float *, float, int );
 
-int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
-		fixnum dx, fixnum dy,	/* Length of axes */
-		fixnum a1, fixnum a2,	/* Starting angle, terminating angle */
-		fixnum *res,		/* Result array */
+int vp_arc(	float cx, float cy,	/* Center point */
+		float dx, float dy,	/* Length of axes */
+		float a1, float a2,	/* Starting angle, terminating angle */
+		float *res,		/* Result array */
 		int fill	)	/* Should it be closed/filled? */
 {
-    static fixnum
+    static float
 	quads[4][8] = {	/* Spline form of quadrants of unit circle */
 	    {	DTOF(1.0),	DTOF(0.0),
 		DTOF(1.0),	DTOF(-ALPHA),
@@ -53,7 +53,7 @@ int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
 		DTOF(1.0),	DTOF(ALPHA),
 		DTOF(1.0),	DTOF(0.0),	},
 	};
-    fixnum
+    float
 	p1, p2;		/* Percentages of spline */
     int
 	i,		/* Array counter */
@@ -184,9 +184,9 @@ int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
     return n;
 }
 
-static void CutSpline( fixnum *spl, fixnum pct, int after )
+static void CutSpline( float *spl, float pct, int after )
 {
-    fixnum
+    float
 	pct1,
 	P1x, P1y,
 	P2x, P2y,

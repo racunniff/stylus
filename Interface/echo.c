@@ -22,13 +22,13 @@
 #include "globals.h"
 
 /* Stuff for saving/restoring echos */
-static fixnum
+static float
     GAX, GAY, GAX1, GAY1, GAX2, GAY2;
 static int
     EchoSave;
 
 /* Stuff for UpdateEcho */
-static fixnum
+static float
     ShiftX, ShiftY,
     Curve0, Curve1,
     Curve2, Curve3,
@@ -39,9 +39,9 @@ static int
     FromCorner,
     NumPoly, PolyPos;
 
-void RotateFrom( fixnum *X, fixnum *Y )
+void RotateFrom( float *X, float *Y )
 {
-    fixnum
+    float
 	X1, Y1, X2, Y2;
 
     ShiftX = *X;	ShiftY = *Y;
@@ -61,9 +61,9 @@ void RotateFrom( fixnum *X, fixnum *Y )
 }
 
 
-void ScaleFrom( fixnum *X, fixnum *Y )
+void ScaleFrom( float *X, float *Y )
 {
-    fixnum
+    float
 	X1, Y1, X2, Y2;
 
     ShiftX = *X;	ShiftY = *Y;
@@ -90,7 +90,7 @@ void ScaleFrom( fixnum *X, fixnum *Y )
 }
 
 
-void PointToAngle( fixnum *X, fixnum *Y )
+void PointToAngle( float *X, float *Y )
 {
     *X = i_atan2( *Y - AnchorY1, *X - AnchorX1 ) - AnchorX2;
     if( ((RotType & ROT_MASK) == ROT_INCR) && (RotAngle != ITOF(0)) ) {
@@ -99,7 +99,7 @@ void PointToAngle( fixnum *X, fixnum *Y )
 }
 
 
-void PointToScale( fixnum *X, fixnum *Y )
+void PointToScale( float *X, float *Y )
 {
     if( AnchorX2 == AnchorX1 ) {
 	*X = *X - AnchorX1;
@@ -117,15 +117,15 @@ void PointToScale( fixnum *X, fixnum *Y )
 }
 
 
-void SetShift( fixnum X, fixnum Y )
+void SetShift( float X, float Y )
 {
     ShiftX = X;	ShiftY = Y;
 }
 
 
-void ShiftMove( fixnum *X, fixnum *Y )
+void ShiftMove( float *X, float *Y )
 {
-    fixnum
+    float
 	Angle,
 	TX, TY;
     int
@@ -212,9 +212,9 @@ void ShiftMove( fixnum *X, fixnum *Y )
 }
 
 
-static void DoXForm( fixnum *X, fixnum *Y )
+static void DoXForm( float *X, float *Y )
 {
-    fixnum
+    float
 	TX, TY;
 
     TX = FMUL(XForm[0],*X) + FMUL(XForm[2],*Y) + XForm[4];
@@ -223,11 +223,11 @@ static void DoXForm( fixnum *X, fixnum *Y )
 }
 
 
-static void DisplayPoly( fixnum *p, int n, int k )
+static void DisplayPoly( float *p, int n, int k )
 {
     int
 	i, j, p0;
-    fixnum
+    float
 	X1, Y1, X2, Y2;
 
     if( GET_IND( p, 0 ) ) {
@@ -363,11 +363,11 @@ static void DisplayXForm( ObjectList Obj )
 }
 
 
-static void EchoAt( fixnum X, fixnum Y, int Echo, int Coords )
+static void EchoAt( float X, float Y, int Echo, int Coords )
 {
     SelectList
 	Curr;
-    fixnum
+    float
 	DX, DY,
 	TX, TY,
 	Angle,
@@ -668,7 +668,7 @@ static void EchoAt( fixnum X, fixnum Y, int Echo, int Coords )
 }
 
 
-void UpdateEcho( fixnum X1, fixnum Y1, fixnum X2, fixnum Y2, int Echo, int Flags )
+void UpdateEcho( float X1, float Y1, float X2, float Y2, int Echo, int Flags )
 {
     if( Flags & 0x01 ) {
 	EchoAt( X1, Y1, Echo, 0 );
@@ -682,7 +682,7 @@ void UpdateEcho( fixnum X1, fixnum Y1, fixnum X2, fixnum Y2, int Echo, int Flags
 }
 
 
-void SetEcho( int VP, int Echo, fixnum X1, fixnum Y1, fixnum X2, fixnum Y2 )
+void SetEcho( int VP, int Echo, float X1, float Y1, float X2, float Y2 )
 {
     int
 	InBez, i, n, l;

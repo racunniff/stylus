@@ -202,7 +202,7 @@ void PV_EndChar( Font *WhichFont )
 {
     int
 	n;
-    fixnum
+    float
 	*Path;
 
     if( CurrChar < 0 )	return;
@@ -212,7 +212,7 @@ void PV_EndChar( Font *WhichFont )
     NumPath++;
 
     WhichFont->Data[CurrChar].NumPoints = NumPath;
-    Path = nalloc( 2*NumPath*sizeof(fixnum) );
+    Path = nalloc( 2*NumPath*sizeof(float) );
     WhichFont->Data[CurrChar].Points = Path;
 
     for( n = 0; n < NumPath; n++ ) {

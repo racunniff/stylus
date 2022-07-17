@@ -93,12 +93,6 @@
 	*								*
 	\***************************************************************/
 
-/* The following is the typedef for the values and angles.  It should
-   be long for best accuracy. */
-
-typedef float fixnum;	/* until it goes away... */
-typedef float PVFLOAT;	/* until it too goes away... */
-
 #define FLOAT_INF	1.0e38
 #define DTOR(x)		((3.141592653589/180.0)*(x))
 #define RTOD(x)		((180.0/3.141592653589)*(x))

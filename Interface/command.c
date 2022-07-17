@@ -29,7 +29,7 @@
 
 #define	THRESH		2	/* Threshhold for significant move */
 
-static fixnum
+static float
     *FreehandPoints,		/* The accumulated freehand point array */
     Points[2*MAX_POINTS],	/* The accumulated point array */
     EchoPoints[128],		/* For ellipse/polygon handling */
@@ -247,11 +247,11 @@ static void FinishHandler( int VP, int Gad )
 }
 
 
-static void MakeRegular( fixnum X1, fixnum Y1, fixnum DX, fixnum DY, fixnum *Poly )
+static void MakeRegular( float X1, float Y1, float DX, float DY, float *Poly )
 {
     int
 	i;
-    fixnum
+    float
 	DA, Angle;
 
     if( RegularType != FROM_CENTER ) {
@@ -278,7 +278,7 @@ static void MakeRegular( fixnum X1, fixnum Y1, fixnum DX, fixnum DY, fixnum *Pol
 
 static void GenericHandler( int VP, int Cmd, int X, int Y )
 {
-    fixnum
+    float
 	DX, DY;
     int
 	Count;
@@ -395,7 +395,7 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 
 	switch( CurrGadget ) {
 	case DM_TEXT :
-	    TextUnits = IntUnits( U_PICA, (PVFLOAT)(TextPointSize/12.0) );
+	    TextUnits = IntUnits( U_PICA, (float)(TextPointSize/12.0) );
 
 	    AnchX1 = ITOF(0);		AnchX2 = TextUnits / 2;
 	    AnchY1 = -3 * TextUnits / 4;	AnchY2 = TextUnits / 4;
@@ -716,7 +716,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 	LastSpline = -1,
 	MouseDown,
 	MouseX, MouseY;
-    fixnum
+    float
 	FX, FY;
 
     switch( Cmd ) {
@@ -1013,7 +1013,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 }
 
 
-void GridSnap( fixnum *PX, fixnum *PY )
+void GridSnap( float *PX, float *PY )
 {
     if( Proj->Magnets ) {
 	if( CheckMagnets( PX, PY ) )	return;
@@ -1030,7 +1030,7 @@ static void AddFreehand( void )
 {
     void
 	*nalloc();
-    fixnum
+    float
 	X1, Y1,
 	X2, Y2,
 	*NewPoints,
@@ -1053,7 +1053,7 @@ static void AddFreehand( void )
 
     if( r < 0 ) {
 	/* Just add the points to the end of the buffer */
-	NewPoints = nalloc( 2*(NumPoints+NumFreehand)*sizeof(fixnum) );
+	NewPoints = nalloc( 2*(NumPoints+NumFreehand)*sizeof(float) );
 	for( i = 0; i < NumFreehand; i++ ) {
 	    NewPoints[2*i] = FreehandPoints[2*i];
 	    NewPoints[2*i+1] = FreehandPoints[2*i+1];
@@ -1072,7 +1072,7 @@ static void AddFreehand( void )
 
 	vp_bez( Proj->Paper, DPoints, r, 0,
 				1, 255, 0, ITOF(0), 0, 0 );
-	NewPoints = nalloc( 2*(r+NumFreehand)*sizeof(fixnum) );
+	NewPoints = nalloc( 2*(r+NumFreehand)*sizeof(float) );
 	for( i = 0; i < NumFreehand; i++ ) {
 	    NewPoints[2*i] = FreehandPoints[2*i];
 	    NewPoints[2*i+1] = FreehandPoints[2*i+1];
@@ -1095,7 +1095,7 @@ static void FreehandTerm( void )
     int16
 	IX0, IY0,
 	IXN, IYN;
-    fixnum
+    float
 	X0, Y0,
 	XN, YN;
     ObjectPtr
@@ -1162,7 +1162,7 @@ static void FreehandTerm( void )
 
 static void EllipseHandler( int VP )
 {
-    fixnum
+    float
 	CX, CY,			/* The center of the ellipse */
 	DX, DY;			/* Length of the axes of the ellipse */
     ObjectPtr
@@ -1215,7 +1215,7 @@ static void EllipseHandler( int VP )
 
 static void RectHandler( int VP )
 {
-    fixnum
+    float
 	X1, Y1, DX, DY;
     ObjectPtr
 	Obj;
@@ -1267,7 +1267,7 @@ static void TextHandler( int VP )
 	*String;
     int
 	PathAvail;
-    fixnum
+    float
 	XSize, YSize;		/* Temporary storage of text units */
     ObjTextPath
 	TP;
@@ -1346,7 +1346,7 @@ static void PolyHandler( int VP )
 	NumLine, Count;
     ObjectPtr
 	Obj;
-    fixnum
+    float
 	X0, Y0, XN, YN;
     int16
 	IX0, IY0, IXN, IYN;
@@ -1432,7 +1432,7 @@ static void PolyHandler( int VP )
 
 static void MarqueeHandler( int VP )
 {
-    fixnum
+    float
 	X1, Y1, X2, Y2, t;
     ObjectList
 	Obj;
@@ -1467,7 +1467,7 @@ static void MarqueeHandler( int VP )
 
 static void OutputTerm( void )
 {
-    fixnum
+    float
 	X1, Y1, X2, Y2, t;
 
     PopGadget();
@@ -1504,7 +1504,7 @@ static void SelectHandler( int VP, int Cmd, int X, int Y )
     static int
 	OldValid,
 	OldX, OldY;
-    fixnum
+    float
 	PX, PY;
     ObjectList
 	Obj;
@@ -1619,7 +1619,7 @@ static void UserHandler( int VP )
 	    }
 	}
     }
-    UserData = nalloc( 2 * NumPoints * sizeof(fixnum) );
+    UserData = nalloc( 2 * NumPoints * sizeof(float) );
     NumUserData = NumPoints;
     for( i = 0; i < 2*NumPoints; i++ ) {
 	UserData[i] = Points[i];
@@ -1633,7 +1633,7 @@ static void UserHandler( int VP )
 
 static void CopyHandler( int VP )
 {
-    fixnum
+    float
 	DX, DY;
     SelectList
 	Curr, New, Next;
@@ -1682,7 +1682,7 @@ static void CopyHandler( int VP )
 
 static void MoveHandler( int VP )
 {
-    fixnum
+    float
 	DX, DY;
     SelectList
 	Curr;
@@ -1732,7 +1732,7 @@ void DoRotate( void )
 
 static void RotateHandler( int VP )
 {
-    fixnum
+    float
 	CX, CY, Angle, CosX, SinX;
     SelectList
 	Curr;
@@ -1814,7 +1814,7 @@ void DoAbsMove( void )
     int
 	Clone,
 	Absolute;
-    fixnum
+    float
 	X, Y,
 	DX, DY;
     ObjectList
@@ -1895,7 +1895,7 @@ static void ResizeHandler( int VP )
 {
     int
 	SignX, SignY;
-    fixnum
+    float
 	CX, CY, SX, SY;
     SelectList
 	Curr;
@@ -2013,7 +2013,7 @@ void DoTextToObj( void )
 
 static void SkewHandler( int VP )
 {
-    fixnum
+    float
 	CX, CY,
 	TX, TY;
     SelectList

@@ -27,35 +27,35 @@
 
 
 static void DrawJoin( int vp,
-			fixnum x1, fixnum y1,
-			fixnum x2, fixnum y2,
-			fixnum x3, fixnum y3,
-			fixnum x4, fixnum y4,
-			fixnum *LPat, int NPat, int PatPos, fixnum RemPat );
+			float x1, float y1,
+			float x2, float y2,
+			float x3, float y3,
+			float x4, float y4,
+			float *LPat, int NPat, int PatPos, float RemPat );
 static void DrawLine(	int vp,
-			fixnum x1, fixnum y1,
-			fixnum x2, fixnum y2,
-			fixnum x3, fixnum y3,
-			fixnum x4, fixnum y4,
-			fixnum lx1, fixnum ly1,
-			fixnum lx2, fixnum ly2,
-			fixnum dx, fixnum dy,
-			fixnum *lp, int np, int *pp, fixnum *rp, fixnum w );
+			float x1, float y1,
+			float x2, float y2,
+			float x3, float y3,
+			float x4, float y4,
+			float lx1, float ly1,
+			float lx2, float ly2,
+			float dx, float dy,
+			float *lp, int np, int *pp, float *rp, float w );
 
 static void CircleJoin(	int vp,
-			fixnum x, fixnum y, fixnum r,
-			fixnum *lp, int np, int pp, fixnum rp );
+			float x, float y, float r,
+			float *lp, int np, int pp, float rp );
 
-static int Intersect( fixnum *L1, fixnum *L2, fixnum *rx, fixnum *ry );
+static int Intersect( float *L1, float *L2, float *rx, float *ry );
 
-static void MakeFatLine(	fixnum x1, fixnum y1, fixnum x2, fixnum y2,
-				fixnum width, fixnum *res, fixnum *dx, fixnum *dy );
+static void MakeFatLine(	float x1, float y1, float x2, float y2,
+				float width, float *res, float *dx, float *dy );
 
 void vp_miter(	int vp,
-		fixnum Width, fixnum *Poly, int NPoints, int Close,
-		fixnum *LPat, int NPat )
+		float Width, float *Poly, int NPoints, int Close,
+		float *LPat, int NPat )
 {
-    fixnum
+    float
 	res1[8], res2[8], res3[8],
 	RemPat = LPat[0],
 	Angle1, Angle2, Angle3, Angle4,
@@ -263,10 +263,10 @@ void vp_miter(	int vp,
 
 
 void vp_bevel(	int vp,
-		fixnum Width, fixnum *Poly, int NPoints, int Close,
-		fixnum *LPat, int NPat )
+		float Width, float *Poly, int NPoints, int Close,
+		float *LPat, int NPat )
 {
-    fixnum
+    float
 	res1[8], res2[8],
 	RemPat = LPat[0],
 	dx1, dy1, dx2, dy2;
@@ -308,10 +308,10 @@ void vp_bevel(	int vp,
 
 
 void vp_round(	int vp,
-		fixnum Width, fixnum *Poly, int NPoints, int Close,
-		fixnum *LPat, int NPat )
+		float Width, float *Poly, int NPoints, int Close,
+		float *LPat, int NPat )
 {
-    fixnum
+    float
 	res1[8],
 	RemPat = LPat[0],
 	dx1, dy1;
@@ -349,10 +349,10 @@ void vp_round(	int vp,
 
 
 void vp_none(	int vp,
-		fixnum Width, fixnum *Poly, int NPoints, int Close,
-		fixnum *LPat, int NPat )
+		float Width, float *Poly, int NPoints, int Close,
+		float *LPat, int NPat )
 {
-    fixnum
+    float
 	res1[8],
 	RemPat = LPat[0],
 	dx1, dy1;
@@ -377,13 +377,13 @@ void vp_none(	int vp,
 
 
 static void DrawJoin( int vp,
-			fixnum x1, fixnum y1,
-			fixnum x2, fixnum y2,
-			fixnum x3, fixnum y3,
-			fixnum x4, fixnum y4,
-			fixnum *LPat, int NPat, int PatPos, fixnum RemPat)
+			float x1, float y1,
+			float x2, float y2,
+			float x3, float y3,
+			float x4, float y4,
+			float *LPat, int NPat, int PatPos, float RemPat)
 {
-    fixnum
+    float
 	Poly[8];
 
     if( PatPos % 2 )	return;
@@ -395,16 +395,16 @@ static void DrawJoin( int vp,
 
 
 static void DrawLine(	int vp,
-			fixnum x1, fixnum y1,
-			fixnum x2, fixnum y2,
-			fixnum x3, fixnum y3,
-			fixnum x4, fixnum y4,
-			fixnum lx1, fixnum ly1,
-			fixnum lx2, fixnum ly2,
-			fixnum dx, fixnum dy,
-			fixnum *lp, int np, int *pp, fixnum *rp, fixnum w )
+			float x1, float y1,
+			float x2, float y2,
+			float x3, float y3,
+			float x4, float y4,
+			float lx1, float ly1,
+			float lx2, float ly2,
+			float dx, float dy,
+			float *lp, int np, int *pp, float *rp, float w )
 {
-    fixnum
+    float
 	Poly[8],
 	tx1, ty1, tx2, ty2, tx3, ty3, tx4, ty4,
 	length, prop, lenx, leny;
@@ -456,10 +456,10 @@ static void DrawLine(	int vp,
 
 
 static void CircleJoin(	int vp,
-			fixnum x, fixnum y, fixnum r,
-			fixnum *lp, int np, int pp, fixnum rp )
+			float x, float y, float r,
+			float *lp, int np, int pp, float rp )
 {
-    fixnum
+    float
 	Poly[40];
 
     if( np && (pp % 2) && (lp[pp] != rp) )	return;
@@ -469,7 +469,7 @@ static void CircleJoin(	int vp,
 }
 
 
-static int Intersect( fixnum *L1, fixnum *L2, fixnum *rx, fixnum *ry )
+static int Intersect( float *L1, float *L2, float *rx, float *ry )
 {
     int
 	i;
@@ -500,10 +500,10 @@ static int Intersect( fixnum *L1, fixnum *L2, fixnum *rx, fixnum *ry )
 }
 
 
-static void MakeFatLine(	fixnum x1, fixnum y1, fixnum x2, fixnum y2,
-				fixnum width, fixnum *res, fixnum *dx, fixnum *dy )
+static void MakeFatLine(	float x1, float y1, float x2, float y2,
+				float width, float *res, float *dx, float *dy )
 {
-    fixnum
+    float
 	angle,
 	sin1, cos1, sin2, cos2;
 

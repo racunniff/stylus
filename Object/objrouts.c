@@ -90,10 +90,10 @@ void FreeAll( void )
 }
 
 
-static void MiterExtent(	ObjectList Obj,	fixnum *XMin, fixnum *YMin,
-						fixnum *XMax, fixnum *YMax )
+static void MiterExtent(	ObjectList Obj,	float *XMin, float *YMin,
+						float *XMax, float *YMax )
 {
-    fixnum
+    float
 	TMinX, TMinY, TMaxX, TMaxY;
     int
 	SaveWYSIWYG,
@@ -154,14 +154,14 @@ static void MiterExtent(	ObjectList Obj,	fixnum *XMin, fixnum *YMin,
 }
 
 
-void ObjExtent( ObjectList Obj,	fixnum *XMin, fixnum *YMin,
-				fixnum *XMax, fixnum *YMax,	int Top )
+void ObjExtent( ObjectList Obj,	float *XMin, float *YMin,
+				float *XMax, float *YMax,	int Top )
 {
     int
 	i;
     ObjectList
 	Curr;
-    fixnum
+    float
 	TY,
 	Poly[8],
 	*PPoints;
@@ -263,7 +263,7 @@ void BreakOne( ObjectList Src )
 {
     ObjectList
 	Obj;
-    fixnum
+    float
 	*OPoints,
 	*Points;
     int
@@ -289,7 +289,7 @@ void BreakOne( ObjectList Src )
 		GET_IND( OPoints, i ) &&
 		(GET_FLG( OPoints, i ) & IND_MOVETO)	)
 	{
-	    Points = nalloc( 2*(i-p0)*sizeof(fixnum) );
+	    Points = nalloc( 2*(i-p0)*sizeof(float) );
 	    for( j = p0; j < i; j++ ) {
 		Points[2*(j-p0)] = OPoints[2*j];
 		Points[2*(j-p0)+1] = OPoints[2*j+1];
@@ -317,7 +317,7 @@ void BreakOne( ObjectList Src )
 	    p0 = i;
 	}
     }
-    Points = nalloc( 2*(n-p0)*sizeof(fixnum) );
+    Points = nalloc( 2*(n-p0)*sizeof(float) );
     for( j = p0; j < n; j++ ) {
 	Points[2*(j-p0)] = OPoints[2*j];
 	Points[2*(j-p0)+1] = OPoints[2*j+1];
@@ -346,7 +346,7 @@ ObjectList JoinObjs( SelectList List, int Interactive )
 	Sel, Next;
     ObjectList
 	Src, Obj;
-    fixnum
+    float
 	*OPoints,
 	*Points;
     int
@@ -377,7 +377,7 @@ ObjectList JoinObjs( SelectList List, int Interactive )
 	total += Src->OL_Header.OH_Size;
     }
 
-    Points = nalloc( 2*total*sizeof(fixnum) );
+    Points = nalloc( 2*total*sizeof(float) );
     i = 0;
 
     for( Sel = List; Sel; Sel = Next ) {
@@ -465,7 +465,7 @@ void UnsmoothOne( ObjectList Obj, int Undo )
 	O;
     int
 	i, j, k;
-    fixnum
+    float
 	*Points;
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -548,7 +548,7 @@ void UnsmoothOne( ObjectList Obj, int Undo )
 
 void SmoothOne( ObjectList Obj, int Undo )
 {
-    fixnum
+    float
 	*Points,
 	*Res, *Points1;
     ObjectList
@@ -634,7 +634,7 @@ void SmoothOne( ObjectList Obj, int Undo )
 	n += 5*(k - p0 - (Obj->OL_Header.OH_Kind == O_O_BEZ));
 
 	tot = 0;
-	Res = nalloc( 2*n*sizeof(fixnum) );
+	Res = nalloc( 2*n*sizeof(float) );
 	for( i = p0 = 0; i < k; i++ ) {
 	    if( GET_IND( Points, i ) ) {
 		Points1 = vp_interpolate( Points + 2*p0, i - p0,
@@ -699,7 +699,7 @@ static void SetCopyLayer( ObjectList Obj )
 }
 
 
-void CopyOne( ObjectList Obj, fixnum PX, fixnum PY, int Interactive )
+void CopyOne( ObjectList Obj, float PX, float PY, int Interactive )
 {
     if(		Interactive &&
 		(Obj->OL_Header.OH_Kind == O_EXTERNAL) &&
@@ -722,13 +722,13 @@ void CopyOne( ObjectList Obj, fixnum PX, fixnum PY, int Interactive )
 }
 
 
-void MakeACopyInto( ObjectList Obj, fixnum PX, fixnum PY, ObjectPtr *O )
+void MakeACopyInto( ObjectList Obj, float PX, float PY, ObjectPtr *O )
 {
     static ObjMask
 	*Mask;
     static ObjExtern
 	*Ext;
-    static fixnum
+    static float
 	*Poly;
     static long
 	PolySize;
@@ -768,7 +768,7 @@ void MakeACopyInto( ObjectList Obj, fixnum PX, fixnum PY, ObjectPtr *O )
     case O_MASK :
 	CopyGroup( Obj->OL_Data.O_Mask->Contents, PX, PY, &NewObj );
 	Mask = nalloc( sizeof( ObjMask ) );
-	Mask->Path = nalloc( 2*Obj->OL_Header.OH_Size*sizeof(fixnum) );
+	Mask->Path = nalloc( 2*Obj->OL_Header.OH_Size*sizeof(float) );
 	Mask->Contents = NewObj.OL_Data.O_Objs;
 	for( i = 0; i < Obj->OL_Header.OH_Size; i++ ) {
 	    if( GET_IND( Obj->OL_Data.O_Mask->Path, i ) ) {
@@ -794,7 +794,7 @@ void MakeACopyInto( ObjectList Obj, fixnum PX, fixnum PY, ObjectPtr *O )
 	if( Obj->OL_Data.O_TextPath->T_NumPath > PolySize ) {
 	    if( PolySize )		nfree( Poly );
 	    PolySize = Obj->OL_Data.O_TextPath->T_NumPath + 10;
-	    Poly = nalloc( 2*PolySize*sizeof(fixnum) );
+	    Poly = nalloc( 2*PolySize*sizeof(float) );
 	}
 
 	for( i = 0; i < Obj->OL_Data.O_TextPath->T_NumPath; i++ ) {
@@ -827,7 +827,7 @@ void MakeACopyInto( ObjectList Obj, fixnum PX, fixnum PY, ObjectPtr *O )
 	if( Obj->OL_Header.OH_Size > PolySize ) {
 	    if( PolySize )		nfree( Poly );
 	    PolySize = Obj->OL_Header.OH_Size + 10;
-	    Poly = (fixnum *)nalloc( 2*PolySize*sizeof(fixnum) );
+	    Poly = (float *)nalloc( 2*PolySize*sizeof(float) );
 	}
 
 	for( i = 0; i < Obj->OL_Header.OH_Size; i++ ) {
@@ -846,9 +846,9 @@ void MakeACopyInto( ObjectList Obj, fixnum PX, fixnum PY, ObjectPtr *O )
 }
 
 
-void CopyGroup( ObjectList Obj, fixnum PX, fixnum PY, ObjectList NewObj )
+void CopyGroup( ObjectList Obj, float PX, float PY, ObjectList NewObj )
 {
-    fixnum
+    float
 	*Poly;
     int
 	i;
@@ -907,7 +907,7 @@ void CopyGroup( ObjectList Obj, fixnum PX, fixnum PY, ObjectList NewObj )
 	case O_MASK :
 	    CopyGroup( Curr->OL_Data.O_Mask->Contents, PX, PY, Temp );
 	    Mask = nalloc( sizeof( ObjMask ) );
-	    Mask->Path = nalloc( Curr->OL_Header.OH_Size*2*sizeof(fixnum) );
+	    Mask->Path = nalloc( Curr->OL_Header.OH_Size*2*sizeof(float) );
 	    Mask->Contents = Temp->OL_Data.O_Objs;
 	    for( i = 0; i < Curr->OL_Header.OH_Size; i++ ) {
 		if( GET_IND( Curr->OL_Data.O_Mask->Path, i ) ) {
@@ -932,7 +932,7 @@ void CopyGroup( ObjectList Obj, fixnum PX, fixnum PY, ObjectList NewObj )
 	    *TP = *(Curr->OL_Data.O_TextPath);
 	    TP->T_String = nalloc( Curr->OL_Header.OH_Size );
 	    strcpy( TP->T_String, Curr->OL_Data.O_TextPath->T_String );
-	    TP->T_Path = nalloc( TP->T_NumPath * 2 * sizeof(fixnum) );
+	    TP->T_Path = nalloc( TP->T_NumPath * 2 * sizeof(float) );
 	    for( i = 0; i < TP->T_NumPath; i++ ) {
 		if( GET_IND( Curr->OL_Data.O_TextPath->T_Path, i ) ) {
 		    TP->T_Path[2*i] = Curr->OL_Data.O_TextPath->T_Path[2*i];
@@ -963,7 +963,7 @@ void CopyGroup( ObjectList Obj, fixnum PX, fixnum PY, ObjectList NewObj )
 
 	case O_O_BEZ :
 	case O_C_BEZ :
-	    Poly = (fixnum *)nalloc( Curr->OL_Header.OH_Size*2*sizeof(fixnum) );
+	    Poly = (float *)nalloc( Curr->OL_Header.OH_Size*2*sizeof(float) );
 
 	    for( i = 0; i < Curr->OL_Header.OH_Size; i++ ) {
 		if( GET_IND( Curr->OL_Data.O_Points, i ) ) {
@@ -1001,7 +1001,7 @@ ObjectList MakeMask( SelectList List, int InProj )
 	Head, Tail;
     SelectList
 	Sel;
-    fixnum
+    float
 	*Orig,
 	*Points;
 
@@ -1016,7 +1016,7 @@ ObjectList MakeMask( SelectList List, int InProj )
     NewObj->OL_Data.O_Mask = nalloc( sizeof(ObjMask) );
     n = Curr->OL_Header.OH_Size;
     Orig = Curr->OL_Data.O_Points;
-    Points = nalloc( 2*n*sizeof(fixnum) );
+    Points = nalloc( 2*n*sizeof(float) );
     for( i = 0; i < n; i++ ) {
 	Points[2*i  ] = Orig[2*i  ];
 	Points[2*i+1] = Orig[2*i+1];
@@ -1240,7 +1240,7 @@ void UnGroupOne( ObjectList Obj, int Interactive )
 }
 
 
-void MoveOne( ObjectList Obj, fixnum PX, fixnum PY, int Top, int Interactive )
+void MoveOne( ObjectList Obj, float PX, float PY, int Top, int Interactive )
 {
     ObjectList
 	O, Curr;
@@ -1332,14 +1332,14 @@ void MoveOne( ObjectList Obj, fixnum PX, fixnum PY, int Top, int Interactive )
 }
 
 
-void RotOne(	ObjectList Obj,	fixnum PX, fixnum PY, fixnum Angle,
-		fixnum SinX, fixnum CosX, int Top, int Interactive )
+void RotOne(	ObjectList Obj,	float PX, float PY, float Angle,
+		float SinX, float CosX, int Top, int Interactive )
 {
     SelectList
 	Sel;
     ObjectList
 	O, Curr;
-    fixnum
+    float
 	X, Y;
     int
 	Layer, i;
@@ -1469,7 +1469,7 @@ void RotOne(	ObjectList Obj,	fixnum PX, fixnum PY, fixnum Angle,
 }
 
 
-void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
+void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 		int Top, int Interactive )
 {
     ObjText
@@ -1482,7 +1482,7 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	Layer,
 	XSign, YSign,
 	TXSign, TYSign;
-    fixnum
+    float
 	X, Y, X2, Y2, X3, Y3;
     int
 	i;
@@ -1635,14 +1635,14 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 }
 
 
-void SkewOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
+void SkewOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 		int Top, int Interactive )
 {
     ObjectList
 	O, Curr;
     int
 	i;
-    fixnum
+    float
 	X, Y,
 	    BX, CX,
 	AY,     CY;
@@ -1729,14 +1729,14 @@ void SkewOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 }
 
 
-void MirrorOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
+void MirrorOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 		int Top, int Interactive )
 {
     ObjectList
 	O, Curr;
     int
 	i;
-    fixnum
+    float
 	X, Y,
 	Angle,
 	Sin, Cos,
@@ -1833,7 +1833,7 @@ void MirrorOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 }
 
 
-static int CountSub( fixnum *Points, int N, int Closed )
+static int CountSub( float *Points, int N, int Closed )
 {
     int
 	i, j,
@@ -1863,7 +1863,7 @@ static int CountSub( fixnum *Points, int N, int Closed )
 }
 
 
-static int CurveSub( fixnum *Points, int N, int Closed, fixnum *Res )
+static int CurveSub( float *Points, int N, int Closed, float *Res )
 {
     int
 	i, j, OK,
@@ -1932,12 +1932,12 @@ static int CurveSub( fixnum *Points, int N, int Closed, fixnum *Res )
 }
 
 
-static int CurveAll( fixnum *Points, int N, int Closed, fixnum **Res )
+static int CurveAll( float *Points, int N, int Closed, float **Res )
 {
     int
 	i, j, p0,
 	NumRes;
-    fixnum
+    float
 	*New;
 
     /* Count the points */
@@ -1956,7 +1956,7 @@ static int CurveAll( fixnum *Points, int N, int Closed, fixnum **Res )
     NumRes += CountSub( Points + 2*p0, i - p0, Closed );
 
     /* Create the result */
-    New = nalloc( NumRes * 2 * sizeof(fixnum) );
+    New = nalloc( NumRes * 2 * sizeof(float) );
 
     NumRes = 0;
     for( i = p0 = 0; i < N; i++ ) {
@@ -1991,7 +1991,7 @@ void WarpOne( ObjectList Obj, int Top, int Interactive )
 	O, Curr;
     int
 	Closed, n;
-    fixnum
+    float
 	*Points;
 
     if(		Top && Interactive &&
@@ -2073,7 +2073,7 @@ void PerspOne( ObjectList Obj, int Clone, int Top, int Interactive )
 	O, Curr;
     int
 	i, Layer, n;
-    fixnum
+    float
 	*Points;
 
     if(		Top && Interactive &&
@@ -2315,7 +2315,7 @@ void AddObject( ObjectPtr Data )
 	strcpy( Curr->OL_Data.O_TextPath->T_String, Data.O_TextPath->T_String );
 
 	Curr->OL_Data.O_TextPath->T_Path =
-			nalloc( Data.O_TextPath->T_NumPath * 2 * sizeof(fixnum) );
+			nalloc( Data.O_TextPath->T_NumPath * 2 * sizeof(float) );
 	for( Counter = 0; Counter < 2*Data.O_TextPath->T_NumPath; Counter++ ) {
 	    Curr->OL_Data.O_TextPath->T_Path[Counter] =
 				Data.O_TextPath->T_Path[Counter];
@@ -2344,7 +2344,7 @@ void AddObject( ObjectPtr Data )
     case O_O_BEZ :
     case O_C_BEZ :
 	Curr->OL_Data.O_Points =
-		(fixnum *)nalloc( ObjectModes.OH_Size * 2*sizeof(fixnum) );
+		(float *)nalloc( ObjectModes.OH_Size * 2*sizeof(float) );
 	for( Counter = 0; Counter < ObjectModes.OH_Size; Counter++ ) {
 	    if( GET_IND( Data.O_Points, Counter ) ) {
 		SET_IND( Curr->OL_Data.O_Points, Counter );
@@ -2370,7 +2370,7 @@ void AddObject( ObjectPtr Data )
 }
 
 
-ObjectList CopyObject( ObjectList Obj, fixnum PX, fixnum PY )
+ObjectList CopyObject( ObjectList Obj, float PX, float PY )
 {
     int
 	i;
@@ -2420,14 +2420,14 @@ ObjectList CopyObject( ObjectList Obj, fixnum PX, fixnum PY )
 	Res->OL_Data.O_TextPath->T_String = nalloc( Res->OL_Header.OH_Size );
 	strcpy( Res->OL_Data.O_TextPath->T_String, O.O_TextPath->T_String );
 	Res->OL_Data.O_TextPath->T_Path =
-			nalloc( O.O_TextPath->T_NumPath * 2 * sizeof(fixnum) );
+			nalloc( O.O_TextPath->T_NumPath * 2 * sizeof(float) );
 	for( i = 0; i < 2*Res->OL_Data.O_TextPath->T_NumPath; i++ )
 	    Res->OL_Data.O_TextPath->T_Path[i] = O.O_TextPath->T_Path[i];
 	break;
 
     case O_O_BEZ :
     case O_C_BEZ :
-	Res->OL_Data.O_Points=nalloc(Res->OL_Header.OH_Size*2*sizeof(fixnum));
+	Res->OL_Data.O_Points=nalloc(Res->OL_Header.OH_Size*2*sizeof(float));
 	for( i = 0; i < 2*Res->OL_Header.OH_Size; i++ )
 	    Res->OL_Data.O_Points[i] = O.O_Points[i];
 	break;
@@ -2495,8 +2495,8 @@ static int
     NumGroup;
 
 static int fnt_addobj(	int vp,
-			fixnum *Joints, int Count, int close,
-			int EdgeType, int EdgeVal, int EdgeJoin, fixnum EdgeWidth,
+			float *Joints, int Count, int close,
+			int EdgeType, int EdgeVal, int EdgeJoin, float EdgeWidth,
 			int FillType, int FillVal )
 {
     int
@@ -2531,7 +2531,7 @@ static int fnt_addobj(	int vp,
     Obj->OL_Header.OH_Size = Count;
     Obj->OL_Header.OH_Layer = Proj->CurrLayer;
     Obj->OL_Header.OH_Weight = EdgeWidth;
-    Obj->OL_Data.O_Points = nalloc( Count * 2 * sizeof(fixnum) );
+    Obj->OL_Data.O_Points = nalloc( Count * 2 * sizeof(float) );
     for( i = 0; i < Count; i++ ) {
 	Obj->OL_Data.O_Points[2*i]   = Joints[2*i];
 	Obj->OL_Data.O_Points[2*i+1] = Joints[2*i+1];
@@ -2552,7 +2552,7 @@ void CvtToPaths( ObjectList Curr )
 {
     ObjectList
 	Obj;
-    fixnum
+    float
 	TX, TY;
     int
 	Layer;

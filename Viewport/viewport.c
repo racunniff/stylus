@@ -31,7 +31,7 @@ static int
     NumVP = MAX_VP;
 ViewPort
     *_VP_List;
-fixnum
+float
     _clip_l, _clip_r,
     _clip_t, _clip_b;
 
@@ -112,7 +112,7 @@ void vp_destroy( int vp )
 }
 
 
-void vp_scale( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
+void vp_scale( int vp, float x1, float y1, float x2, float y2 )
 {
     if( _vp_bad( vp ) ) {
 	return;
@@ -127,9 +127,9 @@ void vp_scale( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
 }
 
 
-void vp_gtov( int vp, int sx, int sy, fixnum *dx, fixnum *dy )
+void vp_gtov( int vp, int sx, int sy, float *dx, float *dy )
 {
-    register fixnum
+    register float
 	temp;
 
     if( _vp_bad( vp ) ) {
@@ -148,9 +148,9 @@ void vp_gtov( int vp, int sx, int sy, fixnum *dx, fixnum *dy )
 }
 
 
-void vp_vtog( int vp, fixnum sx, fixnum sy, int16 *dx, int16 *dy )
+void vp_vtog( int vp, float sx, float sy, int16 *dx, int16 *dy )
 {
-    register fixnum
+    register float
 	temp;
 
     if( _vp_bad( vp ) ) {
@@ -187,7 +187,7 @@ static void _vp_setclip( int vp )
 }
 
 
-void vp_line( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
+void vp_line( int vp, float x1, float y1, float x2, float y2 )
 {
     int16
 	dx1, dy1, dx2, dy2;
@@ -205,9 +205,9 @@ void vp_line( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
 }
 
 
-void vp_box( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2, int close )
+void vp_box( int vp, float x1, float y1, float x2, float y2, int close )
 {
-    fixnum
+    float
 	poly[8];
     int
 	i, numd;
@@ -249,11 +249,11 @@ void vp_box( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2, int close )
 }
 
 
-void vp_close( int vp, fixnum *poly, int numpts )
+void vp_close( int vp, float *poly, int numpts )
 {
     int
 	i;
-    fixnum
+    float
 	x1, y1;
 
     if( GET_IND( poly, 0 ) ) {
@@ -274,12 +274,12 @@ void vp_close( int vp, fixnum *poly, int numpts )
 }
 
 
-static fixnum
+static float
     *_vp_pxmin, *_vp_pymin,
     *_vp_pxmax, *_vp_pymax;
 
 
-void vp_setminmax( fixnum *xmin, fixnum *ymin, fixnum *xmax, fixnum *ymax )
+void vp_setminmax( float *xmin, float *ymin, float *xmax, float *ymax )
 {
     _vp_pxmin = xmin;	_vp_pymin = ymin;
     _vp_pxmax = xmax;	_vp_pymax = ymax;
@@ -291,7 +291,7 @@ void vp_setminmax( fixnum *xmin, fixnum *ymin, fixnum *xmax, fixnum *ymax )
 }
 
 
-void vp_poly( int vp, fixnum *poly, int numpts, int close )
+void vp_poly( int vp, float *poly, int numpts, int close )
 {
     int16
 	*dst,
@@ -378,7 +378,7 @@ void vp_poly( int vp, fixnum *poly, int numpts, int close )
 }
 
 
-void vp_cliptopath( int vp, fixnum *poly, int numpts )
+void vp_cliptopath( int vp, float *poly, int numpts )
 {
     int16
 	*dst;
@@ -455,7 +455,7 @@ void vp_endclip( int vp )
 }
 
 
-void vp_offset( int vp, fixnum xoff, fixnum yoff )
+void vp_offset( int vp, float xoff, float yoff )
 {
     if( _vp_bad( vp ) ) {
 	return;

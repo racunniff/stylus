@@ -58,7 +58,7 @@
 static int
     _f_EdgeType, _f_EdgeVal, _f_EdgeJoin,
     _f_FillType, _f_FillVal;
-static fixnum
+static float
     _fnt_xmin, _fnt_xmax, _fnt_ymin, _fnt_ymax,
     _f_EdgeWidth;
 static struct FORMstruct
@@ -70,12 +70,12 @@ static struct CHDFstruct
 extern int
     SplinePixels,
     NumInterp;
-static int (*Renderer)(	int vp, int ch, fixnum sine, fixnum cosine,
-			fixnum slantsine, fixnum slantcosine,
-			fixnum xpos, fixnum ypos, fixnum xscale, fixnum yscale,
+static int (*Renderer)(	int vp, int ch, float sine, float cosine,
+			float slantsine, float slantcosine,
+			float xpos, float ypos, float xscale, float yscale,
 			Font *font,
-			int (*render)( int, fixnum *, int, int,
-					int, int, int, fixnum,
+			int (*render)( int, float *, int, int,
+					int, int, int, float,
 					int, int ) );
 
 static int
@@ -139,7 +139,7 @@ void fnt_close( Font *font )
 }
 
 
-void fnt_save(	int *EdgeType, int *EdgeVal, int *EdgeJoin, fixnum *EdgeWidth,
+void fnt_save(	int *EdgeType, int *EdgeVal, int *EdgeJoin, float *EdgeWidth,
 		int *FillType, int *FillVal )
 {
     *EdgeType = _f_EdgeType;
@@ -151,7 +151,7 @@ void fnt_save(	int *EdgeType, int *EdgeVal, int *EdgeJoin, fixnum *EdgeWidth,
 }
 
 
-void fnt_style( int EdgeType, int EdgeVal, int EdgeJoin, fixnum EdgeWidth,
+void fnt_style( int EdgeType, int EdgeVal, int EdgeJoin, float EdgeWidth,
 		int FillType, int FillVal )
 {
     _f_EdgeType = EdgeType;
@@ -163,15 +163,15 @@ void fnt_style( int EdgeType, int EdgeVal, int EdgeJoin, fixnum EdgeWidth,
 }
 
 
-static int fnt_extent(	int vp, int ch, fixnum sine, fixnum cosine,
-			fixnum slantsine, fixnum slantcosine,
-			fixnum xpos, fixnum ypos, fixnum xscale, fixnum yscale,
+static int fnt_extent(	int vp, int ch, float sine, float cosine,
+			float slantsine, float slantcosine,
+			float xpos, float ypos, float xscale, float yscale,
 			Font *font,
-			int (*render)( int, fixnum *, int, int,
-					int, int, int, fixnum,
+			int (*render)( int, float *, int, int,
+					int, int, int, float,
 					int, int ) )
 {
-    fixnum
+    float
 	tx, ty,
 	x, y, rad,
 	TPoints[8],
@@ -222,12 +222,12 @@ static int fnt_extent(	int vp, int ch, fixnum sine, fixnum cosine,
 }
 
 
-static int CharRender(	int vp, int ch, fixnum sine, fixnum cosine,
-			fixnum slantsine, fixnum slantcosine,
-			fixnum xpos, fixnum ypos, fixnum xscale, fixnum yscale,
+static int CharRender(	int vp, int ch, float sine, float cosine,
+			float slantsine, float slantcosine,
+			float xpos, float ypos, float xscale, float yscale,
 			Font *font	)
 {
-    fixnum
+    float
 	Coords[6];
     void
 	*Res;
@@ -272,15 +272,15 @@ static int CharRender(	int vp, int ch, fixnum sine, fixnum cosine,
 }
 
 
-static int fnt_render(	int vp, int ch, fixnum sine, fixnum cosine,
-			fixnum slantsine, fixnum slantcosine,
-			fixnum xpos, fixnum ypos, fixnum xscale, fixnum yscale,
+static int fnt_render(	int vp, int ch, float sine, float cosine,
+			float slantsine, float slantcosine,
+			float xpos, float ypos, float xscale, float yscale,
 			Font *font,
-			int (*render)( int, fixnum *, int, int,
-					int, int, int, fixnum,
+			int (*render)( int, float *, int, int,
+					int, int, int, float,
 					int, int ) )
 {
-    fixnum
+    float
 	xmin, ymin, xmax, ymax,
 	x1, y1, x2, y2,
 	x, y, rad,
@@ -305,7 +305,7 @@ static int fnt_render(	int vp, int ch, fixnum sine, fixnum cosine,
     Points = font->Data[ch].Points;
     if( !n )				return 0;
 
-    NewPoints = (fixnum *)nalloc( 2*n*sizeof(fixnum) );
+    NewPoints = (float *)nalloc( 2*n*sizeof(float) );
     if( !NewPoints )			return -1;
 
     r = 0;
@@ -465,8 +465,8 @@ void fnt_checkfonts( unsigned char *str, void (*check)( char * ) )
 
 
 int fnt_strpath(	int vp,
-			fixnum *path, int nump,
-			fixnum xscale, fixnum yscale,
+			float *path, int nump,
+			float xscale, float yscale,
 			unsigned char *str,
 			Font *font,
                         int (*render)(int, float *, int,
@@ -477,7 +477,7 @@ int fnt_strpath(	int vp,
 	Parm[MAXPARM];
     int
 	numflat, r;
-    fixnum
+    float
 	angle, *flat, dist,
 	sine, cosine, width, adjust,
 	tx, ty,
@@ -632,8 +632,8 @@ EndRender :
 }
 
 
-int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
-			fixnum xsize, fixnum ysize,
+int fnt_str(	int vp,	float xpos, float ypos, float angle,
+			float xsize, float ysize,
 			unsigned char *str, Font *font,
                         int (*render)(int, float *, int,
                                 int, int, int, int, float,
@@ -641,7 +641,7 @@ int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
 {
     static char
 	Parm[MAXPARM];
-    fixnum
+    float
 	aspect, fw, fh,
 	xscale, yscale,
 	hspace, vspace, wspace, extra,
@@ -850,12 +850,12 @@ EndRender :
 }
 
 
-void fnt_bounds(	fixnum xpos, fixnum ypos, fixnum angle,
-			fixnum xscale, fixnum yscale,
+void fnt_bounds(	float xpos, float ypos, float angle,
+			float xscale, float yscale,
 			unsigned char *str, Font *font,
-			fixnum *Points )
+			float *Points )
 {
-    fixnum
+    float
 	tx, ty,
 	sine, cosine;
 
@@ -897,7 +897,7 @@ static int fnt_read( FILE *f, Font *font )
 	i, n, ch, np;
     long
 	*LPoints;
-    fixnum
+    float
 	*Points;
 
     n = fread( (char *)&FORMchunk, sizeof(struct FORMstruct), 1, f );
@@ -943,7 +943,7 @@ static int fnt_read( FILE *f, Font *font )
 
 	    /* Read the points in the CHDF */
 	    LPoints = nalloc( 2*sizeof(long)*np );
-	    Points = (fixnum *)nalloc( 2*sizeof(fixnum)*np );
+	    Points = (float *)nalloc( 2*sizeof(float)*np );
 	    n = fread(	(char *)LPoints, 2*sizeof(long)*np, 1, f );
 	    if( n != 1 ) {
 		nfree( LPoints );

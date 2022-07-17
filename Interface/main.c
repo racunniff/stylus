@@ -658,7 +658,7 @@ void DoEditMenu( int Which, int MouseX, int MouseY )
 }
 
 
-static void NewZoom( fixnum X, fixnum Y, fixnum W, fixnum H )
+static void NewZoom( float X, float Y, float W, float H )
 {
     if( Proj->P_XMIN < Proj->P_XMAX ) {
 	if( Proj->P_YMIN < Proj->P_YMAX ) {
@@ -684,11 +684,11 @@ void DoMViewMenu( int Which )
 {
     static char
 	Request[80];
-    PVFLOAT
+    float
 	Temp;
     double
 	atof();
-    fixnum
+    float
 	W, H, G,
 	X, Y,
 	WW, HH;
@@ -891,7 +891,7 @@ void DoObjectMenu( int Which )
 {
     ObjectList
 	Obj;
-    fixnum
+    float
 	TY;
     int
 	i;

@@ -29,7 +29,7 @@ void geta4( void );
 #define ALPHA			DTOF(0.5522847498308)		/* Magic */
 
 typedef struct {
-    fixnum	x, y;
+    float	x, y;
 } XYPoint;
 
 static void ind_free( void **ptr )
@@ -48,10 +48,10 @@ static int
     Overflow;
 
 static int CloseEnough(	XYPoint *p000, XYPoint *p001,
-			XYPoint *p011, XYPoint *p111, fixnum CurveFlat )
+			XYPoint *p011, XYPoint *p111, float CurveFlat )
 {
 #ifdef TRIANGLE_METHOD
-    fixnum
+    float
 	delta1, delta2;
 
 #ifdef DO_STACK_CHECK
@@ -73,7 +73,7 @@ static int CloseEnough(	XYPoint *p000, XYPoint *p001,
 
     return (delta1 + delta2) < CurveFlat;
 #else
-    fixnum
+    float
 	d1x, d1y, d2x, d2y, d3x, d3y,
 	l1, l2, l3;
 
@@ -109,12 +109,12 @@ static int CloseEnough(	XYPoint *p000, XYPoint *p001,
 
 static int RecurseBez(	XYPoint *p000, XYPoint *p001,
 			XYPoint *p011, XYPoint *p111,
-			fixnum *PPoints, fixnum CurveFlat )
+			float *PPoints, float CurveFlat )
 {
     XYPoint
 	p00t, p0t1, pt11,
 	p0tt, ptt1, pttt;
-    fixnum
+    float
 	t, t1, incr;
     int
 	n1, n2, n, i;
@@ -163,9 +163,9 @@ static int RecurseBez(	XYPoint *p000, XYPoint *p001,
 }
 
 
-void _vp_deboor( fixnum *Bez, fixnum t, fixnum *x, fixnum *y )
+void _vp_deboor( float *Bez, float t, float *x, float *y )
 {
-    fixnum
+    float
 	t1,
 	p00t, p01t, p11t,
 	p0tt, p1tt;
@@ -187,7 +187,7 @@ void _vp_deboor( fixnum *Bez, fixnum t, fixnum *x, fixnum *y )
 }
 
 
-static int Bezier( fixnum *BPoints, fixnum *PPoints, fixnum CurveFlat )
+static int Bezier( float *BPoints, float *PPoints, float CurveFlat )
 {
     XYPoint
 	p000, p001, p011, p111;
@@ -203,7 +203,7 @@ static int Bezier( fixnum *BPoints, fixnum *PPoints, fixnum CurveFlat )
 
 
 static int RecurseFit(	XYPoint *p000, XYPoint *p001,
-			XYPoint *p011, XYPoint *p111, fixnum CurveFlat )
+			XYPoint *p011, XYPoint *p111, float CurveFlat )
 {
     XYPoint
 	p00t, p0t1, pt11,
@@ -233,7 +233,7 @@ static int RecurseFit(	XYPoint *p000, XYPoint *p001,
 }
 
 
-static int FindFit( fixnum *DeBoor, fixnum CurveFlat )
+static int FindFit( float *DeBoor, float CurveFlat )
 {
     int
 	n;
@@ -250,9 +250,9 @@ static int FindFit( fixnum *DeBoor, fixnum CurveFlat )
 }
 
 
-static void FindCurveFlat( int vp, fixnum *CurveFlat )
+static void FindCurveFlat( int vp, float *CurveFlat )
 {
-    fixnum
+    float
 	X, Y1, Y2;
 
     if( !SplinePixels )	return;
@@ -263,11 +263,11 @@ static void FindCurveFlat( int vp, fixnum *CurveFlat )
 }
 
 
-static void Forward( fixnum *Mat, int Num, fixnum *XVec, fixnum *YVec )
+static void Forward( float *Mat, int Num, float *XVec, float *YVec )
 {
     int
 	I;
-    fixnum
+    float
 	Ratio;
 
     for( I = 0; I < Num - 2; I++ ) {
@@ -302,11 +302,11 @@ static void Forward( fixnum *Mat, int Num, fixnum *XVec, fixnum *YVec )
 }
 
 
-static void Backward(	fixnum *Mat, int Num,
-			fixnum *XVec, fixnum *YVec,
-			fixnum *XRes, fixnum *YRes )
+static void Backward(	float *Mat, int Num,
+			float *XVec, float *YVec,
+			float *XRes, float *YRes )
 {
-    fixnum
+    float
 	Sum;
     int
 	I;
@@ -326,23 +326,23 @@ static void Backward(	fixnum *Mat, int Num,
 }
 
 
-static int CalcOpen( fixnum *Joints, int Count, fixnum *BPoints )
+static int CalcOpen( float *Joints, int Count, float *BPoints )
 {
     int
 	I, N;
-    fixnum
+    float
 	*XVec, *YVec,
 	*XRes, *YRes,
 	*Mat;
 
-    XVec = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    YVec = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    XRes = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    YRes = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    Mat = (fixnum *)nalloc( (unsigned)((Count+5) * 5 * sizeof( fixnum )) );
-    if(		(XRes == (fixnum *)0) || (YRes == (fixnum *)0)	||
-		(XVec == (fixnum *)0) || (YRes == (fixnum *)0)	||
-		(Mat == (fixnum *)0) )
+    XVec = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    YVec = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    XRes = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    YRes = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    Mat = (float *)nalloc( (unsigned)((Count+5) * 5 * sizeof( float )) );
+    if(		(XRes == (float *)0) || (YRes == (float *)0)	||
+		(XVec == (float *)0) || (YRes == (float *)0)	||
+		(Mat == (float *)0) )
     {
 	ind_free( (void **)&XVec );	ind_free( (void **)&YVec );
 	ind_free( (void **)&XRes );	ind_free( (void **)&YRes );
@@ -400,23 +400,23 @@ static int CalcOpen( fixnum *Joints, int Count, fixnum *BPoints )
 }
 
 
-static int CalcClosed( fixnum *Joints, int Count, fixnum *BPoints )
+static int CalcClosed( float *Joints, int Count, float *BPoints )
 {
     int
 	I, N;
-    fixnum
+    float
 	*XVec, *YVec,
 	*XRes, *YRes,
 	*Mat;
 
-    XVec = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    YVec = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    XRes = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    YRes = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    Mat = (fixnum *)nalloc( (unsigned)((Count+5) * 5 * sizeof( fixnum )) );
-    if(		(XRes == (fixnum *)0) || (YRes == (fixnum *)0)	||
-		(XVec == (fixnum *)0) || (YRes == (fixnum *)0)	||
-		(Mat == (fixnum *)0) )
+    XVec = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    YVec = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    XRes = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    YRes = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    Mat = (float *)nalloc( (unsigned)((Count+5) * 5 * sizeof( float )) );
+    if(		(XRes == (float *)0) || (YRes == (float *)0)	||
+		(XVec == (float *)0) || (YRes == (float *)0)	||
+		(Mat == (float *)0) )
     {
 	ind_free( (void **)&XVec );	ind_free( (void **)&YVec );
 	ind_free( (void **)&XRes );	ind_free( (void **)&YRes );
@@ -475,31 +475,31 @@ static int CalcClosed( fixnum *Joints, int Count, fixnum *BPoints )
 }
 
 
-fixnum *vp_interpolate( fixnum *Joints, int Count, int close )
+float *vp_interpolate( float *Joints, int Count, int close )
 {
-    fixnum
+    float
 	*BPoints;
     int
 	NumB;
 
-    BPoints = (fixnum *)nalloc((unsigned)( 12 * Count * sizeof( fixnum )) );
-    if( BPoints == (fixnum *)0 )	return (fixnum *)0;
+    BPoints = (float *)nalloc((unsigned)( 12 * Count * sizeof( float )) );
+    if( BPoints == (float *)0 )	return (float *)0;
 
     if( close )		NumB = CalcClosed( Joints, Count, BPoints );
     else		NumB = CalcOpen( Joints, Count, BPoints );
 
     if( NumB < 0 ) {
 	ind_free( (void **)&BPoints );
-	return (fixnum *)0;
+	return (float *)0;
     }
 
     return BPoints;
 }
 
 
-void vp_spline( int vp, fixnum *Joints, int Count )
+void vp_spline( int vp, float *Joints, int Count )
 {
-    fixnum
+    float
 	*PPoints;
     int
 	Fit, I, N;
@@ -523,7 +523,7 @@ void vp_spline( int vp, fixnum *Joints, int Count )
     }
     Fit = Fit * 3;
 
-    PPoints = (fixnum *)nalloc((unsigned)((Fit + 40) * sizeof(fixnum)) );
+    PPoints = (float *)nalloc((unsigned)((Fit + 40) * sizeof(float)) );
     if( !PPoints ) {
 	return;
     }
@@ -550,9 +550,9 @@ void vp_spline( int vp, fixnum *Joints, int Count )
 }
 
 
-int _vp_flatten( int vp, fixnum *Joints, int Count, int close, fixnum **Res )
+int _vp_flatten( int vp, float *Joints, int Count, int close, float **Res )
 {
-    fixnum
+    float
 	*PPoints;
     int
 	Flag,
@@ -580,7 +580,7 @@ int _vp_flatten( int vp, fixnum *Joints, int Count, int close, fixnum **Res )
     }
     Fit = Fit * 3;
 
-    PPoints = (fixnum *)nalloc((unsigned)((Fit + 40) * sizeof(fixnum)) );
+    PPoints = (float *)nalloc((unsigned)((Fit + 40) * sizeof(float)) );
     if( !PPoints ) {
 	return -1;
     }
@@ -653,16 +653,16 @@ int _vp_flatten( int vp, fixnum *Joints, int Count, int close, fixnum **Res )
 }
 
 
-int _vp_usercoords( int vp, fixnum *Joints, int Count, int16 **Res )
+int _vp_usercoords( int vp, float *Joints, int Count, int16 **Res )
 {
     int
 	I;
 
     if( _VP_List[vp].vp_gdev->DeviceCaps & DC_FLOATS ) {
 	/* Do it in IEEE single precision floating point */
-	fixnum
+	float
 	    pt, temp;
-	PVFLOAT
+	float
 	    rx, ry;
 	long
 	    *Dest;
@@ -713,13 +713,13 @@ int _vp_usercoords( int vp, fixnum *Joints, int Count, int16 **Res )
 }
 
 
-void _vp_render(	int vp, fixnum *Joints, int Count, int close,
-			int EdgeType, int EdgeVal, int EdgeJoin, fixnum EdgeWidth,
+void _vp_render(	int vp, float *Joints, int Count, int close,
+			int EdgeType, int EdgeVal, int EdgeJoin, float EdgeWidth,
 			int FillType, int FillVal )
 {
     Driver
 	D;
-    fixnum
+    float
 	*PPoints;
     int16
 	*Dest;
@@ -800,8 +800,8 @@ void _vp_render(	int vp, fixnum *Joints, int Count, int close,
 }
 
 
-void vp_bez(	int vp, fixnum *Joints, int Count, int close,
-		int EdgeType, int EdgeVal, int EdgeJoin, fixnum EdgeWidth,
+void vp_bez(	int vp, float *Joints, int Count, int close,
+		int EdgeType, int EdgeVal, int EdgeJoin, float EdgeWidth,
 		int FillType, int FillVal )
 {
     int16
@@ -813,7 +813,7 @@ void vp_bez(	int vp, fixnum *Joints, int Count, int close,
 
     if( _VP_List[vp].vp_gdev->DeviceCaps & DC_SPLINES ) {
 	_vp_usercoords( vp, Joints, Count, &Dest );
-	_vp_render( vp, (fixnum *)Dest, Count, close,
+	_vp_render( vp, (float *)Dest, Count, close,
 		EdgeType, EdgeVal, EdgeJoin, EdgeWidth, FillType, FillVal );
     }
     else {
@@ -823,11 +823,11 @@ void vp_bez(	int vp, fixnum *Joints, int Count, int close,
 }
 
 
-void _vp_fatline(	int vp, fixnum *PPoints, int N, int close,
+void _vp_fatline(	int vp, float *PPoints, int N, int close,
 			int EdgeType, int EdgeVal, int EdgeJoin,
-			fixnum EdgeWidth )
+			float EdgeWidth )
 {
-    fixnum
+    float
 	Ang, Rad,
 	CosA, SinA,
 	Poly[40],

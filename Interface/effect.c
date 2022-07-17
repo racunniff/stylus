@@ -24,7 +24,7 @@
 /* Variables for Warp */
 #define	THRESH	5
 
-static fixnum
+static float
     WarpX, WarpY, WarpW, WarpH,		/* Bounding box of selected objs */
     WarpLeft[8],
     WarpRight[8],
@@ -33,7 +33,7 @@ static fixnum
     WarpPoly[40];			/* How to warp the above */
 
 /* Variables for Perspective */
-static fixnum
+static float
     Matrix[4][4],			/* The pre-persp. matrix */
     CentX, CentY,			/* Center of selection */
     EyeZ = ITOF(1),			/* Eye Z distance */
@@ -52,13 +52,13 @@ static char
     ZMoveBuff[10],
     EyeBuff[10];
 
-static int ConcatPath(	fixnum *A, int NA,
-			fixnum *B, int NB, int F,
-			fixnum **Res )
+static int ConcatPath(	float *A, int NA,
+			float *B, int NB, int F,
+			float **Res )
 {
     int
 	i, n;
-    fixnum
+    float
 	*New;
 
     if( !NA ) {
@@ -66,7 +66,7 @@ static int ConcatPath(	fixnum *A, int NA,
 	    *Res = B;
 	}
 	else {
-	    New = nalloc( NB * 2 * sizeof(fixnum) );
+	    New = nalloc( NB * 2 * sizeof(float) );
 	    for( i = 0; i < NB; i++ ) {
 		New[2*i  ] = B[2*i  ];
 		New[2*i+1] = B[2*i+1];
@@ -77,7 +77,7 @@ static int ConcatPath(	fixnum *A, int NA,
     }
 
     n = NA + NB + 1;
-    New = nalloc( n * 2 * sizeof(fixnum) );
+    New = nalloc( n * 2 * sizeof(float) );
     for( i = 0; i < NA; i++ ) {
 	New[2*i  ] = A[2*i  ];
 	New[2*i+1] = A[2*i+1];
@@ -117,7 +117,7 @@ void DoFitCurve( void )
 	Obj;
     SelectList
 	Curr;
-    fixnum
+    float
 	*Points, *DPoints, *Flat, *Res,
 	X1, Y1, X2, Y2;
     int
@@ -224,7 +224,7 @@ void DoPasteInside( void )
 	Sel, Head, Tail;
     int
 	res;
-    fixnum
+    float
 	CX, CY,
 	DX, DY,
 	XMin, YMin, XMax, YMax;
@@ -329,9 +329,9 @@ void DoPasteInside( void )
 }
 
 
-int XForm( fixnum Point[3], fixnum Mat[4][4] )
+int XForm( float Point[3], float Mat[4][4] )
 {
-    fixnum
+    float
 	X, Y, Z, W;
 
     X = FMUL(Point[0],Mat[0][0])+FMUL(Point[1],Mat[0][1])
@@ -350,9 +350,9 @@ int XForm( fixnum Point[3], fixnum Mat[4][4] )
 }
 
 
-void PerspPoint( fixnum *X, fixnum *Y )
+void PerspPoint( float *X, float *Y )
 {
-    fixnum
+    float
 	Pnt[3],
 	dx, dy,
 	den;
@@ -382,11 +382,11 @@ void PerspPoint( fixnum *X, fixnum *Y )
 }
 
 
-void MatMult( fixnum Res[4][4], fixnum A[4][4], fixnum B[4][4] )
+void MatMult( float Res[4][4], float A[4][4], float B[4][4] )
 {
     int
 	i, j, k;
-    fixnum
+    float
 	t;
 
     for( i = 0; i < 4; i++ ) {
@@ -401,7 +401,7 @@ void MatMult( fixnum Res[4][4], fixnum A[4][4], fixnum B[4][4] )
 }
 
 
-static void Identity( fixnum Res[4][4] )
+static void Identity( float Res[4][4] )
 {
     int
 	i, j;
@@ -417,7 +417,7 @@ static void Identity( fixnum Res[4][4] )
 }
 
 
-static void XLate( fixnum Res[4][4], fixnum XT, fixnum YT, fixnum ZT )
+static void XLate( float Res[4][4], float XT, float YT, float ZT )
 {
     Identity( Res );
     Res[0][3] = XT;
@@ -426,9 +426,9 @@ static void XLate( fixnum Res[4][4], fixnum XT, fixnum YT, fixnum ZT )
 }
 
 
-static void RotateX( fixnum Res[4][4], fixnum Angle )
+static void RotateX( float Res[4][4], float Angle )
 {
-    fixnum
+    float
 	ca, sa;
 
     ca = icos( Angle );
@@ -441,9 +441,9 @@ static void RotateX( fixnum Res[4][4], fixnum Angle )
 }
 
 
-static void RotateY( fixnum Res[4][4], fixnum Angle )
+static void RotateY( float Res[4][4], float Angle )
 {
-    fixnum
+    float
 	ca, sa;
 
     ca = icos( Angle );
@@ -456,9 +456,9 @@ static void RotateY( fixnum Res[4][4], fixnum Angle )
 }
 
 
-static void RotateZ( fixnum Res[4][4], fixnum Angle )
+static void RotateZ( float Res[4][4], float Angle )
 {
-    fixnum
+    float
 	ca, sa;
 
     ca = icos( Angle );
@@ -473,7 +473,7 @@ static void RotateZ( fixnum Res[4][4], fixnum Angle )
 
 static void SetMatrix( void )
 {
-    fixnum
+    float
 	TMat[4][4],
 	UMat[4][4];
 
@@ -498,11 +498,11 @@ static void SetMatrix( void )
 
 static void HighPersp( ObjectList Obj )
 {
-    static fixnum
+    static float
 	Bez[10];
     int
 	Closed, i, j, p0, n;
-    fixnum
+    float
 	p0x, p0y,
 	*Points;
     ObjectList
@@ -907,9 +907,9 @@ void DoPerspective( void )
 }
 
 
-void WarpPoint( fixnum *X, fixnum *Y )
+void WarpPoint( float *X, float *Y )
 {
-    fixnum
+    float
 	AX, AY,
 	BX, BY,
 	CX, CY,
@@ -994,11 +994,11 @@ static void ShowWarpPoly( void )
 }
 
 
-static void WarpSub( fixnum *Points, int n, int Closed )
+static void WarpSub( float *Points, int n, int Closed )
 {
     int
 	i, j, OK;
-    fixnum
+    float
 	Bez[10];
 
     SET_IND( Bez, 0 );
@@ -1063,7 +1063,7 @@ static void ShowOneWarp( ObjectList Obj )
     int
 	Closed,
 	i, n, p0;
-    fixnum
+    float
 	*Points;
 
     Points = 0;
@@ -1130,7 +1130,7 @@ static void ShowWarped( void )
 
 static void ResetWarp( void )
 {
-    fixnum
+    float
 	X1, Y1, X2, Y2;
 
     /* Reset the warp lines */
@@ -1183,7 +1183,7 @@ void WarpHandler( int VP, int Cmd, int X, int Y )
 	dx, dy;
     int16
 	tx, ty;
-    fixnum
+    float
 	PX, PY;
     static int
 	WhichMove = 0,
@@ -1472,7 +1472,7 @@ void DoBlend( void )
 	    { 20,104,  64,  12, G_BUTTON|M_OK, "OK" },
 	    {136,104,  64,  12, G_BUTTON|M_CANCEL, "Cancel" },
 	};
-    fixnum
+    float
 	*Points,	/* New points... */
 	w1, w2,		/* Old weights... */
 	t, t0, tot, inc; /* Current parametric value */

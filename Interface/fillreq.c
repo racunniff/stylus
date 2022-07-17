@@ -765,7 +765,7 @@ static void DoUndo(	int Event, ReqGadget *ReqList, int which,
 {
     int
 	i, n;
-    PVFLOAT
+    float
 	w;
 
     if( CurrCmd ) {
@@ -849,11 +849,11 @@ static void MoveWeight(	int Event, ReqGadget *ReqList, int which,
 {
     unsigned short
 	u;
-    PVFLOAT
+    float
 	t;
 
     u = ReqList[WEIGHT_SLIDE].IVal;
-    t = (PVFLOAT)u;
+    t = (float)u;
     sprintf( ReqList[WEIGHT_VAL].PVal, G_FORMAT, t );
     TruncSpace( ReqList[WEIGHT_VAL].PVal );
 
@@ -864,7 +864,7 @@ static void MoveWeight(	int Event, ReqGadget *ReqList, int which,
 static void ChangeWeight(	int Event, ReqGadget *ReqList, int which,
 				int x, int y	)
 {
-    PVFLOAT
+    float
 	t;
     double
 	atof();
@@ -1212,7 +1212,7 @@ static int EditColor( int Which )
 
 static void DrawHS( int State )
 {
-    PVFLOAT
+    float
 	a, r;
     int
 	x, y,
@@ -1381,10 +1381,10 @@ static void HS_CB( int Event, ReqGadget *GList, int Which, int x, int y )
 
     DrawHS( 0 );
     if( x || y ) {
-	CurrH = 90.0 - 180.0 * atan2( (PVFLOAT)y, (PVFLOAT)x ) / M_PI + 0.5;
+	CurrH = 90.0 - 180.0 * atan2( (float)y, (float)x ) / M_PI + 0.5;
 	while( CurrH < 0 )	CurrH += 360;
 	while( CurrH >= 360 )	CurrH -= 360;
-	CurrS = 255.0 * sqrt( (PVFLOAT)(x*x + y*y) ) / 40.0 + 0.5;
+	CurrS = 255.0 * sqrt( (float)(x*x + y*y) ) / 40.0 + 0.5;
 	if( CurrS > 255 )	CurrS = 255;
     }
     else {
@@ -1405,7 +1405,7 @@ static void ColorToReq( void )
 {
     int
 	R, G, B;
-    PVFLOAT
+    float
 	C, M, Y, K;
 
     if( RGBMode ) {
@@ -1538,7 +1538,7 @@ static void TypeCMYK( int Event, ReqGadget *GL, int Which, int MX, int MY )
     int
 	R, G, B,
 	C, M, Y, K;
-    PVFLOAT
+    float
 	Pct;
 
     Pct = atof( (char *)GL[Which].PVal );
@@ -1880,7 +1880,7 @@ static void GradSwatch( void )
 {
     unsigned char
 	(*SaveColors)[4];
-    static fixnum
+    static float
 	Points[8] = {
 	    ITOF(0), ITOF(0),	ITOF(0), ITOF(1),
 	    ITOF(1), ITOF(1),	ITOF(1), ITOF(0),
@@ -1954,7 +1954,7 @@ static void DrawGrad( int Event, ReqGadget *GL, int Which, int X, int Y )
 {
     int
 	X1, Y1, X2, Y2;
-    fixnum
+    float
 	PX1, PY1, PX2, PY2;
 
     GradWin = GetGadWin( ReqGrad );
@@ -1999,12 +1999,12 @@ static void GradSelect( int Event, ReqGadget *GL, int Which, int X, int Y )
 
 static void SwatchSelect( int Event, ReqGadget *GL, int Which, int X, int Y )
 {
-    PVFLOAT
+    float
 	TX, TY,
 	PX, PY, ang;
 
-    PX = (X - GL[Which].ALeft) / (PVFLOAT)GL[Which].AWidth;
-    PY = (Y - GL[Which].ATop) / (PVFLOAT)GL[Which].AHeight;
+    PX = (X - GL[Which].ALeft) / (float)GL[Which].AWidth;
+    PY = (Y - GL[Which].ATop) / (float)GL[Which].AHeight;
     if( Proj->P_XMIN > Proj->P_XMAX )	PX = 1.0 - PX;
     if( Proj->P_YMIN > Proj->P_YMAX )	PY = 1.0 - PY;
 
