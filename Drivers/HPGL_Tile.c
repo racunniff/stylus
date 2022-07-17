@@ -30,6 +30,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
+#define stricmp strcasecmp
+#define strnicmp strncasecmp
 #include <ctype.h>
 #include "driver.h"
 #include "request.h"
@@ -150,11 +153,7 @@ void MyPutenv( char *Name )
 }
 
 
-main( argc, argv )
-int
-    argc;
-char
-    *argv[];
+int main( int argc, char **argv )
 {
     static char
 	EnvVar[512];
@@ -222,7 +221,7 @@ char
     if( IconBase ) {
 	DiskObj = GetDiskObject( argv[0] );
 	if( DiskObj ) {
-	    for(	ToolType = DiskObj->do_ToolTypes;
+	    for(	ToolType = (char **) DiskObj->do_ToolTypes;
 			ToolType && *ToolType;
 			ToolType++ )
 	    {

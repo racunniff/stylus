@@ -28,7 +28,7 @@
 
 #define	MEMBUF
 
-#ifdef AMIGA
+#ifdef AMIGA // [
 #	include <exec/types.h>
 #	include <exec/memory.h>
 #	include <libraries/dos.h>
@@ -45,7 +45,7 @@
 #	define	ALLOC(size)	AllocMem( size, MEMF_PUBLIC )
 #	define	FREE(b,size)	FreeMem( b, size )
 	static char *Dir = "t:Chan";
-#else
+#else // ] [
 #	include <fcntl.h>
 #	define	OPEN(fn)	open( fn, O_RDWR )
 #	define	CREATE(fn)	open( fn, O_RDWR | O_CREAT, 0600 )
@@ -58,9 +58,9 @@
 #	define	ALLOC(size)	malloc( size )
 #	define	FREE(b,size)	free( b )
 	static char *Dir = "/tmp/Chan";
-#endif
+#endif // ]
 
-#ifdef MEMBUF
+#ifdef MEMBUF // [
 
 #define	BSIZE	16384		/* Nominal buffer size */
 
@@ -166,7 +166,7 @@ void PutRow( void *Chan, int Row )
 {
 }
 
-#else	/* MEMBUF */
+#else	/* MEMBUF ] [ */
 
 /* Default values for Channel fields */
 #define	MAXHASH	256
@@ -492,6 +492,6 @@ void PutRow( void *Chan, int Row )
     Curr->Dirty = 1;
 }
 
-#endif	/* not MEMBUF */
+#endif	/* ] not MEMBUF */
 
 /*** EOF channels.c ***/

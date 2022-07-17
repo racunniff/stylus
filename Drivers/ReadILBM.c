@@ -20,12 +20,22 @@
  * THE SOFTWARE.
  */
 #include <stdlib.h>
+#include <string.h>
 #include "image.h"
 #include "ilbm.h"
 
 void *OpenILBM( char *, Image * );
 long ReadILBM( void *, Image * );
 static void CloseILBM( void * );
+
+void Bits0( void *, void *, int );
+void Bits1( void *, void *, int );
+void Bits2( void *, void *, int );
+void Bits3( void *, void *, int );
+void Bits4( void *, void *, int );
+void Bits5( void *, void *, int );
+void Bits6( void *, void *, int );
+void Bits7( void *, void *, int );
 
 InputHandler
     ILBMhandler = {OpenILBM, ReadILBM, CloseILBM};

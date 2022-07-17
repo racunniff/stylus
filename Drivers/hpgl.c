@@ -30,6 +30,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
+#define stricmp strcasecmp
+#define strnicmp strncasecmp
 #include <ctype.h>
 
 #include "driver.h"
@@ -141,11 +144,7 @@ void MyPutenv( char *Name )
 }
 
 
-main( argc, argv )
-int
-    argc;
-char
-    *argv[];
+int main( int argc, char **argv )
 {
     static char
 	EnvVar[512];
@@ -211,7 +210,7 @@ char
     if( IconBase ) {
 	DiskObj = GetDiskObject( argv[0] );
 	if( DiskObj ) {
-	    for(	ToolType = DiskObj->do_ToolTypes;
+	    for(	ToolType = (char **) DiskObj->do_ToolTypes;
 			ToolType && *ToolType;
 			ToolType++ )
 	    {
@@ -238,7 +237,7 @@ char
 	}
 	OK = GetRequest( GList, NUM_GADS );
 	TermRequest();
-	if( !OK )	return;
+	if( !OK )	return 1;
 	(void)sprintf( EnvVar, "PV/HPGLExportPath=%s", FullName );
 	MyPutenv( EnvVar );
     }
@@ -252,7 +251,7 @@ char
     OutFile = fopen( FullName, "w" );
     if( !OutFile ) {
 	MyProcess->pr_WindowPtr = OldWin;
-	return;
+	return 1;
     }
 
     for( i = 0; i < Prop->NumColor; i++ ) {
@@ -332,6 +331,7 @@ char
 
     fclose( OutFile );
     MyProcess->pr_WindowPtr = OldWin;
+    return 0;
 }
 
 

@@ -21,6 +21,9 @@
  */
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
+#define stricmp strcasecmp
+#define strnicmp strncasecmp
 
 #include <exec/types.h>
 #include <exec/memory.h>
