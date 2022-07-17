@@ -19,6 +19,10 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 #include <exec/types.h>
 #include <exec/memory.h>
 
@@ -101,9 +105,7 @@ extern void
 extern long
     AvailMem( long );
 extern void
-    exit( int );
-extern void
-    memcpy( void *, void *, long );
+    Error( char *, char * );
 
 void ErrPrint( char *Fmt, long Val )
 {
@@ -280,11 +282,11 @@ void nfree( void *pp )
 
 #ifdef SAFETY
     if( ptr[O_SAFE] != SAFE_ID ) {
-	ErrPrint( "Bad block %ld", (char *)(ptr + O_NUM) );
+	ErrPrint( "Bad block %ld", (intptr_t)(ptr + O_NUM) );
 	return;
     }
     if( !(ptr[O_SIZE] & M_USED) ) {
-	ErrPrint( "Free twice %ld", (char *)(ptr + O_NUM) );
+	ErrPrint( "Free twice %ld", (intptr_t)(ptr + O_NUM) );
 	return;
     }
 #endif

@@ -190,7 +190,7 @@ static void InitHelp( void )
     NAG.nag_BaseName = "StylusTracer";
     NAG.nag_Name = HelpPath;
     NAG.nag_ClientPort = "ST_HELP";
-    NAG.nag_Context = Context;
+    NAG.nag_Context = (STRPTR *) Context;
     NAG.nag_Screen = MyIntScr;
 
     AG = OpenAmigaGuideAsync( &NAG, 0 );
@@ -330,26 +330,26 @@ static void SaveSettings( void )
 
     DiskObj = GetDiskObject( argv[0] );
     if( DiskObj ) {
-	SaveTools = DiskObj->do_ToolTypes;
-	DiskObj->do_ToolTypes = ToolTypeArr;
+	SaveTools = (char **) DiskObj->do_ToolTypes;
+	DiskObj->do_ToolTypes = (STRPTR *) ToolTypeArr;
 
 	(void)PutDiskObject( argv[0], DiskObj );
 
-	DiskObj->do_ToolTypes = SaveTools;
+	DiskObj->do_ToolTypes = (STRPTR *) SaveTools;
 	FreeDiskObject( DiskObj );
     }
     else {
 	DiskObj = GetDefDiskObject( WBTOOL );
 	if( DiskObj ) {
-	    SaveTools = DiskObj->do_ToolTypes;
-	    DiskObj->do_ToolTypes = ToolTypeArr;
+	    SaveTools = (char **) DiskObj->do_ToolTypes;
+	    DiskObj->do_ToolTypes = (STRPTR *) ToolTypeArr;
 
 	    (void)PutDiskObject( argv[0], DiskObj );
 
 	    /* TBD: AutoDocs are unclear on whether you should FreeDiskObj
 	     * these guys.  I'll be safe for now, and not do it.
 	     */
-	    DiskObj->do_ToolTypes = SaveTools;
+	    DiskObj->do_ToolTypes = (STRPTR *) SaveTools;
 	}
     }
 
@@ -501,7 +501,7 @@ int InitInterface( void )
 	DiskObj = GetDiskObject( argv[0] );
 	if( DiskObj ) {
 
-	    for(	ToolType = DiskObj->do_ToolTypes;
+	    for(	ToolType = (char **) DiskObj->do_ToolTypes;
 			ToolType && *ToolType;
 			ToolType++	)
 	    {

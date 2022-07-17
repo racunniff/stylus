@@ -191,13 +191,13 @@ void CheckRexx( void )
     /* Make this function reentrant */
     SaveMsg = RxMsg;
 
-    for( RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ); RMsg; RMsg = GetMsg( &ReplyPort ) ) {
+    for( RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ); RMsg; RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ) ) {
 	DeleteArgstring( RMsg->rm_Args[0] );
 	DeleteRexxMsg( RMsg );
 	NumReplys--;
     }
 
-    for( RMsg = (struct RexxMsg *) GetMsg( &AV_Port ); RMsg; RMsg = GetMsg( &AV_Port ) ) {
+    for( RMsg = (struct RexxMsg *) GetMsg( &AV_Port ); RMsg; RMsg = (struct RexxMsg *) GetMsg( &AV_Port ) ) {
 	RxMsg = RMsg;
 	t = RMsg->rm_Args[0];
 	s = nalloc( strlen(t) + 1 );
@@ -220,13 +220,13 @@ void CheckRexx( void )
 	    RMsg->rm_Result2 = 0;
 	}
 	else if( CmdLength ) {
-	    RMsg->rm_Result2 = CreateArgstring( (char *)&CmdRes, 4 );
+	    RMsg->rm_Result2 = (LONG) (intptr_t) CreateArgstring( (char *)&CmdRes, 4 );
 	}
 	else {
 	    sprintf( Res2, "%ld", CmdRes );
-	    RMsg->rm_Result2 = CreateArgstring( Res2, strlen(Res2) );
+	    RMsg->rm_Result2 = (LONG) (intptr_t) CreateArgstring( Res2, strlen(Res2) );
 	}
-	ReplyMsg( RMsg );
+	ReplyMsg( (struct Message *) RMsg );
     }
 
     /* Make this function reentrant */
@@ -314,7 +314,7 @@ void TermRexx( void )
 
     while( NumReplys ) {
 	Wait( 1 << ReplyPort.mp_SigBit );
-	for( RMsg = GetMsg( &ReplyPort ); RMsg; RMsg = GetMsg( &ReplyPort ) ) {
+	for( RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ); RMsg; RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ) ) {
 	    DeleteArgstring( RMsg->rm_Args[0] );
 	    DeleteRexxMsg( RMsg );
 	    NumReplys--;

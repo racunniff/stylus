@@ -21,7 +21,9 @@
  */
 #include "globals.h"
 
-#define	MAKE_ID(a,b,c,d)	((((long)a)<<24)|(((long)b)<<16)|((c)<<8)|(d))
+#ifndef MAKE_ID
+    #define	MAKE_ID(a,b,c,d)	((((long)a)<<24)|(((long)b)<<16)|((c)<<8)|(d))
+#endif
 #define	ID_FORM			MAKE_ID('F','O','R','M')
 
 static char

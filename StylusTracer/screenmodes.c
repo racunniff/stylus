@@ -214,13 +214,13 @@ int FixScreen( void )
 	return 0;
     }
     if( !GetDisplayInfoData( Disp, (UBYTE *)&DispInfo,
-	sizeof(struct DisplayInfo), DTAG_DISP, NULL ) )
+	sizeof(struct DisplayInfo), DTAG_DISP, 0 ) )
     {
 	return 0;
     }
 
     if( !GetDisplayInfoData( Disp, (UBYTE *)&DimInfo,
-	sizeof(struct DimensionInfo), DTAG_DIMS, NULL ) )
+	sizeof(struct DimensionInfo), DTAG_DIMS, 0 ) )
     {
 	return 0;
     }

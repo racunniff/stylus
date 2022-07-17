@@ -63,6 +63,11 @@ static short
 #define	HALF33(n,i,j)	(Half8x4[(i)%8][(j)%8] <= ((32*(n)+127)/255))
 #define	HALF129(n,i,j)	(Half16x8[(i)%16][(j)%16] <= ((128*(n)+127)/255))
 
+int HalfFS( void *Chan, int w, int h );
+int Half19( void *Chan, int w, int h );
+int Half33( void *Chan, int w, int h );
+int Half129( void *Chan, int w, int h );
+
 int DoHalftone( int Cmd, Image *Img )
 {
     Img->ColorMap = nalloc( 6 );

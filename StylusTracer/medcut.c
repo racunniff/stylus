@@ -180,34 +180,34 @@ static void MakeBox( struct ColorBox *C )
 }
 
 
-static int CmpR( void *a, void *b )
+static int CmpR( const void *a, const void *b )
 {
-    return ((int)((struct Color *)a)->R) - ((int)((struct Color *)b)->R);
+    return ((int)((const struct Color *)a)->R) - ((int)((const struct Color *)b)->R);
 }
 
 
-static int CmpG( void *a, void *b )
+static int CmpG( const void *a, const void *b )
 {
-    return ((int)((struct Color *)a)->G) - ((int)((struct Color *)b)->G);
+    return ((int)((const struct Color *)a)->G) - ((int)((const struct Color *)b)->G);
 }
 
 
-static int CmpB( void *a, void *b )
+static int CmpB( const void *a, const void *b )
 {
-    return ((int)((struct Color *)a)->B) - ((int)((struct Color *)b)->B);
+    return ((int)((const struct Color *)a)->B) - ((int)((const struct Color *)b)->B);
 }
 
 
-static int CmpTot( void *a, void *b )
+static int CmpTot( const void *a, const void *b )
 {
     long
 	v1, v2,
 	dr, dg, db;
-    struct ColorBox
+    const struct ColorBox
 	*c1, *c2;
 
-    c1 = (struct ColorBox *)a;
-    c2 = (struct ColorBox *)b;
+    c1 = (const struct ColorBox *)a;
+    c2 = (const struct ColorBox *)b;
 
     dr = c1->MaxR - c1->MinR + 1;
     dg = c1->MaxG - c1->MinG + 1;

@@ -20,7 +20,7 @@
  * THE SOFTWARE.
  */
 /* amimain.c */
-int AmiMain( int argc, char ***pArgv );
+int AmigaMain( int argc, char ***pArgv );
 
 /* average.c */
 int Average( void *, void *, int, int, int, int );
