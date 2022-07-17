@@ -31,10 +31,7 @@
 #include <graphics/text.h>
 #include <utility/tagitem.h>
 #include <utility/hooks.h>
-#if defined(USE_TEXTFIELD)
-    #include "gadgets/textfield.h"
-    #include "proto/textfield.h"
-#endif
+#include "pvtextfield.h"
 
 #include <ctype.h>
 
@@ -99,7 +96,6 @@ static APTR
 static int
     Saved;
 
-#if defined(USE_TEXTFIELD)
 static struct TagItem
     prop2edit[] = {
 	{ PGA_Top, TEXTFIELD_Top },
@@ -119,15 +115,12 @@ static struct TagItem
 	{ GA_ID, TEXTFIELD_Down },
 	{ TAG_DONE }
     };
-#endif
 
 extern struct Library
     *IFFParseBase,
     *GadToolsBase;
-#if defined(USE_TEXTFIELD)
 extern struct Library
-    *TextFieldBase;
-#endif
+    *PvTextFieldBase;
 extern struct IntuitionBase
     *IntuitionBase;
 extern int
@@ -140,12 +133,8 @@ static char
 int EditText( char **Buffer )
 {
     int
-        UseTextfield;
-#if defined(USE_TEXTFIELD)
-    UseTextfield = !!TextFieldBase;
-#else
-    UseTextfield = 0;
-#endif
+        UseTextfield = PvTextFieldBase ? 1 : 0;
+
     if( !UseTextfield ) {
 	if( *Buffer ) {
 	    (void)strncpy( StatBuff, *Buffer, 1023 );
@@ -163,7 +152,6 @@ int EditText( char **Buffer )
 	return 0;
     }
 
-#if defined(USE_TEXTFIELD)
     buffptr = Buffer;
     Saved = 0;
 
@@ -226,7 +214,7 @@ UseWorkBench ? TAG_END : WA_CustomScreen,	MyIntScr,
 			-1, -1);
 
     /* Get the handle on the TextField class */
-    textfield_class = TEXTFIELD_GetClass();
+    textfield_class = PVTEXTFIELD_GetClass();
 
     /* Create the gadgets/images with interconnection */
     prop_object = NewObject( NULL, "propgclass",
@@ -361,11 +349,9 @@ Error :
     }
     if( EditMenu )	FreeMenus( EditMenu );
     return Saved;
-#endif
 }
 
 
-#if defined(USE_TEXTFIELD)
 static void MainLoop( void )
 {
     static ReqGadget
@@ -459,7 +445,6 @@ static void MainLoop( void )
 	}
     }
 }
-#endif
 
 static int OldEditText( char *Text, int MaxLen )
 {
@@ -1036,6 +1021,5 @@ void GetTypeface( void )
 	TextPointSize = NewSize;
     }
 }
-
 
 /*** EOF TestClass.c ***/

@@ -220,10 +220,8 @@ ObjectHeader
 	0,/*0.25*0.01384*/			/* Weight (0.25 pt) */
     };
 
-#if defined(USE_TEXTFIELD)
 struct Library
-    *TextFieldBase;			/* The textfield.gadget base	*/
-#endif
+    *PvTextFieldBase;			/* The textfield.gadget base	*/
 struct Library
     *IFFParseBase,			/* The iffparse.library base	*/
     *IconBase;				/* The icon.library base	*/
@@ -429,9 +427,7 @@ void GlobInit( int argc, char **argv )
     IntuitionBase = (struct IntuitionBase *)OpenLibrary( "intuition.library",
 					37L );
     IFFParseBase = OpenLibrary( "iffparse.library", 37L );
-#if defined(USE_TEXTFIELD)
-    TextFieldBase = OpenLibrary( "gadgets/textfield.gadget", 0 );
-#endif
+    PvTextFieldBase = OpenLibrary( "gadgets/textfield.gadget", 0 );
 
     if( !GfxBase || !IntuitionBase || !IFFParseBase ) {
 	GlobTerm();
@@ -2078,9 +2074,7 @@ void GlobTerm( void )
     CloseDisplay();
     if( MenuBar )	DeleteStrip( MenuBar );
     MenuBar = 0;
-#if defined(USE_TEXTFIELD)
-    if( TextFieldBase )	CloseLibrary( TextFieldBase );
-#endif
+    if( PvTextFieldBase ) CloseLibrary( PvTextFieldBase );
     if( IFFParseBase )	CloseLibrary( IFFParseBase );
     if( GfxBase )	CloseLibrary( (struct Library *)GfxBase );
     if( IntuitionBase )	CloseLibrary( (struct Library *)IntuitionBase );
