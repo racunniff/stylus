@@ -1,0 +1,69 @@
+/* MINorNOweight.pvrx---bumps all lineweights below minimum to
+	quarter point to prevent lines dropping out at
+	1200-2400 DPI.  Changes objs with same FillVal and
+	EdgeVal to No line.
+
+	Copyright © 1991 Stylus, Inc. 
+	Author: Jeff Blume
+*/
+
+/* Try to get exclusive lock on project window.
+	If can't get lock, not safe to proceed. */
+'Lock'
+if rc ~= 0 then exit
+
+options results
+
+/* Prompt user for minimum line weight */
+'GetStr "Min. line weight in inches; OK=.25pt" "OK" "CANCEL"'
+LWmin = result
+if rc ~= 0 then call CleanUp
+if LWmin = "" then LWmin = .00346  /* default to .25pt  */
+
+'Prompt "Working..."'
+'PushUndo'
+
+/* Walk layer list to get all objects; SelExtent of page
+would not include object partially off page... */
+'GetLayers' LayList;	LayNum = result
+do i = 0 to LayNum-1		/* Loop on Layer List */
+	'FirstObj' LayList.i; if Result = 0 then iterate i; else Obj.0 = Result
+	call TestLW Obj.0
+	do j = 1
+		k = j - 1
+		'NextObj' Obj.k; Obj.j = result
+		if Obj.j = 0 then leave j
+		call TestLW Obj.j
+	end
+end
+
+'EndPrompt'
+
+CLEANUP:
+/* Render the area operated upon, and free the project window
+	This sequence is recommended to finish up most macros */
+'Repair'
+'UnLock'
+exit
+
+TESTLW:
+	arg TestObj
+	/* Get relevant attributes */
+	'EdgeWidth' TestObj;	ObjEdgeWidth = Result
+	'EdgeVal' TestObj;	ObjEdgeVal = Result
+	'FillType' TestObj;	ObjFillType Result
+	'FillVal' TestObj;	ObjFillVal = Result
+	if ObjEdgeWidth<LWmin & ObjFillType=1 & ObjFillVal=ObjEdgeVal then
+			do
+				'SaveUndo' TestObj
+				'ChangeEdgeType' TestObj 0
+			end
+	else if ObjEdgeWidth < LWmin then
+		do
+			'SaveUndo' TestObj
+			'ChangeEdgeWidth' TestObj LWmin
+		end
+
+/* Made smarter to test for filled objects with same
+border color and sets to NOLINE). Presumes line weight less
+than the minimum is insignificant. */

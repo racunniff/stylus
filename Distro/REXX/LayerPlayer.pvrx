@@ -1,0 +1,199 @@
+/***************************************************************************
+*                                                                          *
+*  $VER: LayerPlayer.pvrx 3.0 (15.Feb.94)                                  *
+*   Copyright © 1993-94 by Stylus, Inc.                                    *
+*   Author:  Jeff Blume                                                    *
+*                                                                          *
+*   This macro hides and shows layers in seqence to preview animations.    *
+*   Option to reduce display to one-bitplane, wireframe, then lower spline *
+*   rendering in steps to increase speed.                                  *
+*                                                                          *
+*                                                                          *
+***************************************************************************/
+
+/*
+address "ProVector"
+call open STDOUT,"RAM:RxOut.txt",W
+call open STDERR,"RAM:RxErr.txt",W
+trace R
+*/
+
+
+options results
+
+if ~show('Libraries','rexxsupport.library') then
+        call addlib('rexxsupport.library',0,-30,0)
+
+/* Try to get exclusive lock on project window; wait if necessary */
+'Lock Wait'
+
+call RxRequest
+
+if Reduce ~= "Off" then call ReduceDisp
+if LoadLay = 1 then call LoadLayer
+
+'GetLayers' LayList;	NLayers = Result
+
+/* Hide all, but "Default" background. Can't get layer status for restore, yet */
+'EditLayer' LayList.i 1
+'CurrentLayer "Default"'	/* Presumes "Default" is a background */
+do i=1 for NLayers			/* Presumes "LayList.0" is "Default" */
+	'EditLayer' LayList.i 0
+	'ShowLayer' LayList.i 0
+end
+
+
+/* TIMER - 4 lines */
+if ~show('L',"rexxarplib.library") then call addlib "rexxarplib.library",0,-30,0
+call open STDOUT,"RAM:RxOut.txt",W
+StartTime = Time('m')
+ResetTime = Time('R')
+
+
+/* Cycle through layers */
+do for Repeat
+	do i=1 for NLayers			/* Presumes "LayList.0" is "Default" */
+		if i - 1 ~= 0 then j = i - 1	/* So "Default" background not hidden */
+		else j = NLayers
+		'ShowLayer' LayList.j 0		/* Hide previous frame */
+		'ShowLayer' LayList.i 1		/* Show new frame */
+		'DamageAll'
+		'Repair'
+		call delay(Hold)
+	end  /* end single anim cycle */
+end  /* end all anim cycles */
+
+
+/* TIMER - 6 lines */
+ETime = Time('E')
+FramesSec = NLayers*Repeat/ETime
+StopTime = Time('m')
+call writeln(STDOUT,"TraceTime = "||TraceTime||" secs.")
+/*Prompt = "Start = "||StartTime||"\Stop = "||StopTime||"\Process Time = "||ETime||" secs."*/
+Prompt = "Frames per Sec = "||FramesSec||"\Process Time = "||ETime||" secs."
+success = Request(101,101,Prompt,,"OK",,PROVECTOR)
+
+
+CLEANUP:
+arg ErrTxt
+/* Restore display settings (only if necessary) */
+if Reduce ~= "Off" then 'SetScreenFormat' CurrScr
+/* Continue through Error to finish clean up */
+
+ERROR:
+	arg ErrTxt
+	if ErrTxt ~= "" then 'GetBool ErrTxt "Cancel" "Cancel"' 
+	'UnLock'
+	EXIT
+
+
+RXREQUEST:
+	call DefGads
+	address REXXREQUEST 'GetRequest Gads'; OK=Result
+	if OK > 0 then	/* REXX SAYS "RESULT" > 0 - The user didn't cancel the requester... */
+		do
+			Repeat = Gads.3.Value
+			Reduce = Gads.4.Value
+			Reduce = Gads.4.Descr.Reduce
+			Hold = Gads.5.Value
+			/*Hold = word(Gads.5.Descr.Hold,1)*/
+			Hold = 2 * word(Gads.5.Descr.Hold,1)
+			LoadLay = Gads.6.Value
+		end	/* end if do */
+	else call CleanUp "LayerPlayer Canceled."	/* User canceled */
+return /* return Request */
+
+
+DEFGADS:
+/* Define PubScreen */
+Gads.PubScreen = "PROVECTOR"
+
+/* Define Window */ 
+Gads.0.LeftEdge = 166; Gads.0.TopEdge = 70
+Gads.0.Width = 380; Gads.0.Height = 80
+Gads.0.Label = "Layer Player"
+
+/* OK button */
+Gads.1.LeftEdge = 16; Gads.1.TopEdge = 60
+Gads.1.Width = 64; Gads.1.Height = 12
+Gads.1.Type = Button; Gads.1.Label = "OK"; Gads.1.EndGad = 1
+/* CANCEL button */
+Gads.2.LeftEdge = 300; Gads.2.TopEdge = 60
+Gads.2.Width = 64; Gads.2.Height = 12
+Gads.2.Type = Button; Gads.2.Label = "Cancel"; Gads.2.EndGad = -1
+
+/* Repeat Plays Integer Gad */
+Gads.3.LeftEdge = 72; Gads.3.TopEdge = 8
+Gads.3.Width = 44; Gads.3.Height = 12
+Gads.3.Label = "Repeat"
+Gads.3.Type = Integer
+Gads.3.Value = 1	/*** RESET TO 1 ***/
+Gads.3.Active = 1
+
+/* Optimize for Speed Checkbox */
+Gads.4.LeftEdge = 120; Gads.4.TopEdge = 24
+Gads.4.Width = 92; Gads.4.Height = 12
+Gads.4.Label = "Fast Display"
+Gads.4.Type = Cycle
+Gads.4.Descr.0 = "Off"		/* No Display Reduction */
+Gads.4.Descr.1 = "Standard"	/* Depth reduced but not accuracy*/
+Gads.4.Descr.2 = "Medium"	/* Depth reduced and accuracy 1 */
+Gads.4.Descr.3 = "Coarse"	/* Depth reduced and accuracy 1 */
+Gads.4.Size = 4
+Gads.4.Value = 1
+
+/* Hold frame Radio Gad */
+Gads.5.LeftEdge = 236; Gads.5.TopEdge = 8
+Gads.5.Width = 112; Gads.5.Height = 12
+Gads.5.Label = "Hold Frame"
+Gads.5.Type = Radio
+Gads.5.Descr.0 = " 0 Frame Hold"
+Gads.5.Descr.1 = ".5 Frame Hold"
+Gads.5.Descr.2 = " 1 Frame Hold"
+Gads.5.Descr.3 = " 2 Frame Hold"		/* Or 0,1,3,5 ? */
+Gads.5.Size = 4
+Gads.5.Value = "0"	/* initial/default Hold of n Jiffies */
+
+/* Load/Layer Tracings into PV - Checkbox */
+Gads.6.LeftEdge = 16; Gads.6.TopEdge = 39
+Gads.6.Width = 112; Gads.6.Height = 12
+Gads.6.Label = "Load into Layers"
+Gads.6.Type = Toggle
+Gads.6.Value = 0
+Gads.6.Disabled = 1
+
+/* Total Gadgets + Window */
+Gads.NumGads = 7
+return	/* return DefGads */
+
+
+REDUCEDISP:
+/* Optimize display for speed */
+	'GetScreenFormat' CurrScr
+	Scr.Preview = 0		/* Preview off */
+	Scr.Depth = 1		/* Cut color depth to 1 */
+	Scr.Rulers = 0		/* Turn off Rulers */
+	Scr.SplineAcc = 0
+	select
+		when Reduce = "Standard" then Scr.SplineSteps = 5
+		when Reduce = "Medium" then Scr.SplineSteps = 3
+		when Reduce = "Coarse" then Scr.SplineSteps = 2
+	end
+	'SetScreenFormat' Scr
+return
+
+
+LOADLAYER:
+return	/*return LoadLayer*/
+
+
+/*
+/* This version handles SIGNAL_ON_ERROR also */
+ERROR:
+	arg ErrTxt
+	if RC ~= 0 | ErrTxt ~= "" then do
+		'GetBool ErrTxt "Cancel" "Cancel"' 
+		end
+	'UnLock'
+	EXIT
+*/

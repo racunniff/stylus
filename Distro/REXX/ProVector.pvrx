@@ -1,0 +1,74 @@
+/***************************************************************************
+*                                                                          *
+*  $VER: ProVector.pvrx 3.0 (07.Oct.94)                                    *
+*   Copyright © 1989-94 by Stylus, Inc.                                    *
+*                                                                          *
+*   ProVector looks for this macro at startup to configure Ctrl-Keys,      *
+*   RX tools, ETC.                                                         *
+*                                                                          *
+*                                                                          *
+***************************************************************************/
+
+
+/*
+SIGNAL ON ERROR
+TRACE BACKGROUND
+*/
+
+/*
+Define control-key combinations to call macros.  The following Control
+keys may not be used:
+   Ctrl-H = BackSpace
+   Ctrl-J = LineFeed
+   Ctrl-M = CR
+   Ctrl-] = Escape
+*/
+
+'DefineKey C "Center Both"'
+'DefineKey D "Measure MENU"'	/* "D" for "Distance" */
+'DefineKey E "MovePts MENU"'	/* "E" for "Edit"     */
+'DefineKey F ToggleFastEdit'
+'DefineKey L  LayerSel'
+'DefineKey N SelectNOT'
+'DefineKey R ToggleRulers'
+'DefineKey S Status'
+'DefineKey T ToggleToolsStay'
+'DefineKey Z ZoomSel'
+
+/* 'RxDefine ZoomSel' */
+'RxDefine ToggleView'
+
+/* Define some menus for the Ctrl-Keys */
+'Define "Center        Ctrl-C" Center'
+'Define "ChangeSelWeights    " ChangeSelWeights'
+'Define "CropMarks           " "CropMarks MENU"'
+'Define "CutPath             " "CutPath MENU"'
+'Define "Dimension           " "Dimension MENU"'
+'Define "JoinPaths           " "JoinPaths MENU"'
+'Define "LayerPlayer         " LayerPlayer'
+'Define "LayerSel            " LayerSel'
+'Define "LineWeight          " LineWeight'
+'Define "LockObj             " "LockObj MENU"'
+'Define "Measure       Ctrl-D" "Measure MENU"'
+'Define "MovePts       Ctrl-E" "MovePts MENU"'
+'Define "PaletteLoad         " PaletteLoad'
+'Define "PaletteSave         " PaletteSave'
+'Define "Randomize           " "Random"'
+'Define "RoundRect     Ctrl-R" "RoundRect MENU"'
+'Define "SelectNOT     Ctrl-N" SelectNOT'
+'Define "ShowCharSet         " ShowCharSet'
+'Define "ShowMag             " ShowMag'
+'Define "Status        Ctrl-S" Status'
+'Define "TraceBatch          " TraceBatch'
+'Define "ZoomNonProp         " ZoomNonProp'
+'Define "ZoomSel       Ctrl-Z" ZoomSel'
+
+
+ERROR:
+/* At startup ProVector LOCK's screen upon detection of
+	"REXX:ProVector.pvrx." Thus this last command is
+	required. */
+'UnLock'
+
+
+EXIT

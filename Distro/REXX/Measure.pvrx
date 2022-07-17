@@ -1,0 +1,90 @@
+/* Measure.pvrx
+   Copyright © 1991 by Stylus, Inc.
+   Author - Ross Cunniff & Jeff Blume
+
+To run from its own User Menu item, add this line to
+	ProVector.pvrx:  'Define "Measure" "Measure MENU"'
+
+To run from User/Rexxecute type "MENU" after the filename in the
+	macro file requester.  Thus 'File' text gadget
+	should read "Measure.pvrx MENU".
+*/
+
+/*
+call open STDOUT,"RAM:RxOut.txt",W
+call open STDERR,"RAM:RxErr.txt",W
+trace R
+*/
+
+options results
+
+/* Get the argument list to see whether this is a MENU, or an OK */
+arg arglist
+Cmd = word(arglist,1)
+
+/* Get the rexxmathlib.library */
+if ~exists("LIBS:rexxmathlib.library") then exit /* Tell user why 'exit?' */ 
+else call addlib "rexxmathlib.library",0,-30,0
+
+/* Always do this for a ProVector AREXX macro */
+'Lock'
+if RC ~= 0 then exit
+
+if Cmd = 'MENU' then do
+	/* This was called directly from the menu */
+	'Prompt "Click points to measure:"'
+	'GetUserData 1 2 2 "Measure OK" ""'
+	'UnLock'
+	EXIT
+end
+if Cmd = 'OK' then do
+	/* This was called from GetUserData */
+	'EndPrompt'
+	'GetInputPoints Pts'
+
+	X0 = Pts.0.X;	Y0 = Pts.0.Y
+	X1 = Pts.1.X;	Y1 = Pts.1.Y
+
+	/* Next, calculate the parameters for the text string */
+	DX = X1 - X0;		DY = Y1 - Y0
+	Dist = sqrt( DX*DX + DY*DY )
+
+	/* Convert scientific notation to a number mortals can relate to */
+	Exp = right(Dist,3)	/* Exponent is rightmost 3 chars */
+	Len = length(Dist)	/* Length of 'Dist' text string */ 
+	Mant = left(Dist,Len-4)	/* Mantissa is length less "e" and exponent */
+	Dist = Mant * (10**Exp)
+	Call ConvertUnits Dist	/* Convert to mortal's units */ 
+	Dist = trunc(Dist,2)
+
+	GetBool '"Distance = '||Dist||'"' OK OK
+end
+
+/* All done!  Unlock ProVector */
+'DamageAll'
+'Repair'
+'UnLock'
+exit
+
+CONVERTUNITS:
+	arg Dist
+	'GetUnits';	CurUnits = Result
+	select
+		when CurUnits = "CM" then Dist = Dist * 2.54
+		when CurUnits = "Pica" then Dist = Dist *  5.9952038369305
+		otherwise return
+	end
+	return Dist
+
+/*
+UNFORTUNATELY, due to the imprecision of the unit conversion
+factors, measuring a grid snap distance of 1 cm will not
+report exactly 1 cm.; however the error is within .000002 of
+a cm.  Similar errors occur with Pica measurements.
+
+1in = 2.54cm (EXACTLY! By "Scientific definition.")
+1mm = .03937in
+1cm = .3937in
+1pica = .16680in (12 * .01384)
+		when CurUnits = "Inch" then return
+*/

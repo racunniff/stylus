@@ -1,0 +1,15 @@
+/* ToggleToolsStay.pvrx---toggle ToolsStay mode on or off.
+   Copyright © 1991 by Stylus, Inc.
+   (requires v. 2.X.31 or greater) */
+
+/* Always do this for a ProVector AREXX macro */
+'Lock'
+if RC ~= 0 then exit
+
+'GetScreenFormat' Var
+if Var.ToolsStay=False then Var.ToolsStay=True
+else Var.ToolsStay=False
+'SetScreenFormat' Var
+
+/* All done!  Unlock ProVector */
+'UnLock'

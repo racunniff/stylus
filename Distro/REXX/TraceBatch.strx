@@ -1,0 +1,303 @@
+/***************************************************************************
+*                                                                          *
+*  $VER: TraceBatch.strx 3.0 (26.Jan.94)                                   *
+*   Copyright © 1994 by Stylus, Inc.                                       *
+*   Author:  Jeff Blume                                                    *
+*                                                                          *
+*   This macro traces a batch of multiple-selected files or range of       *
+*   DPaint® picture-frames (DP calls them "Pictures"); then layers them    *
+*   into ProVector. Start & end of range may be specified (in this case    *
+*   the selected file only determines the set of numbered files. The       *
+*   specific files of the set which are traced are determined by StartPic  *
+*   & EndPic.                                                              *
+*                                                                          *
+***************************************************************************/
+
+
+/*
+address STYLUSTRACER
+call open STDOUT,"RAM:RxOut.txt",W
+call open STDERR,"RAM:RxErr.txt",W
+trace R
+*/
+
+options results
+
+/*
+/* Somewhat Presumptious... :^) */
+if ~show('Libraries','rexxsupport.library') then
+        call addlib('rexxsupport.library',0,-30,0)
+*/
+
+/* Setup attribute tags for file requester */
+Tags.LeftEdge = 60
+Tags.TopEdge = 12
+Tags.Width = 320
+Tags.Height = 200
+Tags.PubScreen = "STYLUSTRACER"
+Tags.Dir = "RAM:"
+Tags.OK = "Load"
+Tags.Cancel = "Cancel"
+Tags.Patt = "#?"
+Tags.PattGad = 1
+Tags.NoIcons = 1
+
+/* Setup attribute tags for destination directory requester */
+DestTags.LeftEdge = 60
+DestTags.TopEdge = 12
+DestTags.Width = 320
+DestTags.Height = 200
+DestTags.PubScreen = "STYLUSTRACER"
+DestTags.Dir = "RAM:"
+DestTags.Title = "Select Destination Directory."
+DestTags.Save = 1
+DestTags.Multi = 0
+DestTags.DirOnly = 1
+DestTags.OK = "SaveTo"
+DestTags.Cancel = "Cancel"
+DestTags.Patt = "#?"
+DestTags.NoIcons = 1
+
+address REXXREQUEST
+call Request
+
+if Action = "Multi-Select" then
+	do
+		Tags.Title = "Select Multiple Frames"
+		Tags.Multi = 1
+		call FileRq
+		call Multi
+	end
+else
+	do
+		Tags.Title = "Select First Frame"
+		call FileRq
+		call Range
+	end
+
+
+EXIT
+
+
+ERROR:
+/* REWRITE USING REXXREQUEST */
+	arg ErrString
+	say ErrString
+/*	call PostMsg(101,101,ErrString,STYLUSTRACER)
+	call delay(75)		/* 1.5 seconds */
+	call PostMsg() */
+	exit
+
+
+REQUEST:
+if show("P","REXXREQUEST") then
+	do
+		call DefGads
+		'GetRequest Gads'; OK=Result
+		if OK > 0 then	/* The user didn't cancel the requester... */
+			do
+				Action = Gads.3.Value
+				Action = Gads.3.Descr.Action
+				LoadLay = Gads.4.Value
+				CustProc = Gads.5.Value
+				CustOpts = Gads.6.Value
+				StartPic = Gads.7.Value
+				EndPic = Gads.8.Value
+				RangeALL = Gads.9.Value
+			end	/* end if do */
+		else call CleanUp	/* User canceled */
+	end
+else call error "No REXXRequest"
+return /* return Request */
+
+
+DEFGADS:
+/* Define PubScreen */
+Gads.PubScreen = "STYLUSTRACER"
+
+/* Define Window */
+Gads.0.LeftEdge = 166; Gads.0.TopEdge = 70; Gads.0.Width = 352; Gads.0.Height = 80
+Gads.0.Label = "Trace Batch"
+
+/* OK button */
+Gads.1.LeftEdge = 16; Gads.1.TopEdge = 60; Gads.1.Width = 64; Gads.1.Height = 12
+Gads.1.Type = Button; Gads.1.Label = "OK"; Gads.1.EndGad = 1
+/* CANCEL button */
+Gads.2.LeftEdge = 272; Gads.2.TopEdge = 60; Gads.2.Width = 64; Gads.2.Height = 12
+Gads.2.Type = Button; Gads.2.Label = "Cancel"; Gads.2.EndGad = -1
+
+/* Batch or Anim ("Picture") Radio */
+Gads.3.LeftEdge = 16; Gads.3.TopEdge = 8; Gads.3.Width = 112; Gads.3.Height = 12
+Gads.3.Label = "Select Driver"
+Gads.3.Type = Radio
+Gads.3.Descr.0 = "Multi-Select"
+Gads.3.Descr.1 = "Picture Range:"
+Gads.3.Size = 2
+Gads.3.Value = "1"	/* initial/default to Picture Range */
+
+/* Load/Layer Tracings into PV - Checkbox */
+Gads.4.LeftEdge = 16; Gads.4.TopEdge = 29; Gads.4.Width = 112; Gads.4.Height = 12
+Gads.4.Label = "To Layers"
+Gads.4.Type = Toggle
+Gads.4.Value = 0
+Gads.4.Disabled = 0
+
+/* Custom Process - Checkbox */
+Gads.5.LeftEdge = 16; Gads.5.TopEdge = 42
+Gads.5.Width = 112; Gads.5.Height = 12
+Gads.5.Label = "Process<CUSTOM>Options"
+Gads.5.Type = Toggle
+Gads.5.Value = 0
+
+/* Custom TraceOpts - Checkbox */
+Gads.6.LeftEdge = 230; Gads.6.TopEdge = 42
+Gads.6.Width = 112; Gads.6.Height = 12
+Gads.6.Label = ""
+Gads.6.Type = Toggle
+Gads.5.Value = 0
+
+/* Range Start Number Integer gad */
+Gads.7.LeftEdge = 292; Gads.7.TopEdge = 16
+Gads.7.Width = 44; Gads.7.Height = 12
+Gads.7.Label = "Start Picture #"
+Gads.7.Type = Integer
+Gads.7.Value = 1
+
+/* Range Stop Number Integer gad */
+Gads.8.LeftEdge = 292; Gads.8.TopEdge = 29
+Gads.8.Width = 44; Gads.8.Height = 12
+Gads.8.Label = "End Picture #"
+Gads.8.Type = Integer
+Gads.8.Value = 1
+
+/* All Pictures Checkbox */
+Gads.9.LeftEdge = 292; Gads.9.TopEdge = 42
+Gads.9.Width = 24; Gads.9.Height = 12
+Gads.9.Label = "All Pics"
+Gads.9.Type = Toggle
+Gads.9.Value = 0
+
+/* Total Gadgets + Window */
+Gads.NumGads = 10
+return	/* return DefGads */
+
+
+FILERQ:
+	'GetFiles Tags';	NumFiles = Result
+	if NumFiles = 0 then call Error "Trace batch canceled!"
+	'GetFiles DestTags'
+	if Result = 0 then call Error "Trace batch canceled!"
+	else DestDir = DestTags.Dir
+return  /* return FileRq */
+
+
+SPACEDNAME:
+Procedure
+	arg FName
+	/* Check for "Ram Disk:" space in volume name */
+	if left(FName,8) = "RAM DISK" then
+		do
+			FPathLen = length(FName)-8
+			FName = right(FName,FPathLen)
+			FName = "RAM"||FName
+		end
+return FName
+
+
+RANGE:
+address STYLUSTRACER
+/* Loop through range of numbered "Pictures" (Anim frames as ILBM's) */
+if RangeALL = 1 then
+	do
+		StartPic = 1
+		EndPic = 256	/* 256=Max layers - this will need work-around */
+	end					/* ALSO - CHECK FOR LOW MEM load failure */
+
+/* Tags.Dir is the source directory. Tags.File is the source filename.
+   Need to verify number suffix. */
+if ~DataType( right(Tags.File,3), Numeric ) then call Error "Not consecutively numbered Anim file."
+FNameLen = length(Tags.File)-3		/* strip numbers off end of Filename */
+FName = left(Tags.File,FNameLen)
+
+SrcPath = Tags.Dir
+/* If not a root directory append "/" */
+if right(SrcPath,1) ~= ":" then SrcPath = SrcPath||"/"
+/* If "Ram Disk:" replace with "RAM:" to avoid " " hassles */
+if left(SrcPath, 8) = "Ram Disk" then do
+	SrcPath = DelStr(SrcPath,1,8)
+	SrcPath = Insert('RAM',SrcPath)
+end
+/* Concatenate dir to file */
+SrcPath = SrcPath||FName
+
+do i=StartPic to EndPic
+	if length(i) = 3 then Pad = ""
+	if length(i) = 2 then Pad = "0"
+	if length(i) = 1 then Pad = "00"
+	FrameSrc = SrcPath||Pad||i	/* Source FileName*/
+	FrameDest = DestDir||FName||Pad||i||".dr2d"	/* Destination FileName*/
+	if ~exists(FrameSrc) then leave i
+	'Open' FrameSrc
+	call CustomProcess
+	'Outline' FrameDest
+	if LoadLay = 1 then call LoadLayer
+end
+return /* return Range */
+
+
+MULTI:
+/* Loop through Multi-Selected batch of IFF files. */
+SrcPath = Tags.Dir
+/* If not a root directory append "/" */
+if right(SrcPath,1) ~= ":" then SrcPath = SrcPath||"/"
+/* If "Ram Disk:" replace with "RAM:" to avoid " " hassles */
+if left(SrcPath, 8) = "Ram Disk" then do
+	SrcPath = DelStr(SrcPath,1,8)
+	SrcPath = Insert('RAM',SrcPath)
+end
+
+do i=0 for NumFiles
+	/* Tags.Multi.i is the source filename */
+	FName = Tags.Multi.i	/* For the convenience of LoadLayer */
+	FrameDest = DestDir||FName||".dr2d"	/* Destination FileName*/
+	address "STYLUSTRACER"
+	'Open' SrcPath||FName
+	address "ProVector"	/* OH NO, CONCATENATION NIGHTMARE! */
+	Msg = "'Prompt "||'"'||"Processing Frame "||i||'"'||"'"
+	interpret Msg
+	address "STYLUSTRACER"
+	call CustomProcess
+	'Outline' FrameDest
+	address "ProVector"
+	'EndPrompt'
+	if LoadLay = 1 then call LoadLayer
+end
+return  /* return Multi */
+
+
+CUSTOMPROCESS:
+	if CustOpts = 1 then 'TraceOpts  LineFit=1 CurveFit=2 BreakAngle=60 MinSize=1 TraceObjs=False TraceHoles=False TraceLines=true'
+	if CustProc ~= 1 then return
+WHITELINE:
+/* For simple white on black line drawings */
+	'CvtBilevel < 1'
+	if RC ~= 0 then call Error "Insufficient memory; Aborting!"
+	'Background Brightest'
+	'Thin 3'
+return
+
+
+LOADLAYER:
+	address "ProVector"
+	/* Truncate Layer name to 12 chars + 3 char number */
+	LName = left(FName,12,"_")||i
+	'CreateLayer' LName
+	'CurrentLayer' LName
+/*	if i = 1 then 'Open' FrameDest	/* 'Open' first frame, not 'Import...' */
+	else 'ImportDR2D' FrameDest	*/
+	'ImportDR2D' FrameDest
+	'CurrentLayer "Default"'
+	'EditLayer' LName 0
+	'ShowLayer' LName 0
+	address "STYLUSTRACER"
+	return  /* return LoadLayer */

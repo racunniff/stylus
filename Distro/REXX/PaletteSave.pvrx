@@ -1,0 +1,89 @@
+/***************************************************************************
+*                                                                          *
+*  $VER: PaletteSave.pvrx 3.0 (08.May.94)                                  *
+*   Copyright © 1994 by Stylus, Inc.                                       *
+*   Author:  Jeff Blume                                                    *
+*                                                                          *
+*   This macro allows you to save the CMYK values of the current project's *
+*      palette to a file specified with the file requester.                *
+*                                                                          *
+*                                                                          *
+***************************************************************************/
+
+
+/*
+call open STDOUT,"RAM:RxOut.txt",W
+call open STDERR,"RAM:RxErr.txt",W
+trace R
+*/
+
+
+options results
+
+/* Try to get exclusive lock on project window.
+	If can't get lock, not polite to interrupt. */
+'Lock Wait'
+if rc ~= 0 then exit
+
+
+/* Get current directory; if not a root directory append "/" */
+CurrDir = Pragma("D")
+if right(CurrDir,1) ~= ":" then CurrDir = CurrDir||"/"
+
+/* Setup attribute tags for file requester */
+Tags.LeftEdge = 104
+Tags.TopEdge = 48
+Tags.Width = 320
+Tags.Height = 200
+Tags.PubScreen = "PROVECTOR"
+Tags.Dir = CurrDir||"PV_Palette"
+Tags.Title = "Select a Palette to Load:"
+Tags.OK = "Save"
+Tags.Cancel = "Cancel"
+Tags.Patt = "#?.plt"
+Tags.Save= 1
+Tags.PattGad = 1
+Tags.NoIcons = 1
+
+Address REXXREQUEST 'GetFiles Tags';	NumFiles = Result
+
+if NumFiles = 0 then call Error "Palette Load Canceled"
+
+/* Build the fully-qualified path to the file */
+PltFile = Tags.Dir
+/* If not a root directory append "/" */
+if right(PltFile,1) ~= ":" then PltFile = PltFile||"/"
+/* If "Ram Disk:" replace with "RAM:" to avoid " " hassles */
+if left(PltFile, 8) = "Ram Disk" then do
+	PltFile = DelStr(PltFile,1,8)
+	PltFile = Insert('RAM',PltFile)
+end
+/* Concatenate dir to file */
+PltFile = PltFile||Tags.File
+
+/* Add ".plt" suffix if necessary */
+if Right(PltFile,4) ~= ".plt" then PltFile = PltFile||".plt"
+
+'Prompt "Saving Palette."'
+
+'NumColors';	Num = Result
+
+/* Create the custom palette file */
+call open PltHandle,PltFile,W	/* later - handle RC */
+call writeln(PltHandle,"/* ProVector® Custom Palette */")
+do i=0 for Num
+	'GetCMYK' i CMYK
+	CMYKStr = CMYK.C||" "||CMYK.M||" "||CMYK.Y||" "||CMYK.K
+	call writeln(PltHandle,CMYKStr)
+end
+
+'EndPrompt'
+
+
+ERROR:
+	arg ErrTxt
+	if RC ~= 0 | ErrTxt ~= "" then do
+		'GetBool ErrTxt "Cancel" "Cancel"'
+		end
+	'UnLock'
+	exit

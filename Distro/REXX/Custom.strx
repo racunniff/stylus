@@ -1,0 +1,322 @@
+/***************************************************************************
+*                                                                          *
+*  $VER: Custom.strx 3.0 (05.Oct.93)                                       *
+*   Copyright © 1993 by Stylus, Inc.                                       *
+*   Author:  Jeff Blume                                                    *
+*                                                                          *
+*   This macro opens a requester to create, load, or save a custom         *
+*      convolution.                                                        *
+*                                                                          *
+***************************************************************************/
+
+/*
+call open STDOUT,"RAM:RxOut.txt",W
+call open STDERR,"RAM:RxErr.txt",W
+trace R
+address STYLUSTRACER
+*/
+
+
+options results
+
+/* Get current directory; if not a root directory append "/" */
+CurrDir = Pragma("D")
+if right(CurrDir,1) ~= ":" then CurrDir = CurrDir||"/"
+
+/* Set attribute tags for file requester */
+Tags.LeftEdge = 60
+Tags.TopEdge = 12
+Tags.Width = 320
+Tags.Height = 200
+Tags.PubScreen = "StylusTracer"
+Tags.File = ""
+Tags.Dir = CurrDir||"ST_Filters"
+Tags.Cancel = "Cancel"
+Tags.Patt = "#?.filt"
+Tags.Multi = 0
+Tags.PattGad = 0
+Tags.DirOnly = 0
+Tags.NoIcons = 1
+
+call PasteCustom
+call DefGads
+call CustReq
+
+
+EXIT
+
+
+CUSTREQ:
+	address REXXREQUEST 'GetRequest Gads';	OK = Result
+	select
+		/*when Gads.32.Value = 1 & UnSum = "UNSUM" then call USum*/
+		when Gads.32.Value = 1 then call UnSum
+		when OK = 28 then call Process
+		when OK = 29 then call LoadCustom
+		when OK = 30 then call SaveCustom
+		when OK = -1 then EXIT
+	end
+return
+
+
+PROCESS:
+	/* Trap Divide by Zero and redisplay w/ Warning */
+	if Gads.26.Value = 0 then
+		do
+			Gads.26.Label = "BAD DIVISOR!"
+			call CustReq
+			Gads.26.Label = "Divisor:"	/* Restore label */
+			/* No way to give ability to correct Divisor w/o possibility of
+			   'return' falling through?  Thus, next line required? */
+			if Gads.26.Value = 0 then Exit	/* Which is to say, some people are persistently stupid; guess how I discovered this :^) */
+		end
+	call ClipCustom
+	do i = 1 for Gads.33.Value
+		/* Custom width height offset divisor f[1,1] f[1,2] ... f[height,width] */
+		'Custom' 5 5 Gads.27.Value Gads.26.Value Gads.1.Value Gads.2.Value Gads.3.Value Gads.4.Value Gads.5.Value Gads.6.Value Gads.7.Value Gads.8.Value Gads.9.Value Gads.10.Value Gads.11.Value Gads.12.Value Gads.13.Value Gads.14.Value Gads.15.Value Gads.16.Value Gads.17.Value Gads.18.Value Gads.19.Value Gads.20.Value Gads.21.Value Gads.22.Value Gads.23.Value Gads.24.Value Gads.25.Value
+		/* Need a 'REFRESH' command or else make "Custom" do it from REXX!!! */
+	end
+return
+
+
+UNSUM:
+	/* Add matrix and poke sum into Divisor for unary convolutions */
+	Gads.26.Value = Gads.1.Value + Gads.2.Value + Gads.3.Value + Gads.4.Value + Gads.5.Value + Gads.6.Value + Gads.7.Value + Gads.8.Value + Gads.9.Value + Gads.10.Value + Gads.11.Value + Gads.12.Value + Gads.13.Value + Gads.14.Value + Gads.15.Value + Gads.16.Value + Gads.17.Value + Gads.18.Value + Gads.19.Value + Gads.20.Value + Gads.21.Value + Gads.22.Value + Gads.23.Value + Gads.24.Value + Gads.25.Value
+	if Gads.26.Value = 0 then Gads.26.Value = 1
+	call Process
+return
+
+
+PASTECUSTOM:
+	/* Load custom string from clip as default */
+	CustStr = getclip(CustFilt)
+	if CustStr = "" then call Default
+	else call ParseCustom
+return
+
+
+DEFAULT:
+	/* If clip not present, use these as defaults */
+	Gads.1.Value = 0; Gads.2.Value = 0; Gads.3.Value = 0; Gads.4.Value = 0
+	Gads.5.Value = 0; Gads.6.Value = 0; Gads.7.Value = 1; Gads.8.Value = 1
+	Gads.9.Value = 1; Gads.10.Value = 0; Gads.11.Value = 0; Gads.12.Value = 1
+	Gads.13.Value = 1; Gads.14.Value = 1; Gads.15.Value = 0; Gads.16.Value = 0
+	Gads.17.Value = 1; Gads.18.Value = 1; Gads.19.Value = 1; Gads.20.Value = 0
+	Gads.21.Value = 0; Gads.22.Value = 0; Gads.23.Value = 0; Gads.24.Value = 0
+	Gads.25.Value = 0; Gads.26.Value = 9; Gads.27.Value = 0
+return
+
+
+CLIPCUSTOM:
+	/* Store custom string prior to executing, default in next invocation */
+	CustStr = Gads.27.Value Gads.26.Value Gads.1.Value Gads.2.Value Gads.3.Value Gads.4.Value Gads.5.Value Gads.6.Value Gads.7.Value Gads.8.Value Gads.9.Value Gads.10.Value Gads.11.Value Gads.12.Value Gads.13.Value Gads.14.Value Gads.15.Value Gads.16.Value Gads.17.Value Gads.18.Value Gads.19.Value Gads.20.Value Gads.21.Value Gads.22.Value Gads.23.Value Gads.24.Value Gads.25.Value
+	call SetClip(CustFilt,CustStr) 
+return
+
+
+SAVECUSTOM:
+	Tags.Title = 'Save Filter; ".filt" Auto-Appended'
+	Tags.OK = "OK"
+	Tags.Save = 1
+	CustStr = Gads.27.Value Gads.26.Value Gads.1.Value Gads.2.Value Gads.3.Value Gads.4.Value Gads.5.Value Gads.6.Value Gads.7.Value Gads.8.Value Gads.9.Value Gads.10.Value Gads.11.Value Gads.12.Value Gads.13.Value Gads.14.Value Gads.15.Value Gads.16.Value Gads.17.Value Gads.18.Value Gads.19.Value Gads.20.Value Gads.21.Value Gads.22.Value Gads.23.Value Gads.24.Value Gads.25.Value
+	Address REXXREQUEST 'GetFiles Tags';	NumFiles = Result
+	FileN = Tags.File
+	if FileN = "" then return
+	if right(FileN,5) ~= ".filt" then FileN = FileN||".filt"
+	if right(Tags.Dir,1) ~= ":" & right(Tags.Dir,1) ~= "/" then Tags.Dir = Tags.Dir||"/"
+	FileN = Tags.Dir||FileN
+	call open(SFile,FileN,W)
+	call writeln(SFile,"/* StylusTracer(TM) Custom Filter */")
+	call writeln(SFile,CustStr)
+	call close(SFile)
+	Gads.26.Label = "Divisor:"	/* Restore label, just in case */
+	call CustReq	/* To avoid undesired fall through to processing */
+return
+
+
+LOADCUSTOM:
+	Tags.Title = 'Select Custom Filter'
+	Tags.OK = "Load"
+	Tags.Save = 0
+	Address REXXREQUEST 'GetFiles Tags';	NumFiles = Result
+	FileN = Tags.File
+	if FileN = "" then return
+	if right(Tags.Dir,1) ~= ":" & right(Tags.Dir,1) ~= "/" then Tags.Dir = Tags.Dir||"/"
+	FileN = Tags.Dir||FileN
+	call open(SFile,FileN,R)
+	CustStr = readln(SFile)		/* Throw away header line */
+	CustStr = readln(SFile)
+	call close(SFile)
+	call ParseCustom
+	Gads.26.Label = "Divisor:"	/* Restore label, just in case */
+	call CustReq
+return
+
+
+PARSECUSTOM:
+	Gads.27.Value = word(CustStr,1)
+	Gads.26.Value = word(CustStr,2)
+		do i=1 for 25
+			Gads.i.Value = word(CustStr,i+2)
+		end
+return
+
+
+DEFGADS:
+/* Define Public Screen */
+Gads.PubScreen = "STYLUSTRACER"
+
+/* Define Window */ 
+Gads.0.LeftEdge = 60; Gads.0.TopEdge = 12
+Gads.0.Width = 240; Gads.0.Height = 132
+Gads.0.Label = "Custom Filter"
+
+/* Define Matrix Gadgets */
+Gads.1.LeftEdge = 4; Gads.1.TopEdge = 4
+Gads.1.Width = 40; Gads.1.Height = 12
+Gads.1.Type = Integer
+Gads.1.Active = 1
+
+Gads.2.LeftEdge = 52; Gads.2.TopEdge = 4
+Gads.2.Width = 40; Gads.2.Height = 12
+Gads.2.Type = Integer
+
+Gads.3.LeftEdge = 100; Gads.3.TopEdge = 4
+Gads.3.Width = 40; Gads.3.Height = 12
+Gads.3.Type = Integer
+
+Gads.4.LeftEdge = 148; Gads.4.TopEdge = 4
+Gads.4.Width = 40; Gads.4.Height = 12
+Gads.4.Type = Integer
+
+Gads.5.LeftEdge = 196; Gads.5.TopEdge = 4
+Gads.5.Width = 40; Gads.5.Height = 12
+Gads.5.Type = Integer
+
+Gads.6.LeftEdge = 4; Gads.6.TopEdge = 20
+Gads.6.Width = 40; Gads.6.Height = 12
+Gads.6.Type = Integer
+
+Gads.7.LeftEdge = 52; Gads.7.TopEdge = 20
+Gads.7.Width = 40; Gads.7.Height = 12
+Gads.7.Type = Integer
+
+Gads.8.LeftEdge = 100; Gads.8.TopEdge = 20
+Gads.8.Width = 40; Gads.8.Height = 12
+Gads.8.Type = Integer
+
+Gads.9.LeftEdge = 148; Gads.9.TopEdge = 20
+Gads.9.Width = 40; Gads.9.Height = 12
+Gads.9.Type = Integer
+
+Gads.10.LeftEdge = 196; Gads.10.TopEdge = 20
+Gads.10.Width = 40; Gads.10.Height = 12
+Gads.10.Type = Integer
+
+Gads.11.LeftEdge = 4; Gads.11.TopEdge = 36
+Gads.11.Width = 40; Gads.11.Height = 12
+Gads.11.Type = Integer
+
+Gads.12.LeftEdge = 52; Gads.12.TopEdge = 36
+Gads.12.Width = 40; Gads.12.Height = 12
+Gads.12.Type = Integer
+
+Gads.13.LeftEdge = 100; Gads.13.TopEdge = 36
+Gads.13.Width = 40; Gads.13.Height = 12
+Gads.13.Type = Integer
+
+Gads.14.LeftEdge = 148; Gads.14.TopEdge = 36
+Gads.14.Width = 40; Gads.14.Height = 12
+Gads.14.Type = Integer
+
+Gads.15.LeftEdge = 196; Gads.15.TopEdge = 36
+Gads.15.Width = 40; Gads.15.Height = 12
+Gads.15.Type = Integer
+
+Gads.16.LeftEdge = 4; Gads.16.TopEdge = 52
+Gads.16.Width = 40; Gads.16.Height = 12
+Gads.16.Type = Integer
+
+Gads.17.LeftEdge = 52; Gads.17.TopEdge = 52
+Gads.17.Width = 40; Gads.17.Height = 12
+Gads.17.Type = Integer
+
+Gads.18.LeftEdge = 100; Gads.18.TopEdge = 52
+Gads.18.Width = 40; Gads.18.Height = 12
+Gads.18.Type = Integer
+
+Gads.19.LeftEdge = 148; Gads.19.TopEdge = 52
+Gads.19.Width = 40; Gads.19.Height = 12
+Gads.19.Type = Integer
+
+Gads.20.LeftEdge = 196; Gads.20.TopEdge = 52
+Gads.20.Width = 40; Gads.20.Height = 12
+Gads.20.Type = Integer
+
+Gads.21.LeftEdge = 4; Gads.21.TopEdge = 68
+Gads.21.Width = 40; Gads.21.Height = 12
+Gads.21.Type = Integer
+
+Gads.22.LeftEdge = 52; Gads.22.TopEdge = 68
+Gads.22.Width = 40; Gads.22.Height = 12
+Gads.22.Type = Integer
+
+Gads.23.LeftEdge = 100; Gads.23.TopEdge = 68
+Gads.23.Width = 40; Gads.23.Height = 12
+Gads.23.Type = Integer
+
+Gads.24.LeftEdge = 148; Gads.24.TopEdge = 68
+Gads.24.Width = 40; Gads.24.Height = 12
+Gads.24.Type = Integer
+
+Gads.25.LeftEdge = 196; Gads.25.TopEdge = 68
+Gads.25.Width = 40; Gads.25.Height = 12
+Gads.25.Type = Integer
+
+/* Divisor */
+Gads.26.LeftEdge = 108; Gads.26.TopEdge = 84
+Gads.26.Width = 40; Gads.26.Height = 12
+Gads.26.Type = Integer; Gads.26.Label = "Divisor:"
+
+/* Offset */
+Gads.27.LeftEdge = 76; Gads.27.TopEdge = 100
+Gads.27.Width = 40; Gads.27.Height = 12
+Gads.27.Type = Integer; Gads.27.Label = "Offset:"
+
+/* Unary Sum Checkbox */
+Gads.32.LeftEdge = 156; Gads.32.TopEdge = 85
+Gads.32.Width = 40; Gads.32.Height = 12
+Gads.32.Type = Toggle; Gads.32.Label = "Do Sum"
+Gads.32.Value = 0
+Gads.32.Disabled = 0
+
+/* Iterations */
+Gads.33.LeftEdge = 196; Gads.33.TopEdge = 100
+Gads.33.Width = 40; Gads.33.Height = 12
+Gads.33.Type = Integer; Gads.33.Label = "Iterate:"
+Gads.33.Value = 1
+Gads.33.Disabled = 0
+
+/* Ok */
+Gads.28.LeftEdge = 4; Gads.28.TopEdge = 116
+Gads.28.Width = 32; Gads.28.Height = 12
+Gads.28.Type = Button; Gads.28.Label = "OK"; Gads.28.EndGad = 1
+
+/* Load */
+Gads.29.LeftEdge = 49; Gads.29.TopEdge = 116
+Gads.29.Width = 48; Gads.29.Height = 12
+Gads.29.Type = Button; Gads.29.Label = "Load"; Gads.29.EndGad = 1
+
+/* Save */
+Gads.30.LeftEdge = 110; Gads.30.TopEdge = 116
+Gads.30.Width = 48; Gads.30.Height = 12
+Gads.30.Type = Button; Gads.30.Label = "Save"; Gads.30.EndGad = 1
+
+/* Cancel */
+Gads.31.LeftEdge = 171; Gads.31.TopEdge = 116
+Gads.31.Width = 64; Gads.31.Height = 12
+Gads.31.Type = Button; Gads.31.Label = "Cancel"; Gads.31.EndGad = -1
+
+/* Total Gadgets + Window */
+Gads.NumGads = 34
+RETURN	/* return DefGads */

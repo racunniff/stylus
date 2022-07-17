@@ -1,0 +1,30 @@
+/* $VER: StylusTracer.strx 3.0 (26.Sep.94) */
+/* Configures StylusTracer at startup */
+/* Image starts at 60,12; so add these values to corresponding
+	bitmap dimensions to open screen large enough to
+	include whole bitmap plus tools and menu bar */
+
+/* Define User menu */
+'Define "CreateBitMap...  " Create'
+'Define "Custom...        " Custom'
+'Define "Status...        " Status'
+'Define "TraceBatch...    " TraceBatch'
+
+
+/* Set Trace options; the following settings are equivalent to the defaults */
+/*'TraceOpts LineFit=1.5 CurveFit=3 BreakAngle=65 MinSize=1.5 TraceObjs=True TraceLines=False TraceHoles=True Smoothing=Curves Preview=True Output=DR2D'*/
+
+/*
+	Optional TraceOpts Parameters		Defaults
+
+	LineFit=num				1.5
+	CurveFit=num				2
+	BreakAngle=num				60
+	MinSize=num				1.5
+	TraceObjs={True,False}			True
+	TraceLines={True,False}			False
+	TraceHoles={True,False}			True
+	Smoothing={None,Lines,Curves}		Curves
+	Preview={True,False}			True
+	Output={EPS,DR2D}			DR2D
+*/

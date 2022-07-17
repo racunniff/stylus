@@ -1,0 +1,116 @@
+/***************************************************************************
+*                                                                          *
+*  $VER: PaletteLoad.pvrx 3.0 (09.Jul.94)                                  *
+*   Copyright © 1994 by Stylus, Inc.                                       *
+*   Author:  Jeff Blume                                                    *
+*                                                                          *
+*   This macro loads a custom palette created by "PaletteSave.pvrx"        *
+*      If offers the option of appending the loaded colors to the          *
+*      existing palette or overwriting it.                                 *
+*                                                                          *
+*                                                                          *
+***************************************************************************/
+
+
+/*
+call open STDOUT,"RAM:RxOut.txt",W
+call open STDERR,"RAM:RxErr.txt",W
+trace R
+*/
+
+
+options results
+
+/* Try to get exclusive lock on project window.
+	If can't get lock, not polite to interrupt. */
+'Lock'
+if rc ~= 0 then exit
+
+/* Get current directory; if not a root directory append "/" */
+CurrDir = Pragma("D")
+if right(CurrDir,1) ~= ":" then CurrDir = CurrDir||"/"
+
+/* Setup attribute tags for file requester */
+Tags.LeftEdge = 104
+Tags.TopEdge = 48
+Tags.Width = 320
+Tags.Height = 200
+Tags.PubScreen = "PROVECTOR"
+Tags.Dir = CurrDir||"PV_Palette"
+Tags.Title = "Select a Palette to Load:"
+Tags.OK = "Load"
+Tags.Cancel = "Cancel"
+Tags.Patt = "#?.plt"
+Tags.PattGad = 1
+Tags.NoIcons = 1
+
+Address REXXREQUEST 'GetFiles Tags';	NumFiles = Result
+
+if NumFiles = 0 then call Error "Palette Load Canceled!"
+
+/* Build the fully-qualified path to the file */
+PltFile = Tags.Dir
+/* If not a root directory append "/" */
+if right(PltFile,1) ~= ":" then PltFile = PltFile||"/"
+/* If "Ram Disk:" replace with "RAM:" to avoid " " hassles */
+if left(PltFile, 8) = "Ram Disk" then do
+	PltFile = DelStr(PltFile,1,8)
+	PltFile = Insert('RAM',PltFile)
+end
+/* Concatenate dir to file */
+PltFile = PltFile||Tags.File
+
+'Prompt "Reading Stored Palette."'
+
+'NumColors';	Num = Result
+
+/* Read the custom palette file */
+call open PltHandle,PltFile,R	/* later - handle RC */
+CMYKStr = readln(PltHandle)	/* Throw away comment line */
+do i=0 until EOF(PltHandle)
+	CMYKStr = readln(PltHandle)
+	CMYK.i.C = word(CMYKStr,1)
+	CMYK.i.M = word(CMYKStr,2)
+	CMYK.i.Y = word(CMYKStr,3)
+	CMYK.i.K = word(CMYKStr,4)
+end
+LNum = i
+
+'EndPrompt'
+
+'GetBool "Append To/Replace Existing Palette" "Append" "Replace"'
+if RC = 0 then call Append; else call Replace
+
+'UnLock'
+
+
+EXIT
+
+
+ERROR:
+	arg ErrTxt
+	if RC ~= 0 | ErrTxt ~= "" then do
+		'GetBool ErrTxt "Cancel" "Cancel"'
+		end
+	'UnLock'
+	exit
+
+
+APPEND:
+	'Prompt "Adding to Palette"'
+	a=0
+	do i=Num-1 for LNum
+		'SetCMYK' i CMYK.a
+		a=a+1
+	end
+	'EndPrompt'
+return
+
+
+REPLACE:
+	'Prompt "Replacing Palette"'
+	do i=0 for LNum
+		'SetCMYK' i CMYK.i
+	end
+	'EndPrompt'
+return

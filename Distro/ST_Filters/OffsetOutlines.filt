@@ -1,0 +1,4 @@
+/* StylusTracer(TM) Custom Filter */
+128 1 1 0 0 0 0 0 -1 0 0 0 0 0 1 0 0 0 0 0 -1 0 0 0 0 0 1
+/* Each iteration will give you a another offset outline */
+/* 3-5 iterations recommended */
