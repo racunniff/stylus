@@ -61,14 +61,14 @@ static int CloseEnough(	XYPoint *p000, XYPoint *p001,
     }
 #endif
 
-    delta1 =	(FMUL(p001->x, p011->y) - FMUL(p001->y, p011->x)) -
-		(FMUL(p000->x, p011->y) - FMUL(p000->y, p011->x)) +
-		(FMUL(p000->x, p001->y) - FMUL(p000->y, p001->x));
+    delta1 =	((p001->x)*(p011->y) - (p001->y)*(p011->x)) -
+		((p000->x)*(p011->y) - (p000->y)*(p011->x)) +
+		((p000->x)*(p001->y) - (p000->y)*(p001->x));
     if( delta1 < 0 )	delta1 = -delta1;
 
-    delta2 =	(FMUL(p111->x, p011->y) - FMUL(p111->y, p011->x)) -
-		(FMUL(p000->x, p011->y) - FMUL(p000->y, p011->x)) +
-		(FMUL(p000->x, p111->y) - FMUL(p000->y, p111->x));
+    delta2 =	((p111->x)*(p011->y) - (p111->y)*(p011->x)) -
+		((p000->x)*(p011->y) - (p000->y)*(p011->x)) +
+		((p000->x)*(p111->y) - (p000->y)*(p111->x));
     if( delta2 < 0 )	delta2 = -delta2;
 
     return (delta1 + delta2) < CurveFlat;
@@ -89,9 +89,9 @@ static int CloseEnough(	XYPoint *p000, XYPoint *p001,
     d1x = p000->x - p001->x;	d1y = p000->y - p001->y;
     d2x = p001->x - p011->x;	d2y = p001->y - p011->y;
     d3x = p011->x - p111->x;	d3y = p011->y - p111->y;
-    l1 = FMUL(d1x,d1x) + FMUL(d1y,d1y);
-    l2 = FMUL(d2x,d2x) + FMUL(d2y,d2y);
-    l3 = FMUL(d3x,d3x) + FMUL(d3y,d3y);
+    l1 = (d1x)*(d1x) + (d1y)*(d1y);
+    l2 = (d2x)*(d2x) + (d2y)*(d2y);
+    l3 = (d3x)*(d3x) + (d3y)*(d3y);
 
     if( l1 < CurveFlat ) {
 	if( l2 < CurveFlat )	return 1;
@@ -125,18 +125,18 @@ static int RecurseBez(	XYPoint *p000, XYPoint *p001,
 	incr = ( 1.0 / NumInterp );
 	for( t = 0, i = 0; i < NumInterp; i++, t += incr ) {
 	    t1 = 1. - t;
-	    p00t.x = FMUL(t1,p000->x) + FMUL(t,p001->x);
-	    p00t.y = FMUL(t1,p000->y) + FMUL(t,p001->y);
-	    p0t1.x = FMUL(t1,p001->x) + FMUL(t,p011->x);
-	    p0t1.y = FMUL(t1,p001->y) + FMUL(t,p011->y);
-	    pt11.x = FMUL(t1,p011->x) + FMUL(t,p111->x);
-	    pt11.y = FMUL(t1,p011->y) + FMUL(t,p111->y);
-	    p0tt.x = FMUL(t1,p00t.x) + FMUL(t,p0t1.x);
-	    p0tt.y = FMUL(t1,p00t.y) + FMUL(t,p0t1.y);
-	    ptt1.x = FMUL(t1,p0t1.x) + FMUL(t,pt11.x);
-	    ptt1.y = FMUL(t1,p0t1.y) + FMUL(t,pt11.y);
-	    pttt.x = FMUL(t1,p0tt.x) + FMUL(t,ptt1.x);
-	    pttt.y = FMUL(t1,p0tt.y) + FMUL(t,ptt1.y);
+	    p00t.x = (t1)*(p000->x) + (t)*(p001->x);
+	    p00t.y = (t1)*(p000->y) + (t)*(p001->y);
+	    p0t1.x = (t1)*(p001->x) + (t)*(p011->x);
+	    p0t1.y = (t1)*(p001->y) + (t)*(p011->y);
+	    pt11.x = (t1)*(p011->x) + (t)*(p111->x);
+	    pt11.y = (t1)*(p011->y) + (t)*(p111->y);
+	    p0tt.x = (t1)*(p00t.x) + (t)*(p0t1.x);
+	    p0tt.y = (t1)*(p00t.y) + (t)*(p0t1.y);
+	    ptt1.x = (t1)*(p0t1.x) + (t)*(pt11.x);
+	    ptt1.y = (t1)*(p0t1.y) + (t)*(pt11.y);
+	    pttt.x = (t1)*(p0tt.x) + (t)*(ptt1.x);
+	    pttt.y = (t1)*(p0tt.y) + (t)*(ptt1.y);
 	    if( (pttt.x != PPoints[-2]) || (pttt.y != PPoints[-1]) ) {
 		*PPoints++ = pttt.x;	*PPoints++ = pttt.y;
 		n++;
@@ -171,19 +171,19 @@ void _vp_deboor( float *Bez, float t, float *x, float *y )
 	p0tt, p1tt;
 
     t1 = 1. - t;
-    p00t = FMUL(t1,Bez[0]) + FMUL(t,Bez[2]);
-    p01t = FMUL(t1,Bez[2]) + FMUL(t,Bez[4]);
-    p11t = FMUL(t1,Bez[4]) + FMUL(t,Bez[6]);
-    p0tt = FMUL(t1,p00t)   + FMUL(t,p01t);
-    p1tt = FMUL(t1,p01t)   + FMUL(t,p11t);
-    *x   = FMUL(t1,p0tt)   + FMUL(t,p1tt);
+    p00t = (t1)*(Bez[0]) + (t)*(Bez[2]);
+    p01t = (t1)*(Bez[2]) + (t)*(Bez[4]);
+    p11t = (t1)*(Bez[4]) + (t)*(Bez[6]);
+    p0tt = (t1)*(p00t)   + (t)*(p01t);
+    p1tt = (t1)*(p01t)   + (t)*(p11t);
+    *x   = (t1)*(p0tt)   + (t)*(p1tt);
 
-    p00t = FMUL(t1,Bez[1]) + FMUL(t,Bez[3]);
-    p01t = FMUL(t1,Bez[3]) + FMUL(t,Bez[5]);
-    p11t = FMUL(t1,Bez[5]) + FMUL(t,Bez[7]);
-    p0tt = FMUL(t1,p00t)   + FMUL(t,p01t);
-    p1tt = FMUL(t1,p01t)   + FMUL(t,p11t);
-    *y   = FMUL(t1,p0tt)   + FMUL(t,p1tt);
+    p00t = (t1)*(Bez[1]) + (t)*(Bez[3]);
+    p01t = (t1)*(Bez[3]) + (t)*(Bez[5]);
+    p11t = (t1)*(Bez[5]) + (t)*(Bez[7]);
+    p0tt = (t1)*(p00t)   + (t)*(p01t);
+    p1tt = (t1)*(p01t)   + (t)*(p11t);
+    *y   = (t1)*(p0tt)   + (t)*(p1tt);
 }
 
 
@@ -259,7 +259,7 @@ static void FindCurveFlat( int vp, float *CurveFlat )
 
     vp_gtov( vp, 0, 0, &X, &Y1 ); vp_gtov( vp, 0, SplinePixels, &X, &Y2 );
     Y2 -= Y1;
-    *CurveFlat = FMUL(Y2,Y2);
+    *CurveFlat = (Y2)*(Y2);
 }
 
 
@@ -278,8 +278,8 @@ static void Forward( float *Mat, int Num, float *XVec, float *YVec )
 				-	Ratio*INDEX( Mat, I, 3 );
 	INDEX( Mat, I+1, 4 ) =		INDEX( Mat, I+1, 4 )
 				-	Ratio*INDEX( Mat, I, 4 );
-	XVec[ I+1 ] = XVec[ I+1 ] - FMUL( Ratio, XVec[ I ] );
-	YVec[ I+1 ] = YVec[ I+1 ] - FMUL( Ratio, YVec[ I ] );
+	XVec[ I+1 ] = XVec[ I+1 ] - ( Ratio)*(XVec[ I ] );
+	YVec[ I+1 ] = YVec[ I+1 ] - ( Ratio)*(YVec[ I ] );
 
 	/* Fix the last row */
 	Ratio = INDEX( Mat, I, 0 ) / INDEX( Mat, I, 2 );
@@ -288,8 +288,8 @@ static void Forward( float *Mat, int Num, float *XVec, float *YVec )
 				-	Ratio*INDEX( Mat, I, 3 );
 	INDEX( Mat, Num-1, 0 ) = 	INDEX( Mat, Num-1, 0 )
 				-	Ratio*INDEX( Mat, I, 4 );
-	XVec[ Num - 1 ] = XVec[ Num-1 ] - FMUL( Ratio, XVec[ I ] );
-	YVec[ Num - 1 ] = YVec[ Num-1 ] - FMUL( Ratio, YVec[ I ] );
+	XVec[ Num - 1 ] = XVec[ Num-1 ] - ( Ratio)*(XVec[ I ] );
+	YVec[ Num - 1 ] = YVec[ Num-1 ] - ( Ratio)*(YVec[ I ] );
     }
 
     /* Fix the last number in the last column */
@@ -297,8 +297,8 @@ static void Forward( float *Mat, int Num, float *XVec, float *YVec )
     INDEX( Mat, Num-2, 0 ) = 0.;
     INDEX( Mat, Num-1, 0 ) =		INDEX( Mat, Num-1, 0 )
 				-	Ratio*INDEX( Mat, Num-2, 4 );
-    XVec[ Num - 1 ] = XVec[ Num-1 ] - FMUL( Ratio, XVec[ Num-2 ] );
-    YVec[ Num - 1 ] = YVec[ Num-1 ] - FMUL( Ratio, YVec[ Num-2 ] );
+    XVec[ Num - 1 ] = XVec[ Num-1 ] - ( Ratio)*(XVec[ Num-2 ] );
+    YVec[ Num - 1 ] = YVec[ Num-1 ] - ( Ratio)*(YVec[ Num-2 ] );
 }
 
 
@@ -352,8 +352,8 @@ static int CalcOpen( float *Joints, int Count, float *BPoints )
     }
 
     for( I = 0; I < Count; I++ ) {
-	XVec[ I ] = FMUL( 6., Joints[ 2 * I ] );
-	YVec[ I ] = FMUL( 6., Joints[ 2 * I + 1 ] );
+	XVec[ I ] = ( 6.)*(Joints[ 2 * I ] );
+	YVec[ I ] = ( 6.)*(Joints[ 2 * I + 1 ] );
     }
 
     for( I = 1; I < Count - 1; I++ ) {
@@ -426,8 +426,8 @@ static int CalcClosed( float *Joints, int Count, float *BPoints )
     }
 
     for( I = 0; I < Count; I++ ) {
-	XVec[ I ] = FMUL( 6., Joints[ 2 * I ] );
-	YVec[ I ] = FMUL( 6., Joints[ 2 * I + 1 ] );
+	XVec[ I ] = ( 6.)*(Joints[ 2 * I ] );
+	YVec[ I ] = ( 6.)*(Joints[ 2 * I + 1 ] );
     }
 
     for( I = 0; I < Count - 1; I++ ) {
@@ -849,7 +849,7 @@ void _vp_fatline(	int vp, float *PPoints, int N, int close,
 				PPoints[2] - PPoints[0] );
 	    Ang += 45.;
 
-	    Rad = FMUL( EdgeWidth/2, PV_SQRT_2 );
+	    Rad = ( EdgeWidth/2)*(PV_SQRT_2 );
 
 	    CosA = icos( Ang ) * Rad;
 	    SinA = isin( Ang ) * Rad;

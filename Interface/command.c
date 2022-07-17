@@ -1020,8 +1020,8 @@ void GridSnap( float *PX, float *PY )
     }
 
     if( Proj->GridOn ) {
-	*PX = Proj->GridSize * (int)rintf( FDIV( *PX, Proj->GridSize ) );
-	*PY = Proj->GridSize * (int)rintf( FDIV( *PY, Proj->GridSize ) );
+	*PX = Proj->GridSize * (int)rintf( ( *PX)/(Proj->GridSize ) );
+	*PY = Proj->GridSize * (int)rintf( ( *PY)/(Proj->GridSize ) );
     }
 }
 
@@ -1773,7 +1773,7 @@ static void RotateHandler( int VP )
 
 	Angle = StartAngle - i_atan2( Points[3]-Points[1], Points[2]-Points[0] );
 	if( ((RotType & ROT_MASK) == ROT_INCR) && (RotAngle != 0.) ) {
-	    Angle = RotAngle * (int)rintf( FDIV( Angle, RotAngle ) );
+	    Angle = RotAngle * (int)rintf( ( Angle)/(RotAngle ) );
 	}
 	CosX = icos(Angle);		SinX = isin(Angle);
 	CX = Points[0];	CY = Points[1];
@@ -1954,7 +1954,7 @@ static void ResizeHandler( int VP )
 	    if( fabsf(Points[2] - Points[0]) < EPSILON )
 		SX = 1.;
 	    else
-		SX = FDIV( Points[4] - Points[0], Points[2] - Points[0] );
+		SX = ( Points[4] - Points[0])/(Points[2] - Points[0] );
 	}
 	else
 	    SX = 1.;
@@ -1962,7 +1962,7 @@ static void ResizeHandler( int VP )
 	    if( fabsf(Points[3] - Points[1]) < EPSILON )
 		SY = 1.;
 	    else
-		SY = FDIV( Points[5] - Points[1], Points[3] - Points[1] );
+		SY = ( Points[5] - Points[1])/(Points[3] - Points[1] );
 	}
 	else
 	    SY = 1.;
@@ -1970,11 +1970,11 @@ static void ResizeHandler( int VP )
 	    if( fabsf(Points[2] - Points[0]) < EPSILON )
 		SX = 1.;
 	    else
-		SX = FDIV( Points[4] - Points[0], Points[2] - Points[0] );
+		SX = ( Points[4] - Points[0])/(Points[2] - Points[0] );
 	    if( fabsf(Points[3] - Points[1]) < EPSILON )
 		SY = 1.;
 	    else
-		SY = FDIV( Points[5] - Points[1], Points[3] - Points[1] );
+		SY = ( Points[5] - Points[1])/(Points[3] - Points[1] );
 	    SignX = FSIGN(SX);	SignY = FSIGN(SY);
 	    if( fabsf(SX) < fabsf(SY) )	SX = SignX*SignY*SY;
 	    else			SY = SignX*SignY*SX;
@@ -2030,11 +2030,11 @@ static void SkewHandler( int VP )
     CY = (AnchY1+AnchY2) / 2;
 
     if( CY != Points[1] )
-	TX = FDIV(Points[2] - Points[0],Points[1]-CY);
+	TX = (Points[2] - Points[0])/(Points[1]-CY);
     else
 	TX = 0.;
     if( CX != Points[0] )
-	TY = FDIV(Points[3] - Points[1],Points[0]-CX);
+	TY = (Points[3] - Points[1])/(Points[0]-CX);
     else
 	TY = 0.;
 

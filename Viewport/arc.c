@@ -89,8 +89,8 @@ int vp_arc(	float cx, float cy,	/* Center point */
 		SET_IND( res, 5*q );
 		SET_FLG( res, 5*q, IND_SPLINE );
 		for( i = 0; i < 8; i += 2 ) {
-		    res[10*q+i+2] = cx + FMUL(quads[q][i],dx);
-		    res[10*q+i+3] = cy + FMUL(quads[q][i+1],dy);
+		    res[10*q+i+2] = cx + (quads[q][i])*(dx);
+		    res[10*q+i+3] = cy + (quads[q][i+1])*(dy);
 		}
 	    }
 	    return 20;
@@ -106,8 +106,8 @@ int vp_arc(	float cx, float cy,	/* Center point */
 	    SET_IND( res, n );
 	    SET_FLG( res, n, IND_SPLINE );
 	    for( i = 0; i < 8; i += 2 ) {
-		res[2*n+i+2] = cx + FMUL(quads[q1][i],dx);
-		res[2*n+i+3] = cy + FMUL(quads[q1][i+1],dy);
+		res[2*n+i+2] = cx + (quads[q1][i])*(dx);
+		res[2*n+i+3] = cy + (quads[q1][i+1])*(dy);
 	    }
 
 	    /* Get a2 as delta angle, a1 as angle within quadrant */
@@ -137,8 +137,8 @@ int vp_arc(	float cx, float cy,	/* Center point */
     SET_FLG( res, n, IND_SPLINE );
 
     for( i = 0; i < 8; i += 2 ) {
-	res[2*n+2+i] = cx + FMUL(quads[q1][i],dx);
-	res[2*n+3+i] = cy + FMUL(quads[q1][i+1],dy);
+	res[2*n+2+i] = cx + (quads[q1][i])*(dx);
+	res[2*n+3+i] = cy + (quads[q1][i+1])*(dy);
     }
 
     /* Get a1 as angle within quadrant, p1 as percentage */
@@ -156,8 +156,8 @@ int vp_arc(	float cx, float cy,	/* Center point */
 	SET_FLG( res, n, IND_SPLINE );
 
 	for( i = 0; i < 8; i += 2 ) {
-	    res[2*n+2+i] = cx + FMUL(quads[q][i],dx);
-	    res[2*n+3+i] = cy + FMUL(quads[q][i+1],dy);
+	    res[2*n+2+i] = cx + (quads[q][i])*(dx);
+	    res[2*n+3+i] = cy + (quads[q][i+1])*(dy);
 	}
 
 	/* Increment n */
@@ -169,8 +169,8 @@ int vp_arc(	float cx, float cy,	/* Center point */
     SET_FLG( res, n, IND_SPLINE );
 
     for( i = 0; i < 8; i += 2 ) {
-	res[2*n+2+i] = cx + FMUL(quads[q2][i],dx);
-	res[2*n+3+i] = cy + FMUL(quads[q2][i+1],dy);
+	res[2*n+2+i] = cx + (quads[q2][i])*(dx);
+	res[2*n+3+i] = cy + (quads[q2][i+1])*(dy);
     }
 
     /* Get a2 as angle within quadrant, p2 as percentage */
@@ -197,20 +197,20 @@ static void CutSpline( float *spl, float pct, int after )
 	Rx, Ry;
 
     pct1 = 1. - pct;
-    P1x = FMUL(spl[0],pct1) + FMUL(spl[2],pct);
-    P1y = FMUL(spl[1],pct1) + FMUL(spl[3],pct);
-    P2x = FMUL(spl[2],pct1) + FMUL(spl[4],pct);
-    P2y = FMUL(spl[3],pct1) + FMUL(spl[5],pct);
-    P3x = FMUL(spl[4],pct1) + FMUL(spl[6],pct);
-    P3y = FMUL(spl[5],pct1) + FMUL(spl[7],pct);
+    P1x = (spl[0])*(pct1) + (spl[2])*(pct);
+    P1y = (spl[1])*(pct1) + (spl[3])*(pct);
+    P2x = (spl[2])*(pct1) + (spl[4])*(pct);
+    P2y = (spl[3])*(pct1) + (spl[5])*(pct);
+    P3x = (spl[4])*(pct1) + (spl[6])*(pct);
+    P3y = (spl[5])*(pct1) + (spl[7])*(pct);
 
-    Q1x = FMUL(P1x,pct1) + FMUL(P2x,pct);
-    Q1y = FMUL(P1y,pct1) + FMUL(P2y,pct);
-    Q2x = FMUL(P2x,pct1) + FMUL(P3x,pct);
-    Q2y = FMUL(P2y,pct1) + FMUL(P3y,pct);
+    Q1x = (P1x)*(pct1) + (P2x)*(pct);
+    Q1y = (P1y)*(pct1) + (P2y)*(pct);
+    Q2x = (P2x)*(pct1) + (P3x)*(pct);
+    Q2y = (P2y)*(pct1) + (P3y)*(pct);
 
-    Rx = FMUL(Q1x,pct1) + FMUL(Q2x,pct);
-    Ry = FMUL(Q1y,pct1) + FMUL(Q2y,pct);
+    Rx = (Q1x)*(pct1) + (Q2x)*(pct);
+    Ry = (Q1y)*(pct1) + (Q2y)*(pct);
 
     if( after ) {
 	spl[0] = Rx;	spl[1] = Ry;

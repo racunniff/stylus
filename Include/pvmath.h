@@ -22,78 +22,8 @@
 #ifndef	PVMATH_H_INCLUDED
 #	define	PVMATH_H_INCLUDED	1
 
-	/***************************************************************\
-	*								*
-	*	pvmath.h - definitions for routines that do		*
-	*	fixed point arithmetic.  The routines are:		*
-	*								*
-	*		isin( angle ) - returns the sine of angle.	*
-	*			Angle is in degrees; the result		*
-	*			ranges from -MFACT to MFACT.		*
-	*			Accurate to 1 part in MFACT.		*
-	*								*
-	*		icos( angle ) - returns the cosine of angle.	*
-	*			Angle is in degrees; the result		*
-	*			ranges from -MFACT to MFACT.		*
-	*			Accurate to 1 part in MFACT.		*
-	*								*
-	*		itan( angle ) - returns the tangent of angle.	*
-	*			Angle is in degrees; the result		*
-	*			ranges from -ITRIG_INF to ITRIG_INF.	*
-	*			Note that this result has been		*
-	*			multiplied by MFACT.			*
-	*			Returns -ITRIG_INF or ITRIG_INF on	*
-	*			error.					*
-	*			Accurate to 1 part in MFACT.		*
-	*								*
-	*		i_asin( value ) - returns the arcsine of	*
-	*			value, in the range -90 to 90.		*
-	*			Note that value should be multiplied	*
-	*			by MFACT before passing it to i_asin().	*
-	*			This is so i_asin(isin(angle)) == angle	*
-	*			iff -90 <= angle <= 90.			*
-	*			Accurate to 1 part in 90.		*
-	*			Returns ITRIG_INF on error.		*
-	*								*
-	*		i_acos( value ) - returns the arccosine of	*
-	*			value, in the range 0 to 180.		*
-	*			Note that value should be multiplied	*
-	*			by MFACT before passing it to i_acos().	*
-	*			This is so i_acos(icos(angle)) == angle	*
-	*			iff 0 <= angle <= 180.			*
-	*			Accurate to 1 part in 90.		*
-	*			Returns ITRIG_INF on error.		*
-	*								*
-	*		i_atan( value ) - returns the arctangent	*
-	*			of value, in the range -90 to 90.	*
-	*			Note that value should be		*
-	*			multiplied by MFACT before passing	*
-	*			it to i_atan().  This is so that	*
-	*			i_atan( itan( angle ) ) == angle,	*
-	*			iff -90 <= angle <= 90.			*
-	*			Accurate to 1 part in 90.		*
-	*			Returns ITRIG_INF on error.		*
-	*								*
-	*		i_atan2( y, x ) - returns the arctangent of	*
-	*			y/x in the range -90 to 270, using	*
-	*			the signs of both arguments to		*
-	*			determine the quadrant of the return	*
-	*			value.  y and x should not be		*
-	*			multiplied by MFACT, since this		*
-	*			multiplication will occur on both	*
-	*			the numerator and denominator and	*
-	*			will get cancelled out anyway.		*
-	*			Accurate to 1 part in 90.		*
-	*			Returns ITRIG_INF on error.		*
-	*								*
-	*	Author:							*
-	*		Ross Cunniff					*
-	*		December 8, 1987				*
-	*								*
-	*								*
-	\***************************************************************/
-
 #define FLOAT_INF	1.0e38
+#define PV_SQRT_2       1.41421356
 #define DTOR(x)		((3.141592653589/180.0)*(x))
 #define RTOD(x)		((180.0/3.141592653589)*(x))
 #define isin(x)		sin(DTOR(x))
@@ -103,11 +33,6 @@
 #define i_acos(x)	RTOD(acos(DTOR(x)))
 #define i_atan(x)	RTOD(atan(DTOR(x)))
 #define i_atan2(x,y)	RTOD(atan2(x,y))
-
-/* The following are some macros for fixed-point math */
-/* Keep these until they're fully purged */
-#define		FMUL(a,b)	((a) * (b))
-#define		FDIV(a,b)	((a) / (b))
 
 #define FSIGN(a)		(((a) < 0.0) ? -1 : 1)
 

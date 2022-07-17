@@ -94,7 +94,7 @@ void PointToAngle( float *X, float *Y )
 {
     *X = i_atan2( *Y - AnchorY1, *X - AnchorX1 ) - AnchorX2;
     if( ((RotType & ROT_MASK) == ROT_INCR) && (RotAngle != 0.) ) {
-	*X = RotAngle * (int)rintf( FDIV( *X, RotAngle ) );
+	*X = RotAngle * (int)rintf( ( *X)/(RotAngle ) );
     }
 }
 
@@ -105,14 +105,14 @@ void PointToScale( float *X, float *Y )
 	*X = *X - AnchorX1;
     }
     else {
-	*X = FDIV( *X - AnchorX1, AnchorX2 - AnchorX1 );
+	*X = ( *X - AnchorX1)/(AnchorX2 - AnchorX1 );
     }
 
     if( AnchorY2 == AnchorY1 ) {
 	*Y = *Y - AnchorY1;
     }
     else {
-	*Y = FDIV( *Y - AnchorY1, AnchorY2 - AnchorY1 );
+	*Y = ( *Y - AnchorY1)/(AnchorY2 - AnchorY1 );
     }
 }
 
@@ -217,8 +217,8 @@ static void DoXForm( float *X, float *Y )
     float
 	TX, TY;
 
-    TX = FMUL(XForm[0],*X) + FMUL(XForm[2],*Y) + XForm[4];
-    TY = FMUL(XForm[1],*X) + FMUL(XForm[3],*Y) + XForm[5];
+    TX = (XForm[0])*(*X) + (XForm[2])*(*Y) + XForm[4];
+    TY = (XForm[1])*(*X) + (XForm[3])*(*Y) + XForm[5];
     *X = TX;	*Y = TY;
 }
 
@@ -409,8 +409,8 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	PointToScale( &DX, &DY );
 	XForm[0] = DX;		XForm[1] = 0.;
 	XForm[2] = 0.;	XForm[3] = DY;
-	XForm[4] = -FMUL(AnchorX1,DX) + AnchorX1;
-	XForm[5] = -FMUL(AnchorY1,DY) + AnchorY1;
+	XForm[4] = -(AnchorX1)*(DX) + AnchorX1;
+	XForm[5] = -(AnchorY1)*(DY) + AnchorY1;
 
 	if( FastEdit ) {
 	    DisplayPoly( EchoPoly, 4, 1 );
@@ -450,8 +450,8 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	/* Set up transformation matrix */
 	XForm[0] = CosX;	XForm[1] = SinX;
 	XForm[2] = -SinX;	XForm[3] = CosX;
-	XForm[4] = -FMUL(AnchorX1,CosX) + FMUL(AnchorY1,SinX) + AnchorX1;
-	XForm[5] = -FMUL(AnchorX1,SinX) - FMUL(AnchorY1,CosX) + AnchorY1;
+	XForm[4] = -(AnchorX1)*(CosX) + (AnchorY1)*(SinX) + AnchorX1;
+	XForm[5] = -(AnchorX1)*(SinX) - (AnchorY1)*(CosX) + AnchorY1;
 
 	if( FastEdit ) {
 	    DisplayPoly( EchoPoly, 7, 0 );
@@ -469,7 +469,7 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	PointToScale( &DX, &Y );
 	XForm[0] = DX;		XForm[1] = 0.;
 	XForm[2] = 0.;	XForm[3] = 1.;
-	XForm[4] = -FMUL(AnchorX1,DX) + AnchorX1;
+	XForm[4] = -(AnchorX1)*(DX) + AnchorX1;
 	XForm[5] = 0.;
 
 	if( FastEdit ) {
@@ -489,7 +489,7 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	XForm[0] = 1.;	XForm[1] = 0.;
 	XForm[2] = 0.;	XForm[3] = DY;
 	XForm[4] = 0.;
-	XForm[5] = -FMUL(AnchorY1,DY) + AnchorY1;
+	XForm[5] = -(AnchorY1)*(DY) + AnchorY1;
 
 	if( FastEdit ) {
 	    DisplayPoly( EchoPoly, 4, 1 );
@@ -521,8 +521,8 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	}
 	XForm[0] = TX;	XForm[1] = 0.;
 	XForm[2] = 0.;	XForm[3] = TY;
-	XForm[4] = -FMUL(AnchorX1,TX) + AnchorX1;
-	XForm[5] = -FMUL(AnchorY1,TY) + AnchorY1;
+	XForm[4] = -(AnchorX1)*(TX) + AnchorX1;
+	XForm[5] = -(AnchorY1)*(TY) + AnchorY1;
 
 	if( FastEdit ) {
 	    DisplayPoly( EchoPoly, 4, 1 );
@@ -557,18 +557,18 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 
     case LOC_SKEW :
 	if( AnchorY1 != AnchorY2 )
-	    TX = FDIV(X - AnchorX1,AnchorY1-AnchorY2);
+	    TX = (X - AnchorX1)/(AnchorY1-AnchorY2);
 	else
 	    TX = 0.;
 	if( AnchorX1 != AnchorX2 )
-	    TY = FDIV(Y - AnchorY1,AnchorX1-AnchorX2);
+	    TY = (Y - AnchorY1)/(AnchorX1-AnchorX2);
 	else
 	    TY = 0.;
 
 	XForm[0] = 1.;	XForm[1] = TY;
 	XForm[2] = TX;		XForm[3] = 1.;
-	XForm[4] = -FMUL(TX,AnchorY2);
-	XForm[5] = -FMUL(TY,AnchorX2);
+	XForm[4] = -(TX)*(AnchorY2);
+	XForm[5] = -(TY)*(AnchorX2);
 	if( FastEdit ) {
 	    DisplayPoly( EchoPoly, 4, 1 );
 	}
@@ -583,16 +583,16 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
     case LOC_MIRROR :
 	Angle = i_atan2( Y - AnchorY1, X - AnchorX1 );
 	CosX = icos(Angle);		SinX = isin(Angle);
-	Cos2 = FMUL(CosX,CosX);
-	Sin2 = FMUL(SinX,SinX);
-	SinCos = FMUL(SinX,CosX);
+	Cos2 = (CosX)*(CosX);
+	Sin2 = (SinX)*(SinX);
+	SinCos = (SinX)*(CosX);
 
 	XForm[0] = Cos2 - Sin2;
 	XForm[2] = 2*SinCos;
-	XForm[4] = FMUL(-Cos2+Sin2+1.,AnchorX1) - 2*FMUL(SinCos,AnchorY1);
+	XForm[4] = (-Cos2+Sin2+1.)*(AnchorX1) - 2*(SinCos)*(AnchorY1);
 	XForm[1] = 2*SinCos;
 	XForm[3] = Sin2 - Cos2;
-	XForm[5] = FMUL(-Sin2+Cos2+1.,AnchorY1) - 2*FMUL(SinCos,AnchorX1);
+	XForm[5] = (-Sin2+Cos2+1.)*(AnchorY1) - 2*(SinCos)*(AnchorX1);
 
 	SetLinePat( 0xF0F0 );
 	vp_line( Proj->Paper, 2*AnchorX1-X, 2*AnchorY1-Y, X, Y );

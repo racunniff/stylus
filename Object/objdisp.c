@@ -279,8 +279,8 @@ static int DoPattern( int vp, float *Joints, int Count, int FillVal )
     /* Loop - display fill object over bounds */
     if( !(Proj->Drv->DeviceCaps & DC_NESTCLIP) )  DrawingFill = 1;
 
-    for( xs = xw*TRUNC(FDIV(x1,xw)); xs < x2; xs += xw ) {
-	for( ys = yw*TRUNC(FDIV(y1,yw)); ys < y2; ys += yw ) {
+    for( xs = xw*TRUNC((x1)/(xw)); xs < x2; xs += xw ) {
+	for( ys = yw*TRUNC((y1)/(yw)); ys < y2; ys += yw ) {
 	    vp_offset( vp, xs - Curr->OL_XMin, ys - Curr->OL_YMin );
 	    DisplayOne( vp, Proj->Drv, Curr, ChkEsc, 0 );
 	    /* TBD: Portable way of doing this... */
@@ -419,8 +419,8 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
     case G_LINEAR :
 	for( i = 0; i < NumPoints; i++ ) {
 	    if( GET_IND(Points,i) )	continue;
-	    ObjX = FMUL(CosX,Points[2*i]) - FMUL(SinX,Points[2*i+1]);
-	    ObjY = FMUL(SinX,Points[2*i]) + FMUL(CosX,Points[2*i+1]);
+	    ObjX = (CosX)*(Points[2*i]) - (SinX)*(Points[2*i+1]);
+	    ObjY = (SinX)*(Points[2*i]) + (CosX)*(Points[2*i+1]);
 	    if( ObjX < X1 )	X1 = ObjX;
 	    if( ObjX > X2 )	X2 = ObjX;
 	    if( ObjY < Y1 )	Y1 = ObjY;
@@ -431,10 +431,10 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
 
     /* Initialize the gradient data... */
     DX = X2 - X1; DY = Y2 - Y1;
-    CentX = X1 + FMUL(Grad->GradParms[0],DX);
-    CentY = Y1 + FMUL(Grad->GradParms[1],DY);
-    RadX = FMUL(PV_SQRT_2,DX/2);
-    RadY = FMUL(PV_SQRT_2,DY/2);
+    CentX = X1 + (Grad->GradParms[0])*(DX);
+    CentY = Y1 + (Grad->GradParms[1])*(DY);
+    RadX = (PV_SQRT_2)*(DX/2);
+    RadY = (PV_SQRT_2)*(DY/2);
 
     switch( Grad->GradType ) {
     case G_CONIC :
@@ -548,20 +548,20 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
 		break;
 	    case G_LINEAR :
 		t1 = 1. - t;
-		StaticPoints[0] = FMUL(t1,X1) + FMUL(t,X2);
+		StaticPoints[0] = (t1)*(X1) + (t)*(X2);
 		StaticPoints[1] = Y1;
 		StaticPoints[2] = StaticPoints[0];
 		StaticPoints[3] = Y2;
 		t1 = 1. - tn;
-		StaticPoints[4] = FMUL(t1,X1) + FMUL(tn,X2);
+		StaticPoints[4] = (t1)*(X1) + (tn)*(X2);
 		StaticPoints[5] = Y2;
 		StaticPoints[6] = StaticPoints[4];
 		StaticPoints[7] = Y1;
 		for( p = 0; p < 4; p++ ) {
-		    ObjX = FMUL(CosX,StaticPoints[2*p])+
-				FMUL(SinX,StaticPoints[2*p+1]);
-		    ObjY = -FMUL(SinX,StaticPoints[2*p])+
-				FMUL(CosX,StaticPoints[2*p+1]);
+		    ObjX = (CosX)*(StaticPoints[2*p])+
+				(SinX)*(StaticPoints[2*p+1]);
+		    ObjY = -(SinX)*(StaticPoints[2*p])+
+				(CosX)*(StaticPoints[2*p+1]);
 		    StaticPoints[2*p  ] = ObjX;
 		    StaticPoints[2*p+1] = ObjY;
 		}
@@ -577,10 +577,10 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
 			Static1[2*p+1] = StaticPoints[2*p+1];
 		    }
 		    else {
-			Static1[2*p  ] = FMUL(t,CentX) +
-					FMUL(t1,StaticPoints[2*p  ]);
-			Static1[2*p+1] = FMUL(t,CentY) +
-					FMUL(t1,StaticPoints[2*p+1]);
+			Static1[2*p  ] = (t)*(CentX) +
+					(t1)*(StaticPoints[2*p  ]);
+			Static1[2*p+1] = (t)*(CentY) +
+					(t1)*(StaticPoints[2*p+1]);
 		    }
 		}
 		vp_bez( VP, Static1, 20, 1,
@@ -595,8 +595,8 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
 			NewPts[2*p+1] = Points[2*p+1];
 		    }
 		    else {
-			NewPts[2*p  ] = FMUL(t,CentX) + FMUL(t1,Points[2*p  ]);
-			NewPts[2*p+1] = FMUL(t,CentY) + FMUL(t1,Points[2*p+1]);
+			NewPts[2*p  ] = (t)*(CentX) + (t1)*(Points[2*p  ]);
+			NewPts[2*p+1] = (t)*(CentY) + (t1)*(Points[2*p+1]);
 		    }
 		}
 		vp_bez( VP, NewPts, NumPoints, 1,

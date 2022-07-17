@@ -434,8 +434,8 @@ static void DrawLine(	int vp,
 	    length = 0;
 	}
 	else {
-	    prop = FDIV(*rp, length);
-	    lx1 += FMUL(lenx, prop);	ly1 += FMUL(leny, prop);
+	    prop = (*rp)/(length);
+	    lx1 += (lenx)*(prop);	ly1 += (leny)*(prop);
 	    tx2 = lx1 + dx;	ty2 = ly1 + dy;
 	    tx3 = lx1 - dx;	ty3 = ly1 - dy;
 	    if( !(*pp % 2) ) {
@@ -445,7 +445,7 @@ static void DrawLine(	int vp,
 	    }
 	    (*pp)++;
 	    if( *pp >= np )	*pp = 0;
-	    lenx -= FMUL(lenx,prop);	leny -= FMUL(leny,prop);
+	    lenx -= (lenx)*(prop);	leny -= (leny)*(prop);
 	    length -= *rp;
 	    *rp = lp[*pp];
 	    tx1 = tx2; ty1 = ty2;

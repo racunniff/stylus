@@ -2322,19 +2322,19 @@ int MakeVP( Project *CProj, float CMinX, float CMinY, float CMaxX, float CMaxY )
 
     Width = fabsf( CMaxX - CMinX );	Height= fabsf( CMaxY - CMinY );
 
-    GRatio = FDIV( GWidth, GHeight );
-    Ratio = FDIV( Width, Height );
+    GRatio = ( GWidth)/(GHeight );
+    Ratio = ( Width)/(Height );
 
     if( Ratio > GRatio ) {
-	Ratio = FDIV( GWidth, Width );
-	Height = FMUL( Height, Ratio );
+	Ratio = ( GWidth)/(Width );
+	Height = ( Height)*(Ratio );
 	GY1 = (GHeight - Height) / 2;
 	GY2 = GHeight - GY1;
 	GX1 = 0.0f;	GX2 = GWidth;
     }
     else {
-	Ratio = FDIV( GHeight, Height );
-	Width = FMUL( Width, Ratio );
+	Ratio = ( GHeight)/(Height );
+	Width = ( Width)*(Ratio );
 	GX1 = (GWidth - Width) / 2;
 	GX2 = GWidth - GX1;
 	GY1 = 0.0f;	GY2 = GHeight;

@@ -27,8 +27,8 @@
 typedef float float;
 #define	a.		((float)a)
 #define	(a)		(a)
-#define	FMUL(a,b)	((a)*(b))
-#define	FDIV(a,b)	((a)/(b))
+#define	(a)*(b)	((a)*(b))
+#define	(a)/(b)	((a)/(b))
 #define	(a)		(a)
 #define	i_atan2		atan2
 
@@ -140,7 +140,7 @@ int FitCurve( float *Poly, float **DPoints, int N, int Closed )
 	i, p0;
 
     MIN_SIZE = CurveFit;
-    MIN_2 = FMUL(CurveFit,CurveFit);
+    MIN_2 = (CurveFit)*(CurveFit);
     FUZZ = CurveFit / 2;
     if( FUZZ == 0. ) {
 	return -1;
@@ -202,7 +202,7 @@ static void GetParam(	float *Poly, int start, int end,
 	d, x;
 
     d = Where[end] - Where[start];
-    t = FMUL(t,d);
+    t = (t)*(d);
     for( i = start; i <= end; i++ ) {
 	x = Where[i] - Where[start];
 	if( x >= t )	break;
@@ -226,9 +226,9 @@ static void GetParam(	float *Poly, int start, int end,
 	y1 = Poly[2*i+1];
 	x = Where[i-1] - Where[start];
 	d = Where[i] - Where[start];
-	x = FDIV(t-x,d-x);
-	*tx = FMUL(x0,1.-x) + FMUL(x1,x);
-	*ty = FMUL(y0,1.-x) + FMUL(y1,x);
+	x = (t-x)/(d-x);
+	*tx = (x0)*(1.-x) + (x1)*(x);
+	*ty = (y0)*(1.-x) + (y1)*(x);
     }
 }
 
@@ -354,23 +354,23 @@ static int Correct(	float *Poly, float *Lengths,
     t0 = Lengths[p0]; len = Lengths[p3] - t0;
     max = 0; maxdist = 0.;
     for( i = p0+1; i < p3; i++ ) {
-	t = FDIV(Lengths[i]-t0,len);
+	t = (Lengths[i]-t0)/(len);
 	t1 = 1. - t;
 
-	p00t_x = FMUL(t1,c1x) + FMUL(t,c2x);
-	p00t_y = FMUL(t1,c1y) + FMUL(t,c2y);
-	p0t1_x = FMUL(t1,c2x) + FMUL(t,c3x);
-	p0t1_y = FMUL(t1,c2y) + FMUL(t,c3y);
-	pt11_x = FMUL(t1,c3x) + FMUL(t,c4x);
-	pt11_y = FMUL(t1,c3y) + FMUL(t,c4y);
+	p00t_x = (t1)*(c1x) + (t)*(c2x);
+	p00t_y = (t1)*(c1y) + (t)*(c2y);
+	p0t1_x = (t1)*(c2x) + (t)*(c3x);
+	p0t1_y = (t1)*(c2y) + (t)*(c3y);
+	pt11_x = (t1)*(c3x) + (t)*(c4x);
+	pt11_y = (t1)*(c3y) + (t)*(c4y);
 
-	p0tt_x = FMUL(t1,p00t_x) + FMUL(t,p0t1_x);
-	p0tt_y = FMUL(t1,p00t_y) + FMUL(t,p0t1_y);
-	ptt1_x = FMUL(t1,p0t1_x) + FMUL(t,pt11_x);
-	ptt1_y = FMUL(t1,p0t1_y) + FMUL(t,pt11_y);
+	p0tt_x = (t1)*(p00t_x) + (t)*(p0t1_x);
+	p0tt_y = (t1)*(p00t_y) + (t)*(p0t1_y);
+	ptt1_x = (t1)*(p0t1_x) + (t)*(pt11_x);
+	ptt1_y = (t1)*(p0t1_y) + (t)*(pt11_y);
 
-	x = FMUL(t1,p0tt_x) + FMUL(t,ptt1_x);
-	y = FMUL(t1,p0tt_y) + FMUL(t,ptt1_y);
+	x = (t1)*(p0tt_x) + (t)*(ptt1_x);
+	y = (t1)*(p0tt_y) + (t)*(ptt1_y);
 
 	dist = Mypot( x, y, Poly[2*i], Poly[2*i+1] );
 
@@ -387,29 +387,29 @@ static int Correct(	float *Poly, float *Lengths,
 	maxdist = 2*MIN_2;
 #else
     if( maxdist > MIN_SIZE )	return 0;
-	maxdist = FMUL(1.42,MIN_SIZE);
+	maxdist = (1.42)*(MIN_SIZE);
 #endif
 
     /* Check centers */
     for( i = p0; i < p3; i++ ) {
-	t = FDIV(Lengths[i]-t0,len);
-	t += FDIV(Lengths[i+1]-t0,len);
+	t = (Lengths[i]-t0)/(len);
+	t += (Lengths[i+1]-t0)/(len);
 	t /= 2;
 	t1 = 1. - t;
-	p00t_x = FMUL(t1,c1x) + FMUL(t,c2x);
-	p00t_y = FMUL(t1,c1y) + FMUL(t,c2y);
-	p0t1_x = FMUL(t1,c2x) + FMUL(t,c3x);
-	p0t1_y = FMUL(t1,c2y) + FMUL(t,c3y);
-	pt11_x = FMUL(t1,c3x) + FMUL(t,c4x);
-	pt11_y = FMUL(t1,c3y) + FMUL(t,c4y);
+	p00t_x = (t1)*(c1x) + (t)*(c2x);
+	p00t_y = (t1)*(c1y) + (t)*(c2y);
+	p0t1_x = (t1)*(c2x) + (t)*(c3x);
+	p0t1_y = (t1)*(c2y) + (t)*(c3y);
+	pt11_x = (t1)*(c3x) + (t)*(c4x);
+	pt11_y = (t1)*(c3y) + (t)*(c4y);
 
-	p0tt_x = FMUL(t1,p00t_x) + FMUL(t,p0t1_x);
-	p0tt_y = FMUL(t1,p00t_y) + FMUL(t,p0t1_y);
-	ptt1_x = FMUL(t1,p0t1_x) + FMUL(t,pt11_x);
-	ptt1_y = FMUL(t1,p0t1_y) + FMUL(t,pt11_y);
+	p0tt_x = (t1)*(p00t_x) + (t)*(p0t1_x);
+	p0tt_y = (t1)*(p00t_y) + (t)*(p0t1_y);
+	ptt1_x = (t1)*(p0t1_x) + (t)*(pt11_x);
+	ptt1_y = (t1)*(p0t1_y) + (t)*(pt11_y);
 
-	x = FMUL(t1,p0tt_x) + FMUL(t,ptt1_x);
-	y = FMUL(t1,p0tt_y) + FMUL(t,ptt1_y);
+	x = (t1)*(p0tt_x) + (t)*(ptt1_x);
+	y = (t1)*(p0tt_y) + (t)*(ptt1_y);
 
 	dist = Mypot( x, y,	(Poly[2*i  ]+Poly[2*i+2])/2,
 				(Poly[2*i+1]+Poly[2*i+3])/2 );
@@ -424,7 +424,7 @@ static float Mypot( float x1, float y1, float x2, float y2 )
     x2 -= x1;	y2 -= y1;
 
 #ifdef D_SQUARED
-    return FMUL(x2,x2) + FMUL(y2,y2);
+    return (x2)*(x2) + (y2)*(y2);
 #else
     return (sqrt( (x2)*(x2) + (y2)*(y2) ));
 #endif

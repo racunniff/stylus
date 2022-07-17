@@ -200,16 +200,16 @@ static int fnt_extent(	int vp, int ch, float sine, float cosine,
     for( i = 0; i < n; i++ ) {
 	if( !GET_IND( Points, i ) ) {
 	    /* Scale... */
-	    x = FMUL(xscale,Points[2*i]);
-	    y = FMUL(yscale,Points[2*i+1]);
+	    x = (xscale)*(Points[2*i]);
+	    y = (yscale)*(Points[2*i+1]);
 
 	    /* Slant... */
-	    rad = FDIV(y,slantcosine);
-	    x += FMUL(rad,slantsine);
+	    rad = (y)/(slantcosine);
+	    x += (rad)*(slantsine);
 
 	    /* Rotate and translate... */
-	    tx = xpos + FMUL(x,cosine) + FMUL(y,sine);
-	    ty = ypos - FMUL(y,cosine) + FMUL(x,sine);
+	    tx = xpos + (x)*(cosine) + (y)*(sine);
+	    ty = ypos - (y)*(cosine) + (x)*(sine);
 
 	    /* Copy bounds */
 	    if( tx < _fnt_xmin )	_fnt_xmin = tx;
@@ -320,16 +320,16 @@ static int fnt_render(	int vp, int ch, float sine, float cosine,
 	}
 	else {
 	    /* Scale... */
-	    x = FMUL(xscale,Points[2*i]);
-	    y = FMUL(yscale,Points[2*i+1]);
+	    x = (xscale)*(Points[2*i]);
+	    y = (yscale)*(Points[2*i+1]);
 
 	    /* Slant... */
-	    rad = FDIV(y,slantcosine);
-	    x += FMUL(rad,slantsine);
+	    rad = (y)/(slantcosine);
+	    x += (rad)*(slantsine);
 
 	    /* Rotate and translate... */
-	    NewPoints[2*i] = xpos + FMUL(x,cosine) + FMUL(y,sine);
-	    NewPoints[2*i+1] = ypos - FMUL(y,cosine) + FMUL(x,sine);
+	    NewPoints[2*i] = xpos + (x)*(cosine) + (y)*(sine);
+	    NewPoints[2*i+1] = ypos - (y)*(cosine) + (x)*(sine);
 
 	    /* Copy bounds */
 	    if( NewPoints[2*i] < xmin )		xmin = NewPoints[2*i];
@@ -496,8 +496,8 @@ int fnt_strpath(	int vp,
     OldSplinePixels = SplinePixels;	OldNumInterp = NumInterp;
     SplinePixels = 0;			NumInterp = 20;
 
-    xscale = FDIV(xscale, font->Desc.FontWidth);
-    yscale = FDIV(yscale, font->Desc.FontTop - font->Desc.FontBot);
+    xscale = (xscale)/(font->Desc.FontWidth);
+    yscale = (yscale)/(font->Desc.FontTop - font->Desc.FontBot);
 
     numflat = _vp_flatten( vp, path, nump, 0, &flat );
     /* Get the first point */
@@ -542,9 +542,9 @@ int fnt_strpath(	int vp,
     }
     ch -= 32;
     if( font->Data[ch].NumPoints )
-	width = FMUL( xscale, font->Data[ch].Width );
+	width = ( xscale)*(font->Data[ch].Width );
     else
-	width = FMUL( xscale, font->Desc.FontWidth );
+	width = ( xscale)*(font->Desc.FontWidth );
     if( width < 0 )	width = -width;
     width += adjust;
 
@@ -556,7 +556,7 @@ int fnt_strpath(	int vp,
 	    continue;
 	}
 	tx = flat[2*currp] - currx;	ty = flat[2*currp+1] - curry;
-	dist = (sqrt( ( FMUL(tx,tx) + FMUL(ty,ty) ) ));
+	dist = (sqrt( ( (tx)*(tx) + (ty)*(ty) ) ));
 
 	if( dist >= width ) {
 	    /* Render the character(s) */
@@ -579,8 +579,8 @@ int fnt_strpath(	int vp,
 		if( r < 0 )	goto EndRender;
 
 		dist -= width;
-		currx += FMUL( width, cosine );
-		curry += FMUL( width, sine );
+		currx += ( width)*(cosine );
+		curry += ( width)*(sine );
 
 		/* Get next character */
 		ch = *str++;
@@ -613,9 +613,9 @@ int fnt_strpath(	int vp,
 
 		/* Get the next series of parameters */
 		if( font->Data[ch].NumPoints )
-		    width = FMUL( xscale, font->Data[ch].Width );
+		    width = ( xscale)*(font->Data[ch].Width );
 		else
-		    width = FMUL( xscale, font->Desc.FontWidth );
+		    width = ( xscale)*(font->Desc.FontWidth );
 		if( width < 0 )	width = -width;
 		width += adjust;
 	    }
@@ -666,15 +666,15 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
     rotsine = sine;		rotcosine = cosine;
     slantsine = 0.;	slantcosine = 1.;
 
-    xinc = -FMUL(ysize,sine);	yinc = FMUL(ysize,cosine);
+    xinc = -(ysize)*(sine);	yinc = (ysize)*(cosine);
     startx = xpos;		starty = ypos;
 
     fw = font->Desc.FontWidth;
     fh = font->Desc.FontTop - font->Desc.FontBot;
 
-    xscale = FDIV(xsize, fw );
-    yscale = FDIV(ysize, fh );
-    aspect = FDIV(xsize,ysize);
+    xscale = (xsize)/(fw );
+    yscale = (ysize)/(fh );
+    aspect = (xsize)/(ysize);
 
     hspace = vspace = wspace = 0.;
 
@@ -704,15 +704,15 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 		case ID2('h','m') :
 		    /* Horizontal motion */
 		    width = ( atof( Parm ) ) / 72;
-		    xpos += FMUL( width, cosine );
-		    ypos += FMUL( width, sine );
+		    xpos += ( width)*(cosine );
+		    ypos += ( width)*(sine );
 		    break;
 
 		case ID2('v','m') :
 		    /* Vertical motion */
 		    width = ( atof( Parm ) ) / 72;
-		    xpos -= FMUL( width, sine );
-		    ypos -= FMUL( width, cosine );
+		    xpos -= ( width)*(sine );
+		    ypos -= ( width)*(cosine );
 		    break;
 
 		case ID2('r','o') :
@@ -739,8 +739,8 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 		    font = NewFont->FontData;
 		    fw = font->Desc.FontWidth;
 		    fh = font->Desc.FontTop - font->Desc.FontBot;
-		    xscale = FDIV(xsize, fw );
-		    yscale = FDIV(ysize, fh );
+		    xscale = (xsize)/(fw );
+		    yscale = (ysize)/(fh );
 		    break;
 
 		case ID2('f','s') :
@@ -771,25 +771,25 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 		case ID2('p','s') :
 		    /* Point size */
 		    ysize = ( atof( Parm ) ) / 72;
-		    xsize = FMUL(ysize,aspect);
+		    xsize = (ysize)*(aspect);
 
-		    xinc = -FMUL(ysize,sine);
-		    yinc = FMUL(ysize,cosine);
+		    xinc = -(ysize)*(sine);
+		    yinc = (ysize)*(cosine);
 
-		    xscale = FDIV(xsize, fw);
-		    yscale = FDIV(ysize, fh);
+		    xscale = (xsize)/(fw);
+		    yscale = (ysize)/(fh);
 		    break;
 
 		case ID2('a','r') :
 		    /* Aspect ratio */
 		    aspect = ( atof( Parm ) ) / 2;
-		    xsize = FMUL(ysize,aspect);
+		    xsize = (ysize)*(aspect);
 
-		    xinc = -FMUL(ysize,sine);
-		    yinc = FMUL(ysize,cosine);
+		    xinc = -(ysize)*(sine);
+		    yinc = (ysize)*(cosine);
 
-		    xscale = FDIV(xsize, fw);
-		    yscale = FDIV(ysize, fh);
+		    xscale = (xsize)/(fw);
+		    yscale = (ysize)/(fh);
 		    break;
 
 		case ID2('h','s') :
@@ -800,8 +800,8 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 		case ID2('v','s') :
 		    /* Vertical spacing */
 		    vspace = ( atof( Parm ) ) / 72;
-		    xinc -= FMUL(vspace,sine);
-		    yinc += FMUL(vspace,cosine);
+		    xinc -= (vspace)*(sine);
+		    yinc += (vspace)*(cosine);
 		    break;
 
 		case ID2('w','s') :
@@ -830,9 +830,9 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 
 	ch -= 32;
 	if( font->Data[ch].NumPoints )
-	    width = FMUL( xscale, font->Data[ch].Width );
+	    width = ( xscale)*(font->Data[ch].Width );
 	else
-	    width = FMUL( xscale, font->Desc.FontWidth );
+	    width = ( xscale)*(font->Desc.FontWidth );
 
 	r = (*Renderer)( vp, ch, rotsine, rotcosine,
 			slantsine, slantcosine,
@@ -841,8 +841,8 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 	if( r < 0 )	goto EndRender;
 
 	width += extra;
-	xpos += FMUL( width, cosine );
-	ypos += FMUL( width, sine );
+	xpos += ( width)*(cosine );
+	ypos += ( width)*(sine );
     }
 
 EndRender :
@@ -870,20 +870,20 @@ void fnt_bounds(	float xpos, float ypos, float angle,
     sine = isin( angle );	cosine = icos( angle );
 
     tx = _fnt_xmin - xpos; ty = _fnt_ymin - ypos;
-    Points[0] = xpos + FMUL( tx, cosine ) - FMUL( ty, sine );
-    Points[1] = ypos + FMUL( ty, cosine ) + FMUL( tx, sine );
+    Points[0] = xpos + ( tx)*(cosine ) - ( ty)*(sine );
+    Points[1] = ypos + ( ty)*(cosine ) + ( tx)*(sine );
 
     tx = _fnt_xmax - xpos; ty = _fnt_ymin - ypos;
-    Points[2] = xpos + FMUL( tx, cosine ) - FMUL( ty, sine );
-    Points[3] = ypos + FMUL( ty, cosine ) + FMUL( tx, sine );
+    Points[2] = xpos + ( tx)*(cosine ) - ( ty)*(sine );
+    Points[3] = ypos + ( ty)*(cosine ) + ( tx)*(sine );
 
     tx = _fnt_xmax - xpos; ty = _fnt_ymax - ypos;
-    Points[4] = xpos + FMUL( tx, cosine ) - FMUL( ty, sine );
-    Points[5] = ypos + FMUL( ty, cosine ) + FMUL( tx, sine );
+    Points[4] = xpos + ( tx)*(cosine ) - ( ty)*(sine );
+    Points[5] = ypos + ( ty)*(cosine ) + ( tx)*(sine );
 
     tx = _fnt_xmin - xpos; ty = _fnt_ymax - ypos;
-    Points[6] = xpos + FMUL( tx, cosine ) - FMUL( ty, sine );
-    Points[7] = ypos + FMUL( ty, cosine ) + FMUL( tx, sine );
+    Points[6] = xpos + ( tx)*(cosine ) - ( ty)*(sine );
+    Points[7] = ypos + ( ty)*(cosine ) + ( tx)*(sine );
 }
 
 

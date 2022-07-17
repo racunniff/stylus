@@ -724,15 +724,15 @@ void DoMViewMenu( int Which )
 	WindowUnits( &W, &H );
 	WW = Proj->P_XMAX - Proj->P_XMIN;
 	if( WW < 0 )	WW = -WW;
-	G = FDIV(WW,W);		/* Expansion factor */
-	NewZoom( Proj->P_XMIN, Proj->P_YMIN, WW, FMUL(G,H) );
+	G = (WW)/(W);		/* Expansion factor */
+	NewZoom( Proj->P_XMIN, Proj->P_YMIN, WW, (G)*(H) );
 	break;
     case VM_HEIGHT :
 	WindowUnits( &W, &H );
 	HH = Proj->P_YMAX - Proj->P_YMIN;
 	if( HH < 0 )	HH = -HH;
-	G = FDIV(HH,H);		/* Expansion factor */
-	NewZoom( Proj->P_XMIN, Proj->P_YMIN, FMUL(G,W), HH );
+	G = (HH)/(H);		/* Expansion factor */
+	NewZoom( Proj->P_XMIN, Proj->P_YMIN, (G)*(W), HH );
 	break;
     case VM_VARIABLE :
 	if( !GetString( "Zoom percent:", "OK", "Cancel", Request, 80 ) ) {

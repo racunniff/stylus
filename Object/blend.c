@@ -544,8 +544,8 @@ int BlendStep( float Pct, float **Res )
 	    t[2*i+1] = Res1[2*i+1];
 	}
 	else {
-	    t[2*i  ] = FMUL(Pct1,Res1[2*i  ]) + FMUL(Pct,Res2[2*i  ]);
-	    t[2*i+1] = FMUL(Pct1,Res1[2*i+1]) + FMUL(Pct,Res2[2*i+1]);
+	    t[2*i  ] = (Pct1)*(Res1[2*i  ]) + (Pct)*(Res2[2*i  ]);
+	    t[2*i+1] = (Pct1)*(Res1[2*i+1]) + (Pct)*(Res2[2*i+1]);
 	}
     }
     return NumRes;

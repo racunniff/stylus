@@ -334,18 +334,18 @@ int XForm( float Point[3], float Mat[4][4] )
     float
 	X, Y, Z, W;
 
-    X = FMUL(Point[0],Mat[0][0])+FMUL(Point[1],Mat[0][1])
-	+FMUL(Point[2],Mat[0][2])+Mat[0][3];
-    Y = FMUL(Point[0],Mat[1][0])+FMUL(Point[1],Mat[1][1])
-	+FMUL(Point[2],Mat[1][2])+Mat[1][3];
-    Z = FMUL(Point[0],Mat[2][0])+FMUL(Point[1],Mat[2][1])
-	+FMUL(Point[2],Mat[2][2])+Mat[2][3];
-    W = FMUL(Point[0],Mat[3][0])+FMUL(Point[1],Mat[3][1])
-	+FMUL(Point[2],Mat[3][2])+Mat[3][3];
+    X = (Point[0])*(Mat[0][0])+(Point[1])*(Mat[0][1])
+	+(Point[2])*(Mat[0][2])+Mat[0][3];
+    Y = (Point[0])*(Mat[1][0])+(Point[1])*(Mat[1][1])
+	+(Point[2])*(Mat[1][2])+Mat[1][3];
+    Z = (Point[0])*(Mat[2][0])+(Point[1])*(Mat[2][1])
+	+(Point[2])*(Mat[2][2])+Mat[2][3];
+    W = (Point[0])*(Mat[3][0])+(Point[1])*(Mat[3][1])
+	+(Point[2])*(Mat[3][2])+Mat[3][3];
     if( W == 0. )	return 0;
-    Point[0] = FDIV(X,W);
-    Point[1] = FDIV(Y,W);
-    Point[2] = FDIV(Z,W);
+    Point[0] = (X)/(W);
+    Point[1] = (Y)/(W);
+    Point[2] = (Z)/(W);
     return 1;
 }
 
@@ -393,7 +393,7 @@ void MatMult( float Res[4][4], float A[4][4], float B[4][4] )
 	for( j = 0; j < 4; j++ ) {
 	    t = 0;
 	    for( k = 0; k < 4; k++ ) {
-		t += FMUL(A[i][k],B[k][j]);
+		t += (A[i][k])*(B[k][j]);
 	    }
 	    Res[i][j] = t;
 	}
@@ -921,8 +921,8 @@ void WarpPoint( float *X, float *Y )
 	TX1, TY1;
 
     /* [TX,TY] are the parametric coordinates of [X,Y] */
-    TX = FDIV(*X-WarpX,WarpW);
-    TY = FDIV(*Y-WarpY,WarpH);
+    TX = (*X-WarpX)/(WarpW);
+    TY = (*Y-WarpY)/(WarpH);
     TX1 = 1. - TX;
     TY1 = 1. - TY;
 
@@ -961,10 +961,10 @@ void WarpPoint( float *X, float *Y )
     TX1 = 1. - NX;
     TY1 = 1. - NY;
 
-    X1 = FMUL(TX1,AX) + FMUL(NX,BX);
-    Y1 = FMUL(TX1,AY) + FMUL(NX,BY);
-    X2 = FMUL(TY1,CX) + FMUL(NY,DX);
-    Y2 = FMUL(TY1,CY) + FMUL(NY,DY);
+    X1 = (TX1)*(AX) + (NX)*(BX);
+    Y1 = (TX1)*(AY) + (NX)*(BY);
+    X2 = (TY1)*(CX) + (NY)*(DX);
+    Y2 = (TY1)*(CY) + (NY)*(DY);
 
     *X = (X1+X2)/2;
     *Y = (Y1+Y2)/2;

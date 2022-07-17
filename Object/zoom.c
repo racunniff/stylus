@@ -71,11 +71,11 @@ int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
 	DX = fabsf(X2-X1);
 	DY = fabsf(Y2-Y1);
 	if( DX < DY ) {
-	    DX = FDIV(DX,DY);
+	    DX = (DX)/(DY);
 	    DY = 1.;
 	}
 	else {
-	    DY = FDIV(DY,DX);
+	    DY = (DY)/(DX);
 	    DX = 1.;
 	}
 	PropPoly[0] = MouseX - DX;	PropPoly[1] = MouseY - DY;

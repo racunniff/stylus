@@ -1383,10 +1383,10 @@ void RotOne(	ObjectList Obj,	float PX, float PY, float Angle,
 	    if( !GET_IND( Obj->OL_Data.O_Mask->Path, i ) ) {
 		X = Obj->OL_Data.O_Mask->Path[2*i] - PX;
 		Y = PY - Obj->OL_Data.O_Mask->Path[2*i+1];
-		Obj->OL_Data.O_Mask->Path[2*i] =	PX + FMUL( X, CosX )
-							   - FMUL( Y, SinX );
-		Obj->OL_Data.O_Mask->Path[2*i+1] =	PY - FMUL( Y, CosX )
-							   - FMUL( X, SinX );
+		Obj->OL_Data.O_Mask->Path[2*i] =	PX + ( X)*(CosX )
+							   - ( Y)*(SinX );
+		Obj->OL_Data.O_Mask->Path[2*i+1] =	PY - ( Y)*(CosX )
+							   - ( X)*(SinX );
 	    }
         }
 	break;
@@ -1400,20 +1400,20 @@ void RotOne(	ObjectList Obj,	float PX, float PY, float Angle,
 	    if( !GET_IND( Obj->OL_Data.O_TextPath->T_Path, i ) ) {
 		X = Obj->OL_Data.O_TextPath->T_Path[2*i] - PX;
 		Y = PY - Obj->OL_Data.O_TextPath->T_Path[2*i+1];
-		Obj->OL_Data.O_TextPath->T_Path[2*i] =	PX + FMUL( X, CosX )
-							   - FMUL( Y, SinX );
-		Obj->OL_Data.O_TextPath->T_Path[2*i+1] =PY - FMUL( Y, CosX )
-							   - FMUL( X, SinX );
+		Obj->OL_Data.O_TextPath->T_Path[2*i] =	PX + ( X)*(CosX )
+							   - ( Y)*(SinX );
+		Obj->OL_Data.O_TextPath->T_Path[2*i+1] =PY - ( Y)*(CosX )
+							   - ( X)*(SinX );
 	    }
 	}
 	break;
     case O_TEXT :
 	X = Obj->OL_Data.O_Text->T_XPos - PX;
 	Y = PY - Obj->OL_Data.O_Text->T_YPos;
-	Obj->OL_Data.O_Text->T_XPos =	PX + FMUL( X, CosX )
-					   - FMUL( Y, SinX );
-	Obj->OL_Data.O_Text->T_YPos =	PY - FMUL( Y, CosX )
-					   - FMUL( X, SinX );
+	Obj->OL_Data.O_Text->T_XPos =	PX + ( X)*(CosX )
+					   - ( Y)*(SinX );
+	Obj->OL_Data.O_Text->T_YPos =	PY - ( Y)*(CosX )
+					   - ( X)*(SinX );
 	Obj->OL_Data.O_Text->T_Rot -= Angle;
 	if( Obj->OL_Data.O_Text->T_Font ) {
 	    fnt_bounds(	Obj->OL_Data.O_Text->T_XPos,
@@ -1432,10 +1432,10 @@ void RotOne(	ObjectList Obj,	float PX, float PY, float Angle,
 	    if( !GET_IND( Obj->OL_Data.O_Points, i ) ) {
 		X = Obj->OL_Data.O_Points[2*i] - PX;
 		Y = PY - Obj->OL_Data.O_Points[2*i+1];
-		Obj->OL_Data.O_Points[2*i] =	PX + FMUL( X, CosX )
-						   - FMUL( Y, SinX );
-		Obj->OL_Data.O_Points[2*i+1] =	PY - FMUL( Y, CosX )
-						   - FMUL( X, SinX );
+		Obj->OL_Data.O_Points[2*i] =	PX + ( X)*(CosX )
+						   - ( Y)*(SinX );
+		Obj->OL_Data.O_Points[2*i+1] =	PY - ( Y)*(CosX )
+						   - ( X)*(SinX );
 	    }
 	}
 	break;
@@ -1511,10 +1511,10 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
     case O_BITMAP :
 	X = Obj->OL_Data.O_Bits->XPos - PX;
 	Y = Obj->OL_Data.O_Bits->YPos - PY;
-	Obj->OL_Data.O_Bits->XPos = PX + FMUL(X,SX);
-	Obj->OL_Data.O_Bits->YPos = PY + FMUL(Y,SY);
-	Obj->OL_Data.O_Bits->XSize = FMUL(Obj->OL_Data.O_Bits->XSize, SX);
-	Obj->OL_Data.O_Bits->YSize = FMUL(Obj->OL_Data.O_Bits->YSize, SY);
+	Obj->OL_Data.O_Bits->XPos = PX + (X)*(SX);
+	Obj->OL_Data.O_Bits->YPos = PY + (Y)*(SY);
+	Obj->OL_Data.O_Bits->XSize = (Obj->OL_Data.O_Bits->XSize)*(SX);
+	Obj->OL_Data.O_Bits->YSize = (Obj->OL_Data.O_Bits->YSize)*(SY);
         break;
     case O_EXTERNAL :
 	SizeOne( Obj->OL_Data.O_Extern->Object, PX, PY, SX, SY, 0, Interactive );
@@ -1527,8 +1527,8 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	    if( !GET_IND( Obj->OL_Data.O_Mask->Path, i ) ) {
 		X = Obj->OL_Data.O_Mask->Path[2*i] - PX;
 		Y = Obj->OL_Data.O_Mask->Path[2*i+1] - PY;
-		Obj->OL_Data.O_Mask->Path[2*i] = PX + FMUL(X,SX);
-		Obj->OL_Data.O_Mask->Path[2*i+1] = PY + FMUL(Y,SY);
+		Obj->OL_Data.O_Mask->Path[2*i] = PX + (X)*(SX);
+		Obj->OL_Data.O_Mask->Path[2*i+1] = PY + (Y)*(SY);
 	    }
 	}
 	break;
@@ -1542,21 +1542,21 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	    if( !GET_IND( Obj->OL_Data.O_TextPath->T_Path, i ) ) {
 		X = Obj->OL_Data.O_TextPath->T_Path[2*i] - PX;
 		Y = Obj->OL_Data.O_TextPath->T_Path[2*i+1] - PY;
-		Obj->OL_Data.O_TextPath->T_Path[2*i] = PX + FMUL(X,SX);
-		Obj->OL_Data.O_TextPath->T_Path[2*i+1] = PY + FMUL(Y,SY);
+		Obj->OL_Data.O_TextPath->T_Path[2*i] = PX + (X)*(SX);
+		Obj->OL_Data.O_TextPath->T_Path[2*i+1] = PY + (Y)*(SY);
 	    }
 	}
 	X = Obj->OL_Data.O_TextPath->T_XSize;
 	Y = Obj->OL_Data.O_TextPath->T_YSize;
 	if( SX < 0 )	SX = -SX;
 	if( SY < 0 )	SY = -SY;
-	Obj->OL_Data.O_TextPath->T_XSize = FMUL(X,SX);
-	Obj->OL_Data.O_TextPath->T_YSize = FMUL(Y,SY);
+	Obj->OL_Data.O_TextPath->T_XSize = (X)*(SX);
+	Obj->OL_Data.O_TextPath->T_YSize = (Y)*(SY);
 	break;
     case O_TEXT :
 	T = Obj->OL_Data.O_Text;
 	X = T->T_XPos - PX;		Y = T->T_YPos - PY;
-	T->T_XPos = PX + FMUL(X,SX); T->T_YPos = PY + FMUL(Y,SY);
+	T->T_XPos = PX + (X)*(SX); T->T_YPos = PY + (Y)*(SY);
 
 	XSign = (SX < 0) ? -1 : 1;
 	YSign = (SY < 0) ? -1 : 1;
@@ -1572,8 +1572,8 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	Y3 = SY*T->T_YSize*isin(T->T_Rot+90.);
 
 	T->T_Rot = i_atan2( Y2, X2 );
-	T->T_XSize = TXSign * XSign * (sqrt((FMUL(X2,X2)+FMUL(Y2,Y2))));
-	T->T_YSize = TYSign * YSign * (sqrt((FMUL(X3,X3)+FMUL(Y3,Y3))));
+	T->T_XSize = TXSign * XSign * (sqrt(((X2)*(X2)+(Y2)*(Y2))));
+	T->T_YSize = TYSign * YSign * (sqrt(((X3)*(X3)+(Y3)*(Y3))));
 
 	if( T->T_Font ) {
 	    fnt_bounds(	T->T_XPos, T->T_YPos,
@@ -1590,8 +1590,8 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	    if( !GET_IND( Obj->OL_Data.O_Points, i ) ) {
 		X = Obj->OL_Data.O_Points[2*i] - PX;
 		Y = Obj->OL_Data.O_Points[2*i+1] - PY;
-		Obj->OL_Data.O_Points[2*i] = PX + FMUL(X,SX);
-		Obj->OL_Data.O_Points[2*i+1] = PY + FMUL(Y,SY);
+		Obj->OL_Data.O_Points[2*i] = PX + (X)*(SX);
+		Obj->OL_Data.O_Points[2*i+1] = PY + (Y)*(SY);
 	    }
 	}
 	break;
@@ -1602,9 +1602,9 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 
     if( ScaleLineWeights ) {
 	if( SX > SY )
-	    Obj->OL_Header.OH_Weight = FMUL( Obj->OL_Header.OH_Weight, SX );
+	    Obj->OL_Header.OH_Weight = ( Obj->OL_Header.OH_Weight)*(SX );
 	else
-	    Obj->OL_Header.OH_Weight = FMUL( Obj->OL_Header.OH_Weight, SY );
+	    Obj->OL_Header.OH_Weight = ( Obj->OL_Header.OH_Weight)*(SY );
     }
 
     if( Top ) {
@@ -1659,9 +1659,9 @@ void SkewOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 
     /* Establish transformation */
     BX = SX;
-    CX = -FMUL(SX,PY);
+    CX = -(SX)*(PY);
     AY = SY;
-    CY = -FMUL(SY,PX);
+    CY = -(SY)*(PX);
 
     if( Top ) {
 	/* Save old data for undo */
@@ -1680,8 +1680,8 @@ void SkewOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	    if( !GET_IND( Obj->OL_Data.O_Mask->Path, i ) ) {
 		X = Obj->OL_Data.O_Mask->Path[2*i];
 		Y = Obj->OL_Data.O_Mask->Path[2*i+1];
-		Obj->OL_Data.O_Mask->Path[2*i  ] =         X + FMUL(BX,Y)+CX;
-		Obj->OL_Data.O_Mask->Path[2*i+1] = FMUL(AY,X)+         Y +CY;
+		Obj->OL_Data.O_Mask->Path[2*i  ] =         X + (BX)*(Y)+CX;
+		Obj->OL_Data.O_Mask->Path[2*i+1] = (AY)*(X)+         Y +CY;
 	    }
 	}
 	break;
@@ -1696,9 +1696,9 @@ void SkewOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 		X = Obj->OL_Data.O_TextPath->T_Path[2*i];
 		Y = Obj->OL_Data.O_TextPath->T_Path[2*i+1];
 		Obj->OL_Data.O_TextPath->T_Path[2*i  ] =
-			        X +FMUL(BX,Y)+CX;
+			        X +(BX)*(Y)+CX;
 		Obj->OL_Data.O_TextPath->T_Path[2*i+1] =
-			FMUL(AY,X)+        Y +CY;
+			(AY)*(X)+        Y +CY;
 	    }
 	}
 	break;
@@ -1708,8 +1708,8 @@ void SkewOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	    if( !GET_IND( Obj->OL_Data.O_Points, i ) ) {
 		X = Obj->OL_Data.O_Points[2*i];
 		Y = Obj->OL_Data.O_Points[2*i+1];
-		Obj->OL_Data.O_Points[2*i  ] =         X + FMUL(BX,Y)+CX;
-		Obj->OL_Data.O_Points[2*i+1] = FMUL(AY,X)+         Y +CY;
+		Obj->OL_Data.O_Points[2*i  ] =         X + (BX)*(Y)+CX;
+		Obj->OL_Data.O_Points[2*i+1] = (AY)*(X)+         Y +CY;
 	    }
 	}
 	break;
@@ -1757,17 +1757,17 @@ void MirrorOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
     Angle = i_atan2( SY - PY, SX - PX );
     Sin = isin( Angle );
     Cos = icos( Angle );
-    Sin2 = FMUL(Sin,Sin);
-    Cos2 = FMUL(Cos,Cos);
-    SinCos = FMUL(Sin,Cos);
+    Sin2 = (Sin)*(Sin);
+    Cos2 = (Cos)*(Cos);
+    SinCos = (Sin)*(Cos);
 
     /* Establish transformation */
     AX = Cos2 - Sin2;
     BX = 2*SinCos;
-    CX = FMUL(-Cos2+Sin2+1.,PX) - 2*FMUL(SinCos,PY);
+    CX = (-Cos2+Sin2+1.)*(PX) - 2*(SinCos)*(PY);
     AY = 2*SinCos;
     BY = Sin2 - Cos2;
-    CY = FMUL(-Sin2+Cos2+1.,PY) - 2*FMUL(SinCos,PX);
+    CY = (-Sin2+Cos2+1.)*(PY) - 2*(SinCos)*(PX);
 
     if( Top ) {
 	/* Save old data for undo */
@@ -1786,8 +1786,8 @@ void MirrorOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	    if( !GET_IND( Obj->OL_Data.O_Mask->Path, i ) ) {
 		X = Obj->OL_Data.O_Mask->Path[2*i];
 		Y = Obj->OL_Data.O_Mask->Path[2*i+1];
-		Obj->OL_Data.O_Mask->Path[2*i  ] = FMUL(AX,X)+FMUL(BX,Y)+CX;
-		Obj->OL_Data.O_Mask->Path[2*i+1] = FMUL(AY,X)+FMUL(BY,Y)+CY;
+		Obj->OL_Data.O_Mask->Path[2*i  ] = (AX)*(X)+(BX)*(Y)+CX;
+		Obj->OL_Data.O_Mask->Path[2*i+1] = (AY)*(X)+(BY)*(Y)+CY;
 	    }
 	}
 	break;
@@ -1801,8 +1801,8 @@ void MirrorOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	    if( !GET_IND( Obj->OL_Data.O_TextPath->T_Path, i ) ) {
 		X = Obj->OL_Data.O_TextPath->T_Path[2*i];
 		Y = Obj->OL_Data.O_TextPath->T_Path[2*i+1];
-		Obj->OL_Data.O_TextPath->T_Path[2*i  ] = FMUL(AX,X)+FMUL(BX,Y)+CX;
-		Obj->OL_Data.O_TextPath->T_Path[2*i+1] = FMUL(AY,X)+FMUL(BY,Y)+CY;
+		Obj->OL_Data.O_TextPath->T_Path[2*i  ] = (AX)*(X)+(BX)*(Y)+CX;
+		Obj->OL_Data.O_TextPath->T_Path[2*i+1] = (AY)*(X)+(BY)*(Y)+CY;
 	    }
 	}
 	break;
@@ -1812,8 +1812,8 @@ void MirrorOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	    if( !GET_IND( Obj->OL_Data.O_Points, i ) ) {
 		X = Obj->OL_Data.O_Points[2*i];
 		Y = Obj->OL_Data.O_Points[2*i+1];
-		Obj->OL_Data.O_Points[2*i  ] = FMUL(AX,X)+FMUL(BX,Y)+CX;
-		Obj->OL_Data.O_Points[2*i+1] = FMUL(AY,X)+FMUL(BY,Y)+CY;
+		Obj->OL_Data.O_Points[2*i  ] = (AX)*(X)+(BX)*(Y)+CX;
+		Obj->OL_Data.O_Points[2*i+1] = (AY)*(X)+(BY)*(Y)+CY;
 	    }
 	}
 	break;
