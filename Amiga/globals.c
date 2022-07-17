@@ -220,9 +220,12 @@ ObjectHeader
 	0,/*0.25*0.01384*/			/* Weight (0.25 pt) */
     };
 
+#if defined(USE_TEXTFIELD)
+struct Library
+    *TextFieldBase;			/* The textfield.gadget base	*/
+#endif
 struct Library
     *IFFParseBase,			/* The iffparse.library base	*/
-    *TextFieldBase,			/* The textfield.gadget base	*/
     *IconBase;				/* The icon.library base	*/
 struct GfxBase
     *GfxBase;				/* The graphics library base	*/

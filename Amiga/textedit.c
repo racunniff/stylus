@@ -123,8 +123,11 @@ static struct TagItem
 
 extern struct Library
     *IFFParseBase,
-    *GadToolsBase,
+    *GadToolsBase;
+#if defined(USE_TEXTFIELD)
+extern struct Library
     *TextFieldBase;
+#endif
 extern struct IntuitionBase
     *IntuitionBase;
 extern int
@@ -136,7 +139,14 @@ static char
 
 int EditText( char **Buffer )
 {
-    if( !TextFieldBase ) {
+    int
+        UseTextfield;
+#if defined(USE_TEXTFIELD)
+    UseTextfield = !!TextFieldBase;
+#else
+    UseTextfield = 0;
+#endif
+    if( !UseTextfield ) {
 	if( *Buffer ) {
 	    (void)strncpy( StatBuff, *Buffer, 1023 );
 	    StatBuff[1023] = 0;
