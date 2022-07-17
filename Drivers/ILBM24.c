@@ -1481,6 +1481,10 @@ long RLEncode( unsigned char *src, unsigned char *dst, int rowSize )
     short nbuf;			/* number of chars in buffer */
     short rstart = 0;		/* buffer index current run starts */
 
+#if 0 // [
+    memcpy( dst, src, rowSize );
+    return rowSize;
+#else // ] [
     source = (char *)src;
     putSize = 0;
     buf[0] = lastc = c = GetByte();  /* so have valid lastc */
@@ -1534,6 +1538,7 @@ long RLEncode( unsigned char *src, unsigned char *dst, int rowSize )
     }
 
     return putSize;
+#endif // ]
 }
 
 void Filter2( void )

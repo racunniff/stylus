@@ -55,7 +55,7 @@ struct TagFile {
  * data.
  */
 
-#ifdef	LITTLE_ENDIAN
+#if 0//def	LITTLE_ENDIAN
 	static void SwabLong( long *a )
 	{
 	    unsigned char
