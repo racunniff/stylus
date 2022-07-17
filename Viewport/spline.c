@@ -24,7 +24,7 @@
 /* TBD: Protos... */
 void geta4( void );
 
-#define INTERP( A1, A2, U )	FADD( A1, FMUL( FSUB( A2, A1 ), U ) )
+#define INTERP( A1, A2, U )	(A1 + (A2 - A1) * U)
 #define INDEX( M, I, J )	((M)[5*(I)+(J)])
 #define ALPHA			0.5522847498308		/* Magic */
 
@@ -278,8 +278,8 @@ static void Forward( float *Mat, int Num, float *XVec, float *YVec )
 				-	FMUL( Ratio, INDEX( Mat, I, 3 ) );
 	INDEX( Mat, I+1, 4 ) =		INDEX( Mat, I+1, 4 )
 				-	FMUL( Ratio, INDEX( Mat, I, 4 ) );
-	XVec[ I+1 ] = FSUB( XVec[ I+1 ], FMUL( Ratio, XVec[ I ] ) );
-	YVec[ I+1 ] = FSUB( YVec[ I+1 ], FMUL( Ratio, YVec[ I ] ) );
+	XVec[ I+1 ] = XVec[ I+1 ] - FMUL( Ratio, XVec[ I ] );
+	YVec[ I+1 ] = YVec[ I+1 ] - FMUL( Ratio, YVec[ I ] );
 
 	/* Fix the last row */
 	Ratio = FDIV( INDEX( Mat, I, 0 ), INDEX( Mat, I, 2 ) );
@@ -288,8 +288,8 @@ static void Forward( float *Mat, int Num, float *XVec, float *YVec )
 				-	FMUL( Ratio, INDEX( Mat, I, 3 ) );
 	INDEX( Mat, Num-1, 0 ) = 	INDEX( Mat, Num-1, 0 )
 				-	FMUL( Ratio, INDEX( Mat, I, 4 ) );
-	XVec[ Num - 1 ] = FSUB( XVec[ Num-1 ], FMUL( Ratio, XVec[ I ] ) );
-	YVec[ Num - 1 ] = FSUB( YVec[ Num-1 ], FMUL( Ratio, YVec[ I ] ) );
+	XVec[ Num - 1 ] = XVec[ Num-1 ] - FMUL( Ratio, XVec[ I ] );
+	YVec[ Num - 1 ] = YVec[ Num-1 ] - FMUL( Ratio, YVec[ I ] );
     }
 
     /* Fix the last number in the last column */
@@ -297,8 +297,8 @@ static void Forward( float *Mat, int Num, float *XVec, float *YVec )
     INDEX( Mat, Num-2, 0 ) = 0.;
     INDEX( Mat, Num-1, 0 ) =		INDEX( Mat, Num-1, 0 )
 				-	FMUL( Ratio, INDEX( Mat, Num-2, 4 ) );
-    XVec[ Num - 1 ] = FSUB( XVec[ Num-1 ], FMUL( Ratio, XVec[ Num-2 ] ) );
-    YVec[ Num - 1 ] = FSUB( YVec[ Num-1 ], FMUL( Ratio, YVec[ Num-2 ] ) );
+    XVec[ Num - 1 ] = XVec[ Num-1 ] - FMUL( Ratio, XVec[ Num-2 ] );
+    YVec[ Num - 1 ] = YVec[ Num-1 ] - FMUL( Ratio, YVec[ Num-2 ] );
 }
 
 
@@ -315,13 +315,13 @@ static void Backward(	float *Mat, int Num,
     YRes[ Num - 1 ] = FDIV( YVec[ Num - 1 ], INDEX( Mat, Num-1, 0 ) );
 
     for( I = Num - 2; I >= 0; I-- ) {
-	Sum = FMUL( XRes[ Num - 1 ], INDEX( Mat, I, 4 ) );
-	Sum = FADD( Sum, FMUL( XRes[ I + 1 ], INDEX( Mat, I, 3 ) ) );
-	XRes[ I ] = FDIV( FSUB(XVec[ I ], Sum), INDEX( Mat, I, 2 ) );
+	Sum  = XRes[Num - 1] * INDEX( Mat, I, 4 );
+	Sum += XRes[I + 1] * INDEX( Mat, I, 3 );
+	XRes[ I ] = (XVec[ I ] - Sum) / INDEX(Mat, I, 2);
 
-	Sum = FMUL( YRes[ Num - 1 ], INDEX( Mat, I, 4 ) );
-	Sum = FADD( Sum, FMUL( YRes[ I + 1 ], INDEX( Mat, I, 3 ) ) );
-	YRes[ I ] = FDIV( FSUB(YVec[ I ], Sum), INDEX( Mat, I, 2 ) );
+	Sum  = YRes[Num - 1] * INDEX( Mat, I, 4 );
+	Sum += YRes[I + 1] * INDEX( Mat, I, 3 );
+	YRes[ I ] = (YVec[ I ] - Sum) / INDEX(Mat, I, 2);
     }
 }
 
@@ -677,11 +677,11 @@ int _vp_usercoords( int vp, float *Joints, int Count, int16 **Res )
 	    }
 	    else {
 		pt = Joints[2*I] + _VP_List[vp].vp_xoff;
-		temp = FDIV( FSUB( pt, _VP_List[vp].vp_x1 ), _VP_List[vp].vp_xdiff );
+		temp = (pt - _VP_List[vp].vp_x1) / _VP_List[vp].vp_xdiff;
 		rx = _VP_List[vp].dev_x1 + ( _VP_List[vp].dev_xdiff * temp );
 
 		pt = Joints[2*I+1] + _VP_List[vp].vp_yoff;
-		temp = FDIV( FSUB( pt, _VP_List[vp].vp_y1 ), _VP_List[vp].vp_ydiff );
+		temp = (pt - _VP_List[vp].vp_y1) / _VP_List[vp].vp_ydiff;
 		ry = _VP_List[vp].dev_y1 + ( _VP_List[vp].dev_ydiff * temp );
 		FLOATtoIEEE( rx, Dest+2*I );
 		FLOATtoIEEE( ry, Dest+2*I+1 );

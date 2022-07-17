@@ -122,8 +122,8 @@ void vp_scale( int vp, float x1, float y1, float x2, float y2 )
     }
     _VP_List[vp].vp_x1 = x1; _VP_List[vp].vp_y1 = y1;
     _VP_List[vp].vp_x2 = x2; _VP_List[vp].vp_y2 = y2;
-    _VP_List[vp].vp_xdiff = FSUB( x2, x1 );
-    _VP_List[vp].vp_ydiff = FSUB( y2, y1 );
+    _VP_List[vp].vp_xdiff = x2 - x1;
+    _VP_List[vp].vp_ydiff = y2 - y1;
 }
 
 
@@ -157,10 +157,10 @@ void vp_vtog( int vp, float sx, float sy, int16 *dx, int16 *dy )
 	return;
     }
     sx += _VP_List[vp].vp_xoff;		sy += _VP_List[vp].vp_yoff;
-    temp = FDIV( FSUB( sx, _VP_List[vp].vp_x1 ), _VP_List[vp].vp_xdiff );
+    temp = (sx - _VP_List[vp].vp_x1) / _VP_List[vp].vp_xdiff;
     *dx = _VP_List[vp].dev_x1 + (int)rintf( _VP_List[vp].dev_xdiff * temp );
 
-    temp = FDIV( FSUB( sy, _VP_List[vp].vp_y1 ), _VP_List[vp].vp_ydiff );
+    temp = (sy - _VP_List[vp].vp_y1) / _VP_List[vp].vp_ydiff;
     *dy = _VP_List[vp].dev_y1 + (int)rintf( _VP_List[vp].dev_ydiff * temp );
 }
 
