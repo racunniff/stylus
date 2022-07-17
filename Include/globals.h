@@ -372,7 +372,7 @@ extern struct RastPort
 
 /* The standard stuff (from default.c) */
 extern ObjectList
-    StdLinePatts[];			/* The OO fill pætterns		*/
+    StdLinePatts[];			/* The OO fill patterns		*/
 extern unsigned char
     StdFillPats[][10],			/* The bitmap fill patterns	*/
     StdColorMap[][4];			/* The color map		*/
