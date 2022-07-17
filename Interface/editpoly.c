@@ -840,8 +840,8 @@ CheckCommand :
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
-	Points[2*Index  ] = DTOF( PX2 + D1 * (PX1 - PX2) );
-	Points[2*Index+1] = DTOF( PY2 + D1 * (PY1 - PY2) );
+	Points[2*Index  ] = ( PX2 + D1 * (PX1 - PX2) );
+	Points[2*Index+1] = ( PY2 + D1 * (PY1 - PY2) );
 
 	Damage( Obj->OL_XMin, Obj->OL_YMin, Obj->OL_XMax, Obj->OL_YMax );
 	ObjExtent( Obj,	&Obj->OL_XMin, &Obj->OL_YMin,
@@ -890,8 +890,8 @@ CheckCommand :
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
-	Points[2*Index  ] = DTOF( PX2 + D1 * (PX1 - PX2) );
-	Points[2*Index+1] = DTOF( PY2 + D1 * (PY1 - PY2) );
+	Points[2*Index  ] = ( PX2 + D1 * (PX1 - PX2) );
+	Points[2*Index+1] = ( PY2 + D1 * (PY1 - PY2) );
 
 	Damage( Obj->OL_XMin, Obj->OL_YMin, Obj->OL_XMax, Obj->OL_YMax );
 	ObjExtent( Obj,	&Obj->OL_XMin, &Obj->OL_YMin,
@@ -930,8 +930,8 @@ CheckCommand :
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
-	Points[2*Index  ] = DTOF( PX1 + D1 * (PX2 - PX1) );
-	Points[2*Index+1] = DTOF( PY1 + D1 * (PY2 - PY1) );
+	Points[2*Index  ] = ( PX1 + D1 * (PX2 - PX1) );
+	Points[2*Index+1] = ( PY1 + D1 * (PY2 - PY1) );
 
 	Damage( Obj->OL_XMin, Obj->OL_YMin, Obj->OL_XMax, Obj->OL_YMax );
 	ObjExtent( Obj,	&Obj->OL_XMin, &Obj->OL_YMin,

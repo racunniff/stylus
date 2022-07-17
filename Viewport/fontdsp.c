@@ -526,7 +526,7 @@ int fnt_strpath(	int vp,
 	str++;
 	Cmd = GetEscape( &str, Parm );
 	if( Cmd == ID2('h','m') ) {
-	    adjust = DTOF( atof( Parm ) ) / 72;
+	    adjust = ( atof( Parm ) ) / 72;
 	}
 	else if( Cmd == '\\' ) {
 	    str -= 2;
@@ -556,7 +556,7 @@ int fnt_strpath(	int vp,
 	    continue;
 	}
 	tx = flat[2*currp] - currx;	ty = flat[2*currp+1] - curry;
-	dist = DTOF(sqrt( FTOD( FMUL(tx,tx) + FMUL(ty,ty) ) ));
+	dist = (sqrt( FTOD( FMUL(tx,tx) + FMUL(ty,ty) ) ));
 
 	if( dist >= width ) {
 	    /* Render the character(s) */
@@ -595,7 +595,7 @@ int fnt_strpath(	int vp,
 		    str++;
 		    Cmd = GetEscape( &str, Parm );
 		    if( Cmd == ID2('h','m') ) {
-			adjust = DTOF( atof( Parm ) ) / 72;
+			adjust = ( atof( Parm ) ) / 72;
 		    }
 		    else if( Cmd == '\\' ) {
 			str--;
@@ -703,28 +703,28 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 
 		case ID2('h','m') :
 		    /* Horizontal motion */
-		    width = DTOF( atof( Parm ) ) / 72;
+		    width = ( atof( Parm ) ) / 72;
 		    xpos += FMUL( width, cosine );
 		    ypos += FMUL( width, sine );
 		    break;
 
 		case ID2('v','m') :
 		    /* Vertical motion */
-		    width = DTOF( atof( Parm ) ) / 72;
+		    width = ( atof( Parm ) ) / 72;
 		    xpos -= FMUL( width, sine );
 		    ypos -= FMUL( width, cosine );
 		    break;
 
 		case ID2('r','o') :
 		    /* Rotate */
-		    rotangle = angle + DTOF( atof( Parm ) );
+		    rotangle = angle + ( atof( Parm ) );
 		    rotsine = isin(rotangle);
 		    rotcosine = icos(rotangle);
 		    break;
 
 		case ID2('s','l') :
 		    /* Slant */
-		    slantangle = DTOF( atof( Parm ) );
+		    slantangle = ( atof( Parm ) );
 		    if( slantangle < -75. )	slantangle = -75.;
 		    if( slantangle > 75. )		slantangle = 75.;
 		    slantsine = isin(slantangle);
@@ -765,12 +765,12 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 
 		case ID2('e','w') :
 		    /* Edge weight */
-		    _f_EdgeWidth = DTOF( atof( Parm) ) / 72;
+		    _f_EdgeWidth = ( atof( Parm) ) / 72;
 		    break;
 
 		case ID2('p','s') :
 		    /* Point size */
-		    ysize = DTOF( atof( Parm ) ) / 72;
+		    ysize = ( atof( Parm ) ) / 72;
 		    xsize = FMUL(ysize,aspect);
 
 		    xinc = -FMUL(ysize,sine);
@@ -782,7 +782,7 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 
 		case ID2('a','r') :
 		    /* Aspect ratio */
-		    aspect = DTOF( atof( Parm ) ) / 2;
+		    aspect = ( atof( Parm ) ) / 2;
 		    xsize = FMUL(ysize,aspect);
 
 		    xinc = -FMUL(ysize,sine);
@@ -794,19 +794,19 @@ int fnt_str(	int vp,	float xpos, float ypos, float angle,
 
 		case ID2('h','s') :
 		    /* Horizontal spacing */
-		    hspace = DTOF( atof( Parm ) ) / 72;
+		    hspace = ( atof( Parm ) ) / 72;
 		    break;
 
 		case ID2('v','s') :
 		    /* Vertical spacing */
-		    vspace = DTOF( atof( Parm ) ) / 72;
+		    vspace = ( atof( Parm ) ) / 72;
 		    xinc -= FMUL(vspace,sine);
 		    yinc += FMUL(vspace,cosine);
 		    break;
 
 		case ID2('w','s') :
 		    /* Word spacing */
-		    wspace = DTOF( atof( Parm ) ) / 72;
+		    wspace = ( atof( Parm ) ) / 72;
 		    break;
 		}
 

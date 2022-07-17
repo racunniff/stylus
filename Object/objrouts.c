@@ -1572,8 +1572,8 @@ void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 	Y3 = FMUL( SY, FMUL(T->T_YSize,isin(T->T_Rot+90.)) );
 
 	T->T_Rot = i_atan2( Y2, X2 );
-	T->T_XSize = TXSign * XSign * DTOF(sqrt(FTOD(FMUL(X2,X2)+FMUL(Y2,Y2))));
-	T->T_YSize = TYSign * YSign * DTOF(sqrt(FTOD(FMUL(X3,X3)+FMUL(Y3,Y3))));
+	T->T_XSize = TXSign * XSign * (sqrt(FTOD(FMUL(X2,X2)+FMUL(Y2,Y2))));
+	T->T_YSize = TYSign * YSign * (sqrt(FTOD(FMUL(X3,X3)+FMUL(Y3,Y3))));
 
 	if( T->T_Font ) {
 	    fnt_bounds(	T->T_XPos, T->T_YPos,

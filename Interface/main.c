@@ -738,7 +738,7 @@ void DoMViewMenu( int Which )
 	if( !GetString( "Zoom percent:", "OK", "Cancel", Request, 80 ) ) {
 	    break;
 	}
-	G = DTOF(atof(Request) / 100.0);
+	G = (atof(Request) / 100.0);
 	if( (G < EPSILON) || (G > 1600.) )	break;
 
 	WW = FDIV((Proj->P_XMAX - Proj->P_XMIN),G);

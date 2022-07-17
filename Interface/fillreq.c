@@ -2016,7 +2016,7 @@ static void SwatchSelect( int Event, ReqGadget *GL, int Which, int X, int Y )
 	sprintf( GPBuff[2], G_FORMAT, ang );
 	TruncSpace( GPBuff[2] );
 	ModifyGad( GL, EG_APCT );
-	Subject->GradParms[2] = DTOF(ang);
+	Subject->GradParms[2] = (ang);
     }
     else {
 	sprintf( GPBuff[0], G_FORMAT, 100.0*PX );
@@ -2025,8 +2025,8 @@ static void SwatchSelect( int Event, ReqGadget *GL, int Which, int X, int Y )
 	TruncSpace( GPBuff[1] );
 	ModifyGad( GL, EG_XPCT );
 	ModifyGad( GL, EG_YPCT );
-	Subject->GradParms[0] = DTOF(PX);
-	Subject->GradParms[1] = DTOF(PY);
+	Subject->GradParms[0] = (PX);
+	Subject->GradParms[1] = (PY);
     }
 
 
@@ -2100,9 +2100,9 @@ static void EntrySelect( int Event, ReqGadget *GL, int Which, int X, int Y )
 
 static void GradTyped( int Event, ReqGadget *GL, int Which, int X, int Y )
 {
-    Subject->GradParms[0] = DTOF(atof(GPBuff[0])/100.0);
-    Subject->GradParms[1] = DTOF(atof(GPBuff[1])/100.0);
-    Subject->GradParms[2] = DTOF(atof(GPBuff[2]));
+    Subject->GradParms[0] = (atof(GPBuff[0])/100.0);
+    Subject->GradParms[1] = (atof(GPBuff[1])/100.0);
+    Subject->GradParms[2] = (atof(GPBuff[2]));
     GradSwatch();
 }
 

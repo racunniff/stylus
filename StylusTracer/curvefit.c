@@ -26,7 +26,7 @@
 
 typedef float float;
 #define	a.		((float)a)
-#define	DTOF(a)		(a)
+#define	(a)		(a)
 #define	FMUL(a,b)	((a)*(b))
 #define	FDIV(a,b)	((a)/(b))
 #define	FTOD(a)		(a)
@@ -426,7 +426,7 @@ static float Mypot( float x1, float y1, float x2, float y2 )
 #ifdef D_SQUARED
     return FMUL(x2,x2) + FMUL(y2,y2);
 #else
-    return DTOF(sqrt( FTOD(x2)*FTOD(x2) + FTOD(y2)*FTOD(y2) ));
+    return (sqrt( FTOD(x2)*FTOD(x2) + FTOD(y2)*FTOD(y2) ));
 #endif
 }
 

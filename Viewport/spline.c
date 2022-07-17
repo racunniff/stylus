@@ -122,7 +122,7 @@ static int RecurseBez(	XYPoint *p000, XYPoint *p001,
     if( CloseEnough( p000, p001, p011, p111, CurveFlat ) ) {
 	/* Don't recurse if the trap is close enough to a straight line */
 	n = 0;
-	incr = DTOF( 1.0 / NumInterp );
+	incr = ( 1.0 / NumInterp );
 	for( t = 0, i = 0; i < NumInterp; i++, t += incr ) {
 	    t1 = 1. - t;
 	    p00t.x = FMUL(t1,p000->x) + FMUL(t,p001->x);

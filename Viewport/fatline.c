@@ -420,7 +420,7 @@ static void DrawLine(	int vp,
 
     lenx = lx2 - lx1;	leny = ly2 - ly1;
     d1 = FTOD(lenx);	d2 = FTOD(leny);
-    length = FDIV( DTOF( sqrt( d1*d1 + d2*d2) ), w);
+    length = FDIV( ( sqrt( d1*d1 + d2*d2) ), w);
     tx1=x1; ty1=y1; tx4=x4; ty4=y4;
 
     while( length > 0 ) {
@@ -494,8 +494,8 @@ static int Intersect( float *L1, float *L2, float *rx, float *ry )
     if( cr == 0 ) {
 	return 0;
     }
-    *rx = DTOF((b2*c1 - c2*b1) / cr);
-    *ry = DTOF((c2*a1 - a2*c1) / cr);
+    *rx = ((b2*c1 - c2*b1) / cr);
+    *ry = ((c2*a1 - a2*c1) / cr);
     return 1;
 }
 

@@ -93,9 +93,9 @@ void PV_BeginFont( Font *WhichFont, char *Name )
     FontBBox[2] -= FontBBox[0];
     if( FontBBox[2] < 0 ) FontBBox[2] = -FontBBox[2];
 
-    WhichFont->Desc.FontTop = DTOF(FontBBox[3]);
-    WhichFont->Desc.FontBot = DTOF(FontBBox[1]);
-    WhichFont->Desc.FontWidth = DTOF(FontBBox[2]);
+    WhichFont->Desc.FontTop = (FontBBox[3]);
+    WhichFont->Desc.FontBot = (FontBBox[1]);
+    WhichFont->Desc.FontWidth = (FontBBox[2]);
 }
 
 
@@ -118,7 +118,7 @@ void PV_CharSize( Font *WhichFont, double X, double Y )
 
     FX = X; FY = Y;
     Transform( &FX, &FY, FontMat );
-    WhichFont->Data[CurrChar].Width = DTOF(FX);
+    WhichFont->Data[CurrChar].Width = (FX);
 }
 
 
@@ -221,8 +221,8 @@ void PV_EndChar( Font *WhichFont )
 	    SET_FLG( Path, n, ((long *)TPoints)[2*n+1] );
 	}
 	else {
-	    Path[2*n  ] = DTOF(TPoints[2*n  ]);
-	    Path[2*n+1] = DTOF(TPoints[2*n+1]);
+	    Path[2*n  ] = (TPoints[2*n  ]);
+	    Path[2*n+1] = (TPoints[2*n+1]);
 	}
     }
 }

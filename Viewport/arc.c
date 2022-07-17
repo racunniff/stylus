@@ -37,20 +37,20 @@ int vp_arc(	float cx, float cy,	/* Center point */
     static float
 	quads[4][8] = {	/* Spline form of quadrants of unit circle */
 	    {	1.0,	0.0,
-		1.0,	DTOF(-ALPHA),
-		DTOF(ALPHA),	-1.0,
+		1.0,	(-ALPHA),
+		(ALPHA),	-1.0,
 		0.0,	-1.0,	},
 	    {	0.0,	-1.0,
-		DTOF(-ALPHA),	-1.0,
-		-1.0,	DTOF(-ALPHA),
+		(-ALPHA),	-1.0,
+		-1.0,	(-ALPHA),
 		-1.0,	0.0,	},
 	    {	-1.0,	0.0,
-		-1.0,	DTOF(ALPHA),
-		DTOF(-ALPHA),	1.0,
+		-1.0,	(ALPHA),
+		(-ALPHA),	1.0,
 		0.0,	1.0,	},
 	    {	0.0,	1.0,
-		DTOF(ALPHA),	1.0,
-		1.0,	DTOF(ALPHA),
+		(ALPHA),	1.0,
+		1.0,	(ALPHA),
 		1.0,	0.0,	},
 	};
     float

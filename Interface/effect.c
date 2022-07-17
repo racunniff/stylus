@@ -629,7 +629,7 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 
     switch( Which ) {
     case 1 :
-	PostX = DTOF(atof(XMoveBuff));
+	PostX = (atof(XMoveBuff));
 	break;
     case 2 :
 	PostX -= MOVE_INC;
@@ -645,7 +645,7 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
 
     case 4 :
-	PostY = DTOF(atof(YMoveBuff));
+	PostY = (atof(YMoveBuff));
 	break;
     case 5 :
 	PostY -= MOVE_INC;
@@ -661,7 +661,7 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
 
     case 7 :
-	PostZ = DTOF(atof(ZMoveBuff));
+	PostZ = (atof(ZMoveBuff));
 	break;
     case 8 :
 	PostZ -= MOVE_INC;
@@ -677,7 +677,7 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
 
     case 10 :
-	RotX = DTOF(atof(XRotBuff));
+	RotX = (atof(XRotBuff));
 	break;
     case 11 :
 	RotX -= ROT_INC;
@@ -693,7 +693,7 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
 
     case 13 :
-	RotY = DTOF(atof(YRotBuff));
+	RotY = (atof(YRotBuff));
 	break;
     case 14 :
 	RotY -= ROT_INC;
@@ -709,7 +709,7 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
 
     case 16 :
-	RotZ = DTOF(atof(ZRotBuff));
+	RotZ = (atof(ZRotBuff));
 	break;
     case 17 :
 	RotZ -= ROT_INC;
@@ -725,7 +725,7 @@ static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
 	break;
 
     case 21 :
-	EyeZ = DTOF(atof(EyeBuff));
+	EyeZ = (atof(EyeBuff));
 	break;
     case 22 :
 	EyeZ = (3*EyeZ)/4;
