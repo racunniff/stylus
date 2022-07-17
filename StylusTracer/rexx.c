@@ -21,14 +21,6 @@
  */
 #include "globals.h"
 
-#if !defined(USE_AREXX) // [
-void InitRexx( void ) {}
-void StartRexx( void ) {}
-void CallRexx( char *Str ) {}
-void CheckRexx( void ) {}
-void TermRexx( void ) {}
-#else // ] [
-
 static char
     PortName[] = "STYLUSTRACER",
     ReplyName[] = "STYLUSTRACER_R";
@@ -36,6 +28,30 @@ static struct RexxMsg
     *RxMsg;
 static int
     NumReplys;
+
+// Emulation routines for AREXX
+void PvInitPort( struct MsgPort *PortPtr, char *PortName )
+{
+    uint8_t
+        Sig;
+
+    Sig = AllocSignal(-1);
+
+    PortPtr->mp_Node.ln_Name = PortName;
+    PortPtr->mp_Node.ln_Pri = 0;
+    PortPtr->mp_Node.ln_Type = NT_MSGPORT;
+    PortPtr->mp_Flags = PA_SIGNAL;
+    PortPtr->mp_SigBit = Sig;
+    PortPtr->mp_SigTask = FindTask( (STRPTR)0 );
+    NewList( &PortPtr->mp_MsgList );
+}
+
+void PvFreePort(struct MsgPort *PortPtr)
+{
+    PortPtr->mp_Node.ln_Type = 0xff;
+    PortPtr->mp_MsgList.lh_Head = (struct Node *)-1;
+    FreeSignal(PortPtr->mp_SigBit);
+}
 
 extern char *SelectPath( char *Path );
 static int FindProg( char *ProgName, char *Buff )
@@ -141,10 +157,10 @@ void InitRexx( void )
 	return;
     }
 
-    InitPort( &ReplyPort, ReplyName );
+    PvInitPort( &ReplyPort, ReplyName );
     AddPort( &ReplyPort );
 
-    InitPort( &AV_Port, PortName );
+    PvInitPort( &AV_Port, PortName );
     AddPort( &AV_Port );
 }
 
@@ -306,13 +322,11 @@ void TermRexx( void )
     }
 
     RemPort( &ReplyPort );
-    FreePort( &ReplyPort );
+    PvFreePort( &ReplyPort );
     RemPort( &AV_Port );
-    FreePort( &AV_Port );
+    PvFreePort( &AV_Port );
     CloseLibrary( RexxSysBase );
     RexxSysBase = 0;
 }
-
-#endif // ]
 
 /*** EOF rexx.c ***/
