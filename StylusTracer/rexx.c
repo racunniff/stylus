@@ -21,7 +21,7 @@
  */
 #include "globals.h"
 
-#if defined(NO_AREXX) // [
+#if !defined(USE_AREXX) // [
 void InitRexx( void ) {}
 void StartRexx( void ) {}
 void CallRexx( char *Str ) {}

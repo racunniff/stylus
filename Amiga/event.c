@@ -194,7 +194,7 @@ void EventLoop( struct MsgPort *Port )
 
     while( !Done ) {
 	RMask = 1 << PV_Port.mp_SigBit;
-#if 0 // !defined(NO_AREXX)
+#if defined(USE_AREXX)
 	RMask |= 1 << ReplyPort.mp_SigBit;
 #endif
 	IMask = 1 << Port->mp_SigBit;

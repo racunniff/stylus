@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-#if 1 // defined(NO_AREXX) // [
+#if !defined(USE_AREXX)
 
 void InitRexx( void ) {}
 void CallRex( char *Str ) {}
