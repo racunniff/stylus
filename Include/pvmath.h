@@ -106,11 +106,8 @@
 
 /* The following are some macros for fixed-point math */
 /* Keep these until they're fully purged */
-#define		FADD(a,b)	((a) + (b))
-#define		FSUB(a,b)	((a) - (b))
 #define		FMUL(a,b)	((a) * (b))
 #define		FDIV(a,b)	((a) / (b))
-#define		FABS(a)		(((a) < 0.0)?-(a):(a))
 
 #define FSIGN(a)		(((a) < 0.0) ? -1 : 1)
 
