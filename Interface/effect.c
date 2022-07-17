@@ -616,7 +616,7 @@ static void RefreshPersp( void )
 }
 
 
-#define	MOVE_INC	DTOF(0.25)
+#define	MOVE_INC	0.25
 #define	ROT_INC		5.
 
 static void CB( int Event, ReqGadget *GList, int Which, int X, int Y )
@@ -926,36 +926,36 @@ void WarpPoint( float *X, float *Y )
     TX1 = 1. - TX;
     TY1 = 1. - TY;
 
-    if( TX <= DTOF(0.3333333) ) {
+    if( TX <= 0.3333333 ) {
 	_vp_deboor( WarpPoly+32, TY1, &AX, &AY );
 	_vp_deboor( WarpLeft, TY, &BX, &BY );
 	NX = 3*TX;
     }
-    else if( TX < DTOF(0.6666667) ) {
+    else if( TX < 0.6666667 ) {
 	_vp_deboor( WarpLeft, TY, &AX, &AY );
 	_vp_deboor( WarpRight, TY, &BX, &BY );
-	NX = 3*(TX-DTOF(0.3333333));
+	NX = 3*(TX-0.3333333);
     }
     else {
 	_vp_deboor( WarpRight, TY, &AX, &AY );
 	_vp_deboor( WarpPoly+12, TY, &BX, &BY );
-	NX = 3*(TX-DTOF(0.6666667));
+	NX = 3*(TX-0.6666667);
     }
 
-    if( TY <= DTOF(0.3333333) ) {
+    if( TY <= 0.3333333 ) {
 	_vp_deboor( WarpPoly+2, TX, &CX, &CY );
 	_vp_deboor( WarpTop, TX, &DX, &DY );
 	NY = 3*TY;
     }
-    else if( TY < DTOF(0.6666667) ) {
+    else if( TY < 0.6666667 ) {
 	_vp_deboor( WarpTop, TX, &CX, &CY );
 	_vp_deboor( WarpBot, TX, &DX, &DY );
-	NY = 3*(TY-DTOF(0.3333333));
+	NY = 3*(TY-0.3333333);
     }
     else {
 	_vp_deboor( WarpBot, TX, &CX, &CY );
 	_vp_deboor( WarpPoly+22, TX1, &DX, &DY );
-	NY = 3*(TY-DTOF(0.6666667));
+	NY = 3*(TY-0.6666667);
     }
 
     TX1 = 1. - NX;
@@ -1134,17 +1134,17 @@ static void ResetWarp( void )
 	X1, Y1, X2, Y2;
 
     /* Reset the warp lines */
-    _vp_deboor( WarpPoly+ 2, DTOF(0.3333333), WarpLeft+ 0, WarpLeft+ 1 );
-    _vp_deboor( WarpPoly+22, DTOF(0.6666667), WarpLeft+ 6, WarpLeft+ 7 );
+    _vp_deboor( WarpPoly+ 2, 0.3333333, WarpLeft+ 0, WarpLeft+ 1 );
+    _vp_deboor( WarpPoly+22, 0.6666667, WarpLeft+ 6, WarpLeft+ 7 );
 
-    _vp_deboor( WarpPoly+ 2, DTOF(0.6666667), WarpRight+0, WarpRight+1 );
-    _vp_deboor( WarpPoly+22, DTOF(0.3333333), WarpRight+6, WarpRight+7 );
+    _vp_deboor( WarpPoly+ 2, 0.6666667, WarpRight+0, WarpRight+1 );
+    _vp_deboor( WarpPoly+22, 0.3333333, WarpRight+6, WarpRight+7 );
 
-    _vp_deboor( WarpPoly+32, DTOF(0.6666667), WarpTop+  0, WarpTop+  1 );
-    _vp_deboor( WarpPoly+12, DTOF(0.3333333), WarpTop+  6, WarpTop+  7 );
+    _vp_deboor( WarpPoly+32, 0.6666667, WarpTop+  0, WarpTop+  1 );
+    _vp_deboor( WarpPoly+12, 0.3333333, WarpTop+  6, WarpTop+  7 );
 
-    _vp_deboor( WarpPoly+32, DTOF(0.3333333), WarpBot+  0, WarpBot+  1 );
-    _vp_deboor( WarpPoly+12, DTOF(0.6666667), WarpBot+  6, WarpBot+  7 );
+    _vp_deboor( WarpPoly+32, 0.3333333, WarpBot+  0, WarpBot+  1 );
+    _vp_deboor( WarpPoly+12, 0.6666667, WarpBot+  6, WarpBot+  7 );
 
     X1 = (2*WarpTop[0]+WarpTop[6])/3;
     Y1 = (2*WarpTop[1]+WarpTop[7])/3;

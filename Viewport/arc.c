@@ -36,22 +36,22 @@ int vp_arc(	float cx, float cy,	/* Center point */
 {
     static float
 	quads[4][8] = {	/* Spline form of quadrants of unit circle */
-	    {	DTOF(1.0),	DTOF(0.0),
-		DTOF(1.0),	DTOF(-ALPHA),
-		DTOF(ALPHA),	DTOF(-1.0),
-		DTOF(0.0),	DTOF(-1.0),	},
-	    {	DTOF(0.0),	DTOF(-1.0),
-		DTOF(-ALPHA),	DTOF(-1.0),
-		DTOF(-1.0),	DTOF(-ALPHA),
-		DTOF(-1.0),	DTOF(0.0),	},
-	    {	DTOF(-1.0),	DTOF(0.0),
-		DTOF(-1.0),	DTOF(ALPHA),
-		DTOF(-ALPHA),	DTOF(1.0),
-		DTOF(0.0),	DTOF(1.0),	},
-	    {	DTOF(0.0),	DTOF(1.0),
-		DTOF(ALPHA),	DTOF(1.0),
-		DTOF(1.0),	DTOF(ALPHA),
-		DTOF(1.0),	DTOF(0.0),	},
+	    {	1.0,	0.0,
+		1.0,	DTOF(-ALPHA),
+		DTOF(ALPHA),	-1.0,
+		0.0,	-1.0,	},
+	    {	0.0,	-1.0,
+		DTOF(-ALPHA),	-1.0,
+		-1.0,	DTOF(-ALPHA),
+		-1.0,	0.0,	},
+	    {	-1.0,	0.0,
+		-1.0,	DTOF(ALPHA),
+		DTOF(-ALPHA),	1.0,
+		0.0,	1.0,	},
+	    {	0.0,	1.0,
+		DTOF(ALPHA),	1.0,
+		1.0,	DTOF(ALPHA),
+		1.0,	0.0,	},
 	};
     float
 	p1, p2;		/* Percentages of spline */

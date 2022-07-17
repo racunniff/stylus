@@ -66,9 +66,9 @@ void PV_EndFont( Font *WhichFont, int OK )
 	}
     }
 
-    WhichFont->Desc.FontWidth = DTOF(0.5);
-    WhichFont->Desc.FontTop = DTOF(0.75);
-    WhichFont->Desc.FontBot = DTOF(-0.25);
+    WhichFont->Desc.FontWidth = 0.5;
+    WhichFont->Desc.FontTop = 0.75;
+    WhichFont->Desc.FontBot = -0.25;
 }
 
 

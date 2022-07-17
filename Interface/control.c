@@ -212,10 +212,10 @@ void SetSize( void )
 
     if( GetRequest( GList, SC_NUMGAD ) ) {
 	SizeFactor = DTOF( atof(SizeBuff) );
-	if( (SizeFactor < 0) && (SizeFactor > DTOF(-0.01)) )
-	    SizeFactor = DTOF(-0.01);
-	if( (SizeFactor >= 0) && (SizeFactor < DTOF(0.01)) )
-	    SizeFactor = DTOF(0.01);
+	if( (SizeFactor < 0) && (SizeFactor > -0.01) )
+	    SizeFactor = -0.01;
+	if( (SizeFactor >= 0) && (SizeFactor < 0.01) )
+	    SizeFactor = 0.01;
 	SizePX = DTOF( atof(XBuff) );
 	SizePY = DTOF( atof(YBuff) );
 	SizeType = 0;

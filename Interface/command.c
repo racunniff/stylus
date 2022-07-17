@@ -512,8 +512,8 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 						Angle1, Angle2, EchoPoints, 1 );
 		}
 		else {
-		    NumAnchPoly = vp_arc(	DX + DTOF(0.5), DY + DTOF(0.5),
-						DTOF(0.5), DTOF(0.5),
+		    NumAnchPoly = vp_arc(	DX + 0.5, DY + 0.5,
+						0.5, 0.5,
 						Angle1, Angle2, EchoPoints, 1 );
 		}
 		AnchPoly = EchoPoints;

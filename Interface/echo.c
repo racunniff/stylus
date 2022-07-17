@@ -153,7 +153,7 @@ void ShiftMove( float *X, float *Y )
     Angle = i_atan2( TY, TX );
     while( Angle < 0. )	Angle += 360.;
 
-    Octant = FTOI(Angle+DTOF(22.5))/45;
+    Octant = FTOI(Angle+22.5)/45;
     switch( Octant ) {
     case 8 :
     case 0 :

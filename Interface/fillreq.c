@@ -990,9 +990,9 @@ static void DoButton(	int Event, ReqGadget *ReqList, int which,
 	    GradColors = nrealloc( GradColors, (NumGrads+1)*4 );
 	    n = sizeof(GradFill) + sizeof(short);
 	    GradList[NumGrads] = nalloc( n );
-	    GradList[NumGrads]->GradParms[0] = DTOF(0.5);
-	    GradList[NumGrads]->GradParms[1] = DTOF(0.5);
-	    GradList[NumGrads]->GradParms[2] = DTOF(0.0);
+	    GradList[NumGrads]->GradParms[0] = 0.5;
+	    GradList[NumGrads]->GradParms[1] = 0.5;
+	    GradList[NumGrads]->GradParms[2] = 0.0;
 	    GradList[NumGrads]->GradType = 0;
 	    GradList[NumGrads]->GradInterp = 0;
 	    GradList[NumGrads]->NumColors = 2;
@@ -1801,9 +1801,9 @@ static int EditGradient( int Which )
 	memcpy( Subject, SrcGrad, sz );
     }
     else {
-	Subject->GradParms[0] = DTOF(0.5);
-	Subject->GradParms[1] = DTOF(0.5);
-	Subject->GradParms[2] = DTOF(0.0);
+	Subject->GradParms[0] = 0.5;
+	Subject->GradParms[1] = 0.5;
+	Subject->GradParms[2] = 0.0;
 	Subject->GradType = G_CONIC;
 	Subject->GradInterp = I_LINEAR;
 	Subject->NumColors = 2;

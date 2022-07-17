@@ -270,8 +270,8 @@ static void FitBez( float *Poly, int N )
 	    continue;
 
 	default :
-	    GetParam( Poly, p0, p100, Where, DTOF(0.3333), &d2x, &d2y );
-	    GetParam( Poly, p0, p100, Where, DTOF(0.6667), &d3x, &d3y );
+	    GetParam( Poly, p0, p100, Where, 0.3333, &d2x, &d2y );
+	    GetParam( Poly, p0, p100, Where, 0.6667, &d3x, &d3y );
 
 	    InitialGuess(	Poly[2*p0],	Poly[2*p0+1],
 				d2x, d2y, d3x, d3y,
@@ -387,7 +387,7 @@ static int Correct(	float *Poly, float *Lengths,
 	maxdist = 2*MIN_2;
 #else
     if( maxdist > MIN_SIZE )	return 0;
-	maxdist = FMUL(DTOF(1.42),MIN_SIZE);
+	maxdist = FMUL(1.42,MIN_SIZE);
 #endif
 
     /* Check centers */

@@ -26,7 +26,7 @@ void geta4( void );
 
 #define INTERP( A1, A2, U )	FADD( A1, FMUL( FSUB( A2, A1 ), U ) )
 #define INDEX( M, I, J )	((M)[5*(I)+(J)])
-#define ALPHA			DTOF(0.5522847498308)		/* Magic */
+#define ALPHA			0.5522847498308		/* Magic */
 
 typedef struct {
     float	x, y;
@@ -384,10 +384,10 @@ static int CalcOpen( float *Joints, int Count, float *BPoints )
 	SET_FLG( BPoints, N/2, IND_SPLINE );
 	BPoints[ N+2 ] = Joints[ I*2 ];
 	BPoints[ N+3 ] = Joints[ I*2 + 1 ];
-	BPoints[ N+4 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], DTOF(0.3333) );
-	BPoints[ N+5 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], DTOF(0.3333) );
-	BPoints[ N+6 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], DTOF(0.6667) );
-	BPoints[ N+7 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], DTOF(0.6667) );
+	BPoints[ N+4 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], 0.3333 );
+	BPoints[ N+5 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], 0.3333 );
+	BPoints[ N+6 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], 0.6667 );
+	BPoints[ N+7 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], 0.6667 );
 	BPoints[ N+8 ] = Joints[ I*2 + 2 ];
 	BPoints[ N+9 ] = Joints[ I*2 + 3 ];
     }
@@ -459,10 +459,10 @@ static int CalcClosed( float *Joints, int Count, float *BPoints )
 	SET_FLG( BPoints, N/2, IND_SPLINE );
 	BPoints[ N+2 ] = Joints[ I*2 ];
 	BPoints[ N+3 ] = Joints[ I*2 + 1 ];
-	BPoints[ N+4 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], DTOF(0.3333) );
-	BPoints[ N+5 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], DTOF(0.3333) );
-	BPoints[ N+6 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], DTOF(0.6667) );
-	BPoints[ N+7 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], DTOF(0.6667) );
+	BPoints[ N+4 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], 0.3333 );
+	BPoints[ N+5 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], 0.3333 );
+	BPoints[ N+6 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], 0.6667 );
+	BPoints[ N+7 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], 0.6667 );
 	BPoints[ N+8 ] = Joints[ (I*2 + 2) % (Count * 2) ];
 	BPoints[ N+9 ] = Joints[ (I*2 + 3) % (Count * 2) ];
     }
