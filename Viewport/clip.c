@@ -67,43 +67,7 @@
 
 fixnum _intersect( fixnum a1, fixnum b1, fixnum a2, fixnum b2, fixnum c )
 {
-#ifdef FIXPT
-    register fixnum
-	a, b;
-
-    if( a1 > a2 ) {
-	/* Swap coordinates */
-	a = a1; a1 = a2; a2 = a;
-	b = b1; b1 = b2; b2 = b;
-    }
-
-    if( a1 == c ) {
-	return b1;
-    }
-
-    if( a2 == c ) {
-	return b2;
-    }
-
-    while( 1 ) {
-	a = (a1 + a2) / 2;   /*  find average for a */
-	b = (b1 + b2) / 2;   /*  find average for b */
-
-	if( a == c ) {
-	     return b;
-     	}
-	if( a > c ) {
-	    a2 = a;
-	    b2 = b;
-	} 
-	else {
-	    a1 = a;
-	    b1 = b;
-	}
-    }
-#else
-    return (float)(b1 + FDIV( FMUL( c - a1, b2 - b1 ), a2 - a1 ));
-#endif
+    return (float)(b1 + (c - a1)*(b2 - b1) / (a2 - a1));
 }
 
 

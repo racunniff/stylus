@@ -285,13 +285,8 @@ void vp_setminmax( fixnum *xmin, fixnum *ymin, fixnum *xmax, fixnum *ymax )
     _vp_pxmax = xmax;	_vp_pymax = ymax;
 
     if( xmin && ymin && xmax && ymax ) {
-#ifdef FIXPT
-	*xmin = *ymin = 2147483647;
-	*xmax = *ymax = -2147483648;
-#else
 	*xmin = *ymin =  1e38;
 	*xmax = *ymax = -1e38;
-#endif
     }
 }
 

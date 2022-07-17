@@ -471,25 +471,6 @@ static void CircleJoin(	int vp,
 
 static int Intersect( fixnum *L1, fixnum *L2, fixnum *rx, fixnum *ry )
 {
-#ifdef FULL_FIXPT
-    fixnum
-	a1, b1, c1,
-	a2, b2, c2,
-	cr;
-
-    a1 = L1[3] - L1[1]; b1 = L1[0] - L1[2];
-    c1 = FMUL(L1[2],L1[1]) - FMUL(L1[3],L1[0]);
-    a2 = L2[3] - L2[1]; b2 = L2[0] - L2[2];
-    c2 = FMUL(L2[2],L2[1]) - FMUL(L2[3],L2[0]);
-
-    cr = FMUL(a2,b1) - FMUL(b2,a1);
-    if( cr == 0 ) {
-	return 0;
-    }
-    *rx = FDIV((FMUL(b2,c1) - FMUL(c2,b1)), cr);
-    *ry = FDIV((FMUL(c2,a1) - FMUL(a2,c1)), cr);
-    return 1;
-#else
     int
 	i;
     double
@@ -516,7 +497,6 @@ static int Intersect( fixnum *L1, fixnum *L2, fixnum *rx, fixnum *ry )
     *rx = DTOF((b2*c1 - c2*b1) / cr);
     *ry = DTOF((c2*a1 - a2*c1) / cr);
     return 1;
-#endif
 }
 
 

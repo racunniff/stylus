@@ -22,8 +22,6 @@
 #include "globals.h"
 #include "raster.h"
 
-#define SQRT_2		1.41421356
-
 /* TBD: Prototypes elsewhere... */
 void geta4( void );
 
@@ -435,7 +433,8 @@ int DoGrad(	Driver		Drv,		/* Which driver to use */
     DX = X2 - X1; DY = Y2 - Y1;
     CentX = X1 + FMUL(Grad->GradParms[0],DX);
     CentY = Y1 + FMUL(Grad->GradParms[1],DY);
-    RadX = FMUL(SQRT_2,DX/2);	RadY = FMUL(SQRT_2,DY/2);
+    RadX = FMUL(PV_SQRT_2,DX/2);
+    RadY = FMUL(PV_SQRT_2,DY/2);
 
     switch( Grad->GradType ) {
     case G_CONIC :

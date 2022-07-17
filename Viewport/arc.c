@@ -113,7 +113,7 @@ int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
 	    a2 = a2 - a1;	a1 = a1 - ITOF(90*q1);
 
 	    /* Calculate percentages */
-	    p1 = a1 / 90;	p2 = FDIV(a2,ITOF(90)-a1);
+	    p1 = a1 / 90;	p2 = a2 / (ITOF(90)-a1);
 
 	    /* Cut the spline according to percentages */
 	    CutSpline( res + 2*n+2, p1, 1 );

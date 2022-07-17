@@ -1109,13 +1109,8 @@ ObjectList MakeGroup( SelectList List )
     NewObj->OL_Header.OH_Size = i;
 
     /* Keep track of the extents */
-#ifdef FIXPT
-    NewObj->OL_XMin = NewObj->OL_YMin = 2147483647;
-    NewObj->OL_XMax = NewObj->OL_YMax = -2147483647;
-#else
-    NewObj->OL_XMin = NewObj->OL_YMin = 1e20;
-    NewObj->OL_XMax = NewObj->OL_YMax = -1e20;
-#endif
+    NewObj->OL_XMin = NewObj->OL_YMin = 1e38;
+    NewObj->OL_XMax = NewObj->OL_YMax = -1e38;
 
     if( Proj->Magnets )	GadHighlight( VM_GRAVITY, 0 );
 

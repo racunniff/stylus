@@ -260,9 +260,6 @@ static void FindCurveFlat( int vp, fixnum *CurveFlat )
     vp_gtov( vp, 0, 0, &X, &Y1 ); vp_gtov( vp, 0, SplinePixels, &X, &Y2 );
     Y2 -= Y1;
     *CurveFlat = FMUL(Y2,Y2);
-#ifdef FIXPT
-    if( *CurveFlat < 2 )	*CurveFlat = 2;
-#endif
 }
 
 
@@ -852,11 +849,7 @@ void _vp_fatline(	int vp, fixnum *PPoints, int N, int close,
 				PPoints[2] - PPoints[0] );
 	    Ang += ITOF(45);
 
-#ifdef FIXPT
-	    Rad = FMUL( EdgeWidth/2, 1448 );
-#else
-	    Rad = FMUL( EdgeWidth/2, 1.414 );
-#endif
+	    Rad = FMUL( EdgeWidth/2, PV_SQRT_2 );
 
 	    CosA = FMUL( icos( Ang ), Rad );
 	    SinA = FMUL( isin( Ang ), Rad );

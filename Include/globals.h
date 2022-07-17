@@ -40,6 +40,8 @@
 #	define INDICATOR	0xFFFFFFFFL
 #endif
 
+#define PV_SQRT_2  1.41421356
+
 #include "font.h"
 
 #include "screen.h"

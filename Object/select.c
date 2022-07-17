@@ -21,17 +21,8 @@
  */
 #include "globals.h"
 
-#ifdef FIXPT
-#	define SQRT_2		1449	/* 1024 * sqrt(2)		*/
-#	define TWO_SQRT_2	599	/* 1024 * (2 - sqrt(2))		*/
-#else
-#	define SQRT_2		1.41421356
-#	define TWO_SQRT_2	0.58578644
-#endif
-
 #define DISTANCE	4.0		/* Max. distance for selection	*/
 #define ISNEG(x)	((x) < 0)
-
 
 ObjectList FindObject( fixnum PX, fixnum PY )
 {
@@ -93,8 +84,8 @@ void SelectExtent( fixnum *XMin, fixnum *YMin, fixnum *XMax, fixnum *YMax )
     ObjectList
 	Obj;
 
-    *XMin = *YMin = ITOF(1000000);
-    *XMax = *YMax = ITOF(-1000000);
+    *XMin = *YMin = 1e38;
+    *XMax = *YMax = -1e38;
     for( Curr = Proj->Selected; Curr; Curr = Curr->SL_Next ) {
 	Obj = Curr->SL_Object;
 	if( Obj->OL_XMin < *XMin )	*XMin = Obj->OL_XMin;
