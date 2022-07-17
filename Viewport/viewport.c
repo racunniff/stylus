@@ -158,10 +158,10 @@ void vp_vtog( int vp, float sx, float sy, int16 *dx, int16 *dy )
     }
     sx += _VP_List[vp].vp_xoff;		sy += _VP_List[vp].vp_yoff;
     temp = FDIV( FSUB( sx, _VP_List[vp].vp_x1 ), _VP_List[vp].vp_xdiff );
-    *dx = _VP_List[vp].dev_x1 + FTOI( _VP_List[vp].dev_xdiff * temp );
+    *dx = _VP_List[vp].dev_x1 + (int)rintf( _VP_List[vp].dev_xdiff * temp );
 
     temp = FDIV( FSUB( sy, _VP_List[vp].vp_y1 ), _VP_List[vp].vp_ydiff );
-    *dy = _VP_List[vp].dev_y1 + FTOI( _VP_List[vp].dev_ydiff * temp );
+    *dy = _VP_List[vp].dev_y1 + (int)rintf( _VP_List[vp].dev_ydiff * temp );
 }
 
 

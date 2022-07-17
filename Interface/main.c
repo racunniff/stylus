@@ -1115,7 +1115,7 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( FTOI(Repeat) >= 0 ) {
+	if( (int)rintf(Repeat) >= 0 ) {
 	    ObjectModes.OH_Weight = IntUnits( U_PICA, Repeat ) / 12.0;
 	}
 	if( Obj ) {
@@ -1136,8 +1136,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) <= 3) )
-	    ObjectModes.OH_EJoin = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) <= 3) )
+	    ObjectModes.OH_EJoin = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EJoin = (ObjectModes.OH_EJoin + 1) % 4;
 	if( Obj ) {
@@ -1157,8 +1157,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) <= 3) )
-	    ObjectModes.OH_EJoin = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) <= 3) )
+	    ObjectModes.OH_EJoin = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EJoin = (ObjectModes.OH_EJoin + 3) % 4;
 	if( Obj ) {
@@ -1178,8 +1178,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= F_NONE) && (FTOI(Repeat) <= F_GRADIENT) )
-	    ObjectModes.OH_FStyle = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= F_NONE) && ((int)rintf(Repeat) <= F_GRADIENT) )
+	    ObjectModes.OH_FStyle = (int)rintf(Repeat);
 	else {
 	    switch( ObjectModes.OH_FStyle ) {
 	    case F_NONE :	ObjectModes.OH_FStyle = F_COLOR;	break;
@@ -1214,8 +1214,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= F_NONE) && (FTOI(Repeat) <= F_GRADIENT) )
-	    ObjectModes.OH_FStyle = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= F_NONE) && ((int)rintf(Repeat) <= F_GRADIENT) )
+	    ObjectModes.OH_FStyle = (int)rintf(Repeat);
 	else {
 	    switch( ObjectModes.OH_FStyle ) {
 	    case F_NONE :	ObjectModes.OH_FStyle = F_GRADIENT;	break;
@@ -1250,8 +1250,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) <= 5) )
-	    ObjectModes.OH_EStyle = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) <= 5) )
+	    ObjectModes.OH_EStyle = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EStyle = (ObjectModes.OH_EStyle + 1) % 5;
 	if( Obj ) {
@@ -1269,8 +1269,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) <= 5) )
-	    ObjectModes.OH_EStyle = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) <= 5) )
+	    ObjectModes.OH_EStyle = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EStyle = (ObjectModes.OH_EStyle + 4) % 5;
 	if( Obj ) {
@@ -1291,20 +1291,20 @@ void DoKeyMenu( int Which )
 	}
 	switch( ObjectModes.OH_FStyle ) {
 	case F_COLOR :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_RGB) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_RGB) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor=(ObjectModes.OH_FColor+1) % NUM_RGB;
 	    break;
 	case F_PATTERN :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_PATT) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_PATT) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor=(ObjectModes.OH_FColor+1) % NUM_PATT;
 	    break;
 	case F_GRADIENT :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < Proj->NumGrads) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < Proj->NumGrads) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor=(ObjectModes.OH_FColor+1)%Proj->NumGrads;
 	    break;
@@ -1326,22 +1326,22 @@ void DoKeyMenu( int Which )
 	}
 	switch( ObjectModes.OH_FStyle ) {
 	case F_COLOR :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_RGB) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_RGB) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor =
 				(ObjectModes.OH_FColor+NUM_RGB-1) % NUM_RGB;
 	    break;
 	case F_PATTERN :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_PATT) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_PATT) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor = (ObjectModes.OH_FColor+NUM_PATT-1)
 						% NUM_PATT;
 	    break;
 	case F_GRADIENT :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < Proj->NumGrads) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < Proj->NumGrads) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor=
 		(ObjectModes.OH_FColor+Proj->NumGrads-1)%Proj->NumGrads;
@@ -1362,8 +1362,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_RGB) )
-	    ObjectModes.OH_EColor = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_RGB) )
+	    ObjectModes.OH_EColor = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EColor = (ObjectModes.OH_EColor + 1) % NUM_RGB;
 	if( Obj ) {
@@ -1381,8 +1381,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_RGB) )
-	    ObjectModes.OH_EColor = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_RGB) )
+	    ObjectModes.OH_EColor = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EColor =
 			(ObjectModes.OH_EColor+NUM_RGB-1) % NUM_RGB;

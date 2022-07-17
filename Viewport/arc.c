@@ -19,6 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+#include <math.h>
 #include "pvmath.h"
 #include "viewport.h"
 
@@ -68,7 +69,7 @@ int vp_arc(	float cx, float cy,	/* Center point */
     while( a2 >= 360. )	a2 -= 360.;
 
     /* Get the quadrants */
-    q1 = FTOI( (a1 - 45.) / 90 );	q2 = FTOI( (a2 - 45.) / 90 );
+    q1 = (int)rintf( (a1 - 45.) / 90 );	q2 = (int)rintf( (a2 - 45.) / 90 );
 
     /* Normalize quadrants to 0-3 (above calculation sometimes yields -1...) */
     q1 = (q1 + 4) % 4;		q2 = (q2 + 4) % 4;

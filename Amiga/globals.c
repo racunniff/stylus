@@ -2340,8 +2340,8 @@ int MakeVP( Project *CProj, float CMinX, float CMinY, float CMaxX, float CMaxY )
 	GY1 = 0.0f;	GY2 = GHeight;
     }
 
-    xmax = xmin + FTOI( GX2*Xppi ) - 1;	ymax = ymin + FTOI( GY2*Yppi ) - 1;
-    xmin = xmin + FTOI( GX1*Xppi );	ymin = ymin + FTOI( GY1*Yppi );
+    xmax = xmin + (int)rintf( GX2*Xppi ) - 1;	ymax = ymin + (int)rintf( GY2*Yppi ) - 1;
+    xmin = xmin + (int)rintf( GX1*Xppi );	ymin = ymin + (int)rintf( GY1*Yppi );
 
     vp = vp_create( CProj->Drv, xmin, ymin, xmax, ymax );
     vp_scale( vp, CMinX, CMinY, CMaxX, CMaxY );

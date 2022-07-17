@@ -94,7 +94,7 @@ void PointToAngle( float *X, float *Y )
 {
     *X = i_atan2( *Y - AnchorY1, *X - AnchorX1 ) - AnchorX2;
     if( ((RotType & ROT_MASK) == ROT_INCR) && (RotAngle != 0.) ) {
-	*X = RotAngle * FTOI( FDIV( *X, RotAngle ) );
+	*X = RotAngle * (int)rintf( FDIV( *X, RotAngle ) );
     }
 }
 
@@ -153,7 +153,7 @@ void ShiftMove( float *X, float *Y )
     Angle = i_atan2( TY, TX );
     while( Angle < 0. )	Angle += 360.;
 
-    Octant = FTOI(Angle+22.5)/45;
+    Octant = (int)rintf(Angle+22.5)/45;
     switch( Octant ) {
     case 8 :
     case 0 :

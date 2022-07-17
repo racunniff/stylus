@@ -343,7 +343,7 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 		Point0 = DX;	Point1 = DY;
 		CenterFound = 1;
 		DrawCross( Point0, Point1 );
-		if( (FTOI(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
+		if( ((int)rintf(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
 		    IsDone = 1;
 		}
 		return;
@@ -354,7 +354,7 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 		Point0 = DX;	Point1 = DY;
 		CenterFound = 1;
 		DrawCross( Point0, Point1 );
-		if( (FTOI(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
+		if( ((int)rintf(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
 		    IsDone = 1;
 		}
 		return;
@@ -1020,8 +1020,8 @@ void GridSnap( float *PX, float *PY )
     }
 
     if( Proj->GridOn ) {
-	*PX = Proj->GridSize * FTOI( FDIV( *PX, Proj->GridSize ) );
-	*PY = Proj->GridSize * FTOI( FDIV( *PY, Proj->GridSize ) );
+	*PX = Proj->GridSize * (int)rintf( FDIV( *PX, Proj->GridSize ) );
+	*PY = Proj->GridSize * (int)rintf( FDIV( *PY, Proj->GridSize ) );
     }
 }
 
@@ -1712,7 +1712,7 @@ void DoRotate( void )
 {
     if( !Proj->Selected )	return;
 
-    if(	(FTOI(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
+    if(	((int)rintf(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
 	if( (RotType & FROM_MASK) == FROM_SELECT ) {
 	    GadHighlight( OM_ROTATE, 1 );
 	    PushGadget();
@@ -1739,14 +1739,14 @@ static void RotateHandler( int VP )
 
     if( CenterFound )	DrawCross( Point0, Point1 );
 
-    if(	(FTOI(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
+    if(	((int)rintf(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
 	if( !StickyTools && ((RotType & FROM_MASK) == FROM_SELECT) ) {
 	    GadHighlight( OM_ROTATE, 0 );
 	    PopGadget();
 	}
 	CX = Point0;	CY = Point1;
 	RotateFrom( &CX, &CY );
-	if( FTOI(Repeat) >= 0 ) {
+	if( (int)rintf(Repeat) >= 0 ) {
 	    Angle = Repeat;
 	    Repeat = -2.;
 	    UpdateStatus();
@@ -1773,7 +1773,7 @@ static void RotateHandler( int VP )
 
 	Angle = StartAngle - i_atan2( Points[3]-Points[1], Points[2]-Points[0] );
 	if( ((RotType & ROT_MASK) == ROT_INCR) && (RotAngle != 0.) ) {
-	    Angle = RotAngle * FTOI( FDIV( Angle, RotAngle ) );
+	    Angle = RotAngle * (int)rintf( FDIV( Angle, RotAngle ) );
 	}
 	CosX = icos(Angle);		SinX = isin(Angle);
 	CX = Points[0];	CY = Points[1];
@@ -1873,7 +1873,7 @@ void DoResize( void )
 {
     if( !Proj->Selected )	return;
 
-    if( (FTOI(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
+    if( ((int)rintf(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
 	if( (SizeType & FROM_MASK) == FROM_SELECT ) {
 	    GadHighlight( OM_RESIZE, 1 );
 	    PushGadget();
@@ -1902,14 +1902,14 @@ static void ResizeHandler( int VP )
 
     if( CenterFound )	DrawCross( Point0, Point1 );
 
-    if( (FTOI(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
+    if( ((int)rintf(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
 	if( !StickyTools && ((SizeType & FROM_MASK) == FROM_SELECT) ) {
 	    GadHighlight( OM_RESIZE, 0 );
 	    PopGadget();
 	}
 	CX = Point0;	CY = Point1;
 	ScaleFrom( &CX, &CY );
-	if( FTOI(Repeat) >= 0 ) {
+	if( (int)rintf(Repeat) >= 0 ) {
 	    if( SizeType & SIZE_PROP ) {
 		SX = SY = Repeat;
 	    }

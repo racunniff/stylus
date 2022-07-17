@@ -282,7 +282,7 @@ int CheckCharacter( int CH )
 	i;
 
     if( ((CH >= '0') && (CH <= '9')) || (CH == '.') ) {
-	if( FTOI(Repeat) < 0 ) {
+	if( (int)rintf(Repeat) < 0 ) {
 	    PointSeen = 0;
 	    Repeat = 0.;
 	}
