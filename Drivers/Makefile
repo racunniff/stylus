@@ -1,62 +1,87 @@
-CC=sc
-CFLAGS= code=far data=far idir=/Include
-LINK=link lib=lib:scm.lib
-IOBJ=channels.o ReadILBM.o bits.o tagfile.o
+CC=m68k-amigaos-gcc
+AS=m68k-amigaos-as
+O=O/
+OPTO=-O2
+OPTG=
+FFP=-m68040 -m68881
+CFLAGS=$(OPTO) $(OPTG) $(FFP) -I../Include
+LINK=m68k-amigaos-gcc
+LIBS=$(FFP) -noixemul -lm
 
-all:	PostScript AI_EPS hpgl hpgl_tile ilbm ilbm24 preferences lwob
-	protect \#?.o rwd
+IOBJ=$(O)channels.o $(O)ReadILBM.o $(O)bits.o $(O)tagfile.o
 
-PostScript:	PostScript.c request.o $(IOBJ)
-	$(CC) $(CFLAGS) $(LINK) PostScript.c request.o $(IOBJ)
-	delete PostScript.lnk
+PROGS=AI_EPS HPGL HPGL_Tile ILBM ILBM24 LWOB PostScript Preferences
 
-AI_EPS:	AI_EPS.c request.o
-	$(CC) $(CFLAGS) $(LINK) AI_EPS.c request.o
-	delete AI_EPS.lnk
+all: $(PROGS)
 
-hpgl:	hpgl.c request.o
-	$(CC) $(CFLAGS) $(LINK) hpgl.c request.o
-	delete hpgl.lnk
+clean:
+	rm -f $(PROGS) $(O)*.o
 
-lwob:	lwob.c request.o tagfile.o
-	$(CC) $(CFLAGS) $(LINK) lwob.c request.o tagfile.o
-	delete lwob.lnk
+AI_EPS:	$(O)AI_EPS.o $(O)request.o
+	$(LINK) -o $@ $^ $(LIBS)
 
-hpgl_tile:	hpgl_tile.c request.o
-	$(CC) $(CFLAGS) $(LINK) hpgl_tile.c request.o
-	delete hpgl_tile.lnk
+HPGL:	$(O)hpgl.o $(O)request.o
+	$(LINK) -o $@ $^ $(LIBS)
 
-ilbm:	ilbm.o ibits.o request.o $(IOBJ)
-	slink with ilbm.with nodebug
+HPGL_Tile:	$(O)HPGL_Tile.o $(O)request.o
+	$(LINK) -o $@ $^ $(LIBS)
 
-ilbm.o:	ilbm.c
-	$(CC) $(CFLAGS) ilbm.c
+ILBM:	$(O)ILBM.o $(O)ibits.o $(O)request.o $(IOBJ)
+	$(LINK) -o $@ $^ $(LIBS)
 
-ilbm24:	ilbm24.o bits.o ibits.o request.o $(IOBJ)
-	slink with ilbm24.with nodebug
+ILBM24:	$(O)ILBM24.o $(O)bits.o $(O)ibits.o $(O)request.o $(IOBJ)
+	$(LINK) -o $@ $^ $(LIBS)
 
-ilbm24.o:	ilbm24.c
-	$(CC) $(CFLAGS) opt ilbm24.c
+LWOB:	$(O)LWOB.o $(O)request.o $(O)tagfile.o
+	$(LINK) -o $@ $^ $(LIBS)
 
-bits.o:	bits.s
-	asm bits.s
+PostScript:	$(O)PostScript.o $(O)request.o $(IOBJ)
+	$(LINK) -o $@ $^ $(LIBS)
 
-ibits.o:	ibits.c
-	$(CC) $(CFLAGS) $(OPT) ibits.c
+Preferences:	$(O)Preferences.o $(O)ibits.o request.o $(IOBJ)
+	$(LINK) -o $@ $^ $(LIBS)
 
-channels.o:	channels.c
-	$(CC) $(CFLAGS) $(OPT) channels.c
 
-ReadILBM.o:	ReadILBM.c	image.h
-	$(CC) $(CFLAGS) $(OPT) ReadILBM.c
+$(O)AI_EPS.o:	AI_EPS.c
+	$(CC) -c $(CFLAGS) -o $@ $<
 
-preferences:	preferences.o ibits.o request.o $(IOBJ)
-	slink with preferences.with nodebug
+$(O)bits.o:	bits.s
+	$(AS) -o $@ $<
 
-preferences.o:	preferences.c
-	$(CC) $(CFLAGS) preferences.c
+$(O)channels.o:	channels.c
+	$(CC) -c $(CFLAGS) -o $@ $<
 
-request.o:	request.c	request.h
-	$(CC) $(CFLAGS) request.c
+$(O)hpgl.o:	hpgl.c
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+$(O)HPGL_Tile.o:	HPGL_Tile.c
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+$(O)ibits.o:	ibits.c
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+$(O)ILBM.o:	ILBM.c
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+$(O)ILBM24.o:	ILBM24.c
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+$(O)LWOB.o:	LWOB.c
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+$(O)Preferences.o:	Preferences.c
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+$(O)PostScript.o: PostScript.c
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+$(O)ReadILBM.o:	ReadILBM.c	image.h
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+$(O)request.o:	request.c	request.h
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+$(O)tagfile.o:	tagfile.c
+	$(CC) -c $(CFLAGS) -o $@ $<
 
 ### EOF Makefile ###

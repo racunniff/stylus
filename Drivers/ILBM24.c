@@ -20,7 +20,7 @@
  * THE SOFTWARE.
  */
 #include <dos/var.h>
-#include <clib/all_protos.h>
+#include "all_protos.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -52,7 +52,6 @@ void
     InitPatts( void ),
     TermPatts( void );
 extern void
-    geta4( void ),
     IBits0( void *, void *, int ),
     IBits1( void *, void *, int ),
     IBits2( void *, void *, int ),
@@ -368,7 +367,6 @@ char
     MyProcess->pr_WindowPtr = (APTR)WindowPtr;
 
     (*Prop->DisplayAll)( &Driv );
-    geta4();
 
     switch( OverSample ) {
     case 2 :
@@ -503,8 +501,6 @@ void BM_ClipPath( Driver D, void *Poly, int NumVerts )
     unsigned char
 	*Row;
 
-    geta4();
-
     if( !DoPatts || DoingClipPath )	return;
 
     /* First, initialize clip to all 0's */
@@ -524,8 +520,6 @@ void BM_ClipPath( Driver D, void *Poly, int NumVerts )
 
 void BM_EndClip( Driver D )
 {
-    geta4();
-
     if( !DoFill )			return;
     DoingClipPath = 0;
 }
@@ -533,14 +527,11 @@ void BM_EndClip( Driver D )
 
 void BM_Advance( Driver D, int LastX )
 {
-    geta4();
 }
 
 
 void BM_Line( Driver D, int X1, int Y1, int X2, int Y2 )
 {
-    geta4();
-
     if( !DoEdge )	return;
     DrawLine( X1, Y1, X2, Y2, LineR, LineG, LineB );
 }
@@ -603,8 +594,6 @@ void Scanline( int y, int x1, int x2 )
 
 void BM_Polygon( Driver D, void *Poly, int NumVerts )
 {
-    geta4();
-
     if( !DoFill )	return;
     if( DoPatts && DoingClipPath ) {
 	DrawPoly( Poly, NumVerts, ScanClip );
@@ -617,8 +606,6 @@ void BM_Polygon( Driver D, void *Poly, int NumVerts )
 
 void BM_SetLineType( Driver D, int Typ, int Val, int Wgt, int Join )
 {
-    geta4();
-
     LineR = RGB[3*Val  ];
     LineG = RGB[3*Val+1];
     LineB = RGB[3*Val+2];
@@ -631,8 +618,6 @@ void BM_SetPolyType( Driver D, int Typ, int Val, int FCol )
     int
 	r, g, b,
 	c, m, y, k;
-
-    geta4();
 
     DoFill = 0;
 
@@ -666,7 +651,6 @@ void BM_DefRast( Driver D, char *FileName, int ID )
     void
 	*Handle;
 
-    geta4();
     New = malloc( sizeof(Image) );
     if( !New ) {
 	return;
@@ -724,8 +708,6 @@ void BM_Raster( Driver D, int ID, void *Place )
 	r, g, b, t, aw, ah;
     short
 	*FPlace;
-
-    geta4();
 
     for( Curr = Images; Curr; Curr = Curr->Next ) {
 	if( Curr->ImageID == ID )	break;

@@ -24,7 +24,7 @@
 #include <libraries/dosextens.h>
 #include <workbench/workbench.h>
 #include <dos/var.h>
-#include <clib/all_protos.h>
+#include "all_protos.h"
 
 #undef NULL
 #include <stdio.h>
@@ -182,7 +182,6 @@ extern struct Window
 
 
 void
-    geta4( void ),
     FileCB( int, ReqGadget *, int, int, int ),
     ParseOpt( char * ),
     PutPrologue( void ),
@@ -392,7 +391,6 @@ char
     (*Prop->DisplayAll)( &Driv );
 
     /* All done! */
-    geta4();
     for( i = 0; Epilogue[i]; i++ ) {
 	fputs( Epilogue[i], OutFile );
     }
@@ -667,8 +665,6 @@ void PS_PolyLine( Driver D, void *Poly, int NumVerts, int Close )
     int
 	c, m, y, k;
 
-    geta4();
-
     if( !ProloguePut )	PutPrologue();
     if( !Close && !EdgeType )	return;
 
@@ -708,8 +704,6 @@ void PS_PolyLine( Driver D, void *Poly, int NumVerts, int Close )
 
 void PS_ClipToPath( Driver D, void *Poly, int NumVerts )
 {
-    geta4();
-
     if( !ProloguePut )	PutPrologue();
 
     fprintf( OutFile, "q\n" );
@@ -722,8 +716,6 @@ void PS_ClipToPath( Driver D, void *Poly, int NumVerts )
 
 void PS_EndClip( Driver D )
 {
-    geta4();
-
     fprintf( OutFile, "Q\n" );
     fflush( OutFile );
 }
@@ -731,8 +723,6 @@ void PS_EndClip( Driver D )
 
 void PS_Line( Driver D, int X1, int Y1, int X2, int Y2 )
 {
-    geta4();
-
     if( !ProloguePut )	PutPrologue();
 
     PrintEdge();
@@ -743,7 +733,6 @@ void PS_Line( Driver D, int X1, int Y1, int X2, int Y2 )
 
 void PS_SetLineType( Driver D, int Typ, int Val, int Wgt, int Join )
 {
-    geta4();
     EdgeType = Typ;	EdgeColor = Val;
     EdgeWeight = Wgt;
     switch( Join & 3 ) {
@@ -762,8 +751,6 @@ void PS_SetLineType( Driver D, int Typ, int Val, int Wgt, int Join )
 
 void PS_SetPolyType( Driver D, int Typ, int Val, int FCol )
 {
-    geta4();
-
     if( Typ == -1 ) {
 	FillType = -1;
     }
@@ -776,7 +763,6 @@ void PS_SetPolyType( Driver D, int Typ, int Val, int FCol )
 
 void PS_Null()
 {
-    geta4();
 }
 
 

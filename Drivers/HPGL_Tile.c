@@ -24,7 +24,7 @@
 #include <libraries/dosextens.h>
 #include <workbench/workbench.h>
 #include <dos/var.h>
-#include <clib/all_protos.h>
+#include "all_protos.h"
 
 #undef NULL
 #include <stdio.h>
@@ -120,7 +120,6 @@ unsigned char
 #define NUM_GADS	7
 
 
-void geta4( void );
 void ParseOpt( char *s );
 void FindClosest( int which, unsigned char *CMap, int CMapSize );
 
@@ -327,7 +326,6 @@ char
 
     /* Display everything */
     (*Prop->DisplayAll)( &Driv );
-    geta4();
 
     /* All done! */
     fclose( OutFile );
@@ -518,8 +516,6 @@ void GL_Advance( Driver D, int LastX )
     long
 	t, p1x, p1y, p2x, p2y;
 
-    geta4();
-
     if( (CurrPage >= FirstPage) && (CurrPage <= LastPage) ) {
 	if( DoBox ) {
 	    /* Draw a box around the plotting area */
@@ -552,8 +548,6 @@ void GL_Line( Driver D, int X1, int Y1, int X2, int Y2 )
     long
 	lx1, ly1, lx2, ly2;
 
-    geta4();
-
     if( CurrPage < FirstPage || CurrPage > LastPage )	return;
 
     lx1 = XT(X1,Y1);	ly1 = YT(X1,Y1);
@@ -578,8 +572,6 @@ void GL_Line( Driver D, int X1, int Y1, int X2, int Y2 )
 
 void GL_SetLineType( Driver D, int Typ, int Val, int Wgt, int Join )
 {
-    geta4();
-
     if( (EdgeType == Typ) && (EdgeVal == Closest[Val]) )	return;
 
     EdgeType = Typ;	EdgeVal = Closest[Val];
@@ -702,8 +694,6 @@ void GL_PolyLine( Driver D, void *VPoints, int NumPoints, int Close )
 	lx, ly;
     float
 	*Points;
-
-    geta4();
 
     Points = VPoints;
     if( CurrPage < FirstPage || CurrPage > LastPage )	return;

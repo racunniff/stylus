@@ -24,7 +24,7 @@
 #include <libraries/dosextens.h>
 #include <workbench/workbench.h>
 #include <dos/var.h>
-#include <clib/all_protos.h>
+#include "all_protos.h"
 #undef NULL
 
 #include <stdio.h>
@@ -101,7 +101,6 @@ extern struct Window
 void FindClosest( int which, unsigned char *CMap, int CMapSize );
 void FindGrey( int which, unsigned char *CMap, int CMapSize );
 void ParseOpt( char *s );
-void geta4( void );
 
 #define GAD_DEST	1
 #define GAD_PAR		2
@@ -326,7 +325,6 @@ char
     (*Prop->DisplayAll)( &Driv );
 
     /* All done! */
-    geta4();
 
     if( Advance ) {
 	fputs( "RO0IPIW\n", OutFile );	/* ??? */
@@ -538,8 +536,6 @@ void GL_Line( Driver D, int X1, int Y1, int X2, int Y2 )
     int
 	i, p0;
 
-    geta4();
-
     if( NumPolyClip ) {
 	StartClip( (double)X1, (double)Y1, (double)X2, (double)Y2 );
 	for( i = p0 = 0; i < NumPolyClip; i++ ) {
@@ -563,8 +559,6 @@ void GL_Poly( Driver D, void *VPoints, int n )
 	i, p0;
     short
 	*Points;
-
-    geta4();
 
     Points = VPoints;
     if(		(PolyType != 1) ||
@@ -599,7 +593,6 @@ void GL_Poly( Driver D, void *VPoints, int n )
 
 void GL_SetPolyType( Driver D, int Typ, int Val, int FCol )
 {
-    geta4();
     PolyType = Typ;
     PolyColor = Closest[Val];
     PolyGrey = Grey[Val];
@@ -608,8 +601,6 @@ void GL_SetPolyType( Driver D, int Typ, int Val, int FCol )
 
 void GL_SetLineType( Driver D, int Typ, int Val, int Wgt, int Join )
 {
-    geta4();
-
     if( (EdgeType == Typ) && (EdgeVal == Closest[Val]) )	return;
 
     EdgeType = Typ;	EdgeVal = Closest[Val];
@@ -638,8 +629,6 @@ void GL_ClipToPath( Driver D, void *VPoly, int NumVerts )
     short
 	*Poly;
 
-    geta4();
-
     Poly = VPoly;
     PolyClip = malloc( NumVerts * 2 * sizeof( double ) );
     if( !PolyClip )	return;
@@ -666,8 +655,6 @@ void GL_ClipToPath( Driver D, void *VPoly, int NumVerts )
 
 void GL_EndClip( Driver D )
 {
-    geta4();
-
     if( NumPolyClip )	free( PolyClip );
     PolyClip = 0;
     NumPolyClip = 0;

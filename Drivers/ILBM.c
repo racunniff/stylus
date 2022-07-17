@@ -27,7 +27,7 @@
 #include <workbench/workbench.h>
 #include <dos/var.h>
 
-#include <clib/all_protos.h>
+#include "all_protos.h"
 
 #undef NULL
 #include <stdio.h>
@@ -79,7 +79,6 @@ void
 int
     FindLineColor( int, int, int );
 extern void
-    geta4( void ),
     IBits0( void *, void *, int ),
     IBits1( void *, void *, int ),
     IBits2( void *, void *, int ),
@@ -458,7 +457,6 @@ char
 
 
     (*Prop->DisplayAll)( &Driv );
-    geta4();
 
     if( DoPatts )	TermPatts();
 
@@ -1041,8 +1039,6 @@ void BM_ClipPath( Driver D, void *Poly, int NumVerts )
     struct RastPort
 	*RP;
 
-    geta4();
-
     DoingClipPath = 1;
 
     /* Copy the data from the RastPort */
@@ -1084,8 +1080,6 @@ void BM_ClipPath( Driver D, void *Poly, int NumVerts )
 
 void BM_EndClip( Driver D )
 {
-    geta4();
-
     if( !DoingClipPath )	return;
 
     DoingClipPath = 0;
@@ -1101,8 +1095,6 @@ void BM_Advance( Driver D, int LastX )
     static int CurrX;
     int d, i, j, nx, ny, xs;
     unsigned short *src, *dst;
-
-    geta4();
 
     nx = (D->CurrXSize+15)/16;		/* Number of words across */
     ny = D->CurrYSize;
@@ -1141,8 +1133,6 @@ void BM_Line( Driver D, int X1, int Y1, int X2, int Y2 )
     struct RastPort
 	*RP;
 
-    geta4();
-
     if( !DoEdge )	return;
 
     if( DoingClipPath )	RP = &TempRP;
@@ -1161,8 +1151,6 @@ void BM_Polygon( Driver D, void *Poly, int NumVerts )
 	*Points;
     int
 	i, x1, y1;
-
-    geta4();
 
     if( !DoFill )	return;
 
@@ -1195,8 +1183,6 @@ void BM_SetLineType( Driver D, int Typ, int Val, int Wgt, int Join )
     int
 	r, g, b;
 
-    geta4();
-
     if( DoingClipPath )	RP = &TempRP;
     else		RP = MyScreen;
 
@@ -1226,8 +1212,6 @@ void BM_SetPolyType( Driver D, int Typ, int Val, int FCol )
 	*RP;
     static unsigned short __attribute__((chip))
 	Fill[32];
-
-    geta4();
 
     if( DoingClipPath )	RP = &TempRP;
     else		RP = MyScreen;
@@ -1291,8 +1275,6 @@ void BM_DefRast( Driver D, char *FileName, int ID )
     int
 	i, j,
 	r, g, b;
-
-    geta4();
 
     New = malloc( sizeof(Image) );
     if( !New ) {
@@ -1454,8 +1436,6 @@ void BM_Raster( Driver D, int ID, void *Place )
 	r, g, b, t, aw, ah;
     short
 	*FPlace;
-
-    geta4();
 
     for( Curr = Images; Curr; Curr = Curr->Next ) {
 	if( Curr->ImageID == ID )	break;

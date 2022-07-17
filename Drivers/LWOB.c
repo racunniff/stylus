@@ -20,7 +20,7 @@
  * THE SOFTWARE.
  */
 #include <dos/var.h>
-#include <clib/all_protos.h>
+#include "all_protos.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -89,8 +89,6 @@ void
     ParseOpt( char *s ),
     InitPatts( void ),
     TermPatts( void );
-extern void
-    geta4( void );
 
 ReqGadget
     GList[] = {
@@ -344,7 +342,6 @@ char
     MyProcess->pr_WindowPtr = (APTR)WindowPtr;
 
     (*Prop->DisplayAll)( &Driv );
-    geta4();
 
     SaveLWOB( Buff0 );
     MyProcess->pr_WindowPtr = OldWin;
@@ -545,27 +542,23 @@ void CMYKtoRGB( int C, int M, int Y, int K, int *R, int *G, int *B )
 
 void LW_ClipPath( Driver D, void *Poly, int NumVerts )
 {
-    geta4();
     DoingClipPath = 1;
 }
 
 
 void LW_EndClip( Driver D )
 {
-    geta4();
     DoingClipPath = 0;
 }
 
 
 void LW_Advance( Driver D, int LastX )
 {
-    geta4();
 }
 
 
 void LW_Line( Driver D, int X1, int Y1, int X2, int Y2 )
 {
-    geta4();
 }
 
 int AddPoint( float X, float Y )
@@ -794,9 +787,6 @@ void LW_Polyline( Driver D, void *Data, int NumPts, int Close )
     struct Vert
 	*v, *v0;
 
-    /* Standard driver entry point stuff */
-    geta4();
-
     if( !DoFill || DoingClipPath || !Close )	return;
 
     /* Maintain block of vertices for tesselation.  The
@@ -1014,14 +1004,11 @@ void LW_Polyline( Driver D, void *Data, int NumPts, int Close )
 
 void LW_SetLineType( Driver D, int Typ, int Val, int Wgt, int Join )
 {
-    geta4();
 }
 
 
 void LW_SetPolyType( Driver D, int Typ, int Val, int FCol )
 {
-    geta4();
-
     DoFill = 0;
 
     switch( Typ ) {
@@ -1035,13 +1022,11 @@ void LW_SetPolyType( Driver D, int Typ, int Val, int FCol )
 
 void LW_DefRast( Driver D, char *FileName, int ID )
 {
-    geta4();
 }
 
 
 void LW_Raster( Driver D, int ID, void *Place )
 {
-    geta4();
 }
 
 

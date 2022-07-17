@@ -24,7 +24,7 @@
 #include <libraries/dosextens.h>
 #include <workbench/workbench.h>
 #include <dos/var.h>
-#include <clib/all_protos.h>
+#include "all_protos.h"
 
 #undef NULL
 #include <stdio.h>
@@ -388,7 +388,6 @@ void
     ReqToVars( ReqGadget * ),
     SaveSettings( void ),
     DownloadFont( char *FontName, char *FileName ),
-    geta4( void ),
     FileCB( int, ReqGadget *, int, int, int ),
     ParseOpt( char * ),
     PutPrologue( void ),
@@ -722,7 +721,6 @@ char
     (*Prop->DisplayAll)( &Driv );
 
     /* All done! */
-    geta4();
 
 #if 0
     /* Free all of the images */
@@ -1571,8 +1569,6 @@ void PS_PolyLine( Driver D, void *Poly, int NumVerts, int Close )
     float
 	ew;
 
-    geta4();
-
     if( !ProloguePut )	PutPrologue();
 
     PrintPoints( (float *)Poly, NumVerts, Close );
@@ -1606,8 +1602,6 @@ void PS_PolyLine( Driver D, void *Poly, int NumVerts, int Close )
 
 void PS_ClipToPath( Driver D, void *Poly, int NumVerts )
 {
-    geta4();
-
     if( !ProloguePut )	PutPrologue();
 
     PrintPoints( (float *)Poly, NumVerts, 1 );
@@ -1621,7 +1615,6 @@ void PS_NewTile( Driver D, int LastX )
     int
 	i;
 
-    geta4();
     for( i = 0; EndPage[i]; i++ ) {
 	switch( i ) {
 	case COPIES_INDEX :
@@ -1715,8 +1708,6 @@ void PS_EndClip( Driver D )
 
 void PS_Line( Driver D, int X1, int Y1, int X2, int Y2 )
 {
-    geta4();
-
     if( !ProloguePut )	PutPrologue();
 
     fprintf( OutFile, "NN %g %g MT %g %g LT\n", XY(X1,Y1), XY(X2,Y2) );
@@ -1727,7 +1718,6 @@ void PS_Line( Driver D, int X1, int Y1, int X2, int Y2 )
 
 void PS_SetLineType( Driver D, int Typ, int Val, int Wgt, int Join )
 {
-    geta4();
     EdgeType = Typ;	EdgeColor = Val;
     EdgeWeight = Wgt;
     switch( Join & 3 ) {
@@ -1746,8 +1736,6 @@ void PS_SetLineType( Driver D, int Typ, int Val, int Wgt, int Join )
 
 void PS_SetPolyType( Driver D, int Typ, int Val, int FCol )
 {
-    geta4();
-
     if( Typ == -1 ) {
 	FillType = -1;
     }
@@ -1760,7 +1748,6 @@ void PS_SetPolyType( Driver D, int Typ, int Val, int FCol )
 
 void PS_Null()
 {
-    geta4();
 }
 
 void PS_DefRast( Driver D, char *FileName, int ID )
@@ -1774,8 +1761,6 @@ void PS_DefRast( Driver D, char *FileName, int ID )
     int
 	i, j, w,
 	r, g, b;
-
-    geta4();
 
     New = malloc( sizeof(Image) );
     if( !New ) {
@@ -1934,8 +1919,6 @@ void PS_Raster( Driver D, int ID, void *Place )
 	n;
     float
 	*FPlace;
-
-    geta4();
 
     if( !ProloguePut )	PutPrologue();
 

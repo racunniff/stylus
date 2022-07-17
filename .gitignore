@@ -8,5 +8,13 @@ StylusTracer/StylusTracer
 StylusTracer/StylusTracerDEMO
 Import/PS/PSImport
 Import/HPGL/HPGLImport
+Drivers/AI_EPS
+Drivers/HPGL
+Drivers/HPGL_Tile
+Drivers/ILBM
+Drivers/ILBM24
+Drivers/LWOB
+Drivers/PostScript
+Drivers/Preferences
 ProVector.881
 ilbm2c
