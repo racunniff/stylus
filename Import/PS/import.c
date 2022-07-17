@@ -21,6 +21,9 @@
  */
 #include "globals.h"
 #include <string.h>
+#include <strings.h>
+#define stricmp strcasecmp
+#define strnicmp strncasecmp
 #include <stdlib.h>
 
 #define	PV_2_1_BUG
@@ -365,7 +368,7 @@ void InitImport( int argc, char **argv )
     if( IconBase ) {
 	DiskObj = GetDiskObject( argv[0] );
 	if( DiskObj ) {
-	    for(	ToolType = DiskObj->do_ToolTypes;
+	    for(	ToolType = (char **) DiskObj->do_ToolTypes;
 			ToolType && *ToolType;
 			ToolType++ )
 	    {

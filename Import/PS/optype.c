@@ -112,7 +112,7 @@ int OpType( int Op )
 }
 
 
-OpXcheck( int Op )
+int OpXcheck( int Op )
 {
     Var
 	Op1, Res;
@@ -139,7 +139,7 @@ OpXcheck( int Op )
 }
 
 
-OpCheck( int Op )
+int OpCheck( int Op )
 {
     Var
 	Op1, Res;
@@ -177,7 +177,7 @@ OpCheck( int Op )
 }
 
 
-OpOnly (int Op)
+int OpOnly (int Op)
 {
     Var
 	Op1, *Ptr;
@@ -217,7 +217,7 @@ OpOnly (int Op)
 }
 
 
-OpCvi( int Op )
+int OpCvi( int Op )
 {
     Var
 	Op1;
@@ -284,7 +284,7 @@ OpCvi( int Op )
 }
 
 
-OpCvlit( int Op )
+int OpCvlit( int Op )
 {
     Var
 	Op1;
@@ -295,7 +295,7 @@ OpCvlit( int Op )
 }
 
 
-OpCvn( int Op )
+int OpCvn( int Op )
 {
     Var
 	Op1, Res;
@@ -325,7 +325,7 @@ OpCvn( int Op )
 }
 
 
-OpCvr( int Op )
+int OpCvr( int Op )
 {
     Var
 	Op1;
@@ -386,7 +386,7 @@ OpCvr( int Op )
 }
 
 
-OpCvrs (int Op)
+int OpCvrs (int Op)
 {
     Var
 	Op0, Op1, Op2, Res;
@@ -441,7 +441,7 @@ OpCvrs (int Op)
 
 
 
-OpCvs( int Op )
+int OpCvs( int Op )
 {
     Var
 	Op0, Op1;
@@ -483,7 +483,7 @@ OpCvs( int Op )
 }
 
 
-OpCvx (int Op)
+int OpCvx (int Op)
 {
     Var
 	Op1;

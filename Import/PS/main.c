@@ -29,7 +29,7 @@ int
 Stream
     InStream;
 
-main( int argc, char **argv )
+int main( int argc, char **argv )
 {
     static char
 	Buff[80];

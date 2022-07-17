@@ -554,7 +554,7 @@ int OpFlushfile( int Op )
 }
 
 
-OpStatus( int Op )
+int OpStatus( int Op )
 {
     Var
 	Op1;

@@ -280,7 +280,7 @@ int OpStore (int Op)
 
 
 
-OpCountdictstack (int Op)
+int OpCountdictstack (int Op)
 {
     if( (OpStackSize + 1) >= OPSTACKSIZE )
 	return -E_STACKOVERFLOW;

@@ -26,13 +26,13 @@ int
 static FILE
     *DebugFile;
 
-static Sclose( Stream str )
+static int Sclose( Stream str )
 {
     return 0;
 }
 
 
-static Sget( Stream str )
+static int Sget( Stream str )
 {
     char
 	**Buff;
@@ -43,7 +43,7 @@ static Sget( Stream str )
 }
 
 
-static Suget( Stream str, int ch )
+static int Suget( Stream str, int ch )
 {
     char
 	*Start,
@@ -87,20 +87,20 @@ static int Sseek( Stream str, long where )
 }
 
 
-static Sputc( Stream str, int c )
+static int Sputc( Stream str, int c )
 {
     return 0;
 }
 
 
-static Sputs( Stream str, char *s, int len )
+static int Sputs( Stream str, char *s, int len )
 {
     return 0;
 }
 
 
 
-static Fclose( Stream str )
+static int Fclose( Stream str )
 {
     FILE
 	*Buff;
@@ -110,7 +110,7 @@ static Fclose( Stream str )
 }
 
 
-static Fget( Stream str )
+static int Fget( Stream str )
 {
     FILE
 	*Buff;
@@ -137,7 +137,7 @@ static Fget( Stream str )
 }
 
 
-static Fuget( Stream str, int ch )
+static int Fuget( Stream str, int ch )
 {
     FILE
 	*Buff;
@@ -172,7 +172,7 @@ static int Fseek( Stream str, long where )
 
 
 
-static Fputc( Stream str, int ch )
+static int Fputc( Stream str, int ch )
 {
     str->BuffPos++;
     return fputc( ch, str->Buff );
@@ -180,7 +180,7 @@ static Fputc( Stream str, int ch )
 
 
 
-static Fputs( Stream str, char *s, int len )
+static int Fputs( Stream str, char *s, int len )
 {
     str->BuffPos += len;
     return fwrite( s, 1, len, str->Buff );
@@ -215,7 +215,7 @@ int StrFILE( FILE *f, long Length, Stream *res )
 }
 
 
-static PFBget( Stream str )
+static int PFBget( Stream str )
 {
     int
 	res;
@@ -291,7 +291,7 @@ int Decrypt( int cipher, unsigned short *rp )
 }
 
 
-static Cclose( Stream str )
+static int Cclose( Stream str )
 {
     /* Pop the systemdict from the stack */
     PopDict();
@@ -299,7 +299,7 @@ static Cclose( Stream str )
 }
 
 
-static Cget( Stream str )
+static int Cget( Stream str )
 {
     Stream
 	Orig;
@@ -347,7 +347,7 @@ static Cget( Stream str )
 }
 
 
-static Cuget( Stream str, int ch )
+static int Cuget( Stream str, int ch )
 {
     if( str->Ungotten )	return -1;
 
@@ -369,13 +369,13 @@ static int Cseek( Stream str, long where )
 }
 
 
-static Cputc( Stream str, int c )
+static int Cputc( Stream str, int c )
 {
     return 0;
 }
 
 
-static Cputs( Stream str, char *s, int len )
+static int Cputs( Stream str, char *s, int len )
 {
     return 0;
 }

@@ -635,7 +635,7 @@ int ExecThing( Var Tok, int FromToken )
 }
 
 
-OpCountexecstack (int Op)
+int OpCountexecstack (int Op)
 {
     if( (OpStackSize + 1) >= OPSTACKSIZE )
 	return -E_STACKOVERFLOW;
@@ -644,7 +644,7 @@ OpCountexecstack (int Op)
 }
 
 
-OpExecstack (int Op)
+int OpExecstack (int Op)
 {
     Var
 	Op1, *Ptr, Res;
