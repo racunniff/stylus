@@ -226,7 +226,7 @@ void DoZoom( float TMinX, float TMinY, float TMaxX, float TMaxY )
 	YPot, YBody,
 	Size, Delta;
 
-    if( (FABS(TMaxX - TMinX) < EPSILON) || (FABS(TMaxY - TMinY) < EPSILON) ) {
+    if( (fabsf(TMaxX - TMinX) < EPSILON) || (fabsf(TMaxY - TMinY) < EPSILON) ) {
 	return;
     }
 

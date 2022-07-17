@@ -2320,7 +2320,7 @@ int MakeVP( Project *CProj, float CMinX, float CMinY, float CMaxX, float CMaxY )
     GWidth = xwid / (float)Xppi;
     GHeight = ywid / (float)Yppi;
 
-    Width = FABS( CMaxX - CMinX );	Height= FABS( CMaxY - CMinY );
+    Width = fabsf( CMaxX - CMinX );	Height= fabsf( CMaxY - CMinY );
 
     GRatio = FDIV( GWidth, GHeight );
     Ratio = FDIV( Width, Height );

@@ -1171,8 +1171,8 @@ static void EllipseHandler( int VP )
     PushUndo();
 
     if( DoCircle ) {
-	DX = FABS(Points[2] - Points[0]);
-	DY = FABS(Points[3] - Points[1]);
+	DX = fabsf(Points[2] - Points[0]);
+	DY = fabsf(Points[3] - Points[1]);
 	if( DX < DY )	DX = DY;
 
 	if( Points[2] > Points[0] )	Points[2] = Points[0] + DX;
@@ -1185,8 +1185,8 @@ static void EllipseHandler( int VP )
     if( EllipseType == FROM_CENTER ) {
 	CX = Points[0];
 	CY = Points[1];
-	DX = FABS(Points[2] - CX);
-	DY = FABS(Points[3] - CY);
+	DX = fabsf(Points[2] - CX);
+	DY = fabsf(Points[3] - CY);
     }
     else {
 	CX = (Points[0] + Points[2]) / 2;
@@ -1195,7 +1195,7 @@ static void EllipseHandler( int VP )
 	DY = Points[3] - CY;
     }
 
-    if( (FABS(DX) < EPSILON) || (FABS(DY) < EPSILON) ) {
+    if( (fabsf(DX) < EPSILON) || (fabsf(DY) < EPSILON) ) {
 	/* The ellipse is too small - don't bother with it */
 	return;
     }
@@ -1223,8 +1223,8 @@ static void RectHandler( int VP )
     PushUndo();
 
     if( DoSquare ) {
-	DX = FABS(Points[2] - Points[0]);
-	DY = FABS(Points[3] - Points[1]);
+	DX = fabsf(Points[2] - Points[0]);
+	DY = fabsf(Points[3] - Points[1]);
 	if( DX < DY )	DX = DY;
 
 	if( Points[2] > Points[0] )	Points[2] = Points[0] + DX;
@@ -1239,10 +1239,10 @@ static void RectHandler( int VP )
 	DX = Points[2] - X1;		DY = Points[3] - Y1;
     }
     else {
-	DX = FABS(Points[2] - X1);	DY = FABS(Points[3] - Y1);
+	DX = fabsf(Points[2] - X1);	DY = fabsf(Points[3] - Y1);
     }
 
-    if( (FABS(DX) < EPSILON) || (FABS(DY) < EPSILON) ) {
+    if( (fabsf(DX) < EPSILON) || (fabsf(DY) < EPSILON) ) {
 	/* The object is too small - don't bother with it */
 	return;
     }
@@ -1951,7 +1951,7 @@ static void ResizeHandler( int VP )
 	}
 
 	if( SizeType & SIZE_HORIZ ) {
-	    if( FABS(Points[2] - Points[0]) < EPSILON )
+	    if( fabsf(Points[2] - Points[0]) < EPSILON )
 		SX = 1.;
 	    else
 		SX = FDIV( Points[4] - Points[0], Points[2] - Points[0] );
@@ -1959,7 +1959,7 @@ static void ResizeHandler( int VP )
 	else
 	    SX = 1.;
 	if( SizeType & SIZE_VERT ) {
-	    if( FABS(Points[3] - Points[1]) < EPSILON )
+	    if( fabsf(Points[3] - Points[1]) < EPSILON )
 		SY = 1.;
 	    else
 		SY = FDIV( Points[5] - Points[1], Points[3] - Points[1] );
@@ -1967,16 +1967,16 @@ static void ResizeHandler( int VP )
 	else
 	    SY = 1.;
 	if( SizeType & SIZE_PROP ) {
-	    if( FABS(Points[2] - Points[0]) < EPSILON )
+	    if( fabsf(Points[2] - Points[0]) < EPSILON )
 		SX = 1.;
 	    else
 		SX = FDIV( Points[4] - Points[0], Points[2] - Points[0] );
-	    if( FABS(Points[3] - Points[1]) < EPSILON )
+	    if( fabsf(Points[3] - Points[1]) < EPSILON )
 		SY = 1.;
 	    else
 		SY = FDIV( Points[5] - Points[1], Points[3] - Points[1] );
 	    SignX = FSIGN(SX);	SignY = FSIGN(SY);
-	    if( FABS(SX) < FABS(SY) )	SX = SignX*SignY*SY;
+	    if( fabsf(SX) < fabsf(SY) )	SX = SignX*SignY*SY;
 	    else			SY = SignX*SignY*SX;
 	}
 	CX = Points[0];	CY = Points[1];

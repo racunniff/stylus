@@ -68,8 +68,8 @@ int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
 	TMinX = MouseX;	TMinY = MouseY;
 	vp_gtov( Proj->Paper, Proj->DMinX, Proj->DMinY, &X1, &Y1 );
 	vp_gtov( Proj->Paper, Proj->DMaxX, Proj->DMaxY, &X2, &Y2 );
-	DX = FABS(X2-X1);
-	DY = FABS(Y2-Y1);
+	DX = fabsf(X2-X1);
+	DY = fabsf(Y2-Y1);
 	if( DX < DY ) {
 	    DX = FDIV(DX,DY);
 	    DY = 1.;
@@ -101,12 +101,12 @@ int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
 	vp_gtov( Proj->Paper, DCMouseX, DCMouseY, &MouseX, &MouseY );
 	GridSnap( &MouseX, &MouseY );
 
-	DX = FABS(MouseX - TMinX);
-	DY = FABS(MouseY - TMinY);
+	DX = fabsf(MouseX - TMinX);
+	DY = fabsf(MouseY - TMinY);
 	Size = (DX < DY) ? DY : DX;
 	if( Size < EPSILON )	return 1;
 
-	DX = FABS(X2-X1)/2;	DY = FABS(Y2-Y1)/2;
+	DX = fabsf(X2-X1)/2;	DY = fabsf(Y2-Y1)/2;
 	if( DX < DY ) {
 	    DX = (Size * DX) / DY;
 	    DY = Size;

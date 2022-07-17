@@ -79,7 +79,7 @@ void vp_miter(	int vp,
     Angle1 = i_atan2(	Poly[1] - Poly[3], Poly[0] - Poly[2] );
     Angle2 = i_atan2(	Poly[5%NPoints] - Poly[3],
 			Poly[4%NPoints] - Poly[2] );
-    AngleA = FABS( Angle2 - Angle1 );
+    AngleA = fabsf( Angle2 - Angle1 );
 
     if( (AngleA >= MIN_ANGLE) && (AngleA <= MAX_ANGLE) ) {
 	int1 = Intersect( res1,		res2,		&rx1, &ry1 );
@@ -124,7 +124,7 @@ void vp_miter(	int vp,
 	Angle4 = i_atan2(	Poly[(i+7)%NPoints] - Poly[(i+5)%NPoints],
 			Poly[(i+6)%NPoints] - Poly[(i+4)%NPoints] );
 
-	AngleB = FABS( Angle4 - Angle3 );
+	AngleB = fabsf( Angle4 - Angle3 );
 
 	if( (AngleB >= MIN_ANGLE) && (AngleB <= MAX_ANGLE) ) {
 	    int3 = Intersect( res2,	res3,		&rx3, &ry3 );

@@ -511,7 +511,7 @@ static void EchoAt( float X, float Y, int Echo, int Coords )
 	if( Proj->PaperMinX > Proj->PaperMaxX )	DX = -DX;
 	if( Proj->PaperMinY > Proj->PaperMaxY )	DY = -DY;
 
-	if( FABS(TY) > FABS(TX) ) {
+	if( fabsf(TY) > fabsf(TX) ) {
 	    if( FSIGN(DX) == FSIGN(DY) )	TX = TY;
 	    else				TX = -TY;
 	}
@@ -703,10 +703,10 @@ void SetEcho( int VP, int Echo, float X1, float Y1, float X2, float Y2 )
 	break;
     case LOC_PPOLY :
     case LOC_PSIZE :
-	if( FABS(X2 - X1) < EPSILON ) {
+	if( fabsf(X2 - X1) < EPSILON ) {
 	    X2 = X1 + 1.;
 	}
-	if( FABS(Y2 - Y1) < EPSILON ) {
+	if( fabsf(Y2 - Y1) < EPSILON ) {
 	    Y2 = Y1 + 1.;
 	}
 	/* FALLTHROUGH */

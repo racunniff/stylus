@@ -303,7 +303,7 @@ static int MakePlotVP(	Driver D,
     GWidth = xwid / (float)D->X_DPI;
     GHeight = ywid / (float)D->Y_DPI;
 
-    Width = FABS( CMaxX - CMinX );	Height= FABS( CMaxY - CMinY );
+    Width = fabsf( CMaxX - CMinX );	Height= fabsf( CMaxY - CMinY );
 
     GRatio = GWidth / GHeight;
     Ratio = Width / Height;
