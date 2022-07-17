@@ -31,7 +31,7 @@
 #define GAD_BOT		12	/* Offset from bottom border		*/
 
 /* A very small number, for use in floating point comparisons		*/
-#define EPSILON		DTOF(0.005)
+#define EPSILON		0.005
 
 /* Three results of checking if an object is selected			*/
 #define YES		1
