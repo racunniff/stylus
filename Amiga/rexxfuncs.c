@@ -19,22 +19,10 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-#if !defined(USE_AREXX)
-
-void InitRexx( void ) {}
-void CallRex( char *Str ) {}
-void CheckRexx( void ) {}
-int RexxLocked( void ) { return 0; }
-void UnlockRexx( void ) {}
-void TermRexx( void ) {}
-
-#else // ] [
-
 #include <exec/types.h>
 #include <rexx/storage.h>
 #include <rexx/rxslib.h>
 #include <libraries/dos.h>
-#include <ios1.h>
 
 #include <ctype.h>
 
@@ -43,12 +31,8 @@ void TermRexx( void ) {}
 
 /* TBD: Function prototypes somewhere else... */
 extern void UnGroupOne( ObjectList, int );
-extern void FreePort( struct MsgPort * );
-extern void DeleteRexxMsg( struct RexxMsg * );
-extern void DeleteArgstring( STRPTR );
-extern STRPTR CreateArgstring( char *, int );
-extern struct RexxMsg *CreateRexxMsg( struct MsgPort *, char *, char * );
-extern void InitPort( struct MsgPort *, char * );
+extern void PvFreePort( struct MsgPort * );
+extern void PvInitPort( struct MsgPort *, char * );
 
 #define MAXARGS		32
 
@@ -439,6 +423,8 @@ void InitRexx( void )
 	StartupPath[256];
     struct MsgPort
 	*RxPort;
+    char
+        *ErrMsg = "NULL";
     int
 	i, hval;
 
@@ -452,7 +438,10 @@ void InitRexx( void )
     }
 
     RexxSysBase = (struct RexxLib *)OpenLibrary( "rexxsyslib.library", 0L );
-    if( !RexxSysBase )		goto Error;
+    if( !RexxSysBase ) {
+        ErrMsg = "OpenLibrary";
+        goto ErrOut;
+    }
 
     RxPort = FindPort( PortName );
     if( RxPort ) {
@@ -466,13 +455,14 @@ void InitRexx( void )
 
     RxPort = FindPort( "REXX" );
     if( !RxPort ) {
-	goto Error;
+        ErrMsg = "RxPort";
+	goto ErrOut;
     }
 
-    InitPort( &ReplyPort, ReplyName );
+    PvInitPort( &ReplyPort, ReplyName );
     AddPort( &ReplyPort );
 
-    InitPort( &PV_Port, PortName );
+    PvInitPort( &PV_Port, PortName );
     AddPort( &PV_Port );
 
     if( FindProg( StartupName, StartupPath ) ) {
@@ -487,7 +477,9 @@ void InitRexx( void )
 
     return;
 
-Error :
+ErrOut :
+    Error( "AREXX error %s", ErrMsg);
+
     if( RexxSysBase )	CloseLibrary( (struct Library *)RexxSysBase );
     RexxSysBase = 0;
 
@@ -3818,13 +3810,35 @@ void TermRexx( void )
     }
 
     RemPort( &ReplyPort );
-    FreePort( &ReplyPort );
+    PvFreePort( &ReplyPort );
     RemPort( &PV_Port );
-    FreePort( &PV_Port );
+    PvFreePort( &PV_Port );
     CloseLibrary( (struct Library *)RexxSysBase );
     RexxSysBase = 0;
 }
 
-#endif // ]
+// Emulation routines for AREXX
+void PvInitPort( struct MsgPort *PortPtr, char *PortName )
+{
+    uint8_t
+        Sig;
+
+    Sig = AllocSignal(-1);
+
+    PortPtr->mp_Node.ln_Name = PortName;
+    PortPtr->mp_Node.ln_Pri = 0;
+    PortPtr->mp_Node.ln_Type = NT_MSGPORT;
+    PortPtr->mp_Flags = PA_SIGNAL;
+    PortPtr->mp_SigBit = Sig;
+    PortPtr->mp_SigTask = FindTask( (STRPTR)0 );
+    NewList( &PortPtr->mp_MsgList );
+}
+
+void PvFreePort(struct MsgPort *PortPtr)
+{
+    PortPtr->mp_Node.ln_Type = 0xff;
+    PortPtr->mp_MsgList.lh_Head = (struct Node *)-1;
+    FreeSignal(PortPtr->mp_SigBit);
+}
 
 /*** EOF rexxfuncs.c ***/
