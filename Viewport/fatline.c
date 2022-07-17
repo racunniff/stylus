@@ -408,10 +408,6 @@ static void DrawLine(	int vp,
 	Poly[8],
 	tx1, ty1, tx2, ty2, tx3, ty3, tx4, ty4,
 	length, prop, lenx, leny;
-#ifndef F881
-    double
-	sqrt();
-#endif
     double
 	d1, d2;
 

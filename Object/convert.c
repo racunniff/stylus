@@ -36,27 +36,13 @@ static union {
 
 void IEEEtoFLOAT( long src, float *dst )
 {
-#ifdef F881
     *dst = *(float *)&src;
-#endif
-
-#ifdef FFP
-    cvt.l = SPFieee( src );
-    *dst = cvt.f;
-#endif
 }
 
 void FLOATtoIEEE( float src, long *dst )
 {
-#ifdef F881
     cvt.f = src;
     *dst = cvt.l;
-#endif
-
-#ifdef FFP
-    cvt.f = src;
-    *dst = SPTieee( cvt.l ); 
-#endif
 }
 
 float ExtUnits( int U, float Num )

@@ -486,10 +486,6 @@ int fnt_strpath(	int vp,
 	Cmd,
 	OldSplinePixels, OldNumInterp,
 	ch, currp;
-#ifndef F881
-    double
-	sqrt();
-#endif
 
     if( !font ) {
 	return 0;

@@ -93,10 +93,6 @@
 	*								*
 	\***************************************************************/
 
-#if 0 //def F881
-#	include <m68881.h>
-#endif
-
 /* The following is the typedef for the values and angles.  It should
    be long for best accuracy. */
 

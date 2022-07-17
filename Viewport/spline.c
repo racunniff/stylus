@@ -73,10 +73,6 @@ static int CloseEnough(	XYPoint *p000, XYPoint *p001,
 
     return (delta1 + delta2) < CurveFlat;
 #else
-#ifndef F881
-    double
-	sqrt();
-#endif
     fixnum
 	d1x, d1y, d2x, d2y, d3x, d3y,
 	l1, l2, l3;

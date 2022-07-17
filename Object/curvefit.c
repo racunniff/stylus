@@ -390,10 +390,6 @@ static int Correct(	float *Poly, float *Lengths,
 
 static float Mypot( float x1, float y1, float x2, float y2 )
 {
-#ifndef F881
-    double
-	sqrt( double );
-#endif
     x2 -= x1;	y2 -= y1;
 
 #ifdef D_SQUARED

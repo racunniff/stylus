@@ -1489,10 +1489,6 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	TXSign, TYSign;
     fixnum
 	X, Y, X2, Y2, X3, Y3;
-#ifndef F881
-    double
-	sqrt();
-#endif
     int
 	i;
 
