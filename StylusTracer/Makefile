@@ -19,7 +19,7 @@
 # THE SOFTWARE.
 
 O=Obj/
-OFILES=	$(O)ai.o $(O)average.o $(O)bilevel.o $(O)bits.o \
+OFILES=	$(O)ai.o $(O)amimain.o $(O)average.o $(O)bilevel.o $(O)bits.o \
 	$(O)channels.o $(O)colorwheel.o \
 	$(O)command.o  $(O)convolve.o $(O)copyright.o $(O)curvefit.o \
 	$(O)display.o $(O)dr2d.o $(O)esmooth.o $(O)extract.o $(O)fatline.o \
@@ -74,6 +74,9 @@ ilbm2c:	$(O)readilbm.o $(O)bits.o $(O)ibits.o
 
 $(O)ai.o:	ai.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)ai.o ai.c
+
+$(O)amimain.o:	amimain.c	$(HFILES)
+	$(CC) $(CFLAGS) $(OUT)$(O)amimain.o amimain.c
 
 $(O)average.o:	average.c	$(HFILES)
 	$(CC) $(CFLAGS) $(OUT)$(O)average.o average.c

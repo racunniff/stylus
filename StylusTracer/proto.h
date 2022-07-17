@@ -19,6 +19,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+/* amimain.c */
+int AmiMain( int argc, char ***pArgv );
+
 /* average.c */
 int Average( void *, void *, int, int, int, int );
 

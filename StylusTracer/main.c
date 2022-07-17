@@ -28,6 +28,8 @@ int main( int ac, char **av )
     int
 	i;
 
+    ac = AmigaMain( ac, &av );
+
     argc = ac;
     argv = av;
 
