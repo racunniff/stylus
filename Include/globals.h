@@ -22,6 +22,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
+#define stricmp strcasecmp
+#define strnicmp strncasecmp
 #include <setjmp.h>
 #include <math.h>
 

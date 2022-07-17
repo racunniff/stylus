@@ -732,7 +732,7 @@ static char *ValOf( char *Name )
 	return Name;
     }
     UpperCase( Name );
-    if( GetRexxVar( (struct Message *)RxMsg, Name, &Res ) != 0 ) {
+    if( GetRexxVar( RxMsg, Name, (STRPTR *) &Res ) != 0 ) {
 	return Name;
     }
     if( !Res ) {
@@ -759,7 +759,7 @@ static char *GetRxVar( char *VarName, int SubScript, char *DotName, int Err )
 	sprintf( WholeName, "%s.%d%s", VarName, SubScript, DotName );
     }
     UpperCase( WholeName );
-    if( GetRexxVar( (struct Message *)RxMsg, WholeName, &Res ) != 0 ) {
+    if( GetRexxVar( RxMsg, WholeName, (STRPTR *) &Res ) != 0 ) {
 	if( Err )	longjmp( ErrLoc, 1 );
 	else		return 0;
     }
@@ -780,8 +780,8 @@ static void SetRxVar( char *VarName, int SubScript, char *DotName, char *Value )
 	sprintf( WholeName, "%s.%d%s", VarName, SubScript, DotName );
     }
     UpperCase( WholeName );
-    if( SetRexxVar( (struct Message *)RxMsg, WholeName,
-		Value, strlen(Value) ) != 0 )
+    if( SetRexxVar( RxMsg, (STRPTR) WholeName,
+		(STRPTR) Value, strlen(Value) ) != 0 )
     {
 	longjmp( ErrLoc, 1 );
     }

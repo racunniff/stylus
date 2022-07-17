@@ -91,6 +91,7 @@ int
 
 /*** From Amiga/globals.c ***/
 void
+    FatalError( char * ),
     GlobInit( int, char ** ),
     InitPage( Project * ),
     SaveSettings( void ),
@@ -301,9 +302,12 @@ void
     UpdateLineWeight( void ),
     UpdateRepeat( void );
 
-/*** From Amiga/_main.c ***/
+/*** From Amiga/textedit.c ***/
 void
-    FatalError( char * );
+    FontManager( void ),
+    GetTypeface( void );
+int
+    EditText( char ** );
 
 /*** From Interface/command.c ***/
 void
@@ -339,10 +343,7 @@ void
     RestoreEcho( void );
    
 /*** From Interface/editpoly.c ***/
-void
-    GetTypeface( void );
 int
-    EditText( char ** ),
     DoMovePoint( int, int ),
     EditPoly( ObjectList, int, int, int );
 void
@@ -394,13 +395,20 @@ void
     fnt_close( Font * ),
     fnt_save( int *, int *, int *, float *, int *, int * ),
     fnt_style( int, int, int, float, int, int ),
+    fnt_checkfonts( unsigned char *, void (*)( char * ) ),
     fnt_bounds(		float, float, float, float, float,
 			unsigned char *, Font *, float * );
 int
     fnt_strpath( int, float *, int, float, float,
-			unsigned char *, Font *, int (*)() ),
+			unsigned char *, Font *,
+                        int (*)(int, float *, int,
+                                int, int, int, int, float,
+                                int, int) ),
     fnt_str( int, float, float, float, float, float,
-			unsigned char *, Font *, int (*)() );
+			unsigned char *, Font *,
+                        int (*)(int, float *, int,
+                                int, int, int, int, float,
+                                int, int) );
 
 #ifdef FONT_EDITOR
 int

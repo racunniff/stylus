@@ -750,7 +750,7 @@ void DisplayOne( int VP, Driver D, ObjectList Object, int CheckEsc, int CheckBou
 		    &W, &H );
 	    Rast = RasterCache + Object->OL_Data.O_Bits->ID;
 	    (*D->Bitmap)( D, X, Y, (W-X)+1, (H-Y)+1, CX1, CY1, CX2, CY2,
-			Rast->Bits,
+			(uint16_t *) Rast->Bits,
 			Rast->Width,
 			Rast->Height,
 			Rast->PathName );

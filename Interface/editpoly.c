@@ -53,7 +53,7 @@ static void
     FindNeighbors( fixnum *, int, int, int *, int *, int *, int * ),
     AddPopup( char *, int );
 
-DoMovePoint( int X, int Y )
+int DoMovePoint( int X, int Y )
 {
     SelectList
 	Curr;

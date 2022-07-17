@@ -220,7 +220,7 @@ void InitHelp( void )
     NAG.nag_BaseName = "ProVector";
     NAG.nag_Name = HelpPath;
     NAG.nag_ClientPort = "PV_HELP";
-    NAG.nag_Context = Context;
+    NAG.nag_Context = (STRPTR *) Context;
     NAG.nag_Screen = 0;
     if( !UseWorkBench ) NAG.nag_Screen = MyIntScr;
 

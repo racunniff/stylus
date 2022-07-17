@@ -354,7 +354,7 @@ O/UX/ibits.o:	Amiga/ibits.c
 	cc -c Amiga/ibits.c -o O/UX/ibits.o
 
 O/UX/readilbm.o: Amiga/readilbm.c
-	cc -c Amiga/readilbm.c -o O/UX/readilbm.o -DILBM_TO_C -IInclude -Wno-format-extra-args -DLITTLE_ENDIAN
+	cc -c Amiga/readilbm.c -o O/UX/readilbm.o -DILBM_TO_C -IInclude -Wno-format-extra-args -DSTYLUS_LITTLE_ENDIAN
 
 Bitmaps/about.h:	Bitmaps/Images/about.ilbm ilbm2c
 	./ilbm2c $< $@ -name about -crop 368 180

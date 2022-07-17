@@ -1761,7 +1761,7 @@ static void CL_Grad( struct ColorList *CL, int CC )
 	LeftCol = Subject->NumColors - 6;
 	if( LeftCol < 0 )	LeftCol = 0;
 	ReqGrad[EG_SCROLL].IVal = LeftCol;
-	ReqGrad[EG_SCROLL].PVal = (void *)Subject->NumColors;
+	ReqGrad[EG_SCROLL].PVal = (void *)(intptr_t) Subject->NumColors;
 	ModifyGad( ReqGrad, EG_SCROLL );
 	DrawColors();
 	GradSwatch();
@@ -1939,7 +1939,7 @@ static void GradToReq( void )
 
     ReqGrad[EG_SCROLL].IVal = 0;
     ReqGrad[EG_SCROLL].ISize = 6;
-    ReqGrad[EG_SCROLL].PVal = (void *)Subject->NumColors;
+    ReqGrad[EG_SCROLL].PVal = (void *) (intptr_t) Subject->NumColors;
 
     ModifyGad( ReqGrad, EG_TYPE );
     ModifyGad( ReqGrad, EG_TRANS );
@@ -2149,7 +2149,7 @@ static void GradCmd( int Event, ReqGadget *GL, int Which, int X, int Y )
 	if( Subject->NumColors <= RightCol ) {
 	    RightCol = Subject->NumColors - 1;
 	}
-	ReqGrad[EG_SCROLL].PVal = (void *)Subject->NumColors;
+	ReqGrad[EG_SCROLL].PVal = (void *) (intptr_t) Subject->NumColors;
 	ModifyGad( ReqGrad, EG_SCROLL );
 	DrawColors();
 	GradSwatch();

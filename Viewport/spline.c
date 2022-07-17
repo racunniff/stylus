@@ -47,7 +47,7 @@ extern unsigned long
 static int
     Overflow;
 
-static CloseEnough(	XYPoint *p000, XYPoint *p001,
+static int CloseEnough(	XYPoint *p000, XYPoint *p001,
 			XYPoint *p011, XYPoint *p111, fixnum CurveFlat )
 {
 #ifdef TRIANGLE_METHOD

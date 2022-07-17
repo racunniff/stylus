@@ -383,7 +383,7 @@ EndRender:
 #define	ID2(a,b)	(((a)<<8)|(b))
 #define	MAXPARM		64
 
-static int GetEscape( char **Str, char *Parm )
+static int GetEscape( unsigned char **Str, char *Parm )
 {
     char
 	*s, *t;
@@ -468,7 +468,10 @@ int fnt_strpath(	int vp,
 			fixnum *path, int nump,
 			fixnum xscale, fixnum yscale,
 			unsigned char *str,
-			Font *font, int (*render)() )
+			Font *font,
+                        int (*render)(int, float *, int,
+                                int, int, int, int, float,
+                                int, int) )
 {
     static char
 	Parm[MAXPARM];
@@ -635,7 +638,10 @@ EndRender :
 
 int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
 			fixnum xsize, fixnum ysize,
-			unsigned char *str, Font *font, int (*render)() )
+			unsigned char *str, Font *font,
+                        int (*render)(int, float *, int,
+                                int, int, int, int, float,
+                                int, int) )
 {
     static char
 	Parm[MAXPARM];

@@ -848,8 +848,8 @@ static char
     *ToolTypes[1] = {0};
 static struct DiskObject
     ProjIcon = {
-	WB_DISKMAGIC, WB_DISKVERSION,	/* do_Magic, do_Version */
-	{				/* do_Gadget */
+	WB_DISKMAGIC, WB_DISKVERSION,		/* do_Magic, do_Version */
+	{					/* do_Gadget */
 	    0,					/* NextGadget */
 	    0,0, icon_normal_W,icon_normal_H+1,	/* Left, top, width, height */
 	    GFLG_GADGIMAGE | GFLG_GADGHIMAGE,	/* Flags */
@@ -863,17 +863,17 @@ static struct DiskObject
 	    0,					/* GadgetID */
 	    0,					/* UserData */
 	},
-	WBPROJECT,			/* do_Type */
+	WBPROJECT,				/* do_Type */
 #ifdef FFP
 		"PV:ProVector.FFP",		/* do_DefaultTool */
 #else
 		"PV:ProVector",			/* do_DefaultTool */
 #endif
-	ToolTypes,			/* do_ToolTypes */
-	NO_ICON_POSITION, NO_ICON_POSITION,/* do_CurrentX, do_CurrentY */
-	0,				/* do_DrawerData */
-	0,				/* do_ToolWindow */
-	20000				/* do_StackSize */
+	(STRPTR *) ToolTypes,			/* do_ToolTypes */
+	NO_ICON_POSITION, NO_ICON_POSITION,	/* do_CurrentX, do_CurrentY */
+	0,					/* do_DrawerData */
+	0,					/* do_ToolWindow */
+	20000					/* do_StackSize */
     };
 
 void SaveIcon( char *FileName )

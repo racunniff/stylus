@@ -25,7 +25,7 @@
 /* TBD: Prototypes somewhere else */
 char *BaseName( char * );
 
-main( int argc, char **argv )
+int main( int argc, char **argv )
 {
     argc = AmigaMain( argc, &argv );
 

@@ -110,7 +110,7 @@ int Decrypt( int cipher, unsigned short *rp )
 }
 
 
-static CryptGet( void )
+static int CryptGet( void )
 {
     int
 	ch1, ch2;
