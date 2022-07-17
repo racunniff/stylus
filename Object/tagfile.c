@@ -58,12 +58,12 @@ struct TagFile {
  * Offset:	0  1  2  3
  * Contents:	04 03 02 01
  *
- * then #define LITTLE_ENDIAN and the tags and sizes will be appropriately
+ * then #define STYLUS_LITTLE_ENDIAN and the tags and sizes will be appropriately
  * swapped before writing/after reading.  You must do the same to your
  * data.
  */
 
-#ifdef	LITTLE_ENDIAN
+#ifdef	STYLUS_LITTLE_ENDIAN
 	static void SwabLong( long *a )
 	{
 	    unsigned char

@@ -79,7 +79,7 @@
     #define EXTRA_HALFBRITE     0x0080
 #endif
 
-#ifdef LITTLE_ENDIAN
+#ifdef STYLUS_LITTLE_ENDIAN
 static void swab4(void *val)
 {
     uint8_t t, *pVal = (uint8_t *)val;
