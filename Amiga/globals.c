@@ -284,6 +284,11 @@ Project
     *Proj,
     *ProjList;
 
+static int compar(const void *a, const void *b)
+{
+    return stricmp(*(const char **)a, *(const char **)b);
+}
+
 static void FindProgs( char *Dir, char **Found )
 {
     APTR
@@ -325,6 +330,8 @@ static void FindProgs( char *Dir, char **Found )
             n++;
         }
     } while( (n < MAX_DRIVER) && ExNext( DirLock, &Block ) );
+
+    qsort( Found, n, sizeof(char *), compar );
     Found[n] = 0;
 
     UnLock( DirLock );
