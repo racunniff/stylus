@@ -125,7 +125,7 @@ int GetStyles( ObjectHeader *Vals )
     ReqList[FILL_TYPE].IVal = Styles->OH_FStyle;
 
     /* Initialize line weight */
-    w = 12.0 * FTOD( ExtUnits( U_PICA, Styles->OH_Weight ) );
+    w = 12.0 * ( ExtUnits( U_PICA, Styles->OH_Weight ) );
     sprintf( (char *)ReqList[WEIGHT_VAL].PVal, G_FORMAT, w );
     TruncSpace( ReqList[WEIGHT_VAL].PVal );
 
@@ -765,7 +765,7 @@ static void DoUndo(	int Event, ReqGadget *ReqList, int which,
 {
     int
 	i, n;
-    PVFLOAT
+    float
 	w;
 
     if( CurrCmd ) {
@@ -820,7 +820,7 @@ static void DoUndo(	int Event, ReqGadget *ReqList, int which,
     ModifyGad( ReqList, FILL_TYPE );
 
     /* Initialize line weight */
-    w = 12.0 * FTOD( ExtUnits( U_PICA, Styles->OH_Weight ) );
+    w = 12.0 * ( ExtUnits( U_PICA, Styles->OH_Weight ) );
     sprintf( (char *)ReqList[WEIGHT_VAL].PVal, G_FORMAT, w );
     TruncSpace( ReqList[WEIGHT_VAL].PVal );
     ModifyGad( ReqList, WEIGHT_VAL );
@@ -849,11 +849,11 @@ static void MoveWeight(	int Event, ReqGadget *ReqList, int which,
 {
     unsigned short
 	u;
-    PVFLOAT
+    float
 	t;
 
     u = ReqList[WEIGHT_SLIDE].IVal;
-    t = (PVFLOAT)u;
+    t = (float)u;
     sprintf( ReqList[WEIGHT_VAL].PVal, G_FORMAT, t );
     TruncSpace( ReqList[WEIGHT_VAL].PVal );
 
@@ -864,7 +864,7 @@ static void MoveWeight(	int Event, ReqGadget *ReqList, int which,
 static void ChangeWeight(	int Event, ReqGadget *ReqList, int which,
 				int x, int y	)
 {
-    PVFLOAT
+    float
 	t;
     double
 	atof();
@@ -990,9 +990,9 @@ static void DoButton(	int Event, ReqGadget *ReqList, int which,
 	    GradColors = nrealloc( GradColors, (NumGrads+1)*4 );
 	    n = sizeof(GradFill) + sizeof(short);
 	    GradList[NumGrads] = nalloc( n );
-	    GradList[NumGrads]->GradParms[0] = DTOF(0.5);
-	    GradList[NumGrads]->GradParms[1] = DTOF(0.5);
-	    GradList[NumGrads]->GradParms[2] = DTOF(0.0);
+	    GradList[NumGrads]->GradParms[0] = 0.5;
+	    GradList[NumGrads]->GradParms[1] = 0.5;
+	    GradList[NumGrads]->GradParms[2] = 0.0;
 	    GradList[NumGrads]->GradType = 0;
 	    GradList[NumGrads]->GradInterp = 0;
 	    GradList[NumGrads]->NumColors = 2;
@@ -1212,7 +1212,7 @@ static int EditColor( int Which )
 
 static void DrawHS( int State )
 {
-    PVFLOAT
+    float
 	a, r;
     int
 	x, y,
@@ -1381,10 +1381,10 @@ static void HS_CB( int Event, ReqGadget *GList, int Which, int x, int y )
 
     DrawHS( 0 );
     if( x || y ) {
-	CurrH = 90.0 - 180.0 * atan2( (PVFLOAT)y, (PVFLOAT)x ) / M_PI + 0.5;
+	CurrH = 90.0 - 180.0 * atan2( (float)y, (float)x ) / M_PI + 0.5;
 	while( CurrH < 0 )	CurrH += 360;
 	while( CurrH >= 360 )	CurrH -= 360;
-	CurrS = 255.0 * sqrt( (PVFLOAT)(x*x + y*y) ) / 40.0 + 0.5;
+	CurrS = 255.0 * sqrtf( (float)(x*x + y*y) ) / 40.0 + 0.5;
 	if( CurrS > 255 )	CurrS = 255;
     }
     else {
@@ -1405,7 +1405,7 @@ static void ColorToReq( void )
 {
     int
 	R, G, B;
-    PVFLOAT
+    float
 	C, M, Y, K;
 
     if( RGBMode ) {
@@ -1538,7 +1538,7 @@ static void TypeCMYK( int Event, ReqGadget *GL, int Which, int MX, int MY )
     int
 	R, G, B,
 	C, M, Y, K;
-    PVFLOAT
+    float
 	Pct;
 
     Pct = atof( (char *)GL[Which].PVal );
@@ -1801,9 +1801,9 @@ static int EditGradient( int Which )
 	memcpy( Subject, SrcGrad, sz );
     }
     else {
-	Subject->GradParms[0] = DTOF(0.5);
-	Subject->GradParms[1] = DTOF(0.5);
-	Subject->GradParms[2] = DTOF(0.0);
+	Subject->GradParms[0] = 0.5;
+	Subject->GradParms[1] = 0.5;
+	Subject->GradParms[2] = 0.0;
 	Subject->GradType = G_CONIC;
 	Subject->GradInterp = I_LINEAR;
 	Subject->NumColors = 2;
@@ -1880,10 +1880,10 @@ static void GradSwatch( void )
 {
     unsigned char
 	(*SaveColors)[4];
-    static fixnum
+    static float
 	Points[8] = {
-	    ITOF(0), ITOF(0),	ITOF(0), ITOF(1),
-	    ITOF(1), ITOF(1),	ITOF(1), ITOF(0),
+	    0., 0.,	0., 1.,
+	    1., 1.,	1., 0.,
 	};
 
     FullMask( GradWin );
@@ -1899,9 +1899,9 @@ static void GradSwatch( void )
 static void GradToReq( void )
 {
     /* Set up parameters... */
-    sprintf( GPBuff[0], G_FORMAT, 100.0*FTOD(Subject->GradParms[0]) );
-    sprintf( GPBuff[1], G_FORMAT, 100.0*FTOD(Subject->GradParms[1]) );
-    sprintf( GPBuff[2], G_FORMAT, FTOD(Subject->GradParms[2]) );
+    sprintf( GPBuff[0], G_FORMAT, 100.0*(Subject->GradParms[0]) );
+    sprintf( GPBuff[1], G_FORMAT, 100.0*(Subject->GradParms[1]) );
+    sprintf( GPBuff[2], G_FORMAT, (Subject->GradParms[2]) );
     TruncSpace( GPBuff[0] );
     TruncSpace( GPBuff[1] );
     TruncSpace( GPBuff[2] );
@@ -1954,7 +1954,7 @@ static void DrawGrad( int Event, ReqGadget *GL, int Which, int X, int Y )
 {
     int
 	X1, Y1, X2, Y2;
-    fixnum
+    float
 	PX1, PY1, PX2, PY2;
 
     GradWin = GetGadWin( ReqGrad );
@@ -1973,16 +1973,16 @@ Proj->MD.MyScreen->TmpRas = &MyTmpRas;
     if( GradVP < 0 ) {
 	GradVP = vp_create( &Drv, X1+2, Y1+1, X2-2, Y2-1 );
 	if( Proj->P_XMIN < Proj->P_XMAX ) {
-	    PX1 = ITOF(0);	PX2 = ITOF(1);
+	    PX1 = 0.;	PX2 = 1.;
 	}
 	else {
-	    PX1 = ITOF(1);	PX2 = ITOF(0);
+	    PX1 = 1.;	PX2 = 0.;
 	}
 	if( Proj->P_YMIN < Proj->P_YMAX ) {
-	    PY1 = ITOF(0);	PY2 = ITOF(1);
+	    PY1 = 0.;	PY2 = 1.;
 	}
 	else {
-	    PY1 = ITOF(1);	PY2 = ITOF(0);
+	    PY1 = 1.;	PY2 = 0.;
 	}
 	vp_scale( GradVP, PX1, PY1, PX2, PY2 );
     }
@@ -1999,24 +1999,24 @@ static void GradSelect( int Event, ReqGadget *GL, int Which, int X, int Y )
 
 static void SwatchSelect( int Event, ReqGadget *GL, int Which, int X, int Y )
 {
-    PVFLOAT
+    float
 	TX, TY,
 	PX, PY, ang;
 
-    PX = (X - GL[Which].ALeft) / (PVFLOAT)GL[Which].AWidth;
-    PY = (Y - GL[Which].ATop) / (PVFLOAT)GL[Which].AHeight;
+    PX = (X - GL[Which].ALeft) / (float)GL[Which].AWidth;
+    PY = (Y - GL[Which].ATop) / (float)GL[Which].AHeight;
     if( Proj->P_XMIN > Proj->P_XMAX )	PX = 1.0 - PX;
     if( Proj->P_YMIN > Proj->P_YMAX )	PY = 1.0 - PY;
 
     if( Event & (S_LEFT|S_RIGHT) ) {
-	TX = FTOD(Subject->GradParms[0]);
-	TY = FTOD(Subject->GradParms[1]);
+	TX = (Subject->GradParms[0]);
+	TY = (Subject->GradParms[1]);
 	ang = atan2( TY - PY, PX - TX  ) * 180.0 / M_PI;
 	if( ang < 0 )	ang = 360.0 + ang;
 	sprintf( GPBuff[2], G_FORMAT, ang );
 	TruncSpace( GPBuff[2] );
 	ModifyGad( GL, EG_APCT );
-	Subject->GradParms[2] = DTOF(ang);
+	Subject->GradParms[2] = (ang);
     }
     else {
 	sprintf( GPBuff[0], G_FORMAT, 100.0*PX );
@@ -2025,8 +2025,8 @@ static void SwatchSelect( int Event, ReqGadget *GL, int Which, int X, int Y )
 	TruncSpace( GPBuff[1] );
 	ModifyGad( GL, EG_XPCT );
 	ModifyGad( GL, EG_YPCT );
-	Subject->GradParms[0] = DTOF(PX);
-	Subject->GradParms[1] = DTOF(PY);
+	Subject->GradParms[0] = (PX);
+	Subject->GradParms[1] = (PY);
     }
 
 
@@ -2100,9 +2100,9 @@ static void EntrySelect( int Event, ReqGadget *GL, int Which, int X, int Y )
 
 static void GradTyped( int Event, ReqGadget *GL, int Which, int X, int Y )
 {
-    Subject->GradParms[0] = DTOF(atof(GPBuff[0])/100.0);
-    Subject->GradParms[1] = DTOF(atof(GPBuff[1])/100.0);
-    Subject->GradParms[2] = DTOF(atof(GPBuff[2]));
+    Subject->GradParms[0] = (atof(GPBuff[0])/100.0);
+    Subject->GradParms[1] = (atof(GPBuff[1])/100.0);
+    Subject->GradParms[2] = (atof(GPBuff[2]));
     GradSwatch();
 }
 

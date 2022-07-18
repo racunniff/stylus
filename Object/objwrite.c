@@ -81,7 +81,7 @@ long ObjectSize( ObjectList Obj )
 	res += sizeof(struct FORMstruct) + sizeof(long);
 	/* MASK NNNN PPPP {} */
 	res += sizeof(struct FORMstruct) + sizeof(struct OMSKstruct) +
-		Obj->OL_Header.OH_Size * 2 * sizeof(fixnum);
+		Obj->OL_Header.OH_Size * 2 * sizeof(float);
 	/* Objects */
 	for( Curr = Obj->OL_Data.O_Mask->Contents; Curr; Curr = Curr->OL_Next ) {
 	    res += ObjectSize( Curr );
@@ -108,7 +108,7 @@ long ObjectSize( ObjectList Obj )
 	/* TPTH NNNN {} */
 	res +=	sizeof(struct FORMstruct) + sizeof(struct TPTHstruct) +
 		Obj->OL_Header.OH_Size +
-		2 * sizeof(fixnum) * Obj->OL_Data.O_TextPath->T_NumPath;
+		2 * sizeof(float) * Obj->OL_Data.O_TextPath->T_NumPath;
 	break;
     case O_TEXT :
 	Obj->OL_Data.O_Text->T_Font->NumUses = 1;
@@ -551,14 +551,14 @@ static void MakePPRF( void )
     }
     s += strlen( s ) + 1;
 
-    sprintf( s, "GridSize=%g", FTOD(Proj->GridSize) );
+    sprintf( s, "GridSize=%g", (Proj->GridSize) );
     s += strlen( s ) + 1;
 
     sprintf( s, "PlotBounds=%g,%g,%g,%g",
-			FTOD(Proj->PlotMinX),
-			FTOD(Proj->PlotMinY),
-			FTOD(Proj->PlotMaxX),
-			FTOD(Proj->PlotMaxY)	);
+			(Proj->PlotMinX),
+			(Proj->PlotMinY),
+			(Proj->PlotMaxX),
+			(Proj->PlotMaxY)	);
     s += strlen( s ) + 1;
 
     PPRFsize = s - PPRFstrings;

@@ -66,9 +66,9 @@ void PV_EndFont( Font *WhichFont, int OK )
 	}
     }
 
-    WhichFont->Desc.FontWidth = DTOF(0.5);
-    WhichFont->Desc.FontTop = DTOF(0.75);
-    WhichFont->Desc.FontBot = DTOF(-0.25);
+    WhichFont->Desc.FontWidth = 0.5;
+    WhichFont->Desc.FontTop = 0.75;
+    WhichFont->Desc.FontBot = -0.25;
 }
 
 
@@ -82,7 +82,7 @@ void PV_BeginFont( Font *WhichFont, char *Name )
 
     for( i = 0; i < 224; i++ ) {
 	WhichFont->Data[i].NumPoints = 0;
-	WhichFont->Data[i].Width = ITOF(0);
+	WhichFont->Data[i].Width = 0.;
 	WhichFont->Data[i].Points = 0;
     }
 
@@ -93,9 +93,9 @@ void PV_BeginFont( Font *WhichFont, char *Name )
     FontBBox[2] -= FontBBox[0];
     if( FontBBox[2] < 0 ) FontBBox[2] = -FontBBox[2];
 
-    WhichFont->Desc.FontTop = DTOF(FontBBox[3]);
-    WhichFont->Desc.FontBot = DTOF(FontBBox[1]);
-    WhichFont->Desc.FontWidth = DTOF(FontBBox[2]);
+    WhichFont->Desc.FontTop = (FontBBox[3]);
+    WhichFont->Desc.FontBot = (FontBBox[1]);
+    WhichFont->Desc.FontWidth = (FontBBox[2]);
 }
 
 
@@ -118,7 +118,7 @@ void PV_CharSize( Font *WhichFont, double X, double Y )
 
     FX = X; FY = Y;
     Transform( &FX, &FY, FontMat );
-    WhichFont->Data[CurrChar].Width = DTOF(FX);
+    WhichFont->Data[CurrChar].Width = (FX);
 }
 
 
@@ -202,7 +202,7 @@ void PV_EndChar( Font *WhichFont )
 {
     int
 	n;
-    fixnum
+    float
 	*Path;
 
     if( CurrChar < 0 )	return;
@@ -212,7 +212,7 @@ void PV_EndChar( Font *WhichFont )
     NumPath++;
 
     WhichFont->Data[CurrChar].NumPoints = NumPath;
-    Path = nalloc( 2*NumPath*sizeof(fixnum) );
+    Path = nalloc( 2*NumPath*sizeof(float) );
     WhichFont->Data[CurrChar].Points = Path;
 
     for( n = 0; n < NumPath; n++ ) {
@@ -221,8 +221,8 @@ void PV_EndChar( Font *WhichFont )
 	    SET_FLG( Path, n, ((long *)TPoints)[2*n+1] );
 	}
 	else {
-	    Path[2*n  ] = DTOF(TPoints[2*n  ]);
-	    Path[2*n+1] = DTOF(TPoints[2*n+1]);
+	    Path[2*n  ] = (TPoints[2*n  ]);
+	    Path[2*n+1] = (TPoints[2*n+1]);
 	}
     }
 }

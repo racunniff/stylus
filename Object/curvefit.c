@@ -390,16 +390,12 @@ static int Correct(	float *Poly, float *Lengths,
 
 static float Mypot( float x1, float y1, float x2, float y2 )
 {
-#ifndef F881
-    double
-	sqrt( double );
-#endif
     x2 -= x1;	y2 -= y1;
 
 #ifdef D_SQUARED
     return (x2*x2) + (y2*y2);
 #else
-    return sqrt( x2*x2 + y2*y2 );
+    return sqrtf( x2*x2 + y2*y2 );
 #endif
 }
 
@@ -427,7 +423,7 @@ static int CheckLine( float *Points, int N, float Closeness )
     L2 = X2*Y1 - X1*Y2;
 
     /* Tolerance of line fit */
-    Tol = Closeness * sqrt( L0*L0 + L1*L1 );
+    Tol = Closeness * sqrtf( L0*L0 + L1*L1 );
 
     /* Check each point */
     /* TBD: Need to check to see whether point is past endpoints */

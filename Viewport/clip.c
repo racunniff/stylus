@@ -65,45 +65,9 @@
 	*								*
 	\***************************************************************/
 
-fixnum _intersect( fixnum a1, fixnum b1, fixnum a2, fixnum b2, fixnum c )
+float _intersect( float a1, float b1, float a2, float b2, float c )
 {
-#ifdef FIXPT
-    register fixnum
-	a, b;
-
-    if( a1 > a2 ) {
-	/* Swap coordinates */
-	a = a1; a1 = a2; a2 = a;
-	b = b1; b1 = b2; b2 = b;
-    }
-
-    if( a1 == c ) {
-	return b1;
-    }
-
-    if( a2 == c ) {
-	return b2;
-    }
-
-    while( 1 ) {
-	a = (a1 + a2) / 2;   /*  find average for a */
-	b = (b1 + b2) / 2;   /*  find average for b */
-
-	if( a == c ) {
-	     return b;
-     	}
-	if( a > c ) {
-	    a2 = a;
-	    b2 = b;
-	} 
-	else {
-	    a1 = a;
-	    b1 = b;
-	}
-    }
-#else
-    return (float)(b1 + FDIV( FMUL( c - a1, b2 - b1 ), a2 - a1 ));
-#endif
+    return (float)(b1 + (c - a1)*(b2 - b1) / (a2 - a1));
 }
 
 
@@ -123,7 +87,7 @@ fixnum _intersect( fixnum a1, fixnum b1, fixnum a2, fixnum b2, fixnum c )
 #define BOTTOM	0x0002
 #define TOP	0x0001
 
-static int code( fixnum x, fixnum y )
+static int code( float x, float y )
 {
     int
 	result;
@@ -140,14 +104,14 @@ static int code( fixnum x, fixnum y )
 }
 
 
-int _clipline( int vp,	fixnum x1, fixnum y1,
-			fixnum x2, fixnum y2,
+int _clipline( int vp,	float x1, float y1,
+			float x2, float y2,
 			int16 *rx1, int16 *ry1,
 			int16 *rx2, int16 *ry2 )
 {
     int
 	c, c1, c2;
-    fixnum
+    float
 	x, y;
 
     c1 = code( x1, y1 );	c2 = code( x2, y2 );
@@ -209,7 +173,7 @@ int _clipline( int vp,	fixnum x1, fixnum y1,
 static int
     _first[ 4 ],	/* Is this the first edge to be clipped?	*/
     _numdest;		/* Number of coords in destination poly		*/
-static fixnum
+static float
     _clip[ 4 ],		/* Clipping boundaries				*/
     _startx[ 4 ],	/* X coord of first endpoint			*/
     _starty[ 4 ],	/* Y coord of first endpoint			*/
@@ -219,7 +183,7 @@ static fixnum
 static int16
     *_dst_poly;	/* Pointer to desination poly			*/
 
-static int crosses( fixnum l, fixnum m, fixnum r )
+static int crosses( float l, float m, float r )
 {
     if( (l == m) && (m == r) ) {
 	return 0;
@@ -230,7 +194,7 @@ static int crosses( fixnum l, fixnum m, fixnum r )
 }
 
 
-static int visible( int index, fixnum x, fixnum y )
+static int visible( int index, float x, float y )
 {
     switch( index ) {
 	case 0 : return (x > _clip[ index ]);
@@ -242,9 +206,9 @@ static int visible( int index, fixnum x, fixnum y )
 }
 
 
-static void clip_one( int vp, int index, fixnum x, fixnum y )
+static void clip_one( int vp, int index, float x, float y )
 {
-    fixnum
+    float
 	temp;
 
 
@@ -294,7 +258,7 @@ static void clip_one( int vp, int index, fixnum x, fixnum y )
 
 static void close_one( int vp, int index )
 {
-    fixnum
+    float
 	temp;
 
     if( (index == 3) || (index == 1) ) {
@@ -328,7 +292,7 @@ static void close_one( int vp, int index )
 }
 
 
-void _polyclip( int vp, fixnum *src, int nums, int16 *dst, int *numd )
+void _polyclip( int vp, float *src, int nums, int16 *dst, int *numd )
 {
     int
 	i, count;

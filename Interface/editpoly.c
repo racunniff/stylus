@@ -49,8 +49,8 @@ static int
     GetAction( ObjectList, int, int, int ),
     ShowMenu( int X, int Y );
 static void
-    SetEcho2( fixnum, fixnum, fixnum, fixnum ),
-    FindNeighbors( fixnum *, int, int, int *, int *, int *, int * ),
+    SetEcho2( float, float, float, float ),
+    FindNeighbors( float *, int, int, int *, int *, int *, int * ),
     AddPopup( char *, int );
 
 int DoMovePoint( int X, int Y )
@@ -103,13 +103,13 @@ int EditPoly( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
 	i, n, p0;
     void
 	*nalloc();
-    fixnum
+    float
 	*Points,
 	*O_Points,
 	**O_O_Points;
     int
 	NumPoints;
-    fixnum
+    float
 	X, Y;
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -136,7 +136,7 @@ int EditPoly( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
     case CURVE_GAD :
 	EndEditPoly( 1 );
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void  *)O );
 	vp_gtov( Proj->Paper, MouseX, MouseY, &X, &Y );
 	GridSnap( &X, &Y );
@@ -170,7 +170,7 @@ int EditPoly( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
     case SPLIT_GAD :
 	EndEditPoly( 1 );
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	vp_gtov( Proj->Paper, MouseX, MouseY, &X, &Y );
 	GridSnap( &X, &Y );
@@ -180,7 +180,7 @@ int EditPoly( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
     case MOVE_GAD :
 	EndEditPoly( 1 );
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	vp_gtov( Proj->Paper, MouseX, MouseY, &X, &Y );
 	GridSnap( &X, &Y );
@@ -236,13 +236,13 @@ DoSplitGad :
     case BEFORE_GAD :
 	EndEditPoly( 1 );
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	vp_gtov( Proj->Paper, MouseX, MouseY, &X, &Y );
 	GridSnap( &X, &Y );
 	Proj->Saved = 0;
 	NumPoints++;
-	Points = (fixnum *)nalloc(2*NumPoints*sizeof(fixnum));
+	Points = (float *)nalloc(2*NumPoints*sizeof(float));
 
 	/* This is after the nalloc, in case it fails */
 	switch( Obj->OL_Header.OH_Kind ) {
@@ -278,13 +278,13 @@ DoSplitGad :
     case AFTER_GAD :
 	EndEditPoly( 1 );
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	vp_gtov( Proj->Paper, MouseX, MouseY, &X, &Y );
 	GridSnap( &X, &Y );
 	Proj->Saved = 0;
 	NumPoints++;
-	Points = (fixnum *)nalloc(2*NumPoints*sizeof(fixnum));
+	Points = (float *)nalloc(2*NumPoints*sizeof(float));
 	switch( Obj->OL_Header.OH_Kind ) {
 	case O_MASK :
 	case O_O_BEZ :	case O_C_BEZ :
@@ -323,7 +323,7 @@ DoSplitGad :
 
 void EndEditPoly( int UnStack )
 {
-    SetEcho( Proj->Paper, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+    SetEcho( Proj->Paper, LOC_NONE, 0., 0., 0., 0. );
     CurrAction = 0;
     if( Proj->FileName && *Proj->FileName ) {
 	ProjTitle( Proj->FileName );
@@ -360,7 +360,7 @@ static int GetAction( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
 	DX2, DY2,
 	DX3, DY3,
 	D1;
-    fixnum
+    float
 	X, Y,
 	X1, Y1;
     int16
@@ -368,7 +368,7 @@ static int GetAction( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
 	CX, CY;
     void
 	*nalloc();
-    fixnum
+    float
 	*O_Points,
 	**O_O_Points,
 	*Points;
@@ -421,7 +421,7 @@ static int GetAction( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
 
     case O_TEXT :
 	if( !CheckMenu )	return 1;
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	(void)EditText( &Obj->OL_Data.O_Text->T_String );
 	PushUndo();
@@ -471,7 +471,7 @@ static int GetAction( ObjectList Obj, int MouseX, int MouseY, int CheckMenu )
     if( !Done ) {
 	if( Obj->OL_Header.OH_Kind == O_TEXTPATH ) {
 	    if( !CheckMenu )	return 1;
-	    O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	    O = CopyObject( Obj, 0., 0. );
 	    AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	    (void)EditText( &Obj->OL_Data.O_TextPath->T_String );
 	    PushUndo();
@@ -636,15 +636,15 @@ CheckCommand :
     CurrAction = Cmd;
     switch( Cmd ) {
     case CURVE_GAD :
-	SetEcho( Proj->Paper, LOC_CURVE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	SetEcho( Proj->Paper, LOC_CURVE, 0., 0., 0., 0. );
 	break;
     case MOVE_GAD :
     case SPLIT_GAD :
 	if( (Cmd != SPLIT_GAD) && NeedSplit ) {
-	    SetEcho( Proj->Paper, LOC_ANCH, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	    SetEcho( Proj->Paper, LOC_ANCH, 0., 0., 0., 0. );
 	}
 	else {
-	    SetEcho( Proj->Paper, LOC_POINT, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	    SetEcho( Proj->Paper, LOC_POINT, 0., 0., 0., 0. );
 	}
 	break;
 
@@ -675,7 +675,7 @@ CheckCommand :
 
     case CUT_GAD :
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
@@ -684,7 +684,7 @@ CheckCommand :
 	}
 	else {
 	    NumPoints++;
-	    Points = (fixnum *)nalloc(2*NumPoints*sizeof(fixnum));
+	    Points = (float *)nalloc(2*NumPoints*sizeof(float));
 
 	    switch( Obj->OL_Header.OH_Kind ) {
 	    case O_MASK :
@@ -722,14 +722,14 @@ CheckCommand :
 
     case JOIN_GAD :
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
 	CLR_FLG( O_Points, Index-1, IND_MOVETO );
 	if( !GET_FLG( O_Points, Index-1 ) ) {
 	    NumPoints--;
-	    Points = (fixnum *)nalloc(2*NumPoints*sizeof(fixnum));
+	    Points = (float *)nalloc(2*NumPoints*sizeof(float));
 
 	    switch( Obj->OL_Header.OH_Kind ) {
 	    case O_MASK :
@@ -769,11 +769,11 @@ CheckCommand :
 	    return 1;
 	}
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 	NumPoints--;
-	Points = (fixnum *)nalloc(2*NumPoints*sizeof(fixnum));
+	Points = (float *)nalloc(2*NumPoints*sizeof(float));
 
 	switch( Obj->OL_Header.OH_Kind ) {
 	case O_MASK :
@@ -808,18 +808,18 @@ CheckCommand :
     case BADJUST_GAD :
 	Points = O_Points;
 
-	PX0 = FTOD(Points[2*Index]);	PY0 = FTOD(Points[2*Index+1]);
+	PX0 = (Points[2*Index]);	PY0 = (Points[2*Index+1]);
 	FindNeighbors( Points, Size, Index, &B1, &B2, &A1, &A2 );
-	PX1 = FTOD(Points[B1]);		PY1 = FTOD(Points[B1+1]);
-	PX2 = FTOD(Points[B2]);		PY2 = FTOD(Points[B2+1]);
+	PX1 = (Points[B1]);		PY1 = (Points[B1+1]);
+	PX2 = (Points[B2]);		PY2 = (Points[B2+1]);
 
 	DX3 = PX1 - PX2;	DY3 = PY1 - PY2;
 	DX3 = DX3 * DX3;	DY3 = DY3 * DY3;
 
 	if( DX3 == 0.0 && DY3 == 0.0 ) {
 	    FindNeighbors( Points, Size, Index-1, &B1, &B2, &A1, &A2 );
-	    PX1 = FTOD(Points[B1]);		PY1 = FTOD(Points[B1+1]);
-	    PX2 = FTOD(Points[B2]);		PY2 = FTOD(Points[B2+1]);
+	    PX1 = (Points[B1]);		PY1 = (Points[B1+1]);
+	    PX2 = (Points[B2]);		PY2 = (Points[B2+1]);
 
 	    DX3 = PX1 - PX2;	DY3 = PY1 - PY2;
 	    DX3 = DX3 * DX3;	DY3 = DY3 * DY3;
@@ -832,16 +832,16 @@ CheckCommand :
 	DX1 = PX0 - PX1;	DY1 = PY0 - PY1;
 	DX1 = DX1 * DX1;	DY1 = DY1 * DY1;
 
-	D1 = sqrt( DX1 + DY1 );
-	D1 = 1.0 + D1 / sqrt( DX3 + DY3 );
+	D1 = sqrtf( DX1 + DY1 );
+	D1 = 1.0 + D1 / sqrtf( DX3 + DY3 );
 
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
-	Points[2*Index  ] = DTOF( PX2 + D1 * (PX1 - PX2) );
-	Points[2*Index+1] = DTOF( PY2 + D1 * (PY1 - PY2) );
+	Points[2*Index  ] = ( PX2 + D1 * (PX1 - PX2) );
+	Points[2*Index+1] = ( PY2 + D1 * (PY1 - PY2) );
 
 	Damage( Obj->OL_XMin, Obj->OL_YMin, Obj->OL_XMax, Obj->OL_YMax );
 	ObjExtent( Obj,	&Obj->OL_XMin, &Obj->OL_YMin,
@@ -857,18 +857,18 @@ CheckCommand :
     case AADJUST_GAD :
 	Points = O_Points;
 
-	PX0 = FTOD(Points[2*Index]);	PY0 = FTOD(Points[2*Index+1]);
+	PX0 = (Points[2*Index]);	PY0 = (Points[2*Index+1]);
 	FindNeighbors( Points, Size, Index, &B1, &B2, &A1, &A2 );
-	PX1 = FTOD(Points[A1]);		PY1 = FTOD(Points[A1+1]);
-	PX2 = FTOD(Points[A2]);		PY2 = FTOD(Points[A2+1]);
+	PX1 = (Points[A1]);		PY1 = (Points[A1+1]);
+	PX2 = (Points[A2]);		PY2 = (Points[A2+1]);
 
 	DX3 = PX1 - PX2;	DY3 = PY1 - PY2;
 	DX3 = DX3 * DX3;	DY3 = DY3 * DY3;
 
 	if( DX3 == 0.0 && DY3 == 0.0 ) {
 	    FindNeighbors( Points, Size, Index+1, &B1, &B2, &A1, &A2 );
-	    PX1 = FTOD(Points[A1]);		PY1 = FTOD(Points[A1+1]);
-	    PX2 = FTOD(Points[A2]);		PY2 = FTOD(Points[A2+1]);
+	    PX1 = (Points[A1]);		PY1 = (Points[A1+1]);
+	    PX2 = (Points[A2]);		PY2 = (Points[A2+1]);
 
 	    DX3 = PX1 - PX2;	DY3 = PY1 - PY2;
 	    DX3 = DX3 * DX3;	DY3 = DY3 * DY3;
@@ -882,16 +882,16 @@ CheckCommand :
 	DX1 = PX0 - PX1;	DY1 = PY0 - PY1;
 	DX1 = DX1 * DX1;	DY1 = DY1 * DY1;
 
-	D1 = sqrt( DX1 + DY1 );
-	D1 = 1.0 + D1 / sqrt( DX3 + DY3 );
+	D1 = sqrtf( DX1 + DY1 );
+	D1 = 1.0 + D1 / sqrtf( DX3 + DY3 );
 
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
-	Points[2*Index  ] = DTOF( PX2 + D1 * (PX1 - PX2) );
-	Points[2*Index+1] = DTOF( PY2 + D1 * (PY1 - PY2) );
+	Points[2*Index  ] = ( PX2 + D1 * (PX1 - PX2) );
+	Points[2*Index+1] = ( PY2 + D1 * (PY1 - PY2) );
 
 	Damage( Obj->OL_XMin, Obj->OL_YMin, Obj->OL_XMax, Obj->OL_YMax );
 	ObjExtent( Obj,	&Obj->OL_XMin, &Obj->OL_YMin,
@@ -907,10 +907,10 @@ CheckCommand :
     case MADJUST_GAD :
 	Points = O_Points;
 
-	PX0 = FTOD(Points[2*Index]);	PY0 = FTOD(Points[2*Index+1]);
+	PX0 = (Points[2*Index]);	PY0 = (Points[2*Index+1]);
 	FindNeighbors( Points, Size, Index, &B1, &B2, &A1, &A2 );
-	PX1 = FTOD(Points[B1]);		PY1 = FTOD(Points[B1+1]);
-	PX2 = FTOD(Points[A1]);		PY2 = FTOD(Points[A1+1]);
+	PX1 = (Points[B1]);		PY1 = (Points[B1+1]);
+	PX2 = (Points[A1]);		PY2 = (Points[A1+1]);
 
 	DX1 = PX0 - PX1;	DY1 = PY0 - PY1;
 	DX1 = DX1 * DX1;	DY1 = DY1 * DY1;
@@ -922,16 +922,16 @@ CheckCommand :
 	    return 1;
 	}
 
-	D1 = sqrt( DX1 + DY1 );
-	D1 = D1 / (D1 + sqrt( DX2 + DY2 ));
+	D1 = sqrtf( DX1 + DY1 );
+	D1 = D1 / (D1 + sqrtf( DX2 + DY2 ));
 
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
-	Points[2*Index  ] = DTOF( PX1 + D1 * (PX2 - PX1) );
-	Points[2*Index+1] = DTOF( PY1 + D1 * (PY2 - PY1) );
+	Points[2*Index  ] = ( PX1 + D1 * (PX2 - PX1) );
+	Points[2*Index+1] = ( PY1 + D1 * (PY2 - PY1) );
 
 	Damage( Obj->OL_XMin, Obj->OL_YMin, Obj->OL_XMax, Obj->OL_YMax );
 	ObjExtent( Obj,	&Obj->OL_XMin, &Obj->OL_YMin,
@@ -945,7 +945,7 @@ CheckCommand :
 
     case SPLINE_GAD :
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 	PX0 = O_Points[2*Index  ]; PY0 = O_Points[2*Index+1];
@@ -972,7 +972,7 @@ CheckCommand :
 	    NumPoints++;
 	}
 
-	Points = (fixnum *)nalloc(2*NumPoints*sizeof(fixnum));
+	Points = (float *)nalloc(2*NumPoints*sizeof(float));
 
 	switch( Obj->OL_Header.OH_Kind ) {
 	case O_MASK :
@@ -1050,7 +1050,7 @@ CheckCommand :
 
     case USPLINE_GAD :
 	PushUndo();
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
 	Proj->Saved = 0;
 
@@ -1069,7 +1069,7 @@ CheckCommand :
 	}
 	NumPoints -= 3;	/* Indicator, two anchors */
 
-	Points = (fixnum *)nalloc(2*NumPoints*sizeof(fixnum));
+	Points = (float *)nalloc(2*NumPoints*sizeof(float));
 
 	switch( Obj->OL_Header.OH_Kind ) {
 	case O_MASK :
@@ -1132,10 +1132,10 @@ CheckCommand :
 }
 
 
-static void SetEcho2( fixnum X, fixnum Y, fixnum X1, fixnum Y1 )
+static void SetEcho2( float X, float Y, float X1, float Y1 )
 {
     if( (X == X1) && (Y == Y1) ) {
-	SetEcho( Proj->Paper, LOC_LINE, X, Y, ITOF(0), ITOF(0) );
+	SetEcho( Proj->Paper, LOC_LINE, X, Y, 0., 0. );
     }
     else {
 	SetEcho( Proj->Paper, LOC_2LINE, X, Y, X1, Y1 );
@@ -1143,7 +1143,7 @@ static void SetEcho2( fixnum X, fixnum Y, fixnum X1, fixnum Y1 )
 }
 
 
-static void FindNeighbors( fixnum *Poly, int Size, int Which,
+static void FindNeighbors( float *Poly, int Size, int Which,
 				int *B1, int *B2, int *A1, int *A2 )
 {
     if( GET_IND( Poly, (Which + Size - 1)%Size ) ) {

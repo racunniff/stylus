@@ -30,8 +30,6 @@ static int FitOneLine( float *Points, int N, int *MaxDist )
 	L0, L1, L2,
 	X1, Y1, X2, Y2,
 	Tol, Dist, TMax;
-    double
-	sqrt();
 
     if( N < 3 ) {
 	return 1;
@@ -65,7 +63,7 @@ static int FitOneLine( float *Points, int N, int *MaxDist )
     L2 = X2*Y1 - X1*Y2;
 
     /* Tolerance of line fit */
-    Tol = LineFit * sqrt( L0*L0 + L1*L1 );
+    Tol = LineFit * sqrtf( L0*L0 + L1*L1 );
 
     /* Check each point */
     /* TBD: Need to check to see whether point is past endpoints */

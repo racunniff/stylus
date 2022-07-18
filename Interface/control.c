@@ -108,8 +108,8 @@ void SetArc( void )
 	    {   4, 40,  80, 12, G_LABEL, "Draw from:" },
 	};
 
-    sprintf( FromBuff, "%-7.2f", FTOD(Angle1) );
-    sprintf( ToBuff, "%-7.2f", FTOD(Angle2) );
+    sprintf( FromBuff, "%-7.2f", (Angle1) );
+    sprintf( ToBuff, "%-7.2f", (Angle2) );
 
     GList[5].Flags &= ~S_SELECTED;
 
@@ -118,12 +118,12 @@ void SetArc( void )
     if( EllipseType == FROM_CORNER )	GList[6].IVal = 1;
 
     if( GetRequest( GList, 8 ) ) {
-	Angle1 = DTOF(atof(FromBuff));
-	Angle2 = DTOF(atof(ToBuff));
-	while( Angle1 < 0 )		Angle1 += ITOF(360);
-	while( Angle2 < 0 )		Angle2 += ITOF(360);
-	while( Angle1 >= ITOF(360) )	Angle1 -= ITOF(360);
-	while( Angle2 >= ITOF(360) )	Angle2 -= ITOF(360);
+	Angle1 = (atof(FromBuff));
+	Angle2 = (atof(ToBuff));
+	while( Angle1 < 0 )		Angle1 += 360.;
+	while( Angle2 < 0 )		Angle2 += 360.;
+	while( Angle1 >= 360. )	Angle1 -= 360.;
+	while( Angle2 >= 360. )	Angle2 -= 360.;
 	if( GList[5].Flags & S_SELECTED )	DoCircle = 1;
 	else					DoCircle = 0;
 	if( GList[6].IVal )	EllipseType = FROM_CORNER;
@@ -179,9 +179,9 @@ void SetSize( void )
 	    { 168,  4,  64,12, G_LABEL, "From:" },
 	};
 
-    sprintf( SizeBuff, "%g", FTOD(SizeFactor) );
-    sprintf( XBuff, "%g", FTOD(SizePX) );
-    sprintf( YBuff, "%g", FTOD(SizePY) );
+    sprintf( SizeBuff, "%g", (SizeFactor) );
+    sprintf( XBuff, "%g", (SizePX) );
+    sprintf( YBuff, "%g", (SizePY) );
 
     if( SizeType & SIZE_NUM )	GList[SC_TYPE].IVal = SC_FIXED;
     else			GList[SC_TYPE].IVal = SC_FREE;
@@ -211,13 +211,13 @@ void SetSize( void )
     if( SizeType & CLONE_OBJ )	GList[SC_CLONE].Flags |= S_SELECTED;
 
     if( GetRequest( GList, SC_NUMGAD ) ) {
-	SizeFactor = DTOF( atof(SizeBuff) );
-	if( (SizeFactor < 0) && (SizeFactor > DTOF(-0.01)) )
-	    SizeFactor = DTOF(-0.01);
-	if( (SizeFactor >= 0) && (SizeFactor < DTOF(0.01)) )
-	    SizeFactor = DTOF(0.01);
-	SizePX = DTOF( atof(XBuff) );
-	SizePY = DTOF( atof(YBuff) );
+	SizeFactor = ( atof(SizeBuff) );
+	if( (SizeFactor < 0) && (SizeFactor > -0.01) )
+	    SizeFactor = -0.01;
+	if( (SizeFactor >= 0) && (SizeFactor < 0.01) )
+	    SizeFactor = 0.01;
+	SizePX = ( atof(XBuff) );
+	SizePY = ( atof(YBuff) );
 	SizeType = 0;
 	if( GList[SC_TYPE].IVal == SC_FIXED )	SizeType |= SIZE_NUM;
 	if( GList[SC_SCALE].IVal == SC_HORIZ )
@@ -283,9 +283,9 @@ void SetRot( void )
 	    { 168,  4,  64,12, G_LABEL, "From:" },
 	};
 
-    sprintf( AngleBuff, "%-7.2f", FTOD(RotAngle) );
-    sprintf( XBuff, "%g", FTOD(RotPX) );
-    sprintf( YBuff, "%g", FTOD(RotPY) );
+    sprintf( AngleBuff, "%-7.2f", (RotAngle) );
+    sprintf( XBuff, "%g", (RotPX) );
+    sprintf( YBuff, "%g", (RotPY) );
 
     GList[RC_CLONE].Flags &= ~S_SELECTED;
 
@@ -304,9 +304,9 @@ void SetRot( void )
     if( RotType & CLONE_OBJ )	GList[RC_CLONE].Flags |= S_SELECTED;
 
     if( GetRequest( GList, RC_NUMGAD ) ) {
-	RotAngle = DTOF( atof(AngleBuff) );
-	RotPX = DTOF( atof(XBuff) );
-	RotPY = DTOF( atof(YBuff) );
+	RotAngle = ( atof(AngleBuff) );
+	RotPX = ( atof(XBuff) );
+	RotPY = ( atof(YBuff) );
 	RotType = 0;
 	if( GList[RC_ROT].IVal == RC_FREE )	RotType |= ROT_FREE;
 	if( GList[RC_ROT].IVal == RC_INCR )	RotType |= ROT_INCR;
@@ -315,8 +315,8 @@ void SetRot( void )
 	if( GList[RC_FROM].IVal == RC_POINT )	RotType |= FROM_POINT;
 	if( GList[RC_FROM].IVal == RC_SELECT )	RotType |= FROM_SELECT;
 	if( GList[RC_CLONE].Flags & S_SELECTED ) RotType |= CLONE_OBJ;
-	if( (RotType & ROT_FIXED) && (RotAngle < ITOF(1)) ) {
-	    RotAngle = ITOF(1);
+	if( (RotType & ROT_FIXED) && (RotAngle < 1.) ) {
+	    RotAngle = 1.;
 	}
     }
 }

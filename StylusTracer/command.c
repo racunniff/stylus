@@ -1183,7 +1183,7 @@ static int DoBlur( int ac, long *av )
 	    VX = i / 2.0;
 	    for( j = -w; j <= w; j++ ) {
 		VY = j / 2.0;
-		*TX = Gauss( sqrt( VX*VX + VY*VY ), dev );
+		*TX = Gauss( sqrtf( VX*VX + VY*VY ), dev );
 		Sum += *TX++;
 	    }
 	}

@@ -896,13 +896,13 @@ void GetTypeface( void )
 	case O_TEXT :
 	    GotObj = 1;
 	    NewFont = Obj->OL_Data.O_Text->T_Font;
-	    NewSize = FTOI(Obj->OL_Data.O_Text->T_YSize * 72);
+	    NewSize = (int)rintf(Obj->OL_Data.O_Text->T_YSize * 72);
 	    break;
 
 	case O_TEXTPATH :
 	    GotObj = 1;
 	    NewFont = Obj->OL_Data.O_TextPath->T_Font;
-	    NewSize = FTOI(Obj->OL_Data.O_TextPath->T_YSize * 72);
+	    NewSize = (int)rintf(Obj->OL_Data.O_TextPath->T_YSize * 72);
 	    break;
 	}
     }

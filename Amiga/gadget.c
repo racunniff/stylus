@@ -282,19 +282,19 @@ int CheckCharacter( int CH )
 	i;
 
     if( ((CH >= '0') && (CH <= '9')) || (CH == '.') ) {
-	if( FTOI(Repeat) < 0 ) {
+	if( (int)rintf(Repeat) < 0 ) {
 	    PointSeen = 0;
-	    Repeat = ITOF(0);
+	    Repeat = 0.;
 	}
 	if( (CH == '.') && !PointSeen ) {
 	    PointSeen = 10;
 	}
 	else if( PointSeen ) {
-	    Repeat = Repeat + ITOF(CH - '0') / PointSeen;
+	    Repeat = Repeat + (CH - '0') / (float) PointSeen;
 	    PointSeen = PointSeen * 10;
 	}
 	else {
-	    Repeat = 10*Repeat + ITOF(CH - '0');
+	    Repeat = 10.*Repeat + CH - '0';
 	}
 	UpdateRepeat();
 	return -1;

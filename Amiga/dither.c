@@ -337,8 +337,8 @@ void MakeLine( ObjectList Patt, USHORT *Bits, int Top )
     if( Top ) {
 	for( Row = 0; Row < 16; Row++ )	for( Col = 0; Col < 16; Col++ )
 	    Pattern[Row][Col] = 0;
-	xl = FTOD(Patt->OL_XMin);	yl = FTOD(Patt->OL_YMin);
-	xh = FTOD(Patt->OL_XMax) - xl;	yh = FTOD(Patt->OL_YMax) - yl;
+	xl = (Patt->OL_XMin);	yl = (Patt->OL_YMin);
+	xh = (Patt->OL_XMax) - xl;	yh = (Patt->OL_YMax) - yl;
 	if( fabs(xh) < 0.001 )	xh = 1.0;
 	if( fabs(yh) < 0.001 )	yh = 1.0;
     }
@@ -351,12 +351,12 @@ void MakeLine( ObjectList Patt, USHORT *Bits, int Top )
     case O_C_BEZ :
 	Poly = Patt->OL_Data.O_Points;
 	if( GET_IND( Poly, 0 ) ) {
-	    x0 = x1 = x2 = ((FTOD(Poly[2]) - xl) / xh) * 15 + 0.5;
-	    y0 = y1 = y2 = ((FTOD(Poly[3]) - yl) / yh) * 15 + 0.5;
+	    x0 = x1 = x2 = (((Poly[2]) - xl) / xh) * 15 + 0.5;
+	    y0 = y1 = y2 = (((Poly[3]) - yl) / yh) * 15 + 0.5;
 	}
 	else {
-	    x0 = x1 = x2 = ((FTOD(Poly[0]) - xl) / xh) * 15 + 0.5;
-	    y0 = y1 = y2 = ((FTOD(Poly[1]) - yl) / yh) * 15 + 0.5;
+	    x0 = x1 = x2 = (((Poly[0]) - xl) / xh) * 15 + 0.5;
+	    y0 = y1 = y2 = (((Poly[1]) - yl) / yh) * 15 + 0.5;
 	}
 
 	for( i = 1; i < Patt->OL_Header.OH_Size; i++ ) {
@@ -369,8 +369,8 @@ void MakeLine( ObjectList Patt, USHORT *Bits, int Top )
 		}
 		continue;
 	    }
-	    x2 = ((FTOD(Poly[2*i  ]) - xl) / xh) * 15 + 0.5;
-	    y2 = ((FTOD(Poly[2*i+1]) - yl) / yh) * 15 + 0.5;
+	    x2 = (((Poly[2*i  ]) - xl) / xh) * 15 + 0.5;
+	    y2 = (((Poly[2*i+1]) - yl) / yh) * 15 + 0.5;
 	    DrawLine( Pattern, x1, y1, x2, y2 );
 	    x1 = x2;	y1 = y2;
 	}

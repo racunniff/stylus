@@ -147,7 +147,7 @@ int XForm(	void *Src, int SrcW, int SrcH,
     TX *= TX;	TY *= TY;
     if( TX > TY )	Rad2 = TX;
     else		Rad2 = TY;
-    Rad = sqrt(Rad2);
+    Rad = sqrtf(Rad2);
 
     if( !Rad )	return 0;
 
@@ -187,7 +187,7 @@ int XForm(	void *Src, int SrcW, int SrcH,
 		    if( Dist < Rad2 ) {
 			/* This pixel lies within the filter */
 			/* Linear (conic) weighting */
-			Dist = (Rad - sqrt(Dist)) / Rad;
+			Dist = (Rad - sqrtf(Dist)) / Rad;
 			Num += Dist * Source[jj];
 			Denom += Dist;
 		    }

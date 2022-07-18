@@ -58,7 +58,7 @@
 static int
     _f_EdgeType, _f_EdgeVal, _f_EdgeJoin,
     _f_FillType, _f_FillVal;
-static fixnum
+static float
     _fnt_xmin, _fnt_xmax, _fnt_ymin, _fnt_ymax,
     _f_EdgeWidth;
 static struct FORMstruct
@@ -70,12 +70,12 @@ static struct CHDFstruct
 extern int
     SplinePixels,
     NumInterp;
-static int (*Renderer)(	int vp, int ch, fixnum sine, fixnum cosine,
-			fixnum slantsine, fixnum slantcosine,
-			fixnum xpos, fixnum ypos, fixnum xscale, fixnum yscale,
+static int (*Renderer)(	int vp, int ch, float sine, float cosine,
+			float slantsine, float slantcosine,
+			float xpos, float ypos, float xscale, float yscale,
 			Font *font,
-			int (*render)( int, fixnum *, int, int,
-					int, int, int, fixnum,
+			int (*render)( int, float *, int, int,
+					int, int, int, float,
 					int, int ) );
 
 static int
@@ -139,7 +139,7 @@ void fnt_close( Font *font )
 }
 
 
-void fnt_save(	int *EdgeType, int *EdgeVal, int *EdgeJoin, fixnum *EdgeWidth,
+void fnt_save(	int *EdgeType, int *EdgeVal, int *EdgeJoin, float *EdgeWidth,
 		int *FillType, int *FillVal )
 {
     *EdgeType = _f_EdgeType;
@@ -151,7 +151,7 @@ void fnt_save(	int *EdgeType, int *EdgeVal, int *EdgeJoin, fixnum *EdgeWidth,
 }
 
 
-void fnt_style( int EdgeType, int EdgeVal, int EdgeJoin, fixnum EdgeWidth,
+void fnt_style( int EdgeType, int EdgeVal, int EdgeJoin, float EdgeWidth,
 		int FillType, int FillVal )
 {
     _f_EdgeType = EdgeType;
@@ -163,15 +163,15 @@ void fnt_style( int EdgeType, int EdgeVal, int EdgeJoin, fixnum EdgeWidth,
 }
 
 
-static int fnt_extent(	int vp, int ch, fixnum sine, fixnum cosine,
-			fixnum slantsine, fixnum slantcosine,
-			fixnum xpos, fixnum ypos, fixnum xscale, fixnum yscale,
+static int fnt_extent(	int vp, int ch, float sine, float cosine,
+			float slantsine, float slantcosine,
+			float xpos, float ypos, float xscale, float yscale,
 			Font *font,
-			int (*render)( int, fixnum *, int, int,
-					int, int, int, fixnum,
+			int (*render)( int, float *, int, int,
+					int, int, int, float,
 					int, int ) )
 {
-    fixnum
+    float
 	tx, ty,
 	x, y, rad,
 	TPoints[8],
@@ -184,7 +184,7 @@ static int fnt_extent(	int vp, int ch, fixnum sine, fixnum cosine,
     n = font->Data[ch].NumPoints;
     Points = font->Data[ch].Points;
     if( !n ) {
-	x = ITOF(0);
+	x = 0.;
 	y = font->Desc.FontBot;
 	tx = font->Desc.FontWidth;
 	ty = font->Desc.FontTop;
@@ -200,16 +200,16 @@ static int fnt_extent(	int vp, int ch, fixnum sine, fixnum cosine,
     for( i = 0; i < n; i++ ) {
 	if( !GET_IND( Points, i ) ) {
 	    /* Scale... */
-	    x = FMUL(xscale,Points[2*i]);
-	    y = FMUL(yscale,Points[2*i+1]);
+	    x = (xscale)*(Points[2*i]);
+	    y = (yscale)*(Points[2*i+1]);
 
 	    /* Slant... */
-	    rad = FDIV(y,slantcosine);
-	    x += FMUL(rad,slantsine);
+	    rad = (y)/(slantcosine);
+	    x += (rad)*(slantsine);
 
 	    /* Rotate and translate... */
-	    tx = xpos + FMUL(x,cosine) + FMUL(y,sine);
-	    ty = ypos - FMUL(y,cosine) + FMUL(x,sine);
+	    tx = xpos + (x)*(cosine) + (y)*(sine);
+	    ty = ypos - (y)*(cosine) + (x)*(sine);
 
 	    /* Copy bounds */
 	    if( tx < _fnt_xmin )	_fnt_xmin = tx;
@@ -222,12 +222,12 @@ static int fnt_extent(	int vp, int ch, fixnum sine, fixnum cosine,
 }
 
 
-static int CharRender(	int vp, int ch, fixnum sine, fixnum cosine,
-			fixnum slantsine, fixnum slantcosine,
-			fixnum xpos, fixnum ypos, fixnum xscale, fixnum yscale,
+static int CharRender(	int vp, int ch, float sine, float cosine,
+			float slantsine, float slantcosine,
+			float xpos, float ypos, float xscale, float yscale,
 			Font *font	)
 {
-    fixnum
+    float
 	Coords[6];
     void
 	*Res;
@@ -242,14 +242,14 @@ static int CharRender(	int vp, int ch, fixnum sine, fixnum cosine,
 
     /* See if the edge is OK */
     if( (_f_EdgeType != E_NONE) &&
-	((_f_EdgeWidth > ITOF(0)) || (_f_EdgeVal != _f_FillVal)) )
+	((_f_EdgeWidth > 0.) || (_f_EdgeVal != _f_FillVal)) )
     {
 	return 0;
     }
 
     /* For now, can only render non-slanted, non-rotated characters */
-    if( (sine != ITOF(0)) || (cosine != ITOF(1)) ||
-	(slantsine != ITOF(0)) || (slantcosine != ITOF(1)) )
+    if( (sine != 0.) || (cosine != 1.) ||
+	(slantsine != 0.) || (slantcosine != 1.) )
     {
 	return 0;
     }
@@ -272,15 +272,15 @@ static int CharRender(	int vp, int ch, fixnum sine, fixnum cosine,
 }
 
 
-static int fnt_render(	int vp, int ch, fixnum sine, fixnum cosine,
-			fixnum slantsine, fixnum slantcosine,
-			fixnum xpos, fixnum ypos, fixnum xscale, fixnum yscale,
+static int fnt_render(	int vp, int ch, float sine, float cosine,
+			float slantsine, float slantcosine,
+			float xpos, float ypos, float xscale, float yscale,
 			Font *font,
-			int (*render)( int, fixnum *, int, int,
-					int, int, int, fixnum,
+			int (*render)( int, float *, int, int,
+					int, int, int, float,
 					int, int ) )
 {
-    fixnum
+    float
 	xmin, ymin, xmax, ymax,
 	x1, y1, x2, y2,
 	x, y, rad,
@@ -305,14 +305,14 @@ static int fnt_render(	int vp, int ch, fixnum sine, fixnum cosine,
     Points = font->Data[ch].Points;
     if( !n )				return 0;
 
-    NewPoints = (fixnum *)nalloc( 2*n*sizeof(fixnum) );
+    NewPoints = (float *)nalloc( 2*n*sizeof(float) );
     if( !NewPoints )			return -1;
 
     r = 0;
 
     /* Scale, slant, rotate, and translate the char */
-    xmin = ymin = ITOF(1000000);
-    xmax = ymax = ITOF(-1000000);
+    xmin = ymin = 1000000.;
+    xmax = ymax = -1000000.;
     for( i = 0; i < n; i++ ) {
 	if( GET_IND( Points, i ) ) {
 	    NewPoints[2*i] = Points[2*i];
@@ -320,16 +320,16 @@ static int fnt_render(	int vp, int ch, fixnum sine, fixnum cosine,
 	}
 	else {
 	    /* Scale... */
-	    x = FMUL(xscale,Points[2*i]);
-	    y = FMUL(yscale,Points[2*i+1]);
+	    x = (xscale)*(Points[2*i]);
+	    y = (yscale)*(Points[2*i+1]);
 
 	    /* Slant... */
-	    rad = FDIV(y,slantcosine);
-	    x += FMUL(rad,slantsine);
+	    rad = (y)/(slantcosine);
+	    x += (rad)*(slantsine);
 
 	    /* Rotate and translate... */
-	    NewPoints[2*i] = xpos + FMUL(x,cosine) + FMUL(y,sine);
-	    NewPoints[2*i+1] = ypos - FMUL(y,cosine) + FMUL(x,sine);
+	    NewPoints[2*i] = xpos + (x)*(cosine) + (y)*(sine);
+	    NewPoints[2*i+1] = ypos - (y)*(cosine) + (x)*(sine);
 
 	    /* Copy bounds */
 	    if( NewPoints[2*i] < xmin )		xmin = NewPoints[2*i];
@@ -465,8 +465,8 @@ void fnt_checkfonts( unsigned char *str, void (*check)( char * ) )
 
 
 int fnt_strpath(	int vp,
-			fixnum *path, int nump,
-			fixnum xscale, fixnum yscale,
+			float *path, int nump,
+			float xscale, float yscale,
 			unsigned char *str,
 			Font *font,
                         int (*render)(int, float *, int,
@@ -477,7 +477,7 @@ int fnt_strpath(	int vp,
 	Parm[MAXPARM];
     int
 	numflat, r;
-    fixnum
+    float
 	angle, *flat, dist,
 	sine, cosine, width, adjust,
 	tx, ty,
@@ -486,10 +486,6 @@ int fnt_strpath(	int vp,
 	Cmd,
 	OldSplinePixels, OldNumInterp,
 	ch, currp;
-#ifndef F881
-    double
-	sqrt();
-#endif
 
     if( !font ) {
 	return 0;
@@ -500,8 +496,8 @@ int fnt_strpath(	int vp,
     OldSplinePixels = SplinePixels;	OldNumInterp = NumInterp;
     SplinePixels = 0;			NumInterp = 20;
 
-    xscale = FDIV(xscale, font->Desc.FontWidth);
-    yscale = FDIV(yscale, font->Desc.FontTop - font->Desc.FontBot);
+    xscale = (xscale)/(font->Desc.FontWidth);
+    yscale = (yscale)/(font->Desc.FontTop - font->Desc.FontBot);
 
     numflat = _vp_flatten( vp, path, nump, 0, &flat );
     /* Get the first point */
@@ -525,12 +521,12 @@ int fnt_strpath(	int vp,
     ch = *str++;
 
     /* Get next escape sequences */
-    adjust = ITOF(0);
+    adjust = 0.;
     while( *str == '\\' ) {
 	str++;
 	Cmd = GetEscape( &str, Parm );
 	if( Cmd == ID2('h','m') ) {
-	    adjust = DTOF( atof( Parm ) ) / 72;
+	    adjust = ( atof( Parm ) ) / 72;
 	}
 	else if( Cmd == '\\' ) {
 	    str -= 2;
@@ -546,9 +542,9 @@ int fnt_strpath(	int vp,
     }
     ch -= 32;
     if( font->Data[ch].NumPoints )
-	width = FMUL( xscale, font->Data[ch].Width );
+	width = ( xscale)*(font->Data[ch].Width );
     else
-	width = FMUL( xscale, font->Desc.FontWidth );
+	width = ( xscale)*(font->Desc.FontWidth );
     if( width < 0 )	width = -width;
     width += adjust;
 
@@ -560,7 +556,7 @@ int fnt_strpath(	int vp,
 	    continue;
 	}
 	tx = flat[2*currp] - currx;	ty = flat[2*currp+1] - curry;
-	dist = DTOF(sqrt( FTOD( FMUL(tx,tx) + FMUL(ty,ty) ) ));
+	dist = sqrtf(tx*tx + ty*ty);
 
 	if( dist >= width ) {
 	    /* Render the character(s) */
@@ -570,21 +566,21 @@ int fnt_strpath(	int vp,
 	    while( dist >= width ) {
 		if( xscale < 0 ) {
 		    r = (*Renderer)( vp, ch, sine, cosine,
-				ITOF(0), ITOF(1),
+				0., 1.,
 				flat[2*currp], flat[2*currp+1],
 				xscale, yscale, font, render );
 		}
 		else {
 		    r = (*Renderer)( vp, ch, sine, cosine,
-				ITOF(0), ITOF(1),
+				0., 1.,
 				currx, curry,
 				xscale, yscale, font, render );
 		}
 		if( r < 0 )	goto EndRender;
 
 		dist -= width;
-		currx += FMUL( width, cosine );
-		curry += FMUL( width, sine );
+		currx += ( width)*(cosine );
+		curry += ( width)*(sine );
 
 		/* Get next character */
 		ch = *str++;
@@ -594,12 +590,12 @@ int fnt_strpath(	int vp,
 		    goto EndRender;
 		}
 
-		adjust = ITOF(0);
+		adjust = 0.;
 		while( *str == '\\' ) {
 		    str++;
 		    Cmd = GetEscape( &str, Parm );
 		    if( Cmd == ID2('h','m') ) {
-			adjust = DTOF( atof( Parm ) ) / 72;
+			adjust = ( atof( Parm ) ) / 72;
 		    }
 		    else if( Cmd == '\\' ) {
 			str--;
@@ -617,9 +613,9 @@ int fnt_strpath(	int vp,
 
 		/* Get the next series of parameters */
 		if( font->Data[ch].NumPoints )
-		    width = FMUL( xscale, font->Data[ch].Width );
+		    width = ( xscale)*(font->Data[ch].Width );
 		else
-		    width = FMUL( xscale, font->Desc.FontWidth );
+		    width = ( xscale)*(font->Desc.FontWidth );
 		if( width < 0 )	width = -width;
 		width += adjust;
 	    }
@@ -636,8 +632,8 @@ EndRender :
 }
 
 
-int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
-			fixnum xsize, fixnum ysize,
+int fnt_str(	int vp,	float xpos, float ypos, float angle,
+			float xsize, float ysize,
 			unsigned char *str, Font *font,
                         int (*render)(int, float *, int,
                                 int, int, int, int, float,
@@ -645,7 +641,7 @@ int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
 {
     static char
 	Parm[MAXPARM];
-    fixnum
+    float
 	aspect, fw, fh,
 	xscale, yscale,
 	hspace, vspace, wspace, extra,
@@ -668,19 +664,19 @@ int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
 
     sine = isin( angle );	cosine = icos( angle );
     rotsine = sine;		rotcosine = cosine;
-    slantsine = ITOF(0);	slantcosine = ITOF(1);
+    slantsine = 0.;	slantcosine = 1.;
 
-    xinc = -FMUL(ysize,sine);	yinc = FMUL(ysize,cosine);
+    xinc = -(ysize)*(sine);	yinc = (ysize)*(cosine);
     startx = xpos;		starty = ypos;
 
     fw = font->Desc.FontWidth;
     fh = font->Desc.FontTop - font->Desc.FontBot;
 
-    xscale = FDIV(xsize, fw );
-    yscale = FDIV(ysize, fh );
-    aspect = FDIV(xsize,ysize);
+    xscale = (xsize)/(fw );
+    yscale = (ysize)/(fh );
+    aspect = (xsize)/(ysize);
 
-    hspace = vspace = wspace = ITOF(0);
+    hspace = vspace = wspace = 0.;
 
     while( *str ) {
 	ch = *str++;
@@ -707,30 +703,30 @@ int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
 
 		case ID2('h','m') :
 		    /* Horizontal motion */
-		    width = DTOF( atof( Parm ) ) / 72;
-		    xpos += FMUL( width, cosine );
-		    ypos += FMUL( width, sine );
+		    width = ( atof( Parm ) ) / 72;
+		    xpos += ( width)*(cosine );
+		    ypos += ( width)*(sine );
 		    break;
 
 		case ID2('v','m') :
 		    /* Vertical motion */
-		    width = DTOF( atof( Parm ) ) / 72;
-		    xpos -= FMUL( width, sine );
-		    ypos -= FMUL( width, cosine );
+		    width = ( atof( Parm ) ) / 72;
+		    xpos -= ( width)*(sine );
+		    ypos -= ( width)*(cosine );
 		    break;
 
 		case ID2('r','o') :
 		    /* Rotate */
-		    rotangle = angle + DTOF( atof( Parm ) );
+		    rotangle = angle + ( atof( Parm ) );
 		    rotsine = isin(rotangle);
 		    rotcosine = icos(rotangle);
 		    break;
 
 		case ID2('s','l') :
 		    /* Slant */
-		    slantangle = DTOF( atof( Parm ) );
-		    if( slantangle < ITOF(-75) )	slantangle = ITOF(-75);
-		    if( slantangle > ITOF(75) )		slantangle = ITOF(75);
+		    slantangle = ( atof( Parm ) );
+		    if( slantangle < -75. )	slantangle = -75.;
+		    if( slantangle > 75. )		slantangle = 75.;
 		    slantsine = isin(slantangle);
 		    slantcosine = icos(slantangle);
 		    break;
@@ -743,8 +739,8 @@ int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
 		    font = NewFont->FontData;
 		    fw = font->Desc.FontWidth;
 		    fh = font->Desc.FontTop - font->Desc.FontBot;
-		    xscale = FDIV(xsize, fw );
-		    yscale = FDIV(ysize, fh );
+		    xscale = (xsize)/(fw );
+		    yscale = (ysize)/(fh );
 		    break;
 
 		case ID2('f','s') :
@@ -769,48 +765,48 @@ int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
 
 		case ID2('e','w') :
 		    /* Edge weight */
-		    _f_EdgeWidth = DTOF( atof( Parm) ) / 72;
+		    _f_EdgeWidth = ( atof( Parm) ) / 72;
 		    break;
 
 		case ID2('p','s') :
 		    /* Point size */
-		    ysize = DTOF( atof( Parm ) ) / 72;
-		    xsize = FMUL(ysize,aspect);
+		    ysize = ( atof( Parm ) ) / 72;
+		    xsize = (ysize)*(aspect);
 
-		    xinc = -FMUL(ysize,sine);
-		    yinc = FMUL(ysize,cosine);
+		    xinc = -(ysize)*(sine);
+		    yinc = (ysize)*(cosine);
 
-		    xscale = FDIV(xsize, fw);
-		    yscale = FDIV(ysize, fh);
+		    xscale = (xsize)/(fw);
+		    yscale = (ysize)/(fh);
 		    break;
 
 		case ID2('a','r') :
 		    /* Aspect ratio */
-		    aspect = DTOF( atof( Parm ) ) / 2;
-		    xsize = FMUL(ysize,aspect);
+		    aspect = ( atof( Parm ) ) / 2;
+		    xsize = (ysize)*(aspect);
 
-		    xinc = -FMUL(ysize,sine);
-		    yinc = FMUL(ysize,cosine);
+		    xinc = -(ysize)*(sine);
+		    yinc = (ysize)*(cosine);
 
-		    xscale = FDIV(xsize, fw);
-		    yscale = FDIV(ysize, fh);
+		    xscale = (xsize)/(fw);
+		    yscale = (ysize)/(fh);
 		    break;
 
 		case ID2('h','s') :
 		    /* Horizontal spacing */
-		    hspace = DTOF( atof( Parm ) ) / 72;
+		    hspace = ( atof( Parm ) ) / 72;
 		    break;
 
 		case ID2('v','s') :
 		    /* Vertical spacing */
-		    vspace = DTOF( atof( Parm ) ) / 72;
-		    xinc -= FMUL(vspace,sine);
-		    yinc += FMUL(vspace,cosine);
+		    vspace = ( atof( Parm ) ) / 72;
+		    xinc -= (vspace)*(sine);
+		    yinc += (vspace)*(cosine);
 		    break;
 
 		case ID2('w','s') :
 		    /* Word spacing */
-		    wspace = DTOF( atof( Parm ) ) / 72;
+		    wspace = ( atof( Parm ) ) / 72;
 		    break;
 		}
 
@@ -834,9 +830,9 @@ int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
 
 	ch -= 32;
 	if( font->Data[ch].NumPoints )
-	    width = FMUL( xscale, font->Data[ch].Width );
+	    width = ( xscale)*(font->Data[ch].Width );
 	else
-	    width = FMUL( xscale, font->Desc.FontWidth );
+	    width = ( xscale)*(font->Desc.FontWidth );
 
 	r = (*Renderer)( vp, ch, rotsine, rotcosine,
 			slantsine, slantcosine,
@@ -845,8 +841,8 @@ int fnt_str(	int vp,	fixnum xpos, fixnum ypos, fixnum angle,
 	if( r < 0 )	goto EndRender;
 
 	width += extra;
-	xpos += FMUL( width, cosine );
-	ypos += FMUL( width, sine );
+	xpos += ( width)*(cosine );
+	ypos += ( width)*(sine );
     }
 
 EndRender :
@@ -854,12 +850,12 @@ EndRender :
 }
 
 
-void fnt_bounds(	fixnum xpos, fixnum ypos, fixnum angle,
-			fixnum xscale, fixnum yscale,
+void fnt_bounds(	float xpos, float ypos, float angle,
+			float xscale, float yscale,
 			unsigned char *str, Font *font,
-			fixnum *Points )
+			float *Points )
 {
-    fixnum
+    float
 	tx, ty,
 	sine, cosine;
 
@@ -867,27 +863,27 @@ void fnt_bounds(	fixnum xpos, fixnum ypos, fixnum angle,
     _fnt_ymin = _fnt_ymax = ypos;
 
     Renderer = fnt_extent;
-    (void)fnt_str( 0, xpos, ypos, ITOF(0), xscale, yscale, str, font, 0 );
+    (void)fnt_str( 0, xpos, ypos, 0., xscale, yscale, str, font, 0 );
     Renderer = fnt_render;
 
     /* Order in points is: xmin ymin xmax ymin xmax ymax xmin ymax */
     sine = isin( angle );	cosine = icos( angle );
 
     tx = _fnt_xmin - xpos; ty = _fnt_ymin - ypos;
-    Points[0] = xpos + FMUL( tx, cosine ) - FMUL( ty, sine );
-    Points[1] = ypos + FMUL( ty, cosine ) + FMUL( tx, sine );
+    Points[0] = xpos + ( tx)*(cosine ) - ( ty)*(sine );
+    Points[1] = ypos + ( ty)*(cosine ) + ( tx)*(sine );
 
     tx = _fnt_xmax - xpos; ty = _fnt_ymin - ypos;
-    Points[2] = xpos + FMUL( tx, cosine ) - FMUL( ty, sine );
-    Points[3] = ypos + FMUL( ty, cosine ) + FMUL( tx, sine );
+    Points[2] = xpos + ( tx)*(cosine ) - ( ty)*(sine );
+    Points[3] = ypos + ( ty)*(cosine ) + ( tx)*(sine );
 
     tx = _fnt_xmax - xpos; ty = _fnt_ymax - ypos;
-    Points[4] = xpos + FMUL( tx, cosine ) - FMUL( ty, sine );
-    Points[5] = ypos + FMUL( ty, cosine ) + FMUL( tx, sine );
+    Points[4] = xpos + ( tx)*(cosine ) - ( ty)*(sine );
+    Points[5] = ypos + ( ty)*(cosine ) + ( tx)*(sine );
 
     tx = _fnt_xmin - xpos; ty = _fnt_ymax - ypos;
-    Points[6] = xpos + FMUL( tx, cosine ) - FMUL( ty, sine );
-    Points[7] = ypos + FMUL( ty, cosine ) + FMUL( tx, sine );
+    Points[6] = xpos + ( tx)*(cosine ) - ( ty)*(sine );
+    Points[7] = ypos + ( ty)*(cosine ) + ( tx)*(sine );
 }
 
 
@@ -901,7 +897,7 @@ static int fnt_read( FILE *f, Font *font )
 	i, n, ch, np;
     long
 	*LPoints;
-    fixnum
+    float
 	*Points;
 
     n = fread( (char *)&FORMchunk, sizeof(struct FORMstruct), 1, f );
@@ -947,7 +943,7 @@ static int fnt_read( FILE *f, Font *font )
 
 	    /* Read the points in the CHDF */
 	    LPoints = nalloc( 2*sizeof(long)*np );
-	    Points = (fixnum *)nalloc( 2*sizeof(fixnum)*np );
+	    Points = (float *)nalloc( 2*sizeof(float)*np );
 	    n = fread(	(char *)LPoints, 2*sizeof(long)*np, 1, f );
 	    if( n != 1 ) {
 		nfree( LPoints );

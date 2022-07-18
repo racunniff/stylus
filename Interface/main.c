@@ -79,7 +79,7 @@ void HandleEvent( int event, int mx, int my, int item )
     case CANCEL :
 	EndAction();	
 	if( !Proj )	break;
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	DoCommand( CANCEL, 0, 0, CurrGadget );
 	break;
@@ -546,7 +546,7 @@ void DoEditMenu( int Which, int MouseX, int MouseY )
 	if( !Proj->Selected )			break;
 	Val = ObjectModes.OH_FColor;
 	if( Proj->LinePatts[Val] )		FreeList(Proj->LinePatts[Val]);
-	Obj = CopyObject( Proj->Selected->SL_Object, ITOF(0), ITOF(0) );
+	Obj = CopyObject( Proj->Selected->SL_Object, 0., 0. );
 	if( CheckFillStyle( Obj ) ) {
 	    Error( "Can't have nested patterns", (char *)0 );
 	}
@@ -564,7 +564,7 @@ void DoEditMenu( int Which, int MouseX, int MouseY )
 	if( !Proj->LinePatts[Val] )			break;
 
 	/* Add the object to the object list */
-	Obj = CopyObject( Proj->LinePatts[Val], ITOF(0), ITOF(0) );
+	Obj = CopyObject( Proj->LinePatts[Val], 0., 0. );
 	Obj->OL_Header.OH_Layer = Proj->CurrLayer;
 	Obj->OL_Prev = Proj->LastList[Proj->CurrLayer];
 	Obj->OL_Next = 0;
@@ -658,7 +658,7 @@ void DoEditMenu( int Which, int MouseX, int MouseY )
 }
 
 
-static void NewZoom( fixnum X, fixnum Y, fixnum W, fixnum H )
+static void NewZoom( float X, float Y, float W, float H )
 {
     if( Proj->P_XMIN < Proj->P_XMAX ) {
 	if( Proj->P_YMIN < Proj->P_YMAX ) {
@@ -684,11 +684,11 @@ void DoMViewMenu( int Which )
 {
     static char
 	Request[80];
-    PVFLOAT
+    float
 	Temp;
     double
 	atof();
-    fixnum
+    float
 	W, H, G,
 	X, Y,
 	WW, HH;
@@ -724,28 +724,28 @@ void DoMViewMenu( int Which )
 	WindowUnits( &W, &H );
 	WW = Proj->P_XMAX - Proj->P_XMIN;
 	if( WW < 0 )	WW = -WW;
-	G = FDIV(WW,W);		/* Expansion factor */
-	NewZoom( Proj->P_XMIN, Proj->P_YMIN, WW, FMUL(G,H) );
+	G = (WW)/(W);		/* Expansion factor */
+	NewZoom( Proj->P_XMIN, Proj->P_YMIN, WW, (G)*(H) );
 	break;
     case VM_HEIGHT :
 	WindowUnits( &W, &H );
 	HH = Proj->P_YMAX - Proj->P_YMIN;
 	if( HH < 0 )	HH = -HH;
-	G = FDIV(HH,H);		/* Expansion factor */
-	NewZoom( Proj->P_XMIN, Proj->P_YMIN, FMUL(G,W), HH );
+	G = (HH)/(H);		/* Expansion factor */
+	NewZoom( Proj->P_XMIN, Proj->P_YMIN, (G)*(W), HH );
 	break;
     case VM_VARIABLE :
 	if( !GetString( "Zoom percent:", "OK", "Cancel", Request, 80 ) ) {
 	    break;
 	}
-	G = DTOF(atof(Request) / 100.0);
-	if( (G < EPSILON) || (G > ITOF(1600)) )	break;
+	G = (atof(Request) / 100.0);
+	if( (G < EPSILON) || (G > 1600.) )	break;
 
-	WW = FDIV((Proj->P_XMAX - Proj->P_XMIN),G);
-	HH = FDIV((Proj->P_YMAX - Proj->P_YMIN),G);
+	WW = (Proj->P_XMAX - Proj->P_XMIN) / G;
+	HH = (Proj->P_YMAX - Proj->P_YMIN) / G;
 	if( WW < 0 )	WW = -WW;
 	if( HH < 0 )	HH = -HH;
-	if( G > ITOF(1) ) {
+	if( G > 1. ) {
 	    /* Zoom in... */
 	    X = (Proj->P_XMAX + Proj->P_XMIN) / 2;
 	    Y = (Proj->P_YMAX + Proj->P_YMIN) / 2;
@@ -769,7 +769,7 @@ void DoMViewMenu( int Which )
     case VM_GRID :
 	G = ExtUnits( Proj->Units, Proj->GridSize );
 
-	(void)sprintf( Request, G_FORMAT, FTOD(G) );
+	(void)sprintf( Request, G_FORMAT, (G) );
 	if( GetString( "Grid size:", "OK", "Cancel", Request, 80 ) ) {
 	    Temp = atof( Request );
 	    if( Temp < (1.0/1024.0) ) {
@@ -891,7 +891,7 @@ void DoObjectMenu( int Which )
 {
     ObjectList
 	Obj;
-    fixnum
+    float
 	TY;
     int
 	i;
@@ -936,12 +936,12 @@ void DoObjectMenu( int Which )
 	switch( Obj->OL_Header.OH_Kind ) {
 	case O_TEXT :
 	    TY = ExtUnits( U_PICA, Obj->OL_Data.O_Text->T_YSize );
-	    TextPointSize = 0.5 + 12*FTOD(TY);
+	    TextPointSize = 0.5 + 12*(TY);
 	    CurrFont = Obj->OL_Data.O_Text->T_Font;
 	    break;
 	case O_TEXTPATH :
 	    TY = ExtUnits( U_PICA, Obj->OL_Data.O_TextPath->T_YSize );
-	    TextPointSize = 0.5 + 12*FTOD(TY);
+	    TextPointSize = 0.5 + 12*(TY);
 	    CurrFont = Obj->OL_Data.O_TextPath->T_Font;
 	    break;
 	}
@@ -1115,7 +1115,7 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( FTOI(Repeat) >= 0 ) {
+	if( (int)rintf(Repeat) >= 0 ) {
 	    ObjectModes.OH_Weight = IntUnits( U_PICA, Repeat ) / 12.0;
 	}
 	if( Obj ) {
@@ -1124,7 +1124,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1136,8 +1136,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) <= 3) )
-	    ObjectModes.OH_EJoin = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) <= 3) )
+	    ObjectModes.OH_EJoin = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EJoin = (ObjectModes.OH_EJoin + 1) % 4;
 	if( Obj ) {
@@ -1147,7 +1147,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1157,8 +1157,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) <= 3) )
-	    ObjectModes.OH_EJoin = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) <= 3) )
+	    ObjectModes.OH_EJoin = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EJoin = (ObjectModes.OH_EJoin + 3) % 4;
 	if( Obj ) {
@@ -1168,7 +1168,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1178,8 +1178,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= F_NONE) && (FTOI(Repeat) <= F_GRADIENT) )
-	    ObjectModes.OH_FStyle = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= F_NONE) && ((int)rintf(Repeat) <= F_GRADIENT) )
+	    ObjectModes.OH_FStyle = (int)rintf(Repeat);
 	else {
 	    switch( ObjectModes.OH_FStyle ) {
 	    case F_NONE :	ObjectModes.OH_FStyle = F_COLOR;	break;
@@ -1204,7 +1204,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1214,8 +1214,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= F_NONE) && (FTOI(Repeat) <= F_GRADIENT) )
-	    ObjectModes.OH_FStyle = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= F_NONE) && ((int)rintf(Repeat) <= F_GRADIENT) )
+	    ObjectModes.OH_FStyle = (int)rintf(Repeat);
 	else {
 	    switch( ObjectModes.OH_FStyle ) {
 	    case F_NONE :	ObjectModes.OH_FStyle = F_GRADIENT;	break;
@@ -1240,7 +1240,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1250,8 +1250,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) <= 5) )
-	    ObjectModes.OH_EStyle = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) <= 5) )
+	    ObjectModes.OH_EStyle = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EStyle = (ObjectModes.OH_EStyle + 1) % 5;
 	if( Obj ) {
@@ -1260,7 +1260,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
     case KM_PREVEDGE :
@@ -1269,8 +1269,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) <= 5) )
-	    ObjectModes.OH_EStyle = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) <= 5) )
+	    ObjectModes.OH_EStyle = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EStyle = (ObjectModes.OH_EStyle + 4) % 5;
 	if( Obj ) {
@@ -1279,7 +1279,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1291,20 +1291,20 @@ void DoKeyMenu( int Which )
 	}
 	switch( ObjectModes.OH_FStyle ) {
 	case F_COLOR :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_RGB) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_RGB) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor=(ObjectModes.OH_FColor+1) % NUM_RGB;
 	    break;
 	case F_PATTERN :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_PATT) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_PATT) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor=(ObjectModes.OH_FColor+1) % NUM_PATT;
 	    break;
 	case F_GRADIENT :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < Proj->NumGrads) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < Proj->NumGrads) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor=(ObjectModes.OH_FColor+1)%Proj->NumGrads;
 	    break;
@@ -1315,7 +1315,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
     case KM_PREVFVAL :
@@ -1326,22 +1326,22 @@ void DoKeyMenu( int Which )
 	}
 	switch( ObjectModes.OH_FStyle ) {
 	case F_COLOR :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_RGB) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_RGB) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor =
 				(ObjectModes.OH_FColor+NUM_RGB-1) % NUM_RGB;
 	    break;
 	case F_PATTERN :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_PATT) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_PATT) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor = (ObjectModes.OH_FColor+NUM_PATT-1)
 						% NUM_PATT;
 	    break;
 	case F_GRADIENT :
-	    if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < Proj->NumGrads) )
-		ObjectModes.OH_FColor = FTOI(Repeat);
+	    if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < Proj->NumGrads) )
+		ObjectModes.OH_FColor = (int)rintf(Repeat);
 	    else
 		ObjectModes.OH_FColor=
 		(ObjectModes.OH_FColor+Proj->NumGrads-1)%Proj->NumGrads;
@@ -1352,7 +1352,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
 
@@ -1362,8 +1362,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_RGB) )
-	    ObjectModes.OH_EColor = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_RGB) )
+	    ObjectModes.OH_EColor = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EColor = (ObjectModes.OH_EColor + 1) % NUM_RGB;
 	if( Obj ) {
@@ -1372,7 +1372,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
     case KM_PREVEVAL :
@@ -1381,8 +1381,8 @@ void DoKeyMenu( int Which )
 	    Hdr = ObjectModes;
 	    ObjectModes = Obj->OL_Header;
 	}
-	if( (FTOI(Repeat) >= 0) && (FTOI(Repeat) < NUM_RGB) )
-	    ObjectModes.OH_EColor = FTOI(Repeat);
+	if( ((int)rintf(Repeat) >= 0) && ((int)rintf(Repeat) < NUM_RGB) )
+	    ObjectModes.OH_EColor = (int)rintf(Repeat);
 	else
 	    ObjectModes.OH_EColor =
 			(ObjectModes.OH_EColor+NUM_RGB-1) % NUM_RGB;
@@ -1392,7 +1392,7 @@ void DoKeyMenu( int Which )
 	    Repair();
 	    ObjectModes = Hdr;
 	}
-	Repeat = ITOF(-2);
+	Repeat = -2.;
 	UpdateStatus();
 	break;
     }

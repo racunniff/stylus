@@ -65,13 +65,13 @@ static float PolyPerimeter( float *Poly, int NumPts )
     /* Get length of last line segment */
     dx = Poly[0] - Poly[NumPts];
     dy = Poly[1] - Poly[NumPts+1];
-    Res = sqrt( dx*dx + dy*dy );
+    Res = sqrtf( dx*dx + dy*dy );
 
     /* Add lengths of other line segments */
     for( i = 0; i < NumPts; i += 2 ) {
 	dx = Poly[i+2] - Poly[i];
 	dy = Poly[i+3] - Poly[i+1];
-	Res += sqrt( dx*dx + dy*dy );
+	Res += sqrtf( dx*dx + dy*dy );
     }
 
     /* All done! */
@@ -180,7 +180,7 @@ static void Centerline(	float *Poly, int NPoints,	/* The polygon */
 
     /* Initial line width */
     DelX = PBX - PAX; DelY = PBY - PAY;
-    Width = sqrt(DelX*DelX+DelY*DelY);
+    Width = sqrtf(DelX*DelX+DelY*DelY);
     if( Width <= FUDGE )	Width = 1.0;
     BranchWidth = Width;
     D0 = Width;
@@ -188,12 +188,12 @@ static void Centerline(	float *Poly, int NPoints,	/* The polygon */
 
     /* Initialize parametric increments */
     DelX = PCX - PAX; DelY = PCY - PAY;
-    D1 = sqrt(DelX*DelX+DelY*DelY);
+    D1 = sqrtf(DelX*DelX+DelY*DelY);
     if( D1 < 1.0 )	AInc = 1.0;
     else		AInc = 1.0 / (int)D1;
 
     DelX = PDX - PBX; DelY = PDY - PBY;
-    D1 = sqrt(DelX*DelX+DelY*DelY);
+    D1 = sqrtf(DelX*DelX+DelY*DelY);
     if( D1 < 1.0 )	BInc = 1.0;
     else		BInc = 1.0 / (int)D1;
 
@@ -225,11 +225,11 @@ static void Centerline(	float *Poly, int NPoints,	/* The polygon */
 
 	IncA = IncB = 0;
 	DelX = AX - DX;	DelY = AY - DY;
-	D1 = sqrt( DelX*DelX + DelY*DelY );
+	D1 = sqrtf( DelX*DelX + DelY*DelY );
 	DelX = BX - CX;	DelY = BY - CY;
-	D2 = sqrt( DelX*DelX + DelY*DelY );
+	D2 = sqrtf( DelX*DelX + DelY*DelY );
 	DelX = CX - DX;	DelY = CY - DY;
-	D3 = sqrt( DelX*DelX + DelY*DelY );
+	D3 = sqrtf( DelX*DelX + DelY*DelY );
 
 	if( fabs(D1-D2) < FUDGE ) {
 	    /* Diagonal is equal; advance both A and B */
@@ -280,7 +280,7 @@ static void Centerline(	float *Poly, int NPoints,	/* The polygon */
 		PCX = Poly[CurrC];	PCY = Poly[CurrC+1];
 		/* Initialize increments */
 		DelX = PCX - PAX;	DelY = PCY - PAY;
-		D1 = sqrt( DelX*DelX + DelY*DelY );
+		D1 = sqrtf( DelX*DelX + DelY*DelY );
 		if( D1 < 1.0 )		AInc = 1.0;
 		else			AInc = 1.0 / (int)D1;
 		TC = 0.0;
@@ -301,7 +301,7 @@ static void Centerline(	float *Poly, int NPoints,	/* The polygon */
 		PDX = Poly[CurrD];	PDY = Poly[CurrD+1];
 		/* Initialize increments */
 		DelX = PDX - PBX;	DelY = PDY - PBY;
-		D1 = sqrt( DelX*DelX + DelY*DelY );
+		D1 = sqrtf( DelX*DelX + DelY*DelY );
 		if( D1 < 1.0 )		BInc = 1.0;
 		else			BInc = 1.0 / (int)D1;
 		TD = 0.0;
@@ -487,7 +487,7 @@ static int FindBranch( int *A, int *B, struct PolyHole **Res )
 
 	    /* Get the de-rotation angle */
 	    d1 = nix - ix;	d2 = niy - iy;
-	    d3 = sqrt( d1*d1 + d2*d2 );
+	    d3 = sqrtf( d1*d1 + d2*d2 );
 	    sina = -d2 / d3;	cosa = d1 / d3;
 
 	    /* Get rotated segment */
@@ -609,7 +609,7 @@ static int FindBranch( int *A, int *B, struct PolyHole **Res )
 
 	/* Get the de-rotation angle */
 	d1 = nix - ix;	d2 = niy - iy;
-	d3 = sqrt( d1*d1 + d2*d2 );
+	d3 = sqrtf( d1*d1 + d2*d2 );
 	sina = -d2 / d3;	cosa = d1 / d3;
 
 	/* Get rotated segments */

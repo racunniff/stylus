@@ -24,12 +24,12 @@
 /* TBD: Protos... */
 void geta4( void );
 
-#define INTERP( A1, A2, U )	FADD( A1, FMUL( FSUB( A2, A1 ), U ) )
+#define INTERP( A1, A2, U )	(A1 + (A2 - A1) * U)
 #define INDEX( M, I, J )	((M)[5*(I)+(J)])
-#define ALPHA			DTOF(0.5522847498308)		/* Magic */
+#define ALPHA			0.5522847498308		/* Magic */
 
 typedef struct {
-    fixnum	x, y;
+    float	x, y;
 } XYPoint;
 
 static void ind_free( void **ptr )
@@ -48,10 +48,10 @@ static int
     Overflow;
 
 static int CloseEnough(	XYPoint *p000, XYPoint *p001,
-			XYPoint *p011, XYPoint *p111, fixnum CurveFlat )
+			XYPoint *p011, XYPoint *p111, float CurveFlat )
 {
 #ifdef TRIANGLE_METHOD
-    fixnum
+    float
 	delta1, delta2;
 
 #ifdef DO_STACK_CHECK
@@ -61,23 +61,19 @@ static int CloseEnough(	XYPoint *p000, XYPoint *p001,
     }
 #endif
 
-    delta1 =	(FMUL(p001->x, p011->y) - FMUL(p001->y, p011->x)) -
-		(FMUL(p000->x, p011->y) - FMUL(p000->y, p011->x)) +
-		(FMUL(p000->x, p001->y) - FMUL(p000->y, p001->x));
+    delta1 =	((p001->x)*(p011->y) - (p001->y)*(p011->x)) -
+		((p000->x)*(p011->y) - (p000->y)*(p011->x)) +
+		((p000->x)*(p001->y) - (p000->y)*(p001->x));
     if( delta1 < 0 )	delta1 = -delta1;
 
-    delta2 =	(FMUL(p111->x, p011->y) - FMUL(p111->y, p011->x)) -
-		(FMUL(p000->x, p011->y) - FMUL(p000->y, p011->x)) +
-		(FMUL(p000->x, p111->y) - FMUL(p000->y, p111->x));
+    delta2 =	((p111->x)*(p011->y) - (p111->y)*(p011->x)) -
+		((p000->x)*(p011->y) - (p000->y)*(p011->x)) +
+		((p000->x)*(p111->y) - (p000->y)*(p111->x));
     if( delta2 < 0 )	delta2 = -delta2;
 
     return (delta1 + delta2) < CurveFlat;
 #else
-#ifndef F881
-    double
-	sqrt();
-#endif
-    fixnum
+    float
 	d1x, d1y, d2x, d2y, d3x, d3y,
 	l1, l2, l3;
 
@@ -93,9 +89,9 @@ static int CloseEnough(	XYPoint *p000, XYPoint *p001,
     d1x = p000->x - p001->x;	d1y = p000->y - p001->y;
     d2x = p001->x - p011->x;	d2y = p001->y - p011->y;
     d3x = p011->x - p111->x;	d3y = p011->y - p111->y;
-    l1 = FMUL(d1x,d1x) + FMUL(d1y,d1y);
-    l2 = FMUL(d2x,d2x) + FMUL(d2y,d2y);
-    l3 = FMUL(d3x,d3x) + FMUL(d3y,d3y);
+    l1 = (d1x)*(d1x) + (d1y)*(d1y);
+    l2 = (d2x)*(d2x) + (d2y)*(d2y);
+    l3 = (d3x)*(d3x) + (d3y)*(d3y);
 
     if( l1 < CurveFlat ) {
 	if( l2 < CurveFlat )	return 1;
@@ -113,12 +109,12 @@ static int CloseEnough(	XYPoint *p000, XYPoint *p001,
 
 static int RecurseBez(	XYPoint *p000, XYPoint *p001,
 			XYPoint *p011, XYPoint *p111,
-			fixnum *PPoints, fixnum CurveFlat )
+			float *PPoints, float CurveFlat )
 {
     XYPoint
 	p00t, p0t1, pt11,
 	p0tt, ptt1, pttt;
-    fixnum
+    float
 	t, t1, incr;
     int
 	n1, n2, n, i;
@@ -126,21 +122,21 @@ static int RecurseBez(	XYPoint *p000, XYPoint *p001,
     if( CloseEnough( p000, p001, p011, p111, CurveFlat ) ) {
 	/* Don't recurse if the trap is close enough to a straight line */
 	n = 0;
-	incr = DTOF( 1.0 / NumInterp );
+	incr = ( 1.0 / NumInterp );
 	for( t = 0, i = 0; i < NumInterp; i++, t += incr ) {
-	    t1 = ITOF(1) - t;
-	    p00t.x = FMUL(t1,p000->x) + FMUL(t,p001->x);
-	    p00t.y = FMUL(t1,p000->y) + FMUL(t,p001->y);
-	    p0t1.x = FMUL(t1,p001->x) + FMUL(t,p011->x);
-	    p0t1.y = FMUL(t1,p001->y) + FMUL(t,p011->y);
-	    pt11.x = FMUL(t1,p011->x) + FMUL(t,p111->x);
-	    pt11.y = FMUL(t1,p011->y) + FMUL(t,p111->y);
-	    p0tt.x = FMUL(t1,p00t.x) + FMUL(t,p0t1.x);
-	    p0tt.y = FMUL(t1,p00t.y) + FMUL(t,p0t1.y);
-	    ptt1.x = FMUL(t1,p0t1.x) + FMUL(t,pt11.x);
-	    ptt1.y = FMUL(t1,p0t1.y) + FMUL(t,pt11.y);
-	    pttt.x = FMUL(t1,p0tt.x) + FMUL(t,ptt1.x);
-	    pttt.y = FMUL(t1,p0tt.y) + FMUL(t,ptt1.y);
+	    t1 = 1. - t;
+	    p00t.x = (t1)*(p000->x) + (t)*(p001->x);
+	    p00t.y = (t1)*(p000->y) + (t)*(p001->y);
+	    p0t1.x = (t1)*(p001->x) + (t)*(p011->x);
+	    p0t1.y = (t1)*(p001->y) + (t)*(p011->y);
+	    pt11.x = (t1)*(p011->x) + (t)*(p111->x);
+	    pt11.y = (t1)*(p011->y) + (t)*(p111->y);
+	    p0tt.x = (t1)*(p00t.x) + (t)*(p0t1.x);
+	    p0tt.y = (t1)*(p00t.y) + (t)*(p0t1.y);
+	    ptt1.x = (t1)*(p0t1.x) + (t)*(pt11.x);
+	    ptt1.y = (t1)*(p0t1.y) + (t)*(pt11.y);
+	    pttt.x = (t1)*(p0tt.x) + (t)*(ptt1.x);
+	    pttt.y = (t1)*(p0tt.y) + (t)*(ptt1.y);
 	    if( (pttt.x != PPoints[-2]) || (pttt.y != PPoints[-1]) ) {
 		*PPoints++ = pttt.x;	*PPoints++ = pttt.y;
 		n++;
@@ -167,31 +163,31 @@ static int RecurseBez(	XYPoint *p000, XYPoint *p001,
 }
 
 
-void _vp_deboor( fixnum *Bez, fixnum t, fixnum *x, fixnum *y )
+void _vp_deboor( float *Bez, float t, float *x, float *y )
 {
-    fixnum
+    float
 	t1,
 	p00t, p01t, p11t,
 	p0tt, p1tt;
 
-    t1 = ITOF(1) - t;
-    p00t = FMUL(t1,Bez[0]) + FMUL(t,Bez[2]);
-    p01t = FMUL(t1,Bez[2]) + FMUL(t,Bez[4]);
-    p11t = FMUL(t1,Bez[4]) + FMUL(t,Bez[6]);
-    p0tt = FMUL(t1,p00t)   + FMUL(t,p01t);
-    p1tt = FMUL(t1,p01t)   + FMUL(t,p11t);
-    *x   = FMUL(t1,p0tt)   + FMUL(t,p1tt);
+    t1 = 1. - t;
+    p00t = (t1)*(Bez[0]) + (t)*(Bez[2]);
+    p01t = (t1)*(Bez[2]) + (t)*(Bez[4]);
+    p11t = (t1)*(Bez[4]) + (t)*(Bez[6]);
+    p0tt = (t1)*(p00t)   + (t)*(p01t);
+    p1tt = (t1)*(p01t)   + (t)*(p11t);
+    *x   = (t1)*(p0tt)   + (t)*(p1tt);
 
-    p00t = FMUL(t1,Bez[1]) + FMUL(t,Bez[3]);
-    p01t = FMUL(t1,Bez[3]) + FMUL(t,Bez[5]);
-    p11t = FMUL(t1,Bez[5]) + FMUL(t,Bez[7]);
-    p0tt = FMUL(t1,p00t)   + FMUL(t,p01t);
-    p1tt = FMUL(t1,p01t)   + FMUL(t,p11t);
-    *y   = FMUL(t1,p0tt)   + FMUL(t,p1tt);
+    p00t = (t1)*(Bez[1]) + (t)*(Bez[3]);
+    p01t = (t1)*(Bez[3]) + (t)*(Bez[5]);
+    p11t = (t1)*(Bez[5]) + (t)*(Bez[7]);
+    p0tt = (t1)*(p00t)   + (t)*(p01t);
+    p1tt = (t1)*(p01t)   + (t)*(p11t);
+    *y   = (t1)*(p0tt)   + (t)*(p1tt);
 }
 
 
-static int Bezier( fixnum *BPoints, fixnum *PPoints, fixnum CurveFlat )
+static int Bezier( float *BPoints, float *PPoints, float CurveFlat )
 {
     XYPoint
 	p000, p001, p011, p111;
@@ -207,7 +203,7 @@ static int Bezier( fixnum *BPoints, fixnum *PPoints, fixnum CurveFlat )
 
 
 static int RecurseFit(	XYPoint *p000, XYPoint *p001,
-			XYPoint *p011, XYPoint *p111, fixnum CurveFlat )
+			XYPoint *p011, XYPoint *p111, float CurveFlat )
 {
     XYPoint
 	p00t, p0t1, pt11,
@@ -237,7 +233,7 @@ static int RecurseFit(	XYPoint *p000, XYPoint *p001,
 }
 
 
-static int FindFit( fixnum *DeBoor, fixnum CurveFlat )
+static int FindFit( float *DeBoor, float CurveFlat )
 {
     int
 	n;
@@ -254,102 +250,99 @@ static int FindFit( fixnum *DeBoor, fixnum CurveFlat )
 }
 
 
-static void FindCurveFlat( int vp, fixnum *CurveFlat )
+static void FindCurveFlat( int vp, float *CurveFlat )
 {
-    fixnum
+    float
 	X, Y1, Y2;
 
     if( !SplinePixels )	return;
 
     vp_gtov( vp, 0, 0, &X, &Y1 ); vp_gtov( vp, 0, SplinePixels, &X, &Y2 );
     Y2 -= Y1;
-    *CurveFlat = FMUL(Y2,Y2);
-#ifdef FIXPT
-    if( *CurveFlat < 2 )	*CurveFlat = 2;
-#endif
+    *CurveFlat = (Y2)*(Y2);
 }
 
 
-static void Forward( fixnum *Mat, int Num, fixnum *XVec, fixnum *YVec )
+static void Forward( float *Mat, int Num, float *XVec, float *YVec )
 {
     int
 	I;
-    fixnum
+    float
 	Ratio;
 
     for( I = 0; I < Num - 2; I++ ) {
 	/* Fill up the band and the last column */
-	Ratio = FDIV( INDEX( Mat, I+1, 1 ), INDEX( Mat, I, 2 ) );
-	INDEX( Mat, I+1, 1 ) = ITOF(0);
+	Ratio = INDEX( Mat, I+1, 1 ) / INDEX( Mat, I, 2 );
+	INDEX( Mat, I+1, 1 ) = 0.;
 	INDEX( Mat, I+1, 2 ) =		INDEX( Mat, I+1, 2 )
-				-	FMUL( Ratio, INDEX( Mat, I, 3 ) );
+				-	Ratio*INDEX( Mat, I, 3 );
 	INDEX( Mat, I+1, 4 ) =		INDEX( Mat, I+1, 4 )
-				-	FMUL( Ratio, INDEX( Mat, I, 4 ) );
-	XVec[ I+1 ] = FSUB( XVec[ I+1 ], FMUL( Ratio, XVec[ I ] ) );
-	YVec[ I+1 ] = FSUB( YVec[ I+1 ], FMUL( Ratio, YVec[ I ] ) );
+				-	Ratio*INDEX( Mat, I, 4 );
+	XVec[ I+1 ] = XVec[ I+1 ] - ( Ratio)*(XVec[ I ] );
+	YVec[ I+1 ] = YVec[ I+1 ] - ( Ratio)*(YVec[ I ] );
 
 	/* Fix the last row */
-	Ratio = FDIV( INDEX( Mat, I, 0 ), INDEX( Mat, I, 2 ) );
-	INDEX( Mat, I, 0 ) = ITOF(0);
+	Ratio = INDEX( Mat, I, 0 ) / INDEX( Mat, I, 2 );
+	INDEX( Mat, I, 0 ) = 0.;
 	INDEX( Mat, I+1, 0 ) =		INDEX( Mat, I+1, 0 )
-				-	FMUL( Ratio, INDEX( Mat, I, 3 ) );
+				-	Ratio*INDEX( Mat, I, 3 );
 	INDEX( Mat, Num-1, 0 ) = 	INDEX( Mat, Num-1, 0 )
-				-	FMUL( Ratio, INDEX( Mat, I, 4 ) );
-	XVec[ Num - 1 ] = FSUB( XVec[ Num-1 ], FMUL( Ratio, XVec[ I ] ) );
-	YVec[ Num - 1 ] = FSUB( YVec[ Num-1 ], FMUL( Ratio, YVec[ I ] ) );
+				-	Ratio*INDEX( Mat, I, 4 );
+	XVec[ Num - 1 ] = XVec[ Num-1 ] - ( Ratio)*(XVec[ I ] );
+	YVec[ Num - 1 ] = YVec[ Num-1 ] - ( Ratio)*(YVec[ I ] );
     }
 
     /* Fix the last number in the last column */
-    Ratio = FDIV( INDEX( Mat, Num-2, 0 ), INDEX( Mat, Num-2, 2 ) );
-    INDEX( Mat, Num-2, 0 ) = ITOF(0);
+    Ratio = INDEX( Mat, Num-2, 0 ) / INDEX( Mat, Num-2, 2 );
+    INDEX( Mat, Num-2, 0 ) = 0.;
     INDEX( Mat, Num-1, 0 ) =		INDEX( Mat, Num-1, 0 )
-				-	FMUL( Ratio, INDEX( Mat, Num-2, 4 ) );
-    XVec[ Num - 1 ] = FSUB( XVec[ Num-1 ], FMUL( Ratio, XVec[ Num-2 ] ) );
-    YVec[ Num - 1 ] = FSUB( YVec[ Num-1 ], FMUL( Ratio, YVec[ Num-2 ] ) );
+				-	Ratio*INDEX( Mat, Num-2, 4 );
+    XVec[ Num - 1 ] = XVec[ Num-1 ] - ( Ratio)*(XVec[ Num-2 ] );
+    YVec[ Num - 1 ] = YVec[ Num-1 ] - ( Ratio)*(YVec[ Num-2 ] );
 }
 
 
-static void Backward(	fixnum *Mat, int Num,
-			fixnum *XVec, fixnum *YVec,
-			fixnum *XRes, fixnum *YRes )
+static void Backward(	float *Mat, int Num,
+			float *XVec, float *YVec,
+			float *XRes, float *YRes )
 {
-    fixnum
+    float
 	Sum;
     int
 	I;
 
-    XRes[ Num - 1 ] = FDIV( XVec[ Num - 1 ], INDEX( Mat, Num-1, 0 ) );
-    YRes[ Num - 1 ] = FDIV( YVec[ Num - 1 ], INDEX( Mat, Num-1, 0 ) );
+    XRes[ Num - 1 ] = XVec[ Num - 1 ] / INDEX( Mat, Num-1, 0 );
+    YRes[ Num - 1 ] = YVec[ Num - 1 ] / INDEX( Mat, Num-1, 0 );
 
     for( I = Num - 2; I >= 0; I-- ) {
-	Sum = FMUL( XRes[ Num - 1 ], INDEX( Mat, I, 4 ) );
-	Sum = FADD( Sum, FMUL( XRes[ I + 1 ], INDEX( Mat, I, 3 ) ) );
-	XRes[ I ] = FDIV( FSUB(XVec[ I ], Sum), INDEX( Mat, I, 2 ) );
+	Sum  = XRes[Num - 1] * INDEX( Mat, I, 4 );
+	Sum += XRes[I + 1] * INDEX( Mat, I, 3 );
+	XRes[ I ] = (XVec[ I ] - Sum) / INDEX(Mat, I, 2);
 
-	Sum = FMUL( YRes[ Num - 1 ], INDEX( Mat, I, 4 ) );
-	Sum = FADD( Sum, FMUL( YRes[ I + 1 ], INDEX( Mat, I, 3 ) ) );
-	YRes[ I ] = FDIV( FSUB(YVec[ I ], Sum), INDEX( Mat, I, 2 ) );
+	Sum  = YRes[Num - 1] * INDEX( Mat, I, 4 );
+	Sum += YRes[I + 1] * INDEX( Mat, I, 3 );
+	YRes[ I ] = (YVec[ I ] - Sum) / INDEX(Mat, I, 2);
     }
 }
 
 
-static int CalcOpen( fixnum *Joints, int Count, fixnum *BPoints )
+static int CalcOpen( float *Joints, int Count, float *BPoints )
 {
     int
 	I, N;
-    fixnum
+    float
 	*XVec, *YVec,
 	*XRes, *YRes,
 	*Mat;
 
-    XVec = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    YVec = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    XRes = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    YRes = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    Mat = (fixnum *)nalloc( (unsigned)((Count+5) * 5 * sizeof( fixnum )) );
-    if(		(XRes == (fixnum *)0) || (YRes == (fixnum *)0)	||
-		(XVec == (fixnum *)0) || (YRes == (fixnum *)0)	||
-		(Mat == (fixnum *)0) )
+    XVec = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    YVec = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    XRes = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    YRes = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    Mat = (float *)nalloc( (unsigned)((Count+5) * 5 * sizeof( float )) );
+    if(		(XRes == (float *)0) || (YRes == (float *)0)	||
+		(XVec == (float *)0) || (YRes == (float *)0)	||
+		(Mat == (float *)0) )
     {
 	ind_free( (void **)&XVec );	ind_free( (void **)&YVec );
 	ind_free( (void **)&XRes );	ind_free( (void **)&YRes );
@@ -359,29 +352,29 @@ static int CalcOpen( fixnum *Joints, int Count, fixnum *BPoints )
     }
 
     for( I = 0; I < Count; I++ ) {
-	XVec[ I ] = FMUL( ITOF(6), Joints[ 2 * I ] );
-	YVec[ I ] = FMUL( ITOF(6), Joints[ 2 * I + 1 ] );
+	XVec[ I ] = ( 6.)*(Joints[ 2 * I ] );
+	YVec[ I ] = ( 6.)*(Joints[ 2 * I + 1 ] );
     }
 
     for( I = 1; I < Count - 1; I++ ) {
-	INDEX( Mat, I, 1 ) = ITOF(1);
-	INDEX( Mat, I, 2 ) = ITOF(4);
-	INDEX( Mat, I, 3 ) = ITOF(1);
+	INDEX( Mat, I, 1 ) = 1.;
+	INDEX( Mat, I, 2 ) = 4.;
+	INDEX( Mat, I, 3 ) = 1.;
     }
-    INDEX( Mat,0,1 ) = ITOF(0);
-    INDEX( Mat,0,2 ) = ITOF(6);
-    INDEX( Mat,0,3 ) = ITOF(0);
-    INDEX( Mat, Count-2, 3 ) = ITOF(0);
+    INDEX( Mat,0,1 ) = 0.;
+    INDEX( Mat,0,2 ) = 6.;
+    INDEX( Mat,0,3 ) = 0.;
+    INDEX( Mat, Count-2, 3 ) = 0.;
 
     for( I = 0; I < Count - 2; I++ ) {
-	INDEX( Mat, I, 4 ) = ITOF(0);
+	INDEX( Mat, I, 4 ) = 0.;
     }
-    INDEX( Mat, Count-2, 4 ) = ITOF(1);
+    INDEX( Mat, Count-2, 4 ) = 1.;
 
     for( I = 0; I < Count - 1; I++ ) {
-	INDEX( Mat, I, 0 ) = ITOF(0);
+	INDEX( Mat, I, 0 ) = 0.;
     }
-    INDEX( Mat, Count-1, 0 ) = ITOF(6);
+    INDEX( Mat, Count-1, 0 ) = 6.;
 
     Forward( Mat, Count, XVec, YVec );
     Backward( Mat, Count, XVec, YVec, XRes, YRes );
@@ -391,10 +384,10 @@ static int CalcOpen( fixnum *Joints, int Count, fixnum *BPoints )
 	SET_FLG( BPoints, N/2, IND_SPLINE );
 	BPoints[ N+2 ] = Joints[ I*2 ];
 	BPoints[ N+3 ] = Joints[ I*2 + 1 ];
-	BPoints[ N+4 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], DTOF(0.3333) );
-	BPoints[ N+5 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], DTOF(0.3333) );
-	BPoints[ N+6 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], DTOF(0.6667) );
-	BPoints[ N+7 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], DTOF(0.6667) );
+	BPoints[ N+4 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], 0.3333 );
+	BPoints[ N+5 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], 0.3333 );
+	BPoints[ N+6 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], 0.6667 );
+	BPoints[ N+7 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], 0.6667 );
 	BPoints[ N+8 ] = Joints[ I*2 + 2 ];
 	BPoints[ N+9 ] = Joints[ I*2 + 3 ];
     }
@@ -407,23 +400,23 @@ static int CalcOpen( fixnum *Joints, int Count, fixnum *BPoints )
 }
 
 
-static int CalcClosed( fixnum *Joints, int Count, fixnum *BPoints )
+static int CalcClosed( float *Joints, int Count, float *BPoints )
 {
     int
 	I, N;
-    fixnum
+    float
 	*XVec, *YVec,
 	*XRes, *YRes,
 	*Mat;
 
-    XVec = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    YVec = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    XRes = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    YRes = (fixnum *)nalloc( (unsigned)((Count+5) * sizeof( fixnum )) );
-    Mat = (fixnum *)nalloc( (unsigned)((Count+5) * 5 * sizeof( fixnum )) );
-    if(		(XRes == (fixnum *)0) || (YRes == (fixnum *)0)	||
-		(XVec == (fixnum *)0) || (YRes == (fixnum *)0)	||
-		(Mat == (fixnum *)0) )
+    XVec = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    YVec = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    XRes = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    YRes = (float *)nalloc( (unsigned)((Count+5) * sizeof( float )) );
+    Mat = (float *)nalloc( (unsigned)((Count+5) * 5 * sizeof( float )) );
+    if(		(XRes == (float *)0) || (YRes == (float *)0)	||
+		(XVec == (float *)0) || (YRes == (float *)0)	||
+		(Mat == (float *)0) )
     {
 	ind_free( (void **)&XVec );	ind_free( (void **)&YVec );
 	ind_free( (void **)&XRes );	ind_free( (void **)&YRes );
@@ -433,30 +426,30 @@ static int CalcClosed( fixnum *Joints, int Count, fixnum *BPoints )
     }
 
     for( I = 0; I < Count; I++ ) {
-	XVec[ I ] = FMUL( ITOF(6), Joints[ 2 * I ] );
-	YVec[ I ] = FMUL( ITOF(6), Joints[ 2 * I + 1 ] );
+	XVec[ I ] = ( 6.)*(Joints[ 2 * I ] );
+	YVec[ I ] = ( 6.)*(Joints[ 2 * I + 1 ] );
     }
 
     for( I = 0; I < Count - 1; I++ ) {
-	INDEX( Mat, I, 1 ) = ITOF(1);
-	INDEX( Mat, I, 2 ) = ITOF(4);
-	INDEX( Mat, I, 3 ) = ITOF(1);
+	INDEX( Mat, I, 1 ) = 1.;
+	INDEX( Mat, I, 2 ) = 4.;
+	INDEX( Mat, I, 3 ) = 1.;
     }
-    INDEX( Mat, 0, 1 ) = ITOF(0);
-    INDEX( Mat, Count-2, 3 ) = ITOF(0);
+    INDEX( Mat, 0, 1 ) = 0.;
+    INDEX( Mat, Count-2, 3 ) = 0.;
 
-    INDEX( Mat, 0, 4 ) = ITOF(1);
-    INDEX( Mat, Count-2, 4 ) = ITOF(1);
+    INDEX( Mat, 0, 4 ) = 1.;
+    INDEX( Mat, Count-2, 4 ) = 1.;
     for( I = 1; I < Count - 2; I++ ) {
-	INDEX( Mat, I, 4 ) = ITOF(0);
+	INDEX( Mat, I, 4 ) = 0.;
     }
 
-    INDEX( Mat, 0, 0 ) = ITOF(1);
+    INDEX( Mat, 0, 0 ) = 1.;
     for( I = 1; I < Count - 2; I++ ) {
-	INDEX( Mat, I, 0 ) = ITOF(0);
+	INDEX( Mat, I, 0 ) = 0.;
     }
-    INDEX( Mat, Count-2, 0 ) = ITOF(1);
-    INDEX( Mat, Count-1, 0 ) = ITOF(4);
+    INDEX( Mat, Count-2, 0 ) = 1.;
+    INDEX( Mat, Count-1, 0 ) = 4.;
 
     Forward( Mat, Count, XVec, YVec );
     Backward( Mat, Count, XVec, YVec, XRes, YRes );
@@ -466,10 +459,10 @@ static int CalcClosed( fixnum *Joints, int Count, fixnum *BPoints )
 	SET_FLG( BPoints, N/2, IND_SPLINE );
 	BPoints[ N+2 ] = Joints[ I*2 ];
 	BPoints[ N+3 ] = Joints[ I*2 + 1 ];
-	BPoints[ N+4 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], DTOF(0.3333) );
-	BPoints[ N+5 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], DTOF(0.3333) );
-	BPoints[ N+6 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], DTOF(0.6667) );
-	BPoints[ N+7 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], DTOF(0.6667) );
+	BPoints[ N+4 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], 0.3333 );
+	BPoints[ N+5 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], 0.3333 );
+	BPoints[ N+6 ] = INTERP( XRes[ I ], XRes[ (I+1)%Count ], 0.6667 );
+	BPoints[ N+7 ] = INTERP( YRes[ I ], YRes[ (I+1)%Count ], 0.6667 );
 	BPoints[ N+8 ] = Joints[ (I*2 + 2) % (Count * 2) ];
 	BPoints[ N+9 ] = Joints[ (I*2 + 3) % (Count * 2) ];
     }
@@ -482,31 +475,31 @@ static int CalcClosed( fixnum *Joints, int Count, fixnum *BPoints )
 }
 
 
-fixnum *vp_interpolate( fixnum *Joints, int Count, int close )
+float *vp_interpolate( float *Joints, int Count, int close )
 {
-    fixnum
+    float
 	*BPoints;
     int
 	NumB;
 
-    BPoints = (fixnum *)nalloc((unsigned)( 12 * Count * sizeof( fixnum )) );
-    if( BPoints == (fixnum *)0 )	return (fixnum *)0;
+    BPoints = (float *)nalloc((unsigned)( 12 * Count * sizeof( float )) );
+    if( BPoints == (float *)0 )	return (float *)0;
 
     if( close )		NumB = CalcClosed( Joints, Count, BPoints );
     else		NumB = CalcOpen( Joints, Count, BPoints );
 
     if( NumB < 0 ) {
 	ind_free( (void **)&BPoints );
-	return (fixnum *)0;
+	return (float *)0;
     }
 
     return BPoints;
 }
 
 
-void vp_spline( int vp, fixnum *Joints, int Count )
+void vp_spline( int vp, float *Joints, int Count )
 {
-    fixnum
+    float
 	*PPoints;
     int
 	Fit, I, N;
@@ -530,7 +523,7 @@ void vp_spline( int vp, fixnum *Joints, int Count )
     }
     Fit = Fit * 3;
 
-    PPoints = (fixnum *)nalloc((unsigned)((Fit + 40) * sizeof(fixnum)) );
+    PPoints = (float *)nalloc((unsigned)((Fit + 40) * sizeof(float)) );
     if( !PPoints ) {
 	return;
     }
@@ -557,9 +550,9 @@ void vp_spline( int vp, fixnum *Joints, int Count )
 }
 
 
-int _vp_flatten( int vp, fixnum *Joints, int Count, int close, fixnum **Res )
+int _vp_flatten( int vp, float *Joints, int Count, int close, float **Res )
 {
-    fixnum
+    float
 	*PPoints;
     int
 	Flag,
@@ -587,7 +580,7 @@ int _vp_flatten( int vp, fixnum *Joints, int Count, int close, fixnum **Res )
     }
     Fit = Fit * 3;
 
-    PPoints = (fixnum *)nalloc((unsigned)((Fit + 40) * sizeof(fixnum)) );
+    PPoints = (float *)nalloc((unsigned)((Fit + 40) * sizeof(float)) );
     if( !PPoints ) {
 	return -1;
     }
@@ -660,16 +653,16 @@ int _vp_flatten( int vp, fixnum *Joints, int Count, int close, fixnum **Res )
 }
 
 
-int _vp_usercoords( int vp, fixnum *Joints, int Count, int16 **Res )
+int _vp_usercoords( int vp, float *Joints, int Count, int16 **Res )
 {
     int
 	I;
 
     if( _VP_List[vp].vp_gdev->DeviceCaps & DC_FLOATS ) {
 	/* Do it in IEEE single precision floating point */
-	fixnum
+	float
 	    pt, temp;
-	PVFLOAT
+	float
 	    rx, ry;
 	long
 	    *Dest;
@@ -684,12 +677,12 @@ int _vp_usercoords( int vp, fixnum *Joints, int Count, int16 **Res )
 	    }
 	    else {
 		pt = Joints[2*I] + _VP_List[vp].vp_xoff;
-		temp = FDIV( FSUB( pt, _VP_List[vp].vp_x1 ), _VP_List[vp].vp_xdiff );
-		rx = _VP_List[vp].dev_x1 + FTOD( _VP_List[vp].dev_xdiff * temp );
+		temp = (pt - _VP_List[vp].vp_x1) / _VP_List[vp].vp_xdiff;
+		rx = _VP_List[vp].dev_x1 + ( _VP_List[vp].dev_xdiff * temp );
 
 		pt = Joints[2*I+1] + _VP_List[vp].vp_yoff;
-		temp = FDIV( FSUB( pt, _VP_List[vp].vp_y1 ), _VP_List[vp].vp_ydiff );
-		ry = _VP_List[vp].dev_y1 + FTOD( _VP_List[vp].dev_ydiff * temp );
+		temp = (pt - _VP_List[vp].vp_y1) / _VP_List[vp].vp_ydiff;
+		ry = _VP_List[vp].dev_y1 + ( _VP_List[vp].dev_ydiff * temp );
 		FLOATtoIEEE( rx, Dest+2*I );
 		FLOATtoIEEE( ry, Dest+2*I+1 );
 	    }
@@ -720,13 +713,13 @@ int _vp_usercoords( int vp, fixnum *Joints, int Count, int16 **Res )
 }
 
 
-void _vp_render(	int vp, fixnum *Joints, int Count, int close,
-			int EdgeType, int EdgeVal, int EdgeJoin, fixnum EdgeWidth,
+void _vp_render(	int vp, float *Joints, int Count, int close,
+			int EdgeType, int EdgeVal, int EdgeJoin, float EdgeWidth,
 			int FillType, int FillVal )
 {
     Driver
 	D;
-    fixnum
+    float
 	*PPoints;
     int16
 	*Dest;
@@ -741,8 +734,8 @@ void _vp_render(	int vp, fixnum *Joints, int Count, int close,
 
     D = _VP_List[vp].vp_gdev;
 
-    vp_vtog( vp, EdgeWidth, ITOF(0), &x1, &y1 );
-    vp_vtog( vp, ITOF(0), ITOF(0), &x2, &y2 );
+    vp_vtog( vp, EdgeWidth, 0., &x1, &y1 );
+    vp_vtog( vp, 0., 0., &x2, &y2 );
     g_EdgeWidth = x1 - x2;
     if( g_EdgeWidth < 0 )	g_EdgeWidth = -g_EdgeWidth;
 
@@ -807,8 +800,8 @@ void _vp_render(	int vp, fixnum *Joints, int Count, int close,
 }
 
 
-void vp_bez(	int vp, fixnum *Joints, int Count, int close,
-		int EdgeType, int EdgeVal, int EdgeJoin, fixnum EdgeWidth,
+void vp_bez(	int vp, float *Joints, int Count, int close,
+		int EdgeType, int EdgeVal, int EdgeJoin, float EdgeWidth,
 		int FillType, int FillVal )
 {
     int16
@@ -820,7 +813,7 @@ void vp_bez(	int vp, fixnum *Joints, int Count, int close,
 
     if( _VP_List[vp].vp_gdev->DeviceCaps & DC_SPLINES ) {
 	_vp_usercoords( vp, Joints, Count, &Dest );
-	_vp_render( vp, (fixnum *)Dest, Count, close,
+	_vp_render( vp, (float *)Dest, Count, close,
 		EdgeType, EdgeVal, EdgeJoin, EdgeWidth, FillType, FillVal );
     }
     else {
@@ -830,11 +823,11 @@ void vp_bez(	int vp, fixnum *Joints, int Count, int close,
 }
 
 
-void _vp_fatline(	int vp, fixnum *PPoints, int N, int close,
+void _vp_fatline(	int vp, float *PPoints, int N, int close,
 			int EdgeType, int EdgeVal, int EdgeJoin,
-			fixnum EdgeWidth )
+			float EdgeWidth )
 {
-    fixnum
+    float
 	Ang, Rad,
 	CosA, SinA,
 	Poly[40],
@@ -854,16 +847,12 @@ void _vp_fatline(	int vp, fixnum *PPoints, int N, int close,
 	    /* Find rotation angle... */
 	    Ang = i_atan2(	PPoints[3] - PPoints[1],
 				PPoints[2] - PPoints[0] );
-	    Ang += ITOF(45);
+	    Ang += 45.;
 
-#ifdef FIXPT
-	    Rad = FMUL( EdgeWidth/2, 1448 );
-#else
-	    Rad = FMUL( EdgeWidth/2, 1.414 );
-#endif
+	    Rad = ( EdgeWidth/2)*(PV_SQRT_2 );
 
-	    CosA = FMUL( icos( Ang ), Rad );
-	    SinA = FMUL( isin( Ang ), Rad );
+	    CosA = icos( Ang ) * Rad;
+	    SinA = isin( Ang ) * Rad;
 
 	    Poly[0] = Ends[0] + CosA;
 	    Poly[1] = Ends[1] + SinA;
@@ -878,10 +867,10 @@ void _vp_fatline(	int vp, fixnum *PPoints, int N, int close,
 	    /* Find rotation angle... */
 	    Ang = i_atan2(	PPoints[2*N-1] - PPoints[2*N-3],
 				PPoints[2*N-2] - PPoints[2*N-4] );
-	    Ang += ITOF(45);
+	    Ang += 45.;
 
-	    CosA = FMUL( icos( Ang ), Rad );
-	    SinA = FMUL( isin( Ang ), Rad );
+	    CosA = icos( Ang ) * Rad;
+	    SinA = isin( Ang ) * Rad;
 
 	    Poly[0] = Ends[2] + CosA;
 	    Poly[1] = Ends[3] + SinA;
@@ -895,10 +884,10 @@ void _vp_fatline(	int vp, fixnum *PPoints, int N, int close,
 	    break;
 	case 0x08 :	/* Round */
 	    vp_arc( Ends[0], Ends[1],
-			EdgeWidth/2, EdgeWidth/2, ITOF(0), ITOF(0), Poly, 1 );
+			EdgeWidth/2, EdgeWidth/2, 0., 0., Poly, 1 );
 	    vp_spline( vp, Poly, 20 );
 	    vp_arc( Ends[2], Ends[3],
-			EdgeWidth/2, EdgeWidth/2, ITOF(0), ITOF(0), Poly, 1 );
+			EdgeWidth/2, EdgeWidth/2, 0., 0., Poly, 1 );
 	    vp_spline( vp, Poly, 20 );
 	    break;
 	}

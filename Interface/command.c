@@ -29,7 +29,7 @@
 
 #define	THRESH		2	/* Threshhold for significant move */
 
-static fixnum
+static float
     *FreehandPoints,		/* The accumulated freehand point array */
     Points[2*MAX_POINTS],	/* The accumulated point array */
     EchoPoints[128],		/* For ellipse/polygon handling */
@@ -247,11 +247,11 @@ static void FinishHandler( int VP, int Gad )
 }
 
 
-static void MakeRegular( fixnum X1, fixnum Y1, fixnum DX, fixnum DY, fixnum *Poly )
+static void MakeRegular( float X1, float Y1, float DX, float DY, float *Poly )
 {
     int
 	i;
-    fixnum
+    float
 	DA, Angle;
 
     if( RegularType != FROM_CENTER ) {
@@ -267,10 +267,10 @@ static void MakeRegular( fixnum X1, fixnum Y1, fixnum DX, fixnum DY, fixnum *Pol
 	Poly[6] = X1 + DX;	Poly[7] = Y1 - DY;
     }
     else {
-	DA = ITOF(360) / NumSides;
-	for( i = 0, Angle = ITOF(0); i < NumSides; i++, Angle += DA ) {
-	    Poly[2*i] = X1 + FMUL(DX, icos(Angle));
-	    Poly[2*i+1] = Y1 - FMUL(DY, isin(Angle));
+	DA = 360. / NumSides;
+	for( i = 0, Angle = 0.; i < NumSides; i++, Angle += DA ) {
+	    Poly[2*i] = X1 + DX*icos(Angle);
+	    Poly[2*i+1] = Y1 - DY*isin(Angle);
 	}
     }
 }
@@ -278,7 +278,7 @@ static void MakeRegular( fixnum X1, fixnum Y1, fixnum DX, fixnum DY, fixnum *Pol
 
 static void GenericHandler( int VP, int Cmd, int X, int Y )
 {
-    fixnum
+    float
 	DX, DY;
     int
 	Count;
@@ -343,7 +343,7 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 		Point0 = DX;	Point1 = DY;
 		CenterFound = 1;
 		DrawCross( Point0, Point1 );
-		if( (FTOI(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
+		if( ((int)rintf(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
 		    IsDone = 1;
 		}
 		return;
@@ -354,7 +354,7 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 		Point0 = DX;	Point1 = DY;
 		CenterFound = 1;
 		DrawCross( Point0, Point1 );
-		if( (FTOI(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
+		if( ((int)rintf(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
 		    IsDone = 1;
 		}
 		return;
@@ -375,7 +375,7 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 
 	/* Draw the line */
 	if( Echo ) {
-	    SetEcho( VP, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	    SetEcho( VP, LOC_NONE, 0., 0., 0., 0. );
 	}
 	if( NumPoints && DrawingPoly ) {
 	    InverseVid();	SetLinePat( 0xFFFF );
@@ -395,9 +395,9 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 
 	switch( CurrGadget ) {
 	case DM_TEXT :
-	    TextUnits = IntUnits( U_PICA, (PVFLOAT)(TextPointSize/12.0) );
+	    TextUnits = IntUnits( U_PICA, (float)(TextPointSize/12.0) );
 
-	    AnchX1 = ITOF(0);		AnchX2 = TextUnits / 2;
+	    AnchX1 = 0.;		AnchX2 = TextUnits / 2;
 	    AnchY1 = -3 * TextUnits / 4;	AnchY2 = TextUnits / 4;
 	    if( Proj->PaperMinX > Proj->PaperMaxX ) {
 		AnchX1 = -AnchX1;	AnchX2 = -AnchX2;
@@ -420,7 +420,7 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 		ScaleFrom( &AnchX1, &AnchY1 );
 		if( AnchX1 == AnchX2 ) {
 		    if( AnchY1 == AnchY2 ) {
-			AnchX2 = AnchX1 + ITOF(1);
+			AnchX2 = AnchX1 + 1.;
 		    }
 		    else {
 			AnchX2 = AnchX1 + AnchY2 - AnchY1;
@@ -435,7 +435,7 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 		AnchX1 = Point0;	AnchY1 = Point1;
 		RotateFrom( &AnchX1, &AnchY1 );
 		if( (DX == AnchX1) && (DY == AnchY1) ) {
-		    StartAngle = ITOF(0);
+		    StartAngle = 0.;
 		}
 		else {
 		    StartAngle = i_atan2( DY - AnchY1, DX - AnchX1 );
@@ -448,7 +448,7 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 		    vp_box(Proj->Paper, AnchX1, AnchY1, AnchX2, AnchY2, 0 );
 		}
 
-		SetEcho( VP, Echo, DX, DY, StartAngle, ITOF(0) );
+		SetEcho( VP, Echo, DX, DY, StartAngle, 0. );
 	    }
 	    break;
 
@@ -508,33 +508,33 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 		break;
 	    case DM_ELLIPSE :
 		if( EllipseType == FROM_CENTER ) {
-		    NumAnchPoly = vp_arc(	DX, DY, ITOF(1), ITOF(1),
+		    NumAnchPoly = vp_arc(	DX, DY, 1., 1.,
 						Angle1, Angle2, EchoPoints, 1 );
 		}
 		else {
-		    NumAnchPoly = vp_arc(	DX + DTOF(0.5), DY + DTOF(0.5),
-						DTOF(0.5), DTOF(0.5),
+		    NumAnchPoly = vp_arc(	DX + 0.5, DY + 0.5,
+						0.5, 0.5,
 						Angle1, Angle2, EchoPoints, 1 );
 		}
 		AnchPoly = EchoPoints;
 
 		if( DoCircle ) {
-		    if( Proj->PaperMinX < Proj->PaperMaxX )	AnchX1 = ITOF(1);
-		    else					AnchX1 = ITOF(-1);
-		    if( Proj->PaperMinY < Proj->PaperMaxY )	AnchY1 = ITOF(1);
-		    else					AnchY1 = ITOF(-1);
+		    if( Proj->PaperMinX < Proj->PaperMaxX )	AnchX1 = 1.;
+		    else					AnchX1 = -1.;
+		    if( Proj->PaperMinY < Proj->PaperMaxY )	AnchY1 = 1.;
+		    else					AnchY1 = -1.;
 		    SetEcho( VP, Echo, DX, DY, DX + AnchX1, DY + AnchY1 );
 		    break;
 		}
-		SetEcho( VP, Echo, DX, DY, DX + ITOF(1), DY + ITOF(1) );
+		SetEcho( VP, Echo, DX, DY, DX + 1., DY + 1. );
 		break;
 	    case DM_RECTANGLE :
-		if( Proj->PaperMinX < Proj->PaperMaxX )	AnchX1 = ITOF(1);
-		else					AnchX1 = ITOF(-1);
-		if( Proj->PaperMinY < Proj->PaperMaxY )	AnchY1 = ITOF(1);
-		else					AnchY1 = ITOF(-1);
+		if( Proj->PaperMinX < Proj->PaperMaxX )	AnchX1 = 1.;
+		else					AnchX1 = -1.;
+		if( Proj->PaperMinY < Proj->PaperMaxY )	AnchY1 = 1.;
+		else					AnchY1 = -1.;
 
-		MakeRegular( DX, DY, ITOF(1), ITOF(1), EchoPoints );
+		MakeRegular( DX, DY, 1., 1., EchoPoints );
 		AnchPoly = EchoPoints;
 		NumAnchPoly = NumSides;
 
@@ -542,12 +542,12 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 		    SetEcho( VP, Echo, DX, DY, DX + AnchX1, DY + AnchY1 );
 		}
 		else {
-		    SetEcho( VP, Echo, DX, DY, DX + ITOF(1), DY + ITOF(1) );
+		    SetEcho( VP, Echo, DX, DY, DX + 1., DY + 1. );
 		}
 		break;
 
 	    default :
-		SetEcho( VP, Echo, DX, DY, ITOF(0), ITOF(0) );
+		SetEcho( VP, Echo, DX, DY, 0., 0. );
 		break;
 	    }
 	}
@@ -606,7 +606,7 @@ static void GenericHandler( int VP, int Cmd, int X, int Y )
 
     if( (IsDone != 0) && NumPoints && Echo ) {
 	/* There is an echo going and we're done; turn it off */
-	SetEcho( VP, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	SetEcho( VP, LOC_NONE, 0., 0., 0., 0. );
     }
 }
 
@@ -637,7 +637,7 @@ static void FreehandInput( int VP, int Cmd, int X, int Y )
 
 	if( NumFreehand ) {
 	    vp_bez( Proj->Paper, FreehandPoints, NumFreehand, 0,
-				1, 255, 0, ITOF(0), 0, 0 );
+				1, 255, 0, 0., 0, 0 );
 	}
 	for( i = 1; i < NumPoints; i++ ) {
 	    vp_line( VP, Points[2*i-2], Points[2*i-1],
@@ -658,7 +658,7 @@ static void FreehandInput( int VP, int Cmd, int X, int Y )
 	/* Draw over the already computed points */
 	if( NumFreehand ) {
 	    vp_bez( Proj->Paper, FreehandPoints, NumFreehand, 0,
-				1, 255, 0, ITOF(0), 0, 0 );
+				1, 255, 0, 0., 0, 0 );
 	}
 	for( i = 1; i < NumPoints; i++ ) {
 	    vp_line( VP, Points[2*i-2], Points[2*i-1],
@@ -716,7 +716,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 	LastSpline = -1,
 	MouseDown,
 	MouseX, MouseY;
-    fixnum
+    float
 	FX, FY;
 
     switch( Cmd ) {
@@ -726,7 +726,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 	vp_gtov( VP, X, Y, &FX, &FY );
 	if( Cmd == SHIFT_CLICK )	ShiftMove( &FX, &FY );
 	GridSnap( &FX, &FY );
-	SetEcho( VP, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	SetEcho( VP, LOC_NONE, 0., 0., 0., 0. );
 	if( NumBez ) {
 	    NumBez--;
 	    Points[2*NumPoints - 4] = FX;
@@ -735,7 +735,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 	    /* Draw the spline */
 	    InverseVid();	SetLinePat( 0xFFFF );
 	    Highlighting = 1;
-	    vp_bez( VP, Points + 2*NumPoints - 10, 5, 0, 1, 255, 0, ITOF(0), 0, 0 );
+	    vp_bez( VP, Points + 2*NumPoints - 10, 5, 0, 1, 255, 0, 0., 0, 0 );
 	    SetLinePat( 0x8420 );
 	    vp_line( Proj->Paper,
 			Points[ 2*NumPoints - 6 ], Points[ 2*NumPoints - 5 ],
@@ -749,7 +749,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 	    NumDrawn = NumPoints;
 
 	    SetEcho( VP, LOC_LINE, Points[2*NumPoints-2], Points[2*NumPoints-1],
-				ITOF(0), ITOF(0) );
+				0., 0. );
 	}
 	else {
 	    if(		(Cmd == ALT_CLICK)	&&
@@ -770,7 +770,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 	    else {
 		MouseDown = 1;
 		MouseX = X;	MouseY = Y;
-		SetEcho( VP, LOC_LINE, FX, FY, ITOF(0), ITOF(0) );
+		SetEcho( VP, LOC_LINE, FX, FY, 0., 0. );
 	    }
 	}
 	break;
@@ -781,7 +781,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 	MouseDown = 0;
 	NumPoints = 0;
 	LastSpline = -1;
-	SetEcho( VP, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	SetEcho( VP, LOC_NONE, 0., 0., 0., 0. );
 	/* FALLTHROUGH */
 
     case REFRESH :
@@ -799,7 +799,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 			(GET_FLG( Points, i ) & IND_SPLINE)	)
 		{
 		    Highlighting = 1;
-		    vp_bez( VP, Points + 2*i, 5, 0, 1, 255, 0, ITOF(0), 0, 0 );
+		    vp_bez( VP, Points + 2*i, 5, 0, 1, 255, 0, 0., 0, 0 );
 		    Highlighting = 0;
 		}
 	    }
@@ -830,20 +830,20 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 		ShiftMove( Points+2*NumPoints-6, Points+2*NumPoints-5 );
 	    }
 	    GridSnap( Points + 2*NumPoints - 6, Points + 2*NumPoints - 5 );
-	    SetEcho( VP, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	    SetEcho( VP, LOC_NONE, 0., 0., 0., 0. );
 	    InverseVid();	SetLinePat( 0x8420 );
 	    vp_line( Proj->Paper,
 			Points[ 2*NumPoints - 8 ], Points[ 2*NumPoints - 7 ],
 			Points[ 2*NumPoints - 6 ], Points[ 2*NumPoints - 5 ]	);
 	    NumDrawn = NumPoints - 2;
 	    SetLinePat( 0xFFFF );
-	    SetEcho( VP, LOC_BEZ2, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	    SetEcho( VP, LOC_BEZ2, 0., 0., 0., 0. );
 	}
 	else if( NumBez == 0 ) {
 	    if(	(NumPoints > 1) &&
 		((LastSpline < 0) || (LastSpline <= (NumPoints - 6))) )
 	    {
-		SetEcho( VP, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+		SetEcho( VP, LOC_NONE, 0., 0., 0., 0. );
 		InverseVid();	SetLinePat( 0xFFFF );
 
 		if( !GET_IND( Points, NumPoints-2 ) ) {
@@ -854,13 +854,13 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 
 		SetEcho( VP, LOC_LINE,
 				Points[2*NumPoints-2], Points[2*NumPoints-1],
-				ITOF(0), ITOF(0) );
+				0., 0. );
 	    }
 	}
 	break;
 
     case BACKSPACE :
-	SetEcho( VP, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	SetEcho( VP, LOC_NONE, 0., 0., 0., 0. );
 	if( NumBez ) {
 	    /* We're in the middle of a Bezier segment */
 	    if( NumBez == 1 ) {
@@ -889,7 +889,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 		/* Previous segment was a Bezier */
 		InverseVid();	SetLinePat( 0xFFFF );
 		Highlighting = 1;
-		vp_bez(VP,Points+2*NumPoints-10,5,0,1,255,0,ITOF(0),0,0);
+		vp_bez(VP,Points+2*NumPoints-10,5,0,1,255,0,0.,0,0);
 		SetLinePat( 0x8420 );
 		vp_line( Proj->Paper,
 			Points[ 2*NumPoints - 8 ], Points[ 2*NumPoints - 7 ],
@@ -930,7 +930,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 	if( NumPoints ) {
 	    SetEcho( VP, LOC_LINE,
 			Points[2*NumPoints-2], Points[2*NumPoints-1],
-			ITOF(0), ITOF(0) );
+			0., 0. );
 	}
 	LastSpline = -1;
 	if(	(NumPoints >= 5) &&
@@ -946,7 +946,7 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 	if( NumBez )				break;
 	if( (NumPoints - LastStart) < 2 )	break;
 
-	SetEcho( VP, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	SetEcho( VP, LOC_NONE, 0., 0., 0., 0. );
 	IsDone = 1;
 	NumDrawn = MouseDown = 0;
 	LastSpline = -1;
@@ -1005,23 +1005,23 @@ static void BezierInput( int VP, int Cmd, int X, int Y )
 		NumPoints += 3;
 	    }
 	    AnchPoly = Points + 2*LastSpline;
-	    SetEcho( VP, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
-	    SetEcho( VP, LOC_BEZ12, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+	    SetEcho( VP, LOC_NONE, 0., 0., 0., 0. );
+	    SetEcho( VP, LOC_BEZ12, 0., 0., 0., 0. );
 	}
 	break;
     }
 }
 
 
-void GridSnap( fixnum *PX, fixnum *PY )
+void GridSnap( float *PX, float *PY )
 {
     if( Proj->Magnets ) {
 	if( CheckMagnets( PX, PY ) )	return;
     }
 
     if( Proj->GridOn ) {
-	*PX = Proj->GridSize * FTOI( FDIV( *PX, Proj->GridSize ) );
-	*PY = Proj->GridSize * FTOI( FDIV( *PY, Proj->GridSize ) );
+	*PX = Proj->GridSize * (int)rintf( ( *PX)/(Proj->GridSize ) );
+	*PY = Proj->GridSize * (int)rintf( ( *PY)/(Proj->GridSize ) );
     }
 }
 
@@ -1030,7 +1030,7 @@ static void AddFreehand( void )
 {
     void
 	*nalloc();
-    fixnum
+    float
 	X1, Y1,
 	X2, Y2,
 	*NewPoints,
@@ -1053,7 +1053,7 @@ static void AddFreehand( void )
 
     if( r < 0 ) {
 	/* Just add the points to the end of the buffer */
-	NewPoints = nalloc( 2*(NumPoints+NumFreehand)*sizeof(fixnum) );
+	NewPoints = nalloc( 2*(NumPoints+NumFreehand)*sizeof(float) );
 	for( i = 0; i < NumFreehand; i++ ) {
 	    NewPoints[2*i] = FreehandPoints[2*i];
 	    NewPoints[2*i+1] = FreehandPoints[2*i+1];
@@ -1071,8 +1071,8 @@ static void AddFreehand( void )
 					Points[2*i], Points[2*i+1] );
 
 	vp_bez( Proj->Paper, DPoints, r, 0,
-				1, 255, 0, ITOF(0), 0, 0 );
-	NewPoints = nalloc( 2*(r+NumFreehand)*sizeof(fixnum) );
+				1, 255, 0, 0., 0, 0 );
+	NewPoints = nalloc( 2*(r+NumFreehand)*sizeof(float) );
 	for( i = 0; i < NumFreehand; i++ ) {
 	    NewPoints[2*i] = FreehandPoints[2*i];
 	    NewPoints[2*i+1] = FreehandPoints[2*i+1];
@@ -1095,7 +1095,7 @@ static void FreehandTerm( void )
     int16
 	IX0, IY0,
 	IXN, IYN;
-    fixnum
+    float
 	X0, Y0,
 	XN, YN;
     ObjectPtr
@@ -1162,7 +1162,7 @@ static void FreehandTerm( void )
 
 static void EllipseHandler( int VP )
 {
-    fixnum
+    float
 	CX, CY,			/* The center of the ellipse */
 	DX, DY;			/* Length of the axes of the ellipse */
     ObjectPtr
@@ -1171,8 +1171,8 @@ static void EllipseHandler( int VP )
     PushUndo();
 
     if( DoCircle ) {
-	DX = FABS(Points[2] - Points[0]);
-	DY = FABS(Points[3] - Points[1]);
+	DX = fabsf(Points[2] - Points[0]);
+	DY = fabsf(Points[3] - Points[1]);
 	if( DX < DY )	DX = DY;
 
 	if( Points[2] > Points[0] )	Points[2] = Points[0] + DX;
@@ -1185,8 +1185,8 @@ static void EllipseHandler( int VP )
     if( EllipseType == FROM_CENTER ) {
 	CX = Points[0];
 	CY = Points[1];
-	DX = FABS(Points[2] - CX);
-	DY = FABS(Points[3] - CY);
+	DX = fabsf(Points[2] - CX);
+	DY = fabsf(Points[3] - CY);
     }
     else {
 	CX = (Points[0] + Points[2]) / 2;
@@ -1195,7 +1195,7 @@ static void EllipseHandler( int VP )
 	DY = Points[3] - CY;
     }
 
-    if( (FABS(DX) < EPSILON) || (FABS(DY) < EPSILON) ) {
+    if( (fabsf(DX) < EPSILON) || (fabsf(DY) < EPSILON) ) {
 	/* The ellipse is too small - don't bother with it */
 	return;
     }
@@ -1215,7 +1215,7 @@ static void EllipseHandler( int VP )
 
 static void RectHandler( int VP )
 {
-    fixnum
+    float
 	X1, Y1, DX, DY;
     ObjectPtr
 	Obj;
@@ -1223,8 +1223,8 @@ static void RectHandler( int VP )
     PushUndo();
 
     if( DoSquare ) {
-	DX = FABS(Points[2] - Points[0]);
-	DY = FABS(Points[3] - Points[1]);
+	DX = fabsf(Points[2] - Points[0]);
+	DY = fabsf(Points[3] - Points[1]);
 	if( DX < DY )	DX = DY;
 
 	if( Points[2] > Points[0] )	Points[2] = Points[0] + DX;
@@ -1239,10 +1239,10 @@ static void RectHandler( int VP )
 	DX = Points[2] - X1;		DY = Points[3] - Y1;
     }
     else {
-	DX = FABS(Points[2] - X1);	DY = FABS(Points[3] - Y1);
+	DX = fabsf(Points[2] - X1);	DY = fabsf(Points[3] - Y1);
     }
 
-    if( (FABS(DX) < EPSILON) || (FABS(DY) < EPSILON) ) {
+    if( (fabsf(DX) < EPSILON) || (fabsf(DY) < EPSILON) ) {
 	/* The object is too small - don't bother with it */
 	return;
     }
@@ -1267,7 +1267,7 @@ static void TextHandler( int VP )
 	*String;
     int
 	PathAvail;
-    fixnum
+    float
 	XSize, YSize;		/* Temporary storage of text units */
     ObjTextPath
 	TP;
@@ -1318,7 +1318,7 @@ static void TextHandler( int VP )
 	/* Copy the data */
 	T.T_XPos = Points[2];	T.T_YPos = Points[3];
 	T.T_XSize = XSize;	T.T_YSize = YSize;
-	T.T_Rot = ITOF(0);		/* Initially not rotated */
+	T.T_Rot = 0.;		/* Initially not rotated */
 	T.T_String = String;
 	T.T_Font = CurrFont;
 	ObjectModes.OH_Kind = O_TEXT;
@@ -1346,7 +1346,7 @@ static void PolyHandler( int VP )
 	NumLine, Count;
     ObjectPtr
 	Obj;
-    fixnum
+    float
 	X0, Y0, XN, YN;
     int16
 	IX0, IY0, IXN, IYN;
@@ -1359,7 +1359,7 @@ static void PolyHandler( int VP )
 		NumLine = 3;
 		Highlighting = 1;
 		vp_bez( Proj->Paper, Points + 2*Count, 5, 0,
-				     1, 255, 0, ITOF(0), 0, 0 );
+				     1, 255, 0, 0., 0, 0 );
 		Highlighting = 0;
 	    }
 	}
@@ -1432,7 +1432,7 @@ static void PolyHandler( int VP )
 
 static void MarqueeHandler( int VP )
 {
-    fixnum
+    float
 	X1, Y1, X2, Y2, t;
     ObjectList
 	Obj;
@@ -1467,7 +1467,7 @@ static void MarqueeHandler( int VP )
 
 static void OutputTerm( void )
 {
-    fixnum
+    float
 	X1, Y1, X2, Y2, t;
 
     PopGadget();
@@ -1504,7 +1504,7 @@ static void SelectHandler( int VP, int Cmd, int X, int Y )
     static int
 	OldValid,
 	OldX, OldY;
-    fixnum
+    float
 	PX, PY;
     ObjectList
 	Obj;
@@ -1589,7 +1589,7 @@ static void SelectHandler( int VP, int Cmd, int X, int Y )
 	NumPoints = 1;
 	Echo = LOC_BOX;
 	DrawingPoly = 0; MinPoints = 2; MaxPoints = 2;
-	SetEcho( VP, Echo, PX, PY, ITOF(0), ITOF(0) );
+	SetEcho( VP, Echo, PX, PY, 0., 0. );
 	PushGadget();
 	CurrGadget = DM_MARQUEE;
 	OldValid = 0;
@@ -1602,7 +1602,7 @@ static void UserHandler( int VP )
     int
 	i;
 
-    SetEcho( VP, LOC_NONE, ITOF(0), ITOF(0), ITOF(0), ITOF(0) );
+    SetEcho( VP, LOC_NONE, 0., 0., 0., 0. );
     if( DrawingPoly ) {
 	/* Erase the lines we drew */
 	InverseVid();	SetLinePat( 0xFFFF );
@@ -1619,7 +1619,7 @@ static void UserHandler( int VP )
 	    }
 	}
     }
-    UserData = nalloc( 2 * NumPoints * sizeof(fixnum) );
+    UserData = nalloc( 2 * NumPoints * sizeof(float) );
     NumUserData = NumPoints;
     for( i = 0; i < 2*NumPoints; i++ ) {
 	UserData[i] = Points[i];
@@ -1633,7 +1633,7 @@ static void UserHandler( int VP )
 
 static void CopyHandler( int VP )
 {
-    fixnum
+    float
 	DX, DY;
     SelectList
 	Curr, New, Next;
@@ -1682,7 +1682,7 @@ static void CopyHandler( int VP )
 
 static void MoveHandler( int VP )
 {
-    fixnum
+    float
 	DX, DY;
     SelectList
 	Curr;
@@ -1712,7 +1712,7 @@ void DoRotate( void )
 {
     if( !Proj->Selected )	return;
 
-    if(	(FTOI(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
+    if(	((int)rintf(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
 	if( (RotType & FROM_MASK) == FROM_SELECT ) {
 	    GadHighlight( OM_ROTATE, 1 );
 	    PushGadget();
@@ -1732,23 +1732,23 @@ void DoRotate( void )
 
 static void RotateHandler( int VP )
 {
-    fixnum
+    float
 	CX, CY, Angle, CosX, SinX;
     SelectList
 	Curr;
 
     if( CenterFound )	DrawCross( Point0, Point1 );
 
-    if(	(FTOI(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
+    if(	((int)rintf(Repeat) >= 0) || ((RotType & ROT_MASK) == ROT_FIXED) ) {
 	if( !StickyTools && ((RotType & FROM_MASK) == FROM_SELECT) ) {
 	    GadHighlight( OM_ROTATE, 0 );
 	    PopGadget();
 	}
 	CX = Point0;	CY = Point1;
 	RotateFrom( &CX, &CY );
-	if( FTOI(Repeat) >= 0 ) {
+	if( (int)rintf(Repeat) >= 0 ) {
 	    Angle = Repeat;
-	    Repeat = ITOF(-2);
+	    Repeat = -2.;
 	    UpdateStatus();
 	}
 	else {
@@ -1772,8 +1772,8 @@ static void RotateHandler( int VP )
 	RotateFrom( Points, Points+1 );
 
 	Angle = StartAngle - i_atan2( Points[3]-Points[1], Points[2]-Points[0] );
-	if( ((RotType & ROT_MASK) == ROT_INCR) && (RotAngle != ITOF(0)) ) {
-	    Angle = RotAngle * FTOI( FDIV( Angle, RotAngle ) );
+	if( ((RotType & ROT_MASK) == ROT_INCR) && (RotAngle != 0.) ) {
+	    Angle = RotAngle * (int)rintf( ( Angle)/(RotAngle ) );
 	}
 	CosX = icos(Angle);		SinX = isin(Angle);
 	CX = Points[0];	CY = Points[1];
@@ -1814,7 +1814,7 @@ void DoAbsMove( void )
     int
 	Clone,
 	Absolute;
-    fixnum
+    float
 	X, Y,
 	DX, DY;
     ObjectList
@@ -1873,7 +1873,7 @@ void DoResize( void )
 {
     if( !Proj->Selected )	return;
 
-    if( (FTOI(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
+    if( ((int)rintf(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
 	if( (SizeType & FROM_MASK) == FROM_SELECT ) {
 	    GadHighlight( OM_RESIZE, 1 );
 	    PushGadget();
@@ -1895,31 +1895,31 @@ static void ResizeHandler( int VP )
 {
     int
 	SignX, SignY;
-    fixnum
+    float
 	CX, CY, SX, SY;
     SelectList
 	Curr;
 
     if( CenterFound )	DrawCross( Point0, Point1 );
 
-    if( (FTOI(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
+    if( ((int)rintf(Repeat) >= 0) || (SizeType & SIZE_NUM) ) {
 	if( !StickyTools && ((SizeType & FROM_MASK) == FROM_SELECT) ) {
 	    GadHighlight( OM_RESIZE, 0 );
 	    PopGadget();
 	}
 	CX = Point0;	CY = Point1;
 	ScaleFrom( &CX, &CY );
-	if( FTOI(Repeat) >= 0 ) {
+	if( (int)rintf(Repeat) >= 0 ) {
 	    if( SizeType & SIZE_PROP ) {
 		SX = SY = Repeat;
 	    }
 	    else {
 		if( SizeType & SIZE_HORIZ )	SX = Repeat;
-		else				SX = ITOF(1);
+		else				SX = 1.;
 		if( SizeType & SIZE_VERT )	SY = Repeat;
-		else				SY = ITOF(1);
+		else				SY = 1.;
 	    }
-	    Repeat = ITOF(-2);
+	    Repeat = -2.;
 	    UpdateStatus();
 	}
 	else {
@@ -1928,9 +1928,9 @@ static void ResizeHandler( int VP )
 	    }
 	    else {
 		if( SizeType & SIZE_HORIZ )	SX = SizeFactor;
-		else				SX = ITOF(1);
+		else				SX = 1.;
 		if( SizeType & SIZE_VERT )	SY = SizeFactor;
-		else				SY = ITOF(1);
+		else				SY = 1.;
 	    }
 	}
     }
@@ -1951,32 +1951,32 @@ static void ResizeHandler( int VP )
 	}
 
 	if( SizeType & SIZE_HORIZ ) {
-	    if( FABS(Points[2] - Points[0]) < EPSILON )
-		SX = ITOF(1);
+	    if( fabsf(Points[2] - Points[0]) < EPSILON )
+		SX = 1.;
 	    else
-		SX = FDIV( Points[4] - Points[0], Points[2] - Points[0] );
+		SX = ( Points[4] - Points[0])/(Points[2] - Points[0] );
 	}
 	else
-	    SX = ITOF(1);
+	    SX = 1.;
 	if( SizeType & SIZE_VERT ) {
-	    if( FABS(Points[3] - Points[1]) < EPSILON )
-		SY = ITOF(1);
+	    if( fabsf(Points[3] - Points[1]) < EPSILON )
+		SY = 1.;
 	    else
-		SY = FDIV( Points[5] - Points[1], Points[3] - Points[1] );
+		SY = ( Points[5] - Points[1])/(Points[3] - Points[1] );
 	}
 	else
-	    SY = ITOF(1);
+	    SY = 1.;
 	if( SizeType & SIZE_PROP ) {
-	    if( FABS(Points[2] - Points[0]) < EPSILON )
-		SX = ITOF(1);
+	    if( fabsf(Points[2] - Points[0]) < EPSILON )
+		SX = 1.;
 	    else
-		SX = FDIV( Points[4] - Points[0], Points[2] - Points[0] );
-	    if( FABS(Points[3] - Points[1]) < EPSILON )
-		SY = ITOF(1);
+		SX = ( Points[4] - Points[0])/(Points[2] - Points[0] );
+	    if( fabsf(Points[3] - Points[1]) < EPSILON )
+		SY = 1.;
 	    else
-		SY = FDIV( Points[5] - Points[1], Points[3] - Points[1] );
+		SY = ( Points[5] - Points[1])/(Points[3] - Points[1] );
 	    SignX = FSIGN(SX);	SignY = FSIGN(SY);
-	    if( FABS(SX) < FABS(SY) )	SX = SignX*SignY*SY;
+	    if( fabsf(SX) < fabsf(SY) )	SX = SignX*SignY*SY;
 	    else			SY = SignX*SignY*SX;
 	}
 	CX = Points[0];	CY = Points[1];
@@ -2013,7 +2013,7 @@ void DoTextToObj( void )
 
 static void SkewHandler( int VP )
 {
-    fixnum
+    float
 	CX, CY,
 	TX, TY;
     SelectList
@@ -2030,13 +2030,13 @@ static void SkewHandler( int VP )
     CY = (AnchY1+AnchY2) / 2;
 
     if( CY != Points[1] )
-	TX = FDIV(Points[2] - Points[0],Points[1]-CY);
+	TX = (Points[2] - Points[0])/(Points[1]-CY);
     else
-	TX = ITOF(0);
+	TX = 0.;
     if( CX != Points[0] )
-	TY = FDIV(Points[3] - Points[1],Points[0]-CX);
+	TY = (Points[3] - Points[1])/(Points[0]-CX);
     else
-	TY = ITOF(0);
+	TY = 0.;
 
     PushUndo();
 

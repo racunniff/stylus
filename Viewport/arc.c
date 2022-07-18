@@ -19,6 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+#include <math.h>
 #include "pvmath.h"
 #include "viewport.h"
 
@@ -26,34 +27,34 @@
 #define ALPHA		0.5522847498308
 
 static void
-    CutSpline( fixnum *, fixnum, int );
+    CutSpline( float *, float, int );
 
-int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
-		fixnum dx, fixnum dy,	/* Length of axes */
-		fixnum a1, fixnum a2,	/* Starting angle, terminating angle */
-		fixnum *res,		/* Result array */
+int vp_arc(	float cx, float cy,	/* Center point */
+		float dx, float dy,	/* Length of axes */
+		float a1, float a2,	/* Starting angle, terminating angle */
+		float *res,		/* Result array */
 		int fill	)	/* Should it be closed/filled? */
 {
-    static fixnum
+    static float
 	quads[4][8] = {	/* Spline form of quadrants of unit circle */
-	    {	DTOF(1.0),	DTOF(0.0),
-		DTOF(1.0),	DTOF(-ALPHA),
-		DTOF(ALPHA),	DTOF(-1.0),
-		DTOF(0.0),	DTOF(-1.0),	},
-	    {	DTOF(0.0),	DTOF(-1.0),
-		DTOF(-ALPHA),	DTOF(-1.0),
-		DTOF(-1.0),	DTOF(-ALPHA),
-		DTOF(-1.0),	DTOF(0.0),	},
-	    {	DTOF(-1.0),	DTOF(0.0),
-		DTOF(-1.0),	DTOF(ALPHA),
-		DTOF(-ALPHA),	DTOF(1.0),
-		DTOF(0.0),	DTOF(1.0),	},
-	    {	DTOF(0.0),	DTOF(1.0),
-		DTOF(ALPHA),	DTOF(1.0),
-		DTOF(1.0),	DTOF(ALPHA),
-		DTOF(1.0),	DTOF(0.0),	},
+	    {	1.0,	0.0,
+		1.0,	(-ALPHA),
+		(ALPHA),	-1.0,
+		0.0,	-1.0,	},
+	    {	0.0,	-1.0,
+		(-ALPHA),	-1.0,
+		-1.0,	(-ALPHA),
+		-1.0,	0.0,	},
+	    {	-1.0,	0.0,
+		-1.0,	(ALPHA),
+		(-ALPHA),	1.0,
+		0.0,	1.0,	},
+	    {	0.0,	1.0,
+		(ALPHA),	1.0,
+		1.0,	(ALPHA),
+		1.0,	0.0,	},
 	};
-    fixnum
+    float
 	p1, p2;		/* Percentages of spline */
     int
 	i,		/* Array counter */
@@ -62,23 +63,23 @@ int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
 	q1, q2;		/* Quadrants of the angles */
 
     /* Normalize the angles to 0-359.999... */
-    while( a1 < 0 )		a1 += ITOF(360);
-    while( a2 < 0 )		a2 += ITOF(360);
-    while( a1 >= ITOF(360) )	a1 -= ITOF(360);
-    while( a2 >= ITOF(360) )	a2 -= ITOF(360);
+    while( a1 < 0 )		a1 += 360.;
+    while( a2 < 0 )		a2 += 360.;
+    while( a1 >= 360. )	a1 -= 360.;
+    while( a2 >= 360. )	a2 -= 360.;
 
     /* Get the quadrants */
-    q1 = FTOI( (a1 - ITOF(45)) / 90 );	q2 = FTOI( (a2 - ITOF(45)) / 90 );
+    q1 = (int)rintf( (a1 - 45.) / 90 );	q2 = (int)rintf( (a2 - 45.) / 90 );
 
     /* Normalize quadrants to 0-3 (above calculation sometimes yields -1...) */
     q1 = (q1 + 4) % 4;		q2 = (q2 + 4) % 4;
 
     /* Kludge to get around corner case at 0 */
     if( (q1 == 3) && (a1 < 180) ) {
-	a1 += ITOF(360);
+	a1 += 360.;
     }
     if( (q2 == 3) && (a2 < 180) ) {
-	a2 += ITOF(360);
+	a2 += 360.;
     }
 
     if( q1 == q2 ) {
@@ -88,8 +89,8 @@ int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
 		SET_IND( res, 5*q );
 		SET_FLG( res, 5*q, IND_SPLINE );
 		for( i = 0; i < 8; i += 2 ) {
-		    res[10*q+i+2] = cx + FMUL(quads[q][i],dx);
-		    res[10*q+i+3] = cy + FMUL(quads[q][i+1],dy);
+		    res[10*q+i+2] = cx + (quads[q][i])*(dx);
+		    res[10*q+i+3] = cy + (quads[q][i+1])*(dy);
 		}
 	    }
 	    return 20;
@@ -105,15 +106,15 @@ int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
 	    SET_IND( res, n );
 	    SET_FLG( res, n, IND_SPLINE );
 	    for( i = 0; i < 8; i += 2 ) {
-		res[2*n+i+2] = cx + FMUL(quads[q1][i],dx);
-		res[2*n+i+3] = cy + FMUL(quads[q1][i+1],dy);
+		res[2*n+i+2] = cx + (quads[q1][i])*(dx);
+		res[2*n+i+3] = cy + (quads[q1][i+1])*(dy);
 	    }
 
 	    /* Get a2 as delta angle, a1 as angle within quadrant */
-	    a2 = a2 - a1;	a1 = a1 - ITOF(90*q1);
+	    a2 = a2 - a1;	a1 = a1 - 90.*q1;
 
 	    /* Calculate percentages */
-	    p1 = a1 / 90;	p2 = FDIV(a2,ITOF(90)-a1);
+	    p1 = a1 / 90;	p2 = a2 / (90.-a1);
 
 	    /* Cut the spline according to percentages */
 	    CutSpline( res + 2*n+2, p1, 1 );
@@ -136,12 +137,12 @@ int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
     SET_FLG( res, n, IND_SPLINE );
 
     for( i = 0; i < 8; i += 2 ) {
-	res[2*n+2+i] = cx + FMUL(quads[q1][i],dx);
-	res[2*n+3+i] = cy + FMUL(quads[q1][i+1],dy);
+	res[2*n+2+i] = cx + (quads[q1][i])*(dx);
+	res[2*n+3+i] = cy + (quads[q1][i+1])*(dy);
     }
 
     /* Get a1 as angle within quadrant, p1 as percentage */
-    a1 = a1 - ITOF(90*q1);	p1 = a1 / 90;
+    a1 = a1 - 90.*q;	p1 = a1 / 90;
 
     /* Cut the spline */
     CutSpline( res + 2*n + 2, p1, 1 );
@@ -155,8 +156,8 @@ int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
 	SET_FLG( res, n, IND_SPLINE );
 
 	for( i = 0; i < 8; i += 2 ) {
-	    res[2*n+2+i] = cx + FMUL(quads[q][i],dx);
-	    res[2*n+3+i] = cy + FMUL(quads[q][i+1],dy);
+	    res[2*n+2+i] = cx + (quads[q][i])*(dx);
+	    res[2*n+3+i] = cy + (quads[q][i+1])*(dy);
 	}
 
 	/* Increment n */
@@ -168,12 +169,12 @@ int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
     SET_FLG( res, n, IND_SPLINE );
 
     for( i = 0; i < 8; i += 2 ) {
-	res[2*n+2+i] = cx + FMUL(quads[q2][i],dx);
-	res[2*n+3+i] = cy + FMUL(quads[q2][i+1],dy);
+	res[2*n+2+i] = cx + (quads[q2][i])*(dx);
+	res[2*n+3+i] = cy + (quads[q2][i+1])*(dy);
     }
 
     /* Get a2 as angle within quadrant, p2 as percentage */
-    a2 = a2 - ITOF(90*q2);	p2 = a2 / 90;
+    a2 = a2 - 90.*q2;	p2 = a2 / 90;
 
     /* Cut the spline */
     CutSpline( res + 2*n + 2, p2, 0 );
@@ -184,9 +185,9 @@ int vp_arc(	fixnum cx, fixnum cy,	/* Center point */
     return n;
 }
 
-static void CutSpline( fixnum *spl, fixnum pct, int after )
+static void CutSpline( float *spl, float pct, int after )
 {
-    fixnum
+    float
 	pct1,
 	P1x, P1y,
 	P2x, P2y,
@@ -195,21 +196,21 @@ static void CutSpline( fixnum *spl, fixnum pct, int after )
 	Q2x, Q2y,
 	Rx, Ry;
 
-    pct1 = ITOF(1) - pct;
-    P1x = FMUL(spl[0],pct1) + FMUL(spl[2],pct);
-    P1y = FMUL(spl[1],pct1) + FMUL(spl[3],pct);
-    P2x = FMUL(spl[2],pct1) + FMUL(spl[4],pct);
-    P2y = FMUL(spl[3],pct1) + FMUL(spl[5],pct);
-    P3x = FMUL(spl[4],pct1) + FMUL(spl[6],pct);
-    P3y = FMUL(spl[5],pct1) + FMUL(spl[7],pct);
+    pct1 = 1. - pct;
+    P1x = (spl[0])*(pct1) + (spl[2])*(pct);
+    P1y = (spl[1])*(pct1) + (spl[3])*(pct);
+    P2x = (spl[2])*(pct1) + (spl[4])*(pct);
+    P2y = (spl[3])*(pct1) + (spl[5])*(pct);
+    P3x = (spl[4])*(pct1) + (spl[6])*(pct);
+    P3y = (spl[5])*(pct1) + (spl[7])*(pct);
 
-    Q1x = FMUL(P1x,pct1) + FMUL(P2x,pct);
-    Q1y = FMUL(P1y,pct1) + FMUL(P2y,pct);
-    Q2x = FMUL(P2x,pct1) + FMUL(P3x,pct);
-    Q2y = FMUL(P2y,pct1) + FMUL(P3y,pct);
+    Q1x = (P1x)*(pct1) + (P2x)*(pct);
+    Q1y = (P1y)*(pct1) + (P2y)*(pct);
+    Q2x = (P2x)*(pct1) + (P3x)*(pct);
+    Q2y = (P2y)*(pct1) + (P3y)*(pct);
 
-    Rx = FMUL(Q1x,pct1) + FMUL(Q2x,pct);
-    Ry = FMUL(Q1y,pct1) + FMUL(Q2y,pct);
+    Rx = (Q1x)*(pct1) + (Q2x)*(pct);
+    Ry = (Q1y)*(pct1) + (Q2y)*(pct);
 
     if( after ) {
 	spl[0] = Rx;	spl[1] = Ry;

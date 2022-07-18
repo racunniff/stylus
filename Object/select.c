@@ -21,19 +21,10 @@
  */
 #include "globals.h"
 
-#ifdef FIXPT
-#	define SQRT_2		1449	/* 1024 * sqrt(2)		*/
-#	define TWO_SQRT_2	599	/* 1024 * (2 - sqrt(2))		*/
-#else
-#	define SQRT_2		1.41421356
-#	define TWO_SQRT_2	0.58578644
-#endif
-
 #define DISTANCE	4.0		/* Max. distance for selection	*/
 #define ISNEG(x)	((x) < 0)
 
-
-ObjectList FindObject( fixnum PX, fixnum PY )
+ObjectList FindObject( float PX, float PY )
 {
     int
 	Layer;
@@ -86,15 +77,15 @@ void UnSelectOne( ObjectList Obj )
 }
 
 
-void SelectExtent( fixnum *XMin, fixnum *YMin, fixnum *XMax, fixnum *YMax )
+void SelectExtent( float *XMin, float *YMin, float *XMax, float *YMax )
 {
     SelectList
 	Curr;
     ObjectList
 	Obj;
 
-    *XMin = *YMin = ITOF(1000000);
-    *XMax = *YMax = ITOF(-1000000);
+    *XMin = *YMin = 1e38;
+    *XMax = *YMax = -1e38;
     for( Curr = Proj->Selected; Curr; Curr = Curr->SL_Next ) {
 	Obj = Curr->SL_Object;
 	if( Obj->OL_XMin < *XMin )	*XMin = Obj->OL_XMin;
@@ -187,15 +178,15 @@ void UnSelect( int Delete )
 }
 
 
-void MakeTextBox( ObjectList Obj, fixnum *Poly )
+void MakeTextBox( ObjectList Obj, float *Poly )
 {
-    (void)memcpy( Poly, Obj->OL_Data.O_Text->T_Bounds, 8*sizeof(fixnum) );
+    (void)memcpy( Poly, Obj->OL_Data.O_Text->T_Bounds, 8*sizeof(float) );
 }
 
 
-static int pt_on_line(	fixnum dx, fixnum dy,
-			fixnum dx1, fixnum dy1,
-			fixnum dx2, fixnum dy2,
+static int pt_on_line(	float dx, float dy,
+			float dx1, float dy1,
+			float dx2, float dy2,
 			double maxdist )
 {
     /* Note: this routine uses FLOATING POINT arithmetic
@@ -255,7 +246,7 @@ static int pt_on_line(	fixnum dx, fixnum dy,
     a = y2 - y1;	b = x1 - x2;	c = x2*y1 - y2*x1;
 
     /* dist is the distance from the point to the line */
-    dist = (a*px + b*py + c) / sqrt( a*a + b*b );
+    dist = (a*px + b*py + c) / sqrtf( a*a + b*b );
 
     if( fabs( dist ) <= maxdist ) {
 	/* The point is close to the line! */
@@ -268,13 +259,13 @@ static int pt_on_line(	fixnum dx, fixnum dy,
 }
 
 
-static int intersects(	fixnum x, fixnum y,
-			fixnum y0,
-			fixnum x1, fixnum y1,
-			fixnum x2, fixnum y2,
-			fixnum y3 )
+static int intersects(	float x, float y,
+			float y0,
+			float x1, float y1,
+			float x2, float y2,
+			float y3 )
 {
-    fixnum
+    float
 	temp;
 
     if( y1 == y2 ) {
@@ -324,7 +315,7 @@ static int intersects(	fixnum x, fixnum y,
 }
 
 
-static int pt_in_sub( fixnum *Poly, int n, fixnum X, fixnum Y )
+static int pt_in_sub( float *Poly, int n, float X, float Y )
 {
     int
 	count, i;
@@ -363,7 +354,7 @@ static int pt_in_sub( fixnum *Poly, int n, fixnum X, fixnum Y )
 }
 
 
-static int pt_in_poly( fixnum *Poly, int n, fixnum X, fixnum Y )
+static int pt_in_poly( float *Poly, int n, float X, float Y )
 {
     int
 	sum, i, p0;
@@ -384,20 +375,20 @@ static int pt_in_poly( fixnum *Poly, int n, fixnum X, fixnum Y )
 }
 
 
-static int PolySelected(	fixnum *Poly, int n, fixnum X, fixnum Y,
-				fixnum weight, int CheckInside )
+static int PolySelected(	float *Poly, int n, float X, float Y,
+				float weight, int CheckInside )
 {
     int
 	i, p0, res;
     int16
 	tx, y1, y2;
-    PVFLOAT
+    float
 	Dist;
 
     n = _vp_flatten( Proj->Paper, Poly, n, CheckInside, &Poly );
 
-    vp_vtog( Proj->Paper, ITOF(0), ITOF(0), &tx, &y1 );
-    vp_vtog( Proj->Paper, ITOF(0), weight, &tx, &y2 );
+    vp_vtog( Proj->Paper, 0., 0., &tx, &y1 );
+    vp_vtog( Proj->Paper, 0., weight, &tx, &y2 );
     Dist = y2 - y1;	if( Dist < 0 )	Dist = -Dist;
     if( Dist < DISTANCE )	Dist = DISTANCE;
 
@@ -448,7 +439,7 @@ static int PolySelected(	fixnum *Poly, int n, fixnum X, fixnum Y,
 }
 
 
-static int GroupSelected( ObjectList Obj, fixnum X, fixnum Y )
+static int GroupSelected( ObjectList Obj, float X, float Y )
 {
     for( /* NO INIT */; Obj; Obj = Obj->OL_Next ) {
 	if( ObjectSelected( Obj, X, Y ) ) {
@@ -459,9 +450,9 @@ static int GroupSelected( ObjectList Obj, fixnum X, fixnum Y )
 }
 
 
-static int TextSelected( ObjectList Obj, fixnum X, fixnum Y )
+static int TextSelected( ObjectList Obj, float X, float Y )
 {
-    fixnum
+    float
 	Poly[8];
 
     MakeTextBox( Obj, Poly );
@@ -469,12 +460,12 @@ static int TextSelected( ObjectList Obj, fixnum X, fixnum Y )
 }
 
 
-int ObjectSelected( ObjectList Obj, fixnum SelX, fixnum SelY )
+int ObjectSelected( ObjectList Obj, float SelX, float SelY )
 {
     int
 	Save,
 	RetVal;
-    fixnum
+    float
 	TW,
 	X1, Y1, X2, Y2,
 	DX, DY;

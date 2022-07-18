@@ -66,11 +66,11 @@ int DepthFromShade( void *Src, int W, int H, int Iter, float Ps, float Qs )
 		pq = 1.0 + p*p + q*q;
 		PQs = 1.0 + Ps*Ps + Qs*Qs;
 		Eij = Row[j] / 255.0;
-		t = (1+p*Ps+q*Qs) / (sqrt(pq)*sqrt(PQs));
+		t = (1+p*Ps+q*Qs) / (sqrtf(pq)*sqrtf(PQs));
 		if( t < 0.0 )	t = 0.0;
 		fZ = -1.0*(Eij - t);
-		dfZ = -1.0*((Ps+Qs)/(sqrt(pq)*sqrt(PQs))-(p+q)*(1.0+p*Ps+q*Qs)/
-				(sqrt(pq*pq*pq)*sqrt(PQs))) ;
+		dfZ = -1.0*((Ps+Qs)/(sqrtf(pq)*sqrtf(PQs))-(p+q)*(1.0+p*Ps+q*Qs)/
+				(sqrtf(pq*pq*pq)*sqrtf(PQs))) ;
 		Y = fZ + dfZ*Zn1[i*W+j];
 		K = Si1[i*W+j]*dfZ/(Wn+dfZ*Si1[i*W+j]*dfZ);
 		Si[i*W+j] = (1.0 - K*dfZ)*Si1[i*W+j]; 

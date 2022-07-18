@@ -24,18 +24,10 @@
 
 /*#define	D_SQUARED*/
 
-typedef float fixnum;
-#define	ITOF(a)		((float)a)
-#define	DTOF(a)		(a)
-#define	FMUL(a,b)	((a)*(b))
-#define	FDIV(a,b)	((a)/(b))
-#define	FTOD(a)		(a)
-#define	i_atan2		atan2
-
 extern jmp_buf
     ErrorLoc;
 
-static fixnum
+static float
     *Res,
     MIN_SIZE,
     MIN_2,
@@ -46,35 +38,35 @@ static int
 
 /* Forward declarations */
 static void
-    InitialGuess(	fixnum, fixnum,
-			fixnum, fixnum,
-			fixnum, fixnum,
-			fixnum, fixnum,
-			fixnum *, fixnum *,
-			fixnum *, fixnum *	);
+    InitialGuess(	float, float,
+			float, float,
+			float, float,
+			float, float,
+			float *, float *,
+			float *, float *	);
 static int
-    Correct(	fixnum *, fixnum *, int, int,
-		fixnum, fixnum,
-		fixnum, fixnum, int * );
+    Correct(	float *, float *, int, int,
+		float, float,
+		float, float, int * );
 
-static fixnum
-    Mypot( fixnum, fixnum, fixnum, fixnum );
+static float
+    Mypot( float, float, float, float );
 static void
-    FitBez( fixnum *, int );
+    FitBez( float *, int );
 static int
-    CheckLine( fixnum *, int, fixnum );
+    CheckLine( float *, int, float );
 
 static void AddInd( void )
 {
-    fixnum
+    float
 	*Temp;
 
     if( NumRes >= ResAlloc ) {
 	if( ResAlloc ) {
 	    ResAlloc *= 2;
-	    Temp = nalloc( ResAlloc * 2 * sizeof(fixnum) );
+	    Temp = nalloc( ResAlloc * 2 * sizeof(float) );
 	    if( Temp ) {
-		memcpy( Temp, Res, 2*NumRes*sizeof(fixnum) );
+		memcpy( Temp, Res, 2*NumRes*sizeof(float) );
 		nfree( Res );
 	    }
 	    Res = Temp;
@@ -97,17 +89,17 @@ static void AddInd( void )
 }
 
 
-static void AddOnePt( fixnum X, fixnum Y )
+static void AddOnePt( float X, float Y )
 {
-    fixnum
+    float
 	*Temp;
 
     if( NumRes >= ResAlloc ) {
 	if( ResAlloc ) {
 	    ResAlloc *= 2;
-	    Temp = nalloc( ResAlloc * 2 * sizeof(fixnum) );
+	    Temp = nalloc( ResAlloc * 2 * sizeof(float) );
 	    if( Temp ) {
-		memcpy( Temp, Res, 2*NumRes*sizeof(fixnum) );
+		memcpy( Temp, Res, 2*NumRes*sizeof(float) );
 		nfree( Res );
 	    }
 	    Res = Temp;
@@ -132,33 +124,33 @@ static void AddOnePt( fixnum X, fixnum Y )
 }
 
 
-int FitCurve( fixnum *Poly, fixnum **DPoints, int N, int Closed )
+int FitCurve( float *Poly, float **DPoints, int N, int Closed )
 {
-    fixnum
+    float
 	Break, Ang, PrevAng, CurrAng;
     int
 	i, p0;
 
     MIN_SIZE = CurveFit;
-    MIN_2 = FMUL(CurveFit,CurveFit);
+    MIN_2 = (CurveFit)*(CurveFit);
     FUZZ = CurveFit / 2;
-    if( FUZZ == ITOF(0) ) {
+    if( FUZZ == 0. ) {
 	return -1;
     }
 
     NumRes = ResAlloc = 0;
     Res = 0;
-    CurrAng = i_atan2( Poly[3]-Poly[1], Poly[2]-Poly[0] );
-    Break = ITOF(BreakAngle);
+    CurrAng = atan2( Poly[3]-Poly[1], Poly[2]-Poly[0] );
+    Break = BreakAngle;
     for( i = 2, p0 = 0; i < N; i++ ) {
 	PrevAng = CurrAng;
-	CurrAng = i_atan2( Poly[2*i+1]-Poly[2*i-1], Poly[2*i]-Poly[2*i-2] );
+	CurrAng = atan2( Poly[2*i+1]-Poly[2*i-1], Poly[2*i]-Poly[2*i-2] );
 	Ang = CurrAng - PrevAng;
-	if( Ang > ITOF(180) ) {
-	    Ang = ITOF(360) - Ang;
+	if( Ang > 180. ) {
+	    Ang = 360. - Ang;
 	}
-	else if( Ang < ITOF(-180) ) {
-	    Ang = ITOF(360) + Ang;
+	else if( Ang < -180. ) {
+	    Ang = 360. + Ang;
 	}
 	if( Ang < 0 )	Ang = -Ang;
 	if( Ang >= Break ) {
@@ -191,18 +183,18 @@ int FitCurve( fixnum *Poly, fixnum **DPoints, int N, int Closed )
 }
 
 
-static void GetParam(	fixnum *Poly, int start, int end,
-			fixnum *Where, fixnum t,
-			fixnum *tx, fixnum *ty )
+static void GetParam(	float *Poly, int start, int end,
+			float *Where, float t,
+			float *tx, float *ty )
 {
     int
 	i;
-    fixnum
+    float
 	x0, y0, x1, y1,
 	d, x;
 
     d = Where[end] - Where[start];
-    t = FMUL(t,d);
+    t = (t)*(d);
     for( i = start; i <= end; i++ ) {
 	x = Where[i] - Where[start];
 	if( x >= t )	break;
@@ -226,16 +218,16 @@ static void GetParam(	fixnum *Poly, int start, int end,
 	y1 = Poly[2*i+1];
 	x = Where[i-1] - Where[start];
 	d = Where[i] - Where[start];
-	x = FDIV(t-x,d-x);
-	*tx = FMUL(x0,ITOF(1)-x) + FMUL(x1,x);
-	*ty = FMUL(y0,ITOF(1)-x) + FMUL(y1,x);
+	x = (t-x)/(d-x);
+	*tx = (x0)*(1.-x) + (x1)*(x);
+	*ty = (y0)*(1.-x) + (y1)*(x);
     }
 }
 
 
-static void FitBez( fixnum *Poly, int N )
+static void FitBez( float *Poly, int N )
 {
-    fixnum
+    float
 	c2x, c2y, c3x, c3y,
 	d2x, d2y, d3x, d3y,
 	clen,
@@ -244,7 +236,7 @@ static void FitBez( fixnum *Poly, int N )
 	p0, p100,
 	i, maxpt;
 
-    Where = nalloc( N * sizeof(fixnum) );
+    Where = nalloc( N * sizeof(float) );
     if( !Where ) {
 	Error( "FitBez: no mem", "OK" );
 	longjmp( ErrorLoc, 1 );
@@ -270,8 +262,8 @@ static void FitBez( fixnum *Poly, int N )
 	    continue;
 
 	default :
-	    GetParam( Poly, p0, p100, Where, DTOF(0.3333), &d2x, &d2y );
-	    GetParam( Poly, p0, p100, Where, DTOF(0.6667), &d3x, &d3y );
+	    GetParam( Poly, p0, p100, Where, 0.3333, &d2x, &d2y );
+	    GetParam( Poly, p0, p100, Where, 0.6667, &d3x, &d3y );
 
 	    InitialGuess(	Poly[2*p0],	Poly[2*p0+1],
 				d2x, d2y, d3x, d3y,
@@ -300,14 +292,14 @@ static void FitBez( fixnum *Poly, int N )
 }
 
 
-static void InitialGuess(	fixnum p1x, fixnum p1y,
-				fixnum p2x, fixnum p2y,
-				fixnum p3x, fixnum p3y,
-				fixnum p4x, fixnum p4y,
-				fixnum *c2x, fixnum *c2y,
-				fixnum *c3x, fixnum *c3y )
+static void InitialGuess(	float p1x, float p1y,
+				float p2x, float p2y,
+				float p3x, float p3y,
+				float p4x, float p4y,
+				float *c2x, float *c2y,
+				float *c3x, float *c3y )
 {
-    fixnum
+    float
 	x1x, x1y, x2x, x2y;
 
     if( (p2x == p3x) && (p2y == p3y) ) {
@@ -332,15 +324,15 @@ static void InitialGuess(	fixnum p1x, fixnum p1y,
 }
 
 
-static int Correct(	fixnum *Poly, fixnum *Lengths,
+static int Correct(	float *Poly, float *Lengths,
 			int p0, int p3,
-			fixnum c2x, fixnum c2y,
-			fixnum c3x, fixnum c3y,
+			float c2x, float c2y,
+			float c3x, float c3y,
 			int *maxpt )
 {
     int
 	i, max;
-    fixnum
+    float
 	t0, t1, len, t,
 	p00t_x, p00t_y, p0t1_x, p0t1_y,
 	pt11_x, pt11_y, p0tt_x, p0tt_y,
@@ -352,25 +344,25 @@ static int Correct(	fixnum *Poly, fixnum *Lengths,
     c1x = Poly[2*p0]; c1y = Poly[2*p0+1];
     c4x = Poly[2*p3]; c4y = Poly[2*p3+1];
     t0 = Lengths[p0]; len = Lengths[p3] - t0;
-    max = 0; maxdist = ITOF(0);
+    max = 0; maxdist = 0.;
     for( i = p0+1; i < p3; i++ ) {
-	t = FDIV(Lengths[i]-t0,len);
-	t1 = ITOF(1) - t;
+	t = (Lengths[i]-t0)/(len);
+	t1 = 1. - t;
 
-	p00t_x = FMUL(t1,c1x) + FMUL(t,c2x);
-	p00t_y = FMUL(t1,c1y) + FMUL(t,c2y);
-	p0t1_x = FMUL(t1,c2x) + FMUL(t,c3x);
-	p0t1_y = FMUL(t1,c2y) + FMUL(t,c3y);
-	pt11_x = FMUL(t1,c3x) + FMUL(t,c4x);
-	pt11_y = FMUL(t1,c3y) + FMUL(t,c4y);
+	p00t_x = (t1)*(c1x) + (t)*(c2x);
+	p00t_y = (t1)*(c1y) + (t)*(c2y);
+	p0t1_x = (t1)*(c2x) + (t)*(c3x);
+	p0t1_y = (t1)*(c2y) + (t)*(c3y);
+	pt11_x = (t1)*(c3x) + (t)*(c4x);
+	pt11_y = (t1)*(c3y) + (t)*(c4y);
 
-	p0tt_x = FMUL(t1,p00t_x) + FMUL(t,p0t1_x);
-	p0tt_y = FMUL(t1,p00t_y) + FMUL(t,p0t1_y);
-	ptt1_x = FMUL(t1,p0t1_x) + FMUL(t,pt11_x);
-	ptt1_y = FMUL(t1,p0t1_y) + FMUL(t,pt11_y);
+	p0tt_x = (t1)*(p00t_x) + (t)*(p0t1_x);
+	p0tt_y = (t1)*(p00t_y) + (t)*(p0t1_y);
+	ptt1_x = (t1)*(p0t1_x) + (t)*(pt11_x);
+	ptt1_y = (t1)*(p0t1_y) + (t)*(pt11_y);
 
-	x = FMUL(t1,p0tt_x) + FMUL(t,ptt1_x);
-	y = FMUL(t1,p0tt_y) + FMUL(t,ptt1_y);
+	x = (t1)*(p0tt_x) + (t)*(ptt1_x);
+	y = (t1)*(p0tt_y) + (t)*(ptt1_y);
 
 	dist = Mypot( x, y, Poly[2*i], Poly[2*i+1] );
 
@@ -387,29 +379,29 @@ static int Correct(	fixnum *Poly, fixnum *Lengths,
 	maxdist = 2*MIN_2;
 #else
     if( maxdist > MIN_SIZE )	return 0;
-	maxdist = FMUL(DTOF(1.42),MIN_SIZE);
+	maxdist = (1.42)*(MIN_SIZE);
 #endif
 
     /* Check centers */
     for( i = p0; i < p3; i++ ) {
-	t = FDIV(Lengths[i]-t0,len);
-	t += FDIV(Lengths[i+1]-t0,len);
+	t = (Lengths[i]-t0)/(len);
+	t += (Lengths[i+1]-t0)/(len);
 	t /= 2;
-	t1 = ITOF(1) - t;
-	p00t_x = FMUL(t1,c1x) + FMUL(t,c2x);
-	p00t_y = FMUL(t1,c1y) + FMUL(t,c2y);
-	p0t1_x = FMUL(t1,c2x) + FMUL(t,c3x);
-	p0t1_y = FMUL(t1,c2y) + FMUL(t,c3y);
-	pt11_x = FMUL(t1,c3x) + FMUL(t,c4x);
-	pt11_y = FMUL(t1,c3y) + FMUL(t,c4y);
+	t1 = 1. - t;
+	p00t_x = (t1)*(c1x) + (t)*(c2x);
+	p00t_y = (t1)*(c1y) + (t)*(c2y);
+	p0t1_x = (t1)*(c2x) + (t)*(c3x);
+	p0t1_y = (t1)*(c2y) + (t)*(c3y);
+	pt11_x = (t1)*(c3x) + (t)*(c4x);
+	pt11_y = (t1)*(c3y) + (t)*(c4y);
 
-	p0tt_x = FMUL(t1,p00t_x) + FMUL(t,p0t1_x);
-	p0tt_y = FMUL(t1,p00t_y) + FMUL(t,p0t1_y);
-	ptt1_x = FMUL(t1,p0t1_x) + FMUL(t,pt11_x);
-	ptt1_y = FMUL(t1,p0t1_y) + FMUL(t,pt11_y);
+	p0tt_x = (t1)*(p00t_x) + (t)*(p0t1_x);
+	p0tt_y = (t1)*(p00t_y) + (t)*(p0t1_y);
+	ptt1_x = (t1)*(p0t1_x) + (t)*(pt11_x);
+	ptt1_y = (t1)*(p0t1_y) + (t)*(pt11_y);
 
-	x = FMUL(t1,p0tt_x) + FMUL(t,ptt1_x);
-	y = FMUL(t1,p0tt_y) + FMUL(t,ptt1_y);
+	x = (t1)*(p0tt_x) + (t)*(ptt1_x);
+	y = (t1)*(p0tt_y) + (t)*(ptt1_y);
 
 	dist = Mypot( x, y,	(Poly[2*i  ]+Poly[2*i+2])/2,
 				(Poly[2*i+1]+Poly[2*i+3])/2 );
@@ -419,23 +411,19 @@ static int Correct(	fixnum *Poly, fixnum *Lengths,
 }
 
 
-static fixnum Mypot( fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
+static float Mypot( float x1, float y1, float x2, float y2 )
 {
-#ifndef F881
-    double
-	sqrt( double );
-#endif
     x2 -= x1;	y2 -= y1;
 
 #ifdef D_SQUARED
-    return FMUL(x2,x2) + FMUL(y2,y2);
+    return (x2)*(x2) + (y2)*(y2);
 #else
-    return DTOF(sqrt( FTOD(x2)*FTOD(x2) + FTOD(y2)*FTOD(y2) ));
+    return (sqrtf( x2*x2 + y2*y2 ));
 #endif
 }
 
 
-static int CheckLine( fixnum *Points, int N, fixnum Closeness )
+static int CheckLine( float *Points, int N, float Closeness )
 {
     int
 	i;
@@ -443,15 +431,13 @@ static int CheckLine( fixnum *Points, int N, fixnum Closeness )
 	L0, L1, L2,
 	X1, Y1, X2, Y2,
 	Tol, Dist;
-    double
-	sqrt();
 
     if( N < 3 ) {
 	return 1;
     }
 
-    X1 = FTOD(Points[0]);	Y1 = FTOD(Points[1]);
-    X2 = FTOD(Points[2*N-2]);	Y2 = FTOD(Points[2*N-1]);
+    X1 = (Points[0]);	Y1 = (Points[1]);
+    X2 = (Points[2*N-2]);	Y2 = (Points[2*N-1]);
     if( (X1 == X2) && (Y1 == Y2) )	return 0;
 
     /* Equation of line */
@@ -460,12 +446,12 @@ static int CheckLine( fixnum *Points, int N, fixnum Closeness )
     L2 = X2*Y1 - X1*Y2;
 
     /* Tolerance of line fit */
-    Tol = FTOD(Closeness) * sqrt( L0*L0 + L1*L1 );
+    Tol = (Closeness) * sqrtf( L0*L0 + L1*L1 );
 
     /* Check each point */
     /* TBD: Need to check to see whether point is past endpoints */
     for( i = 0; i < N; i++ ) {
-	Dist = L0 * FTOD(Points[2*i]) + L1 * FTOD(Points[2*i+1]) + L2;
+	Dist = L0 * (Points[2*i]) + L1 * (Points[2*i+1]) + L2;
 	if( Dist < 0 )	Dist = -Dist;
 	if( Dist > Tol ) {
 	    return 0;

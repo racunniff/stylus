@@ -31,7 +31,7 @@ static int
     NumVP = MAX_VP;
 ViewPort
     *_VP_List;
-fixnum
+float
     _clip_l, _clip_r,
     _clip_t, _clip_b;
 
@@ -64,16 +64,16 @@ int vp_create( Driver gfd, int x1, int y1, int x2, int y2 )
     _VP_List[i].vp_opened = 1;
     _VP_List[i].dev_x1 = x1;	_VP_List[i].dev_y1 = y1;
     _VP_List[i].dev_x2 = x2;	_VP_List[i].dev_y2 = y2;
-    _VP_List[i].vp_x1 = ITOF(-10);
-    _VP_List[i].vp_y1 = ITOF(10);
-    _VP_List[i].vp_x2 = ITOF(10);
-    _VP_List[i].vp_y2 = ITOF(-10);
-    _VP_List[i].vp_xoff = ITOF(0);
-    _VP_List[i].vp_yoff = ITOF(0);
+    _VP_List[i].vp_x1 = -10.;
+    _VP_List[i].vp_y1 = 10.;
+    _VP_List[i].vp_x2 = 10.;
+    _VP_List[i].vp_y2 = -10.;
+    _VP_List[i].vp_xoff = 0.;
+    _VP_List[i].vp_yoff = 0.;
     _VP_List[i].dev_xdiff = x2 - x1;
     _VP_List[i].dev_ydiff = y2 - y1;
-    _VP_List[i].vp_xdiff = ITOF(20);
-    _VP_List[i].vp_ydiff = ITOF(-20);
+    _VP_List[i].vp_xdiff = 20.;
+    _VP_List[i].vp_ydiff = -20.;
     _VP_List[i].vp_gdev = gfd;
     _VP_List[i].vp_cres = 20;
     _VP_List[i].vp_cliplen = 0;
@@ -112,7 +112,7 @@ void vp_destroy( int vp )
 }
 
 
-void vp_scale( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
+void vp_scale( int vp, float x1, float y1, float x2, float y2 )
 {
     if( _vp_bad( vp ) ) {
 	return;
@@ -122,14 +122,14 @@ void vp_scale( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
     }
     _VP_List[vp].vp_x1 = x1; _VP_List[vp].vp_y1 = y1;
     _VP_List[vp].vp_x2 = x2; _VP_List[vp].vp_y2 = y2;
-    _VP_List[vp].vp_xdiff = FSUB( x2, x1 );
-    _VP_List[vp].vp_ydiff = FSUB( y2, y1 );
+    _VP_List[vp].vp_xdiff = x2 - x1;
+    _VP_List[vp].vp_ydiff = y2 - y1;
 }
 
 
-void vp_gtov( int vp, int sx, int sy, fixnum *dx, fixnum *dy )
+void vp_gtov( int vp, int sx, int sy, float *dx, float *dy )
 {
-    register fixnum
+    register float
 	temp;
 
     if( _vp_bad( vp ) ) {
@@ -148,20 +148,20 @@ void vp_gtov( int vp, int sx, int sy, fixnum *dx, fixnum *dy )
 }
 
 
-void vp_vtog( int vp, fixnum sx, fixnum sy, int16 *dx, int16 *dy )
+void vp_vtog( int vp, float sx, float sy, int16 *dx, int16 *dy )
 {
-    register fixnum
+    register float
 	temp;
 
     if( _vp_bad( vp ) ) {
 	return;
     }
     sx += _VP_List[vp].vp_xoff;		sy += _VP_List[vp].vp_yoff;
-    temp = FDIV( FSUB( sx, _VP_List[vp].vp_x1 ), _VP_List[vp].vp_xdiff );
-    *dx = _VP_List[vp].dev_x1 + FTOI( _VP_List[vp].dev_xdiff * temp );
+    temp = (sx - _VP_List[vp].vp_x1) / _VP_List[vp].vp_xdiff;
+    *dx = _VP_List[vp].dev_x1 + (int)rintf( _VP_List[vp].dev_xdiff * temp );
 
-    temp = FDIV( FSUB( sy, _VP_List[vp].vp_y1 ), _VP_List[vp].vp_ydiff );
-    *dy = _VP_List[vp].dev_y1 + FTOI( _VP_List[vp].dev_ydiff * temp );
+    temp = (sy - _VP_List[vp].vp_y1) / _VP_List[vp].vp_ydiff;
+    *dy = _VP_List[vp].dev_y1 + (int)rintf( _VP_List[vp].dev_ydiff * temp );
 }
 
 
@@ -187,7 +187,7 @@ static void _vp_setclip( int vp )
 }
 
 
-void vp_line( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
+void vp_line( int vp, float x1, float y1, float x2, float y2 )
 {
     int16
 	dx1, dy1, dx2, dy2;
@@ -205,9 +205,9 @@ void vp_line( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2 )
 }
 
 
-void vp_box( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2, int close )
+void vp_box( int vp, float x1, float y1, float x2, float y2, int close )
 {
-    fixnum
+    float
 	poly[8];
     int
 	i, numd;
@@ -249,11 +249,11 @@ void vp_box( int vp, fixnum x1, fixnum y1, fixnum x2, fixnum y2, int close )
 }
 
 
-void vp_close( int vp, fixnum *poly, int numpts )
+void vp_close( int vp, float *poly, int numpts )
 {
     int
 	i;
-    fixnum
+    float
 	x1, y1;
 
     if( GET_IND( poly, 0 ) ) {
@@ -274,29 +274,24 @@ void vp_close( int vp, fixnum *poly, int numpts )
 }
 
 
-static fixnum
+static float
     *_vp_pxmin, *_vp_pymin,
     *_vp_pxmax, *_vp_pymax;
 
 
-void vp_setminmax( fixnum *xmin, fixnum *ymin, fixnum *xmax, fixnum *ymax )
+void vp_setminmax( float *xmin, float *ymin, float *xmax, float *ymax )
 {
     _vp_pxmin = xmin;	_vp_pymin = ymin;
     _vp_pxmax = xmax;	_vp_pymax = ymax;
 
     if( xmin && ymin && xmax && ymax ) {
-#ifdef FIXPT
-	*xmin = *ymin = 2147483647;
-	*xmax = *ymax = -2147483648;
-#else
 	*xmin = *ymin =  1e38;
 	*xmax = *ymax = -1e38;
-#endif
     }
 }
 
 
-void vp_poly( int vp, fixnum *poly, int numpts, int close )
+void vp_poly( int vp, float *poly, int numpts, int close )
 {
     int16
 	*dst,
@@ -383,7 +378,7 @@ void vp_poly( int vp, fixnum *poly, int numpts, int close )
 }
 
 
-void vp_cliptopath( int vp, fixnum *poly, int numpts )
+void vp_cliptopath( int vp, float *poly, int numpts )
 {
     int16
 	*dst;
@@ -460,7 +455,7 @@ void vp_endclip( int vp )
 }
 
 
-void vp_offset( int vp, fixnum xoff, fixnum yoff )
+void vp_offset( int vp, float xoff, float yoff )
 {
     if( _vp_bad( vp ) ) {
 	return;

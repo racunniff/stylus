@@ -21,41 +21,41 @@
  */
 #include "globals.h"
 
-#define MIN_ANGLE ITOF(11)
-#define MAX_ANGLE ITOF(349)
-#define RIGHT_ANGLE	ITOF(90)
+#define MIN_ANGLE 11.
+#define MAX_ANGLE 349.
+#define RIGHT_ANGLE	90.
 
 
 static void DrawJoin( int vp,
-			fixnum x1, fixnum y1,
-			fixnum x2, fixnum y2,
-			fixnum x3, fixnum y3,
-			fixnum x4, fixnum y4,
-			fixnum *LPat, int NPat, int PatPos, fixnum RemPat );
+			float x1, float y1,
+			float x2, float y2,
+			float x3, float y3,
+			float x4, float y4,
+			float *LPat, int NPat, int PatPos, float RemPat );
 static void DrawLine(	int vp,
-			fixnum x1, fixnum y1,
-			fixnum x2, fixnum y2,
-			fixnum x3, fixnum y3,
-			fixnum x4, fixnum y4,
-			fixnum lx1, fixnum ly1,
-			fixnum lx2, fixnum ly2,
-			fixnum dx, fixnum dy,
-			fixnum *lp, int np, int *pp, fixnum *rp, fixnum w );
+			float x1, float y1,
+			float x2, float y2,
+			float x3, float y3,
+			float x4, float y4,
+			float lx1, float ly1,
+			float lx2, float ly2,
+			float dx, float dy,
+			float *lp, int np, int *pp, float *rp, float w );
 
 static void CircleJoin(	int vp,
-			fixnum x, fixnum y, fixnum r,
-			fixnum *lp, int np, int pp, fixnum rp );
+			float x, float y, float r,
+			float *lp, int np, int pp, float rp );
 
-static int Intersect( fixnum *L1, fixnum *L2, fixnum *rx, fixnum *ry );
+static int Intersect( float *L1, float *L2, float *rx, float *ry );
 
-static void MakeFatLine(	fixnum x1, fixnum y1, fixnum x2, fixnum y2,
-				fixnum width, fixnum *res, fixnum *dx, fixnum *dy );
+static void MakeFatLine(	float x1, float y1, float x2, float y2,
+				float width, float *res, float *dx, float *dy );
 
 void vp_miter(	int vp,
-		fixnum Width, fixnum *Poly, int NPoints, int Close,
-		fixnum *LPat, int NPat )
+		float Width, float *Poly, int NPoints, int Close,
+		float *LPat, int NPat )
 {
-    fixnum
+    float
 	res1[8], res2[8], res3[8],
 	RemPat = LPat[0],
 	Angle1, Angle2, Angle3, Angle4,
@@ -79,7 +79,7 @@ void vp_miter(	int vp,
     Angle1 = i_atan2(	Poly[1] - Poly[3], Poly[0] - Poly[2] );
     Angle2 = i_atan2(	Poly[5%NPoints] - Poly[3],
 			Poly[4%NPoints] - Poly[2] );
-    AngleA = FABS( Angle2 - Angle1 );
+    AngleA = fabsf( Angle2 - Angle1 );
 
     if( (AngleA >= MIN_ANGLE) && (AngleA <= MAX_ANGLE) ) {
 	int1 = Intersect( res1,		res2,		&rx1, &ry1 );
@@ -124,7 +124,7 @@ void vp_miter(	int vp,
 	Angle4 = i_atan2(	Poly[(i+7)%NPoints] - Poly[(i+5)%NPoints],
 			Poly[(i+6)%NPoints] - Poly[(i+4)%NPoints] );
 
-	AngleB = FABS( Angle4 - Angle3 );
+	AngleB = fabsf( Angle4 - Angle3 );
 
 	if( (AngleB >= MIN_ANGLE) && (AngleB <= MAX_ANGLE) ) {
 	    int3 = Intersect( res2,	res3,		&rx3, &ry3 );
@@ -263,10 +263,10 @@ void vp_miter(	int vp,
 
 
 void vp_bevel(	int vp,
-		fixnum Width, fixnum *Poly, int NPoints, int Close,
-		fixnum *LPat, int NPat )
+		float Width, float *Poly, int NPoints, int Close,
+		float *LPat, int NPat )
 {
-    fixnum
+    float
 	res1[8], res2[8],
 	RemPat = LPat[0],
 	dx1, dy1, dx2, dy2;
@@ -308,10 +308,10 @@ void vp_bevel(	int vp,
 
 
 void vp_round(	int vp,
-		fixnum Width, fixnum *Poly, int NPoints, int Close,
-		fixnum *LPat, int NPat )
+		float Width, float *Poly, int NPoints, int Close,
+		float *LPat, int NPat )
 {
-    fixnum
+    float
 	res1[8],
 	RemPat = LPat[0],
 	dx1, dy1;
@@ -349,10 +349,10 @@ void vp_round(	int vp,
 
 
 void vp_none(	int vp,
-		fixnum Width, fixnum *Poly, int NPoints, int Close,
-		fixnum *LPat, int NPat )
+		float Width, float *Poly, int NPoints, int Close,
+		float *LPat, int NPat )
 {
-    fixnum
+    float
 	res1[8],
 	RemPat = LPat[0],
 	dx1, dy1;
@@ -377,13 +377,13 @@ void vp_none(	int vp,
 
 
 static void DrawJoin( int vp,
-			fixnum x1, fixnum y1,
-			fixnum x2, fixnum y2,
-			fixnum x3, fixnum y3,
-			fixnum x4, fixnum y4,
-			fixnum *LPat, int NPat, int PatPos, fixnum RemPat)
+			float x1, float y1,
+			float x2, float y2,
+			float x3, float y3,
+			float x4, float y4,
+			float *LPat, int NPat, int PatPos, float RemPat)
 {
-    fixnum
+    float
 	Poly[8];
 
     if( PatPos % 2 )	return;
@@ -395,23 +395,19 @@ static void DrawJoin( int vp,
 
 
 static void DrawLine(	int vp,
-			fixnum x1, fixnum y1,
-			fixnum x2, fixnum y2,
-			fixnum x3, fixnum y3,
-			fixnum x4, fixnum y4,
-			fixnum lx1, fixnum ly1,
-			fixnum lx2, fixnum ly2,
-			fixnum dx, fixnum dy,
-			fixnum *lp, int np, int *pp, fixnum *rp, fixnum w )
+			float x1, float y1,
+			float x2, float y2,
+			float x3, float y3,
+			float x4, float y4,
+			float lx1, float ly1,
+			float lx2, float ly2,
+			float dx, float dy,
+			float *lp, int np, int *pp, float *rp, float w )
 {
-    fixnum
+    float
 	Poly[8],
 	tx1, ty1, tx2, ty2, tx3, ty3, tx4, ty4,
 	length, prop, lenx, leny;
-#ifndef F881
-    double
-	sqrt();
-#endif
     double
 	d1, d2;
 
@@ -423,8 +419,8 @@ static void DrawLine(	int vp,
     }
 
     lenx = lx2 - lx1;	leny = ly2 - ly1;
-    d1 = FTOD(lenx);	d2 = FTOD(leny);
-    length = FDIV( DTOF( sqrt( d1*d1 + d2*d2) ), w);
+    d1 = (lenx);	d2 = (leny);
+    length = sqrtf( d1*d1 + d2*d2) / w;
     tx1=x1; ty1=y1; tx4=x4; ty4=y4;
 
     while( length > 0 ) {
@@ -438,8 +434,8 @@ static void DrawLine(	int vp,
 	    length = 0;
 	}
 	else {
-	    prop = FDIV(*rp, length);
-	    lx1 += FMUL(lenx, prop);	ly1 += FMUL(leny, prop);
+	    prop = (*rp)/(length);
+	    lx1 += (lenx)*(prop);	ly1 += (leny)*(prop);
 	    tx2 = lx1 + dx;	ty2 = ly1 + dy;
 	    tx3 = lx1 - dx;	ty3 = ly1 - dy;
 	    if( !(*pp % 2) ) {
@@ -449,7 +445,7 @@ static void DrawLine(	int vp,
 	    }
 	    (*pp)++;
 	    if( *pp >= np )	*pp = 0;
-	    lenx -= FMUL(lenx,prop);	leny -= FMUL(leny,prop);
+	    lenx -= (lenx)*(prop);	leny -= (leny)*(prop);
 	    length -= *rp;
 	    *rp = lp[*pp];
 	    tx1 = tx2; ty1 = ty2;
@@ -460,40 +456,21 @@ static void DrawLine(	int vp,
 
 
 static void CircleJoin(	int vp,
-			fixnum x, fixnum y, fixnum r,
-			fixnum *lp, int np, int pp, fixnum rp )
+			float x, float y, float r,
+			float *lp, int np, int pp, float rp )
 {
-    fixnum
+    float
 	Poly[40];
 
     if( np && (pp % 2) && (lp[pp] != rp) )	return;
 
-    (void)vp_arc( x, y, r, r, ITOF(0), ITOF(0), Poly, 1 );
+    (void)vp_arc( x, y, r, r, 0., 0., Poly, 1 );
     vp_spline( vp, Poly, 20 );
 }
 
 
-static int Intersect( fixnum *L1, fixnum *L2, fixnum *rx, fixnum *ry )
+static int Intersect( float *L1, float *L2, float *rx, float *ry )
 {
-#ifdef FULL_FIXPT
-    fixnum
-	a1, b1, c1,
-	a2, b2, c2,
-	cr;
-
-    a1 = L1[3] - L1[1]; b1 = L1[0] - L1[2];
-    c1 = FMUL(L1[2],L1[1]) - FMUL(L1[3],L1[0]);
-    a2 = L2[3] - L2[1]; b2 = L2[0] - L2[2];
-    c2 = FMUL(L2[2],L2[1]) - FMUL(L2[3],L2[0]);
-
-    cr = FMUL(a2,b1) - FMUL(b2,a1);
-    if( cr == 0 ) {
-	return 0;
-    }
-    *rx = FDIV((FMUL(b2,c1) - FMUL(c2,b1)), cr);
-    *ry = FDIV((FMUL(c2,a1) - FMUL(a2,c1)), cr);
-    return 1;
-#else
     int
 	i;
     double
@@ -503,8 +480,8 @@ static int Intersect( fixnum *L1, fixnum *L2, fixnum *rx, fixnum *ry )
 	cr;
 
     for( i = 0; i < 4; i++ ) {
-	L1D[i] = FTOD(L1[i]);
-	L2D[i] = FTOD(L2[i]);
+	L1D[i] = (L1[i]);
+	L2D[i] = (L2[i]);
     }
 
     a1 = L1D[3] - L1D[1]; b1 = L1D[0] - L1D[2];
@@ -517,27 +494,26 @@ static int Intersect( fixnum *L1, fixnum *L2, fixnum *rx, fixnum *ry )
     if( cr == 0 ) {
 	return 0;
     }
-    *rx = DTOF((b2*c1 - c2*b1) / cr);
-    *ry = DTOF((c2*a1 - a2*c1) / cr);
+    *rx = ((b2*c1 - c2*b1) / cr);
+    *ry = ((c2*a1 - a2*c1) / cr);
     return 1;
-#endif
 }
 
 
-static void MakeFatLine(	fixnum x1, fixnum y1, fixnum x2, fixnum y2,
-				fixnum width, fixnum *res, fixnum *dx, fixnum *dy )
+static void MakeFatLine(	float x1, float y1, float x2, float y2,
+				float width, float *res, float *dx, float *dy )
 {
-    fixnum
+    float
 	angle,
 	sin1, cos1, sin2, cos2;
 
     angle = i_atan2( y2 - y1, x2 - x1 );
     width /= 2;
 
-    *dy = sin1 = FMUL(width, isin( angle + RIGHT_ANGLE ));
-    sin2 = FMUL( width, isin( angle - RIGHT_ANGLE ) );
-    *dx = cos1 = FMUL( width, icos( angle + RIGHT_ANGLE ) );
-    cos2 = FMUL( width, icos( angle - RIGHT_ANGLE ) );
+    *dy = sin1 = width*isin( angle + RIGHT_ANGLE );
+    sin2 = width*isin( angle - RIGHT_ANGLE );
+    *dx = cos1 = width*icos( angle + RIGHT_ANGLE );
+    cos2 = width*icos( angle - RIGHT_ANGLE );
 
     res[0] = x1 + cos1;		res[1] = y1 + sin1;
     res[2] = x2 + cos1;		res[3] = y2 + sin1;

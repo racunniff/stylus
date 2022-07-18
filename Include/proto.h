@@ -636,18 +636,6 @@ void
     vp_round( int, float, float *, int, int, float *, int ),
     vp_none( int, float, float *, int, int, float *, int );
 
-/*** From Viewport/fixmath.c ***/
-#ifdef FIXPT
-float
-    isin( float ),
-    icos( float ),
-    itan( float ),
-    i_asin( float ),
-    i_acos( float ),
-    i_atan( float ),
-    i_atan2( float, float );
-#endif
-
 /*** From Viewport/spline.c ***/
 float
     *vp_interpolate( float *, int, int );

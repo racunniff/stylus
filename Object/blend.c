@@ -172,7 +172,7 @@ static float CurveLength( float *Bez )
 	/* This was originally a line; do the easy calculation */
 	dx = Bez[2] - Bez[8];
 	dy = Bez[3] - Bez[9];
-	return sqrt( dx*dx + dy*dy );
+	return sqrtf( dx*dx + dy*dy );
     }
 
     Res = 0.0;
@@ -180,12 +180,12 @@ static float CurveLength( float *Bez )
     for( t = 0.0625; t < 1.0; t += 0.0625 ) {
 	_vp_deboor( Bez+2, t, &x, &y );
 	dx = px - x;	dy = py - y;
-	Res += sqrt( dx*dx + dy*dy );
+	Res += sqrtf( dx*dx + dy*dy );
 	px = x;	py = y;
     }
     x = Bez[8];		y = Bez[9];
     dx = px - x;	dy = py - y;
-    Res += sqrt( dx*dx + dy*dy );
+    Res += sqrtf( dx*dx + dy*dy );
     return Res;
 }
 
@@ -544,8 +544,8 @@ int BlendStep( float Pct, float **Res )
 	    t[2*i+1] = Res1[2*i+1];
 	}
 	else {
-	    t[2*i  ] = FMUL(Pct1,Res1[2*i  ]) + FMUL(Pct,Res2[2*i  ]);
-	    t[2*i+1] = FMUL(Pct1,Res1[2*i+1]) + FMUL(Pct,Res2[2*i+1]);
+	    t[2*i  ] = (Pct1)*(Res1[2*i  ]) + (Pct)*(Res2[2*i  ]);
+	    t[2*i+1] = (Pct1)*(Res1[2*i+1]) + (Pct)*(Res2[2*i+1]);
 	}
     }
     return NumRes;

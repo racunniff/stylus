@@ -2320,28 +2320,28 @@ int MakeVP( Project *CProj, float CMinX, float CMinY, float CMaxX, float CMaxY )
     GWidth = xwid / (float)Xppi;
     GHeight = ywid / (float)Yppi;
 
-    Width = FABS( CMaxX - CMinX );	Height= FABS( CMaxY - CMinY );
+    Width = fabsf( CMaxX - CMinX );	Height= fabsf( CMaxY - CMinY );
 
-    GRatio = FDIV( GWidth, GHeight );
-    Ratio = FDIV( Width, Height );
+    GRatio = ( GWidth)/(GHeight );
+    Ratio = ( Width)/(Height );
 
     if( Ratio > GRatio ) {
-	Ratio = FDIV( GWidth, Width );
-	Height = FMUL( Height, Ratio );
+	Ratio = ( GWidth)/(Width );
+	Height = ( Height)*(Ratio );
 	GY1 = (GHeight - Height) / 2;
 	GY2 = GHeight - GY1;
 	GX1 = 0.0f;	GX2 = GWidth;
     }
     else {
-	Ratio = FDIV( GHeight, Height );
-	Width = FMUL( Width, Ratio );
+	Ratio = ( GHeight)/(Height );
+	Width = ( Width)*(Ratio );
 	GX1 = (GWidth - Width) / 2;
 	GX2 = GWidth - GX1;
 	GY1 = 0.0f;	GY2 = GHeight;
     }
 
-    xmax = xmin + FTOI( GX2*Xppi ) - 1;	ymax = ymin + FTOI( GY2*Yppi ) - 1;
-    xmin = xmin + FTOI( GX1*Xppi );	ymin = ymin + FTOI( GY1*Yppi );
+    xmax = xmin + (int)rintf( GX2*Xppi ) - 1;	ymax = ymin + (int)rintf( GY2*Yppi ) - 1;
+    xmin = xmin + (int)rintf( GX1*Xppi );	ymin = ymin + (int)rintf( GY1*Yppi );
 
     vp = vp_create( CProj->Drv, xmin, ymin, xmax, ymax );
     vp_scale( vp, CMinX, CMinY, CMaxX, CMaxY );

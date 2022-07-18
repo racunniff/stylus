@@ -90,10 +90,10 @@ void FreeAll( void )
 }
 
 
-static void MiterExtent(	ObjectList Obj,	fixnum *XMin, fixnum *YMin,
-						fixnum *XMax, fixnum *YMax )
+static void MiterExtent(	ObjectList Obj,	float *XMin, float *YMin,
+						float *XMax, float *YMax )
 {
-    fixnum
+    float
 	TMinX, TMinY, TMaxX, TMaxY;
     int
 	SaveWYSIWYG,
@@ -154,21 +154,21 @@ static void MiterExtent(	ObjectList Obj,	fixnum *XMin, fixnum *YMin,
 }
 
 
-void ObjExtent( ObjectList Obj,	fixnum *XMin, fixnum *YMin,
-				fixnum *XMax, fixnum *YMax,	int Top )
+void ObjExtent( ObjectList Obj,	float *XMin, float *YMin,
+				float *XMax, float *YMax,	int Top )
 {
     int
 	i;
     ObjectList
 	Curr;
-    fixnum
+    float
 	TY,
 	Poly[8],
 	*PPoints;
 
     if( Top ) {
-	*XMin = *YMin = ITOF(1000000);
-	*XMax = *YMax = ITOF(-1000000);
+	*XMin = *YMin = 1000000.;
+	*XMax = *YMax = -1000000.;
     }
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -263,7 +263,7 @@ void BreakOne( ObjectList Src )
 {
     ObjectList
 	Obj;
-    fixnum
+    float
 	*OPoints,
 	*Points;
     int
@@ -289,7 +289,7 @@ void BreakOne( ObjectList Src )
 		GET_IND( OPoints, i ) &&
 		(GET_FLG( OPoints, i ) & IND_MOVETO)	)
 	{
-	    Points = nalloc( 2*(i-p0)*sizeof(fixnum) );
+	    Points = nalloc( 2*(i-p0)*sizeof(float) );
 	    for( j = p0; j < i; j++ ) {
 		Points[2*(j-p0)] = OPoints[2*j];
 		Points[2*(j-p0)+1] = OPoints[2*j+1];
@@ -317,7 +317,7 @@ void BreakOne( ObjectList Src )
 	    p0 = i;
 	}
     }
-    Points = nalloc( 2*(n-p0)*sizeof(fixnum) );
+    Points = nalloc( 2*(n-p0)*sizeof(float) );
     for( j = p0; j < n; j++ ) {
 	Points[2*(j-p0)] = OPoints[2*j];
 	Points[2*(j-p0)+1] = OPoints[2*j+1];
@@ -346,7 +346,7 @@ ObjectList JoinObjs( SelectList List, int Interactive )
 	Sel, Next;
     ObjectList
 	Src, Obj;
-    fixnum
+    float
 	*OPoints,
 	*Points;
     int
@@ -377,7 +377,7 @@ ObjectList JoinObjs( SelectList List, int Interactive )
 	total += Src->OL_Header.OH_Size;
     }
 
-    Points = nalloc( 2*total*sizeof(fixnum) );
+    Points = nalloc( 2*total*sizeof(float) );
     i = 0;
 
     for( Sel = List; Sel; Sel = Next ) {
@@ -465,7 +465,7 @@ void UnsmoothOne( ObjectList Obj, int Undo )
 	O;
     int
 	i, j, k;
-    fixnum
+    float
 	*Points;
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -480,7 +480,7 @@ void UnsmoothOne( ObjectList Obj, int Undo )
     case O_O_BEZ :
 	if( Undo ) {
 	    /* Copy the points for undo */
-	    O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	    O = CopyObject( Obj, 0., 0. );
 	}
 
 	Points = Obj->OL_Data.O_Points;
@@ -548,7 +548,7 @@ void UnsmoothOne( ObjectList Obj, int Undo )
 
 void SmoothOne( ObjectList Obj, int Undo )
 {
-    fixnum
+    float
 	*Points,
 	*Res, *Points1;
     ObjectList
@@ -567,7 +567,7 @@ void SmoothOne( ObjectList Obj, int Undo )
     case O_C_BEZ :
     case O_O_BEZ :
 	if( Undo ) {
-	    O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	    O = CopyObject( Obj, 0., 0. );
 	}
 
 	/* First unsmooth the object */
@@ -634,7 +634,7 @@ void SmoothOne( ObjectList Obj, int Undo )
 	n += 5*(k - p0 - (Obj->OL_Header.OH_Kind == O_O_BEZ));
 
 	tot = 0;
-	Res = nalloc( 2*n*sizeof(fixnum) );
+	Res = nalloc( 2*n*sizeof(float) );
 	for( i = p0 = 0; i < k; i++ ) {
 	    if( GET_IND( Points, i ) ) {
 		Points1 = vp_interpolate( Points + 2*p0, i - p0,
@@ -699,14 +699,14 @@ static void SetCopyLayer( ObjectList Obj )
 }
 
 
-void CopyOne( ObjectList Obj, fixnum PX, fixnum PY, int Interactive )
+void CopyOne( ObjectList Obj, float PX, float PY, int Interactive )
 {
     if(		Interactive &&
 		(Obj->OL_Header.OH_Kind == O_EXTERNAL) &&
 		(Obj->OL_Data.O_Extern->Flags & EXT_CLONE)	) {
 	sprintf( ExtrnCmd, "%s CLONE %d %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY) );
+			(PX), (PY) );
 	CallRex( ExtrnCmd );
 	return;
     }
@@ -722,13 +722,13 @@ void CopyOne( ObjectList Obj, fixnum PX, fixnum PY, int Interactive )
 }
 
 
-void MakeACopyInto( ObjectList Obj, fixnum PX, fixnum PY, ObjectPtr *O )
+void MakeACopyInto( ObjectList Obj, float PX, float PY, ObjectPtr *O )
 {
     static ObjMask
 	*Mask;
     static ObjExtern
 	*Ext;
-    static fixnum
+    static float
 	*Poly;
     static long
 	PolySize;
@@ -768,7 +768,7 @@ void MakeACopyInto( ObjectList Obj, fixnum PX, fixnum PY, ObjectPtr *O )
     case O_MASK :
 	CopyGroup( Obj->OL_Data.O_Mask->Contents, PX, PY, &NewObj );
 	Mask = nalloc( sizeof( ObjMask ) );
-	Mask->Path = nalloc( 2*Obj->OL_Header.OH_Size*sizeof(fixnum) );
+	Mask->Path = nalloc( 2*Obj->OL_Header.OH_Size*sizeof(float) );
 	Mask->Contents = NewObj.OL_Data.O_Objs;
 	for( i = 0; i < Obj->OL_Header.OH_Size; i++ ) {
 	    if( GET_IND( Obj->OL_Data.O_Mask->Path, i ) ) {
@@ -794,7 +794,7 @@ void MakeACopyInto( ObjectList Obj, fixnum PX, fixnum PY, ObjectPtr *O )
 	if( Obj->OL_Data.O_TextPath->T_NumPath > PolySize ) {
 	    if( PolySize )		nfree( Poly );
 	    PolySize = Obj->OL_Data.O_TextPath->T_NumPath + 10;
-	    Poly = nalloc( 2*PolySize*sizeof(fixnum) );
+	    Poly = nalloc( 2*PolySize*sizeof(float) );
 	}
 
 	for( i = 0; i < Obj->OL_Data.O_TextPath->T_NumPath; i++ ) {
@@ -827,7 +827,7 @@ void MakeACopyInto( ObjectList Obj, fixnum PX, fixnum PY, ObjectPtr *O )
 	if( Obj->OL_Header.OH_Size > PolySize ) {
 	    if( PolySize )		nfree( Poly );
 	    PolySize = Obj->OL_Header.OH_Size + 10;
-	    Poly = (fixnum *)nalloc( 2*PolySize*sizeof(fixnum) );
+	    Poly = (float *)nalloc( 2*PolySize*sizeof(float) );
 	}
 
 	for( i = 0; i < Obj->OL_Header.OH_Size; i++ ) {
@@ -846,9 +846,9 @@ void MakeACopyInto( ObjectList Obj, fixnum PX, fixnum PY, ObjectPtr *O )
 }
 
 
-void CopyGroup( ObjectList Obj, fixnum PX, fixnum PY, ObjectList NewObj )
+void CopyGroup( ObjectList Obj, float PX, float PY, ObjectList NewObj )
 {
-    fixnum
+    float
 	*Poly;
     int
 	i;
@@ -907,7 +907,7 @@ void CopyGroup( ObjectList Obj, fixnum PX, fixnum PY, ObjectList NewObj )
 	case O_MASK :
 	    CopyGroup( Curr->OL_Data.O_Mask->Contents, PX, PY, Temp );
 	    Mask = nalloc( sizeof( ObjMask ) );
-	    Mask->Path = nalloc( Curr->OL_Header.OH_Size*2*sizeof(fixnum) );
+	    Mask->Path = nalloc( Curr->OL_Header.OH_Size*2*sizeof(float) );
 	    Mask->Contents = Temp->OL_Data.O_Objs;
 	    for( i = 0; i < Curr->OL_Header.OH_Size; i++ ) {
 		if( GET_IND( Curr->OL_Data.O_Mask->Path, i ) ) {
@@ -932,7 +932,7 @@ void CopyGroup( ObjectList Obj, fixnum PX, fixnum PY, ObjectList NewObj )
 	    *TP = *(Curr->OL_Data.O_TextPath);
 	    TP->T_String = nalloc( Curr->OL_Header.OH_Size );
 	    strcpy( TP->T_String, Curr->OL_Data.O_TextPath->T_String );
-	    TP->T_Path = nalloc( TP->T_NumPath * 2 * sizeof(fixnum) );
+	    TP->T_Path = nalloc( TP->T_NumPath * 2 * sizeof(float) );
 	    for( i = 0; i < TP->T_NumPath; i++ ) {
 		if( GET_IND( Curr->OL_Data.O_TextPath->T_Path, i ) ) {
 		    TP->T_Path[2*i] = Curr->OL_Data.O_TextPath->T_Path[2*i];
@@ -963,7 +963,7 @@ void CopyGroup( ObjectList Obj, fixnum PX, fixnum PY, ObjectList NewObj )
 
 	case O_O_BEZ :
 	case O_C_BEZ :
-	    Poly = (fixnum *)nalloc( Curr->OL_Header.OH_Size*2*sizeof(fixnum) );
+	    Poly = (float *)nalloc( Curr->OL_Header.OH_Size*2*sizeof(float) );
 
 	    for( i = 0; i < Curr->OL_Header.OH_Size; i++ ) {
 		if( GET_IND( Curr->OL_Data.O_Points, i ) ) {
@@ -1001,7 +1001,7 @@ ObjectList MakeMask( SelectList List, int InProj )
 	Head, Tail;
     SelectList
 	Sel;
-    fixnum
+    float
 	*Orig,
 	*Points;
 
@@ -1016,7 +1016,7 @@ ObjectList MakeMask( SelectList List, int InProj )
     NewObj->OL_Data.O_Mask = nalloc( sizeof(ObjMask) );
     n = Curr->OL_Header.OH_Size;
     Orig = Curr->OL_Data.O_Points;
-    Points = nalloc( 2*n*sizeof(fixnum) );
+    Points = nalloc( 2*n*sizeof(float) );
     for( i = 0; i < n; i++ ) {
 	Points[2*i  ] = Orig[2*i  ];
 	Points[2*i+1] = Orig[2*i+1];
@@ -1109,13 +1109,8 @@ ObjectList MakeGroup( SelectList List )
     NewObj->OL_Header.OH_Size = i;
 
     /* Keep track of the extents */
-#ifdef FIXPT
-    NewObj->OL_XMin = NewObj->OL_YMin = 2147483647;
-    NewObj->OL_XMax = NewObj->OL_YMax = -2147483647;
-#else
-    NewObj->OL_XMin = NewObj->OL_YMin = 1e20;
-    NewObj->OL_XMax = NewObj->OL_YMax = -1e20;
-#endif
+    NewObj->OL_XMin = NewObj->OL_YMin = 1e38;
+    NewObj->OL_XMax = NewObj->OL_YMax = -1e38;
 
     if( Proj->Magnets )	GadHighlight( VM_GRAVITY, 0 );
 
@@ -1245,7 +1240,7 @@ void UnGroupOne( ObjectList Obj, int Interactive )
 }
 
 
-void MoveOne( ObjectList Obj, fixnum PX, fixnum PY, int Top, int Interactive )
+void MoveOne( ObjectList Obj, float PX, float PY, int Top, int Interactive )
 {
     ObjectList
 	O, Curr;
@@ -1257,14 +1252,14 @@ void MoveOne( ObjectList Obj, fixnum PX, fixnum PY, int Top, int Interactive )
 		(Obj->OL_Data.O_Extern->Flags & EXT_MOVE)	) {
 	sprintf( ExtrnCmd, "%s MOVE %d %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY) );
+			(PX), (PY) );
 	CallRex( ExtrnCmd );
 	return;
     }
 
     if( Top ) {
 	/* Save old data */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -1337,14 +1332,14 @@ void MoveOne( ObjectList Obj, fixnum PX, fixnum PY, int Top, int Interactive )
 }
 
 
-void RotOne(	ObjectList Obj,	fixnum PX, fixnum PY, fixnum Angle,
-		fixnum SinX, fixnum CosX, int Top, int Interactive )
+void RotOne(	ObjectList Obj,	float PX, float PY, float Angle,
+		float SinX, float CosX, int Top, int Interactive )
 {
     SelectList
 	Sel;
     ObjectList
 	O, Curr;
-    fixnum
+    float
 	X, Y;
     int
 	Layer, i;
@@ -1354,14 +1349,14 @@ void RotOne(	ObjectList Obj,	fixnum PX, fixnum PY, fixnum Angle,
 		(Obj->OL_Data.O_Extern->Flags & EXT_ROTATE)	) {
 	sprintf( ExtrnCmd, "%s ROTATE %d %g %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY), FTOD(Angle) );
+			(PX), (PY), (Angle) );
 	CallRex( ExtrnCmd );
 	return;
     }
 
     if( Top ) {
 	/* Save old data */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     if( Top && (RotType & CLONE_OBJ) ) {
@@ -1388,10 +1383,10 @@ void RotOne(	ObjectList Obj,	fixnum PX, fixnum PY, fixnum Angle,
 	    if( !GET_IND( Obj->OL_Data.O_Mask->Path, i ) ) {
 		X = Obj->OL_Data.O_Mask->Path[2*i] - PX;
 		Y = PY - Obj->OL_Data.O_Mask->Path[2*i+1];
-		Obj->OL_Data.O_Mask->Path[2*i] =	PX + FMUL( X, CosX )
-							   - FMUL( Y, SinX );
-		Obj->OL_Data.O_Mask->Path[2*i+1] =	PY - FMUL( Y, CosX )
-							   - FMUL( X, SinX );
+		Obj->OL_Data.O_Mask->Path[2*i] =	PX + ( X)*(CosX )
+							   - ( Y)*(SinX );
+		Obj->OL_Data.O_Mask->Path[2*i+1] =	PY - ( Y)*(CosX )
+							   - ( X)*(SinX );
 	    }
         }
 	break;
@@ -1405,20 +1400,20 @@ void RotOne(	ObjectList Obj,	fixnum PX, fixnum PY, fixnum Angle,
 	    if( !GET_IND( Obj->OL_Data.O_TextPath->T_Path, i ) ) {
 		X = Obj->OL_Data.O_TextPath->T_Path[2*i] - PX;
 		Y = PY - Obj->OL_Data.O_TextPath->T_Path[2*i+1];
-		Obj->OL_Data.O_TextPath->T_Path[2*i] =	PX + FMUL( X, CosX )
-							   - FMUL( Y, SinX );
-		Obj->OL_Data.O_TextPath->T_Path[2*i+1] =PY - FMUL( Y, CosX )
-							   - FMUL( X, SinX );
+		Obj->OL_Data.O_TextPath->T_Path[2*i] =	PX + ( X)*(CosX )
+							   - ( Y)*(SinX );
+		Obj->OL_Data.O_TextPath->T_Path[2*i+1] =PY - ( Y)*(CosX )
+							   - ( X)*(SinX );
 	    }
 	}
 	break;
     case O_TEXT :
 	X = Obj->OL_Data.O_Text->T_XPos - PX;
 	Y = PY - Obj->OL_Data.O_Text->T_YPos;
-	Obj->OL_Data.O_Text->T_XPos =	PX + FMUL( X, CosX )
-					   - FMUL( Y, SinX );
-	Obj->OL_Data.O_Text->T_YPos =	PY - FMUL( Y, CosX )
-					   - FMUL( X, SinX );
+	Obj->OL_Data.O_Text->T_XPos =	PX + ( X)*(CosX )
+					   - ( Y)*(SinX );
+	Obj->OL_Data.O_Text->T_YPos =	PY - ( Y)*(CosX )
+					   - ( X)*(SinX );
 	Obj->OL_Data.O_Text->T_Rot -= Angle;
 	if( Obj->OL_Data.O_Text->T_Font ) {
 	    fnt_bounds(	Obj->OL_Data.O_Text->T_XPos,
@@ -1437,10 +1432,10 @@ void RotOne(	ObjectList Obj,	fixnum PX, fixnum PY, fixnum Angle,
 	    if( !GET_IND( Obj->OL_Data.O_Points, i ) ) {
 		X = Obj->OL_Data.O_Points[2*i] - PX;
 		Y = PY - Obj->OL_Data.O_Points[2*i+1];
-		Obj->OL_Data.O_Points[2*i] =	PX + FMUL( X, CosX )
-						   - FMUL( Y, SinX );
-		Obj->OL_Data.O_Points[2*i+1] =	PY - FMUL( Y, CosX )
-						   - FMUL( X, SinX );
+		Obj->OL_Data.O_Points[2*i] =	PX + ( X)*(CosX )
+						   - ( Y)*(SinX );
+		Obj->OL_Data.O_Points[2*i+1] =	PY - ( Y)*(CosX )
+						   - ( X)*(SinX );
 	    }
 	}
 	break;
@@ -1474,7 +1469,7 @@ void RotOne(	ObjectList Obj,	fixnum PX, fixnum PY, fixnum Angle,
 }
 
 
-void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
+void SizeOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 		int Top, int Interactive )
 {
     ObjText
@@ -1487,12 +1482,8 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	Layer,
 	XSign, YSign,
 	TXSign, TYSign;
-    fixnum
+    float
 	X, Y, X2, Y2, X3, Y3;
-#ifndef F881
-    double
-	sqrt();
-#endif
     int
 	i;
 
@@ -1501,14 +1492,14 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 		(Obj->OL_Data.O_Extern->Flags & EXT_SIZE)	) {
 	sprintf( ExtrnCmd, "%s SIZE %d %g %g %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY), FTOD(SX), FTOD(SY) );
+			(PX), (PY), (SX), (SY) );
 	CallRex( ExtrnCmd );
 	return;
     }
 
     if( Top ) {
 	/* Save old data */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     if( Top && (SizeType & CLONE_OBJ) ) {
@@ -1520,10 +1511,10 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
     case O_BITMAP :
 	X = Obj->OL_Data.O_Bits->XPos - PX;
 	Y = Obj->OL_Data.O_Bits->YPos - PY;
-	Obj->OL_Data.O_Bits->XPos = PX + FMUL(X,SX);
-	Obj->OL_Data.O_Bits->YPos = PY + FMUL(Y,SY);
-	Obj->OL_Data.O_Bits->XSize = FMUL(Obj->OL_Data.O_Bits->XSize, SX);
-	Obj->OL_Data.O_Bits->YSize = FMUL(Obj->OL_Data.O_Bits->YSize, SY);
+	Obj->OL_Data.O_Bits->XPos = PX + (X)*(SX);
+	Obj->OL_Data.O_Bits->YPos = PY + (Y)*(SY);
+	Obj->OL_Data.O_Bits->XSize = (Obj->OL_Data.O_Bits->XSize)*(SX);
+	Obj->OL_Data.O_Bits->YSize = (Obj->OL_Data.O_Bits->YSize)*(SY);
         break;
     case O_EXTERNAL :
 	SizeOne( Obj->OL_Data.O_Extern->Object, PX, PY, SX, SY, 0, Interactive );
@@ -1536,8 +1527,8 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	    if( !GET_IND( Obj->OL_Data.O_Mask->Path, i ) ) {
 		X = Obj->OL_Data.O_Mask->Path[2*i] - PX;
 		Y = Obj->OL_Data.O_Mask->Path[2*i+1] - PY;
-		Obj->OL_Data.O_Mask->Path[2*i] = PX + FMUL(X,SX);
-		Obj->OL_Data.O_Mask->Path[2*i+1] = PY + FMUL(Y,SY);
+		Obj->OL_Data.O_Mask->Path[2*i] = PX + (X)*(SX);
+		Obj->OL_Data.O_Mask->Path[2*i+1] = PY + (Y)*(SY);
 	    }
 	}
 	break;
@@ -1551,21 +1542,21 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	    if( !GET_IND( Obj->OL_Data.O_TextPath->T_Path, i ) ) {
 		X = Obj->OL_Data.O_TextPath->T_Path[2*i] - PX;
 		Y = Obj->OL_Data.O_TextPath->T_Path[2*i+1] - PY;
-		Obj->OL_Data.O_TextPath->T_Path[2*i] = PX + FMUL(X,SX);
-		Obj->OL_Data.O_TextPath->T_Path[2*i+1] = PY + FMUL(Y,SY);
+		Obj->OL_Data.O_TextPath->T_Path[2*i] = PX + (X)*(SX);
+		Obj->OL_Data.O_TextPath->T_Path[2*i+1] = PY + (Y)*(SY);
 	    }
 	}
 	X = Obj->OL_Data.O_TextPath->T_XSize;
 	Y = Obj->OL_Data.O_TextPath->T_YSize;
 	if( SX < 0 )	SX = -SX;
 	if( SY < 0 )	SY = -SY;
-	Obj->OL_Data.O_TextPath->T_XSize = FMUL(X,SX);
-	Obj->OL_Data.O_TextPath->T_YSize = FMUL(Y,SY);
+	Obj->OL_Data.O_TextPath->T_XSize = (X)*(SX);
+	Obj->OL_Data.O_TextPath->T_YSize = (Y)*(SY);
 	break;
     case O_TEXT :
 	T = Obj->OL_Data.O_Text;
 	X = T->T_XPos - PX;		Y = T->T_YPos - PY;
-	T->T_XPos = PX + FMUL(X,SX); T->T_YPos = PY + FMUL(Y,SY);
+	T->T_XPos = PX + (X)*(SX); T->T_YPos = PY + (Y)*(SY);
 
 	XSign = (SX < 0) ? -1 : 1;
 	YSign = (SY < 0) ? -1 : 1;
@@ -1575,14 +1566,14 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	SX *= XSign;		SY *= YSign;
 	T->T_XSize *= TXSign;	T->T_YSize *= TYSign;
 
-	X2 = FMUL( SX, FMUL(T->T_XSize,icos(T->T_Rot)) );
-	Y2 = FMUL( SY, FMUL(T->T_XSize,isin(T->T_Rot)) );
-	X3 = FMUL( SX, FMUL(T->T_YSize,icos(T->T_Rot+ITOF(90))) );
-	Y3 = FMUL( SY, FMUL(T->T_YSize,isin(T->T_Rot+ITOF(90))) );
+	X2 = SX*T->T_XSize*icos(T->T_Rot);
+	Y2 = SY*T->T_XSize*isin(T->T_Rot);
+	X3 = SX*T->T_YSize*icos(T->T_Rot+90.);
+	Y3 = SY*T->T_YSize*isin(T->T_Rot+90.);
 
 	T->T_Rot = i_atan2( Y2, X2 );
-	T->T_XSize = TXSign * XSign * DTOF(sqrt(FTOD(FMUL(X2,X2)+FMUL(Y2,Y2))));
-	T->T_YSize = TYSign * YSign * DTOF(sqrt(FTOD(FMUL(X3,X3)+FMUL(Y3,Y3))));
+	T->T_XSize = TXSign * XSign * sqrtf(X2*X2 + Y2*Y2);
+	T->T_YSize = TYSign * YSign * sqrtf(X3*X3 + Y3*Y3);
 
 	if( T->T_Font ) {
 	    fnt_bounds(	T->T_XPos, T->T_YPos,
@@ -1599,8 +1590,8 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	    if( !GET_IND( Obj->OL_Data.O_Points, i ) ) {
 		X = Obj->OL_Data.O_Points[2*i] - PX;
 		Y = Obj->OL_Data.O_Points[2*i+1] - PY;
-		Obj->OL_Data.O_Points[2*i] = PX + FMUL(X,SX);
-		Obj->OL_Data.O_Points[2*i+1] = PY + FMUL(Y,SY);
+		Obj->OL_Data.O_Points[2*i] = PX + (X)*(SX);
+		Obj->OL_Data.O_Points[2*i+1] = PY + (Y)*(SY);
 	    }
 	}
 	break;
@@ -1611,9 +1602,9 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 
     if( ScaleLineWeights ) {
 	if( SX > SY )
-	    Obj->OL_Header.OH_Weight = FMUL( Obj->OL_Header.OH_Weight, SX );
+	    Obj->OL_Header.OH_Weight = ( Obj->OL_Header.OH_Weight)*(SX );
 	else
-	    Obj->OL_Header.OH_Weight = FMUL( Obj->OL_Header.OH_Weight, SY );
+	    Obj->OL_Header.OH_Weight = ( Obj->OL_Header.OH_Weight)*(SY );
     }
 
     if( Top ) {
@@ -1644,14 +1635,14 @@ void SizeOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 }
 
 
-void SkewOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
+void SkewOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 		int Top, int Interactive )
 {
     ObjectList
 	O, Curr;
     int
 	i;
-    fixnum
+    float
 	X, Y,
 	    BX, CX,
 	AY,     CY;
@@ -1661,20 +1652,20 @@ void SkewOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 		(Obj->OL_Data.O_Extern->Flags & EXT_SKEW)	) {
 	sprintf( ExtrnCmd, "%s SKEW %d %g %g %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY), FTOD(SX), FTOD(SY) );
+			(PX), (PY), (SX), (SY) );
 	CallRex( ExtrnCmd );
 	return;
     }
 
     /* Establish transformation */
     BX = SX;
-    CX = -FMUL(SX,PY);
+    CX = -(SX)*(PY);
     AY = SY;
-    CY = -FMUL(SY,PX);
+    CY = -(SY)*(PX);
 
     if( Top ) {
 	/* Save old data for undo */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -1689,8 +1680,8 @@ void SkewOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	    if( !GET_IND( Obj->OL_Data.O_Mask->Path, i ) ) {
 		X = Obj->OL_Data.O_Mask->Path[2*i];
 		Y = Obj->OL_Data.O_Mask->Path[2*i+1];
-		Obj->OL_Data.O_Mask->Path[2*i  ] =         X + FMUL(BX,Y)+CX;
-		Obj->OL_Data.O_Mask->Path[2*i+1] = FMUL(AY,X)+         Y +CY;
+		Obj->OL_Data.O_Mask->Path[2*i  ] =         X + (BX)*(Y)+CX;
+		Obj->OL_Data.O_Mask->Path[2*i+1] = (AY)*(X)+         Y +CY;
 	    }
 	}
 	break;
@@ -1705,9 +1696,9 @@ void SkewOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 		X = Obj->OL_Data.O_TextPath->T_Path[2*i];
 		Y = Obj->OL_Data.O_TextPath->T_Path[2*i+1];
 		Obj->OL_Data.O_TextPath->T_Path[2*i  ] =
-			        X +FMUL(BX,Y)+CX;
+			        X +(BX)*(Y)+CX;
 		Obj->OL_Data.O_TextPath->T_Path[2*i+1] =
-			FMUL(AY,X)+        Y +CY;
+			(AY)*(X)+        Y +CY;
 	    }
 	}
 	break;
@@ -1717,8 +1708,8 @@ void SkewOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	    if( !GET_IND( Obj->OL_Data.O_Points, i ) ) {
 		X = Obj->OL_Data.O_Points[2*i];
 		Y = Obj->OL_Data.O_Points[2*i+1];
-		Obj->OL_Data.O_Points[2*i  ] =         X + FMUL(BX,Y)+CX;
-		Obj->OL_Data.O_Points[2*i+1] = FMUL(AY,X)+         Y +CY;
+		Obj->OL_Data.O_Points[2*i  ] =         X + (BX)*(Y)+CX;
+		Obj->OL_Data.O_Points[2*i+1] = (AY)*(X)+         Y +CY;
 	    }
 	}
 	break;
@@ -1738,14 +1729,14 @@ void SkewOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 }
 
 
-void MirrorOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
+void MirrorOne(	ObjectList Obj, float PX, float PY, float SX, float SY,
 		int Top, int Interactive )
 {
     ObjectList
 	O, Curr;
     int
 	i;
-    fixnum
+    float
 	X, Y,
 	Angle,
 	Sin, Cos,
@@ -1758,7 +1749,7 @@ void MirrorOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 		(Obj->OL_Data.O_Extern->Flags & EXT_MIRROR)	) {
 	sprintf( ExtrnCmd, "%s MIRROR %d %g %g %g %g",
 			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			FTOD(PX), FTOD(PY), FTOD(SX), FTOD(SY) );
+			(PX), (PY), (SX), (SY) );
 	CallRex( ExtrnCmd );
 	return;
     }
@@ -1766,21 +1757,21 @@ void MirrorOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
     Angle = i_atan2( SY - PY, SX - PX );
     Sin = isin( Angle );
     Cos = icos( Angle );
-    Sin2 = FMUL(Sin,Sin);
-    Cos2 = FMUL(Cos,Cos);
-    SinCos = FMUL(Sin,Cos);
+    Sin2 = (Sin)*(Sin);
+    Cos2 = (Cos)*(Cos);
+    SinCos = (Sin)*(Cos);
 
     /* Establish transformation */
     AX = Cos2 - Sin2;
     BX = 2*SinCos;
-    CX = FMUL(-Cos2+Sin2+ITOF(1),PX) - 2*FMUL(SinCos,PY);
+    CX = (-Cos2+Sin2+1.)*(PX) - 2*(SinCos)*(PY);
     AY = 2*SinCos;
     BY = Sin2 - Cos2;
-    CY = FMUL(-Sin2+Cos2+ITOF(1),PY) - 2*FMUL(SinCos,PX);
+    CY = (-Sin2+Cos2+1.)*(PY) - 2*(SinCos)*(PX);
 
     if( Top ) {
 	/* Save old data for undo */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     switch( Obj->OL_Header.OH_Kind ) {
@@ -1795,8 +1786,8 @@ void MirrorOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	    if( !GET_IND( Obj->OL_Data.O_Mask->Path, i ) ) {
 		X = Obj->OL_Data.O_Mask->Path[2*i];
 		Y = Obj->OL_Data.O_Mask->Path[2*i+1];
-		Obj->OL_Data.O_Mask->Path[2*i  ] = FMUL(AX,X)+FMUL(BX,Y)+CX;
-		Obj->OL_Data.O_Mask->Path[2*i+1] = FMUL(AY,X)+FMUL(BY,Y)+CY;
+		Obj->OL_Data.O_Mask->Path[2*i  ] = (AX)*(X)+(BX)*(Y)+CX;
+		Obj->OL_Data.O_Mask->Path[2*i+1] = (AY)*(X)+(BY)*(Y)+CY;
 	    }
 	}
 	break;
@@ -1810,8 +1801,8 @@ void MirrorOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	    if( !GET_IND( Obj->OL_Data.O_TextPath->T_Path, i ) ) {
 		X = Obj->OL_Data.O_TextPath->T_Path[2*i];
 		Y = Obj->OL_Data.O_TextPath->T_Path[2*i+1];
-		Obj->OL_Data.O_TextPath->T_Path[2*i  ] = FMUL(AX,X)+FMUL(BX,Y)+CX;
-		Obj->OL_Data.O_TextPath->T_Path[2*i+1] = FMUL(AY,X)+FMUL(BY,Y)+CY;
+		Obj->OL_Data.O_TextPath->T_Path[2*i  ] = (AX)*(X)+(BX)*(Y)+CX;
+		Obj->OL_Data.O_TextPath->T_Path[2*i+1] = (AY)*(X)+(BY)*(Y)+CY;
 	    }
 	}
 	break;
@@ -1821,8 +1812,8 @@ void MirrorOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 	    if( !GET_IND( Obj->OL_Data.O_Points, i ) ) {
 		X = Obj->OL_Data.O_Points[2*i];
 		Y = Obj->OL_Data.O_Points[2*i+1];
-		Obj->OL_Data.O_Points[2*i  ] = FMUL(AX,X)+FMUL(BX,Y)+CX;
-		Obj->OL_Data.O_Points[2*i+1] = FMUL(AY,X)+FMUL(BY,Y)+CY;
+		Obj->OL_Data.O_Points[2*i  ] = (AX)*(X)+(BX)*(Y)+CX;
+		Obj->OL_Data.O_Points[2*i+1] = (AY)*(X)+(BY)*(Y)+CY;
 	    }
 	}
 	break;
@@ -1842,7 +1833,7 @@ void MirrorOne(	ObjectList Obj, fixnum PX, fixnum PY, fixnum SX, fixnum SY,
 }
 
 
-static int CountSub( fixnum *Points, int N, int Closed )
+static int CountSub( float *Points, int N, int Closed )
 {
     int
 	i, j,
@@ -1872,7 +1863,7 @@ static int CountSub( fixnum *Points, int N, int Closed )
 }
 
 
-static int CurveSub( fixnum *Points, int N, int Closed, fixnum *Res )
+static int CurveSub( float *Points, int N, int Closed, float *Res )
 {
     int
 	i, j, OK,
@@ -1941,12 +1932,12 @@ static int CurveSub( fixnum *Points, int N, int Closed, fixnum *Res )
 }
 
 
-static int CurveAll( fixnum *Points, int N, int Closed, fixnum **Res )
+static int CurveAll( float *Points, int N, int Closed, float **Res )
 {
     int
 	i, j, p0,
 	NumRes;
-    fixnum
+    float
 	*New;
 
     /* Count the points */
@@ -1965,7 +1956,7 @@ static int CurveAll( fixnum *Points, int N, int Closed, fixnum **Res )
     NumRes += CountSub( Points + 2*p0, i - p0, Closed );
 
     /* Create the result */
-    New = nalloc( NumRes * 2 * sizeof(fixnum) );
+    New = nalloc( NumRes * 2 * sizeof(float) );
 
     NumRes = 0;
     for( i = p0 = 0; i < N; i++ ) {
@@ -2000,7 +1991,7 @@ void WarpOne( ObjectList Obj, int Top, int Interactive )
 	O, Curr;
     int
 	Closed, n;
-    fixnum
+    float
 	*Points;
 
     if(		Top && Interactive &&
@@ -2015,7 +2006,7 @@ void WarpOne( ObjectList Obj, int Top, int Interactive )
 
     if( Top ) {
 	/* Save old data for undo */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
     }
 
     Points = 0;
@@ -2082,7 +2073,7 @@ void PerspOne( ObjectList Obj, int Clone, int Top, int Interactive )
 	O, Curr;
     int
 	i, Layer, n;
-    fixnum
+    float
 	*Points;
 
     if(		Top && Interactive &&
@@ -2097,7 +2088,7 @@ void PerspOne( ObjectList Obj, int Clone, int Top, int Interactive )
 
     if( Top || Clone ) {
 	/* Save old data for undo */
-	O = CopyObject( Obj, ITOF(0), ITOF(0) );
+	O = CopyObject( Obj, 0., 0. );
 	if( Clone ) {
 	    Curr = O; O = Obj; Obj = Curr;
 	    Layer = Proj->CurrLayer;
@@ -2324,7 +2315,7 @@ void AddObject( ObjectPtr Data )
 	strcpy( Curr->OL_Data.O_TextPath->T_String, Data.O_TextPath->T_String );
 
 	Curr->OL_Data.O_TextPath->T_Path =
-			nalloc( Data.O_TextPath->T_NumPath * 2 * sizeof(fixnum) );
+			nalloc( Data.O_TextPath->T_NumPath * 2 * sizeof(float) );
 	for( Counter = 0; Counter < 2*Data.O_TextPath->T_NumPath; Counter++ ) {
 	    Curr->OL_Data.O_TextPath->T_Path[Counter] =
 				Data.O_TextPath->T_Path[Counter];
@@ -2353,7 +2344,7 @@ void AddObject( ObjectPtr Data )
     case O_O_BEZ :
     case O_C_BEZ :
 	Curr->OL_Data.O_Points =
-		(fixnum *)nalloc( ObjectModes.OH_Size * 2*sizeof(fixnum) );
+		(float *)nalloc( ObjectModes.OH_Size * 2*sizeof(float) );
 	for( Counter = 0; Counter < ObjectModes.OH_Size; Counter++ ) {
 	    if( GET_IND( Data.O_Points, Counter ) ) {
 		SET_IND( Curr->OL_Data.O_Points, Counter );
@@ -2379,7 +2370,7 @@ void AddObject( ObjectPtr Data )
 }
 
 
-ObjectList CopyObject( ObjectList Obj, fixnum PX, fixnum PY )
+ObjectList CopyObject( ObjectList Obj, float PX, float PY )
 {
     int
 	i;
@@ -2429,14 +2420,14 @@ ObjectList CopyObject( ObjectList Obj, fixnum PX, fixnum PY )
 	Res->OL_Data.O_TextPath->T_String = nalloc( Res->OL_Header.OH_Size );
 	strcpy( Res->OL_Data.O_TextPath->T_String, O.O_TextPath->T_String );
 	Res->OL_Data.O_TextPath->T_Path =
-			nalloc( O.O_TextPath->T_NumPath * 2 * sizeof(fixnum) );
+			nalloc( O.O_TextPath->T_NumPath * 2 * sizeof(float) );
 	for( i = 0; i < 2*Res->OL_Data.O_TextPath->T_NumPath; i++ )
 	    Res->OL_Data.O_TextPath->T_Path[i] = O.O_TextPath->T_Path[i];
 	break;
 
     case O_O_BEZ :
     case O_C_BEZ :
-	Res->OL_Data.O_Points=nalloc(Res->OL_Header.OH_Size*2*sizeof(fixnum));
+	Res->OL_Data.O_Points=nalloc(Res->OL_Header.OH_Size*2*sizeof(float));
 	for( i = 0; i < 2*Res->OL_Header.OH_Size; i++ )
 	    Res->OL_Data.O_Points[i] = O.O_Points[i];
 	break;
@@ -2504,8 +2495,8 @@ static int
     NumGroup;
 
 static int fnt_addobj(	int vp,
-			fixnum *Joints, int Count, int close,
-			int EdgeType, int EdgeVal, int EdgeJoin, fixnum EdgeWidth,
+			float *Joints, int Count, int close,
+			int EdgeType, int EdgeVal, int EdgeJoin, float EdgeWidth,
 			int FillType, int FillVal )
 {
     int
@@ -2540,7 +2531,7 @@ static int fnt_addobj(	int vp,
     Obj->OL_Header.OH_Size = Count;
     Obj->OL_Header.OH_Layer = Proj->CurrLayer;
     Obj->OL_Header.OH_Weight = EdgeWidth;
-    Obj->OL_Data.O_Points = nalloc( Count * 2 * sizeof(fixnum) );
+    Obj->OL_Data.O_Points = nalloc( Count * 2 * sizeof(float) );
     for( i = 0; i < Count; i++ ) {
 	Obj->OL_Data.O_Points[2*i]   = Joints[2*i];
 	Obj->OL_Data.O_Points[2*i+1] = Joints[2*i+1];
@@ -2561,7 +2552,7 @@ void CvtToPaths( ObjectList Curr )
 {
     ObjectList
 	Obj;
-    fixnum
+    float
 	TX, TY;
     int
 	Layer;
