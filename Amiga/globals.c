@@ -292,8 +292,10 @@ static void FindProgs( char *Dir, char **Found )
         DirLock;
     struct FileInfoBlock
         Block;
+    char
+        *fname;
     int
-        n;
+        len, n;
 
     n = 0;
     Found[0] = 0;
@@ -315,9 +317,13 @@ static void FindProgs( char *Dir, char **Found )
     do {
         if( Block.fib_DirEntryType >= 0 )               continue;
         if( Block.fib_Protection & FIBF_EXECUTE )       continue;
-        Found[n] = nalloc( strlen( Block.fib_FileName ) + 1 );
-        strcpy( Found[n], Block.fib_FileName );
-        n++;
+        fname = Block.fib_FileName;
+        len = strlen( fname );
+        if( (len < 5) || (stricmp( fname + len - 5, ".info" ) != 0) ) {
+            Found[n] = nalloc( len + 1 );
+            strcpy( Found[n], fname );
+            n++;
+        }
     } while( (n < MAX_DRIVER) && ExNext( DirLock, &Block ) );
     Found[n] = 0;
 
