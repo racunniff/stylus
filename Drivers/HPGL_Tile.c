@@ -592,8 +592,6 @@ int CloseEnough(	float p000x, float p000y,
 			float p011x, float p011y,
 			float p111x, float p111y )
 {
-    double
-	sqrt();
     float
 	d1x, d1y, d2x, d2y, d3x, d3y,
 	l1, l2, l3;

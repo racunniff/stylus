@@ -556,7 +556,7 @@ int fnt_strpath(	int vp,
 	    continue;
 	}
 	tx = flat[2*currp] - currx;	ty = flat[2*currp+1] - curry;
-	dist = (sqrt( ( (tx)*(tx) + (ty)*(ty) ) ));
+	dist = sqrtf(tx*tx + ty*ty);
 
 	if( dist >= width ) {
 	    /* Render the character(s) */

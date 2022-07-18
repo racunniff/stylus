@@ -237,7 +237,7 @@ static void HS_CB( int Event, ReqGadget *GList, int Which, int x, int y )
 	CurrH = 90.0 - 180.0 * atan2( (float)y, (float)x ) / M_PI + 0.5;
 	while( CurrH < 0 )	CurrH += 360;
 	while( CurrH >= 360 )	CurrH -= 360;
-	CurrS = 255.0 * sqrt( (float)(x*x + y*y) ) / 40.0 + 0.5;
+	CurrS = 255.0 * sqrtf( x*x + y*y ) / 40.0 + 0.5;
 	if( CurrS > 255 )	CurrS = 255;
     }
     else {

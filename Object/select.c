@@ -246,7 +246,7 @@ static int pt_on_line(	float dx, float dy,
     a = y2 - y1;	b = x1 - x2;	c = x2*y1 - y2*x1;
 
     /* dist is the distance from the point to the line */
-    dist = (a*px + b*py + c) / sqrt( a*a + b*b );
+    dist = (a*px + b*py + c) / sqrtf( a*a + b*b );
 
     if( fabs( dist ) <= maxdist ) {
 	/* The point is close to the line! */

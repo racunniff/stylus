@@ -832,8 +832,8 @@ CheckCommand :
 	DX1 = PX0 - PX1;	DY1 = PY0 - PY1;
 	DX1 = DX1 * DX1;	DY1 = DY1 * DY1;
 
-	D1 = sqrt( DX1 + DY1 );
-	D1 = 1.0 + D1 / sqrt( DX3 + DY3 );
+	D1 = sqrtf( DX1 + DY1 );
+	D1 = 1.0 + D1 / sqrtf( DX3 + DY3 );
 
 	PushUndo();
 	O = CopyObject( Obj, 0., 0. );
@@ -882,8 +882,8 @@ CheckCommand :
 	DX1 = PX0 - PX1;	DY1 = PY0 - PY1;
 	DX1 = DX1 * DX1;	DY1 = DY1 * DY1;
 
-	D1 = sqrt( DX1 + DY1 );
-	D1 = 1.0 + D1 / sqrt( DX3 + DY3 );
+	D1 = sqrtf( DX1 + DY1 );
+	D1 = 1.0 + D1 / sqrtf( DX3 + DY3 );
 
 	PushUndo();
 	O = CopyObject( Obj, 0., 0. );
@@ -922,8 +922,8 @@ CheckCommand :
 	    return 1;
 	}
 
-	D1 = sqrt( DX1 + DY1 );
-	D1 = D1 / (D1 + sqrt( DX2 + DY2 ));
+	D1 = sqrtf( DX1 + DY1 );
+	D1 = D1 / (D1 + sqrtf( DX2 + DY2 ));
 
 	PushUndo();
 	O = CopyObject( Obj, 0., 0. );
