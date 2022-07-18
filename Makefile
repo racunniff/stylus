@@ -124,12 +124,34 @@ D=O/F8/
 U=O/UX/
 LFLAGS=$(FPF) -noixemul -lm
 
-.PHONY: all st
-all:    ProVector st imp exp
+.PHONY: all
+all:    ProVector st imp exp rx
+
+.PHONE: dist
+dist: all
+	rm -rf Dist
+	cp -r DistSrc Dist
+	cp ProVector Dist
+	cp StylusTracer/StylusTracer Dist
+	cp Drivers/AI_EPS Dist/PV_Drivers
+	cp Drivers/HPGL Dist/PV_Drivers
+	cp Drivers/HPGL_Tile Dist/PV_Drivers
+	cp Drivers/ILBM24 Dist/PV_Drivers
+	cp Drivers/ILBM Dist/PV_Drivers
+	cp Drivers/PostScript Dist/PV_Drivers
+	cp Drivers/Preferences Dist/PV_Drivers
+	cp Help/*.guide Dist/PV_Help
+	cp Import/HPGL/HPGLImport Dist/PV_Import
+	cp Import/PS/PSImport Dist/PV_Import
+	cp RexxRequest/RexxRequest Dist
 
 .PHONY: st
 st:
 	(cd StylusTracer; $(MAKE) StylusTracer)
+
+.PHONY: rx
+rx:
+	(cd RexxRequest; $(MAKE) RexxRequest)
 
 .PHONY: imp
 imp:
@@ -152,6 +174,7 @@ touch:
 	(cd Drivers; $(MAKE) touch)
 	(cd Import/HPGL; $(MAKE) touch)
 	(cd Import/PS; $(MAKE) touch)
+	(cd RexxRequest; $(MAKE) touch)
 
 .PHONY: clean
 clean:
@@ -162,6 +185,7 @@ clean:
 	(cd Drivers; $(MAKE) clean)
 	(cd Import/HPGL; $(MAKE) clean)
 	(cd Import/PS; $(MAKE) clean)
+	(cd RexxRequest; $(MAKE) clean)
 
 ProVector:	$(OBJS)
 	$(LINK) -s -o $@ $^ $(LFLAGS)
