@@ -1525,7 +1525,7 @@ void GetHAMFill( int r, int g, int b, unsigned short *Pat )
 
     if( GrayDepth == 6 ) {
         r >>= 4;        g >>= 4;        b >>= 4;
-        for( i = 0; i < 16; i += 3 ) {
+        for( i = 0; i < 15; i += 3 ) {
             FillIndex[0][i  ] = 0x20 | r;
             FillIndex[0][i+1] = 0x30 | g;
             FillIndex[0][i+2] = 0x10 | b;
@@ -1539,7 +1539,7 @@ void GetHAMFill( int r, int g, int b, unsigned short *Pat )
     }
     else {
         r >>= 2;        g >>= 2;        b >>= 2;
-        for( i = 0; i < 16; i += 3 ) {
+        for( i = 0; i < 15; i += 3 ) {
             FillIndex[0][i  ] = 0x80 | r;
             FillIndex[0][i+1] = 0xC0 | g;
             FillIndex[0][i+2] = 0x40 | b;
