@@ -24,14 +24,6 @@
 
 /*#define	D_SQUARED*/
 
-typedef float float;
-#define	a.		((float)a)
-#define	(a)		(a)
-#define	(a)*(b)	((a)*(b))
-#define	(a)/(b)	((a)/(b))
-#define	(a)		(a)
-#define	i_atan2		atan2
-
 extern jmp_buf
     ErrorLoc;
 
@@ -148,11 +140,11 @@ int FitCurve( float *Poly, float **DPoints, int N, int Closed )
 
     NumRes = ResAlloc = 0;
     Res = 0;
-    CurrAng = i_atan2( Poly[3]-Poly[1], Poly[2]-Poly[0] );
-    Break = BreakAngle.;
+    CurrAng = atan2( Poly[3]-Poly[1], Poly[2]-Poly[0] );
+    Break = BreakAngle;
     for( i = 2, p0 = 0; i < N; i++ ) {
 	PrevAng = CurrAng;
-	CurrAng = i_atan2( Poly[2*i+1]-Poly[2*i-1], Poly[2*i]-Poly[2*i-2] );
+	CurrAng = atan2( Poly[2*i+1]-Poly[2*i-1], Poly[2*i]-Poly[2*i-2] );
 	Ang = CurrAng - PrevAng;
 	if( Ang > 180. ) {
 	    Ang = 360. - Ang;
@@ -426,7 +418,7 @@ static float Mypot( float x1, float y1, float x2, float y2 )
 #ifdef D_SQUARED
     return (x2)*(x2) + (y2)*(y2);
 #else
-    return (sqrt( (x2)*(x2) + (y2)*(y2) ));
+    return (sqrtf( x2*x2 + y2*y2 ));
 #endif
 }
 
@@ -439,8 +431,6 @@ static int CheckLine( float *Points, int N, float Closeness )
 	L0, L1, L2,
 	X1, Y1, X2, Y2,
 	Tol, Dist;
-    double
-	sqrt();
 
     if( N < 3 ) {
 	return 1;
@@ -456,7 +446,7 @@ static int CheckLine( float *Points, int N, float Closeness )
     L2 = X2*Y1 - X1*Y2;
 
     /* Tolerance of line fit */
-    Tol = (Closeness) * sqrt( L0*L0 + L1*L1 );
+    Tol = (Closeness) * sqrtf( L0*L0 + L1*L1 );
 
     /* Check each point */
     /* TBD: Need to check to see whether point is past endpoints */
