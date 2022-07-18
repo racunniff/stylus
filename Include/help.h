@@ -21,10 +21,10 @@
  */
 typedef struct {
     short
-	KeyVal,
-	KeyNumChars;
+        KeyVal,
+        KeyNumChars;
     long
-	KeyOffset;
+        KeyOffset;
 } Key;
 
 /*** EOF help.h ***/

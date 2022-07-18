@@ -35,16 +35,16 @@ static struct RastPort
 void SaveRect( void *Win, int x1, int y1, int x2, int y2 )
 {
     int
-	w, h, i;
+        w, h, i;
     struct RastPort
-	*RP;
+        *RP;
 
     /* Initialize the raster */
-    w = x2 - x1 + 1;	if( w > 16 )	w = 16;
-    h = y2 - y1 + 1;	if( h > 16 )	h = 16;
+    w = x2 - x1 + 1;    if( w > 16 )    w = 16;
+    h = y2 - y1 + 1;    if( h > 16 )    h = 16;
     InitBitMap( &RectBM, Depth, w, h );
     for( i = 0; i < Depth; i++ ) {
-	RectBM.Planes[i] = (void *)RectBuff[i];
+        RectBM.Planes[i] = (void *)RectBuff[i];
     }
     InitRastPort( &RectRP );
     RectRP.BitMap = &RectBM;
@@ -57,13 +57,13 @@ void SaveRect( void *Win, int x1, int y1, int x2, int y2 )
 void RestoreRect( void *Win, int x1, int y1, int x2, int y2 )
 {
     struct RastPort
-	*RP;
+        *RP;
     int
-	w, h;
+        w, h;
 
     /* Restore it */
-    w = x2 - x1 + 1;	if( w > 16 )	w = 16;
-    h = y2 - y1 + 1;	if( h > 16 )	h = 16;
+    w = x2 - x1 + 1;    if( w > 16 )    w = 16;
+    h = y2 - y1 + 1;    if( h > 16 )    h = 16;
     RP = ((struct Window *)Win)->RPort;
     ClipBlit( &RectRP, 0, 0, RP, x1, y1, w, h, 0xC0 );
 }
@@ -71,32 +71,32 @@ void RestoreRect( void *Win, int x1, int y1, int x2, int y2 )
 void SaveColors( unsigned char *CMap, int StartColor, int NumColors )
 {
     int
-	i, r, g, b, n;
+        i, r, g, b, n;
     unsigned long
-	Color[3];
+        Color[3];
 
-    if( UseWorkBench )	return;
+    if( UseWorkBench )  return;
 
     if( SysVers < 39 ) {
-	for( i = 0; i < NumColors; i++ ) {
-	    n = GetRGB4( MyView->ColorMap, StartColor + i );
-	    r = (n & 0xF00) >> 8;
-	    g = (n & 0x0F0) >> 4;
-	    b =  n & 0x00F;
-	    *CMap++ = (r<<4) | r;
-	    *CMap++ = (g<<4) | g;
-	    *CMap++ = (b<<4) | b;
+        for( i = 0; i < NumColors; i++ ) {
+            n = GetRGB4( MyView->ColorMap, StartColor + i );
+            r = (n & 0xF00) >> 8;
+            g = (n & 0x0F0) >> 4;
+            b =  n & 0x00F;
+            *CMap++ = (r<<4) | r;
+            *CMap++ = (g<<4) | g;
+            *CMap++ = (b<<4) | b;
         }
     }
     else {
-	for( i = 0; i < NumColors; i++ ) {
-	    GetRGB32( MyView->ColorMap, StartColor + i, 1, Color );
-	    r = Color[0] >> 24;
-	    g = Color[1] >> 24;
-	    b = Color[2] >> 24;
-	    *CMap++ = r & 0xFF;
-	    *CMap++ = g & 0xFF;
-	    *CMap++ = b & 0xFF;
+        for( i = 0; i < NumColors; i++ ) {
+            GetRGB32( MyView->ColorMap, StartColor + i, 1, Color );
+            r = Color[0] >> 24;
+            g = Color[1] >> 24;
+            b = Color[2] >> 24;
+            *CMap++ = r & 0xFF;
+            *CMap++ = g & 0xFF;
+            *CMap++ = b & 0xFF;
         }
     }
 }
@@ -105,37 +105,37 @@ void SaveColors( unsigned char *CMap, int StartColor, int NumColors )
 void StoreColors( unsigned char *CMap, int StartColor, int NumColors )
 {
     int
-	i, r, g, b;
+        i, r, g, b;
 
-    if( UseWorkBench )	return;
+    if( UseWorkBench )  return;
 
     if( SysVers < 39 ) {
-	for( i = 0; i < NumColors; i++ ) {
-	    r = *CMap++ >> 4;
-	    g = *CMap++ >> 4;
-	    b = *CMap++ >> 4;
-	    SetRGB4( MyView, StartColor + i, r, g, b );
-	}
+        for( i = 0; i < NumColors; i++ ) {
+            r = *CMap++ >> 4;
+            g = *CMap++ >> 4;
+            b = *CMap++ >> 4;
+            SetRGB4( MyView, StartColor + i, r, g, b );
+        }
     }
     else {
-	for( i = 0; i < NumColors; i++ ) {
-	    r = *CMap++;
-	    g = *CMap++;
-	    b = *CMap++;
-	    SetRGB32( MyView, StartColor + i,
-			r*0x01010101, g*0x01010101, b*0x01010101 );
-	}
+        for( i = 0; i < NumColors; i++ ) {
+            r = *CMap++;
+            g = *CMap++;
+            b = *CMap++;
+            SetRGB32( MyView, StartColor + i,
+                        r*0x01010101, g*0x01010101, b*0x01010101 );
+        }
     }
 }
 
 
 void WinImage( void *Win, int x, int y,
-		unsigned short *Bits, int w, int h, int d )
+                unsigned short *Bits, int w, int h, int d )
 {
     struct Image
-	Img;
+        Img;
     struct RastPort
-	*RP;
+        *RP;
 
     RP = ((struct Window *)Win)->RPort;
     Img.LeftEdge = Img.TopEdge = 0;
@@ -153,7 +153,7 @@ void WinImage( void *Win, int x, int y,
 void WinInvertRect( void *Win, int x1, int y1, int x2, int y2 )
 {
     struct RastPort
-	*rp;
+        *rp;
 
     rp = ((struct Window *)Win)->RPort;
     rp->Mask = 3;
@@ -166,10 +166,10 @@ void WinInvertRect( void *Win, int x1, int y1, int x2, int y2 )
 
 
 void WinBitmap( void *Win, int x, int y, unsigned short *bits,
-			int w, int h, int fg, int bg )
+                        int w, int h, int fg, int bg )
 {
     struct RastPort
-	*rp;
+        *rp;
     struct Image
         Img;
 
@@ -190,7 +190,7 @@ void WinBitmap( void *Win, int x, int y, unsigned short *bits,
 void FullMask( void *Win )
 {
     struct RastPort
-	*rp;
+        *rp;
 
     rp = ((struct Window *)Win)->RPort;
     rp->Mask = 255;
@@ -200,7 +200,7 @@ void FullMask( void *Win )
 void UIMask( void *Win )
 {
     struct RastPort
-	*rp;
+        *rp;
 
     rp = ((struct Window *)Win)->RPort;
     rp->Mask = 3;
@@ -210,137 +210,137 @@ void UIMask( void *Win )
 void WinLine( void *win, int x1, int y1, int x2, int y2 )
 {
     struct RastPort
-	*rp;
+        *rp;
 
     rp = ((struct Window *)win)->RPort;
-    Move( rp, x1, y1 );	Draw( rp, x2, y2 );
+    Move( rp, x1, y1 ); Draw( rp, x2, y2 );
 }
 
 
 void DoZoom( float TMinX, float TMinY, float TMaxX, float TMaxY )
 {
     float
-	Temp;
+        Temp;
     double
-	XPot, XBody,
-	YPot, YBody,
-	Size, Delta;
+        XPot, XBody,
+        YPot, YBody,
+        Size, Delta;
 
     if( (fabsf(TMaxX - TMinX) < EPSILON) || (fabsf(TMaxY - TMinY) < EPSILON) ) {
-	return;
+        return;
     }
 
     /* Order the coordinates properly */
     if( TMaxX < TMinX ) {
-	Temp = TMinX;
-	TMinX = TMaxX;
-	TMaxX = Temp;
+        Temp = TMinX;
+        TMinX = TMaxX;
+        TMaxX = Temp;
     }
     if( TMaxY < TMinY ) {
-	Temp = TMinY;
-	TMinY = TMaxY;
-	TMaxY = Temp;
+        Temp = TMinY;
+        TMinY = TMaxY;
+        TMaxY = Temp;
     }
 
     if( Proj->P_XMIN < Proj->P_XMAX ) {
-	/* Do a little clipping */
-	if( TMinX < Proj->P_XMIN )	TMinX = Proj->P_XMIN;
-	if( TMaxX > Proj->P_XMAX )	TMaxX = Proj->P_XMAX;
+        /* Do a little clipping */
+        if( TMinX < Proj->P_XMIN )      TMinX = Proj->P_XMIN;
+        if( TMaxX > Proj->P_XMAX )      TMaxX = Proj->P_XMAX;
 
-	/* Do it */
-	Proj->PaperMinX = TMinX;
-	Proj->PaperMaxX = TMaxX;
+        /* Do it */
+        Proj->PaperMinX = TMinX;
+        Proj->PaperMaxX = TMaxX;
 
-	Delta = TMaxX-TMinX; Size = Proj->P_XMAX-Proj->P_XMIN;
-	XBody = 65535.0 * (Delta / Size);
+        Delta = TMaxX-TMinX; Size = Proj->P_XMAX-Proj->P_XMIN;
+        XBody = 65535.0 * (Delta / Size);
 
-	if( (Delta + 0.001) >= Size ) {
-	    XPot = 65535.0;
-	}
-	else {
-	    XPot = 65535.0 * ((TMinX - Proj->P_XMIN) / (Size - Delta));
-	}
-	if( XPot > 65535.0 )	XPot = 65535.0;
-	if( XBody > 65535.0 )	XBody = 65535.0;
+        if( (Delta + 0.001) >= Size ) {
+            XPot = 65535.0;
+        }
+        else {
+            XPot = 65535.0 * ((TMinX - Proj->P_XMIN) / (Size - Delta));
+        }
+        if( XPot > 65535.0 )    XPot = 65535.0;
+        if( XBody > 65535.0 )   XBody = 65535.0;
     }
     else {
-	/* Do a little clipping */
-	if( TMinX < Proj->P_XMAX )	TMinX = Proj->P_XMAX;
-	if( TMaxX > Proj->P_XMIN )	TMaxX = Proj->P_XMIN;
+        /* Do a little clipping */
+        if( TMinX < Proj->P_XMAX )      TMinX = Proj->P_XMAX;
+        if( TMaxX > Proj->P_XMIN )      TMaxX = Proj->P_XMIN;
 
-	/* Do it */
-	Proj->PaperMaxX = TMinX;
-	Proj->PaperMinX = TMaxX;
+        /* Do it */
+        Proj->PaperMaxX = TMinX;
+        Proj->PaperMinX = TMaxX;
 
-	Delta = TMaxX-TMinX; Size = Proj->P_XMIN-Proj->P_XMAX;
-	XBody = 65535.0 * (Delta / Size);
+        Delta = TMaxX-TMinX; Size = Proj->P_XMIN-Proj->P_XMAX;
+        XBody = 65535.0 * (Delta / Size);
 
-	if( (Delta + 0.001) >= Size ) {
-	    XPot = 65535.0;
-	}
-	else {
-	    XPot = 65535.0 * ((Proj->P_XMIN - TMaxX) / (Size - Delta));
-	}
-	if( XPot > 65535.0 )	XPot = 65535.0;
-	if( XBody > 65535.0 )	XBody = 65535.0;
+        if( (Delta + 0.001) >= Size ) {
+            XPot = 65535.0;
+        }
+        else {
+            XPot = 65535.0 * ((Proj->P_XMIN - TMaxX) / (Size - Delta));
+        }
+        if( XPot > 65535.0 )    XPot = 65535.0;
+        if( XBody > 65535.0 )   XBody = 65535.0;
     }
 
     if( Proj->P_YMIN < Proj->P_YMAX ) {
-	/* Do a little clipping */
-	if( TMinY < Proj->P_YMIN )	TMinY = Proj->P_YMIN;
-	if( TMaxY > Proj->P_YMAX )	TMaxY = Proj->P_YMAX;
+        /* Do a little clipping */
+        if( TMinY < Proj->P_YMIN )      TMinY = Proj->P_YMIN;
+        if( TMaxY > Proj->P_YMAX )      TMaxY = Proj->P_YMAX;
 
-	/* Do it */
-	Proj->PaperMinY = TMinY;
-	Proj->PaperMaxY = TMaxY;
+        /* Do it */
+        Proj->PaperMinY = TMinY;
+        Proj->PaperMaxY = TMaxY;
 
-	Delta = TMaxY-TMinY; Size = Proj->P_YMAX-Proj->P_YMIN;
-	YBody = 65535.0 * (Delta / Size);
+        Delta = TMaxY-TMinY; Size = Proj->P_YMAX-Proj->P_YMIN;
+        YBody = 65535.0 * (Delta / Size);
 
-	if( (Delta + 0.001) >= Size ) {
-	    YPot = 65535.0;
-	}
-	else {
-	    YPot = 65535.0 * ((TMinY - Proj->P_YMIN) / (Size - Delta));
-	}
-	if( YPot > 65535.0 )	YPot = 65535.0;
-	if( YBody > 65535.0 )	YBody = 65535.0;
+        if( (Delta + 0.001) >= Size ) {
+            YPot = 65535.0;
+        }
+        else {
+            YPot = 65535.0 * ((TMinY - Proj->P_YMIN) / (Size - Delta));
+        }
+        if( YPot > 65535.0 )    YPot = 65535.0;
+        if( YBody > 65535.0 )   YBody = 65535.0;
     }
     else {
-	/* Do a little clipping */
-	if( TMinY < Proj->P_YMAX )	TMinY = Proj->P_YMAX;
-	if( TMaxY > Proj->P_YMIN )	TMaxY = Proj->P_YMIN;
+        /* Do a little clipping */
+        if( TMinY < Proj->P_YMAX )      TMinY = Proj->P_YMAX;
+        if( TMaxY > Proj->P_YMIN )      TMaxY = Proj->P_YMIN;
 
-	/* Do it */
-	Proj->PaperMaxY = TMinY;
-	Proj->PaperMinY = TMaxY;
+        /* Do it */
+        Proj->PaperMaxY = TMinY;
+        Proj->PaperMinY = TMaxY;
 
-	Delta = TMaxY-TMinY; Size = Proj->P_YMIN-Proj->P_YMAX;
-	YBody = 65535.0 * (Delta / Size);
+        Delta = TMaxY-TMinY; Size = Proj->P_YMIN-Proj->P_YMAX;
+        YBody = 65535.0 * (Delta / Size);
 
-	if( (Delta + 0.001) >= Size ) {
-	    YPot = 65535.0;
-	}
-	else {
-	    YPot = 65535.0 * ((Proj->P_YMIN - TMaxY) / (Size - Delta));
-	}
-	if( YPot > 65535.0 )	YPot = 65535.0;
-	if( YBody > 65535.0 )	YBody = 65535.0;
+        if( (Delta + 0.001) >= Size ) {
+            YPot = 65535.0;
+        }
+        else {
+            YPot = 65535.0 * ((Proj->P_YMIN - TMaxY) / (Size - Delta));
+        }
+        if( YPot > 65535.0 )    YPot = 65535.0;
+        if( YBody > 65535.0 )   YBody = 65535.0;
     }
 
-    ModifyProp(	&Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
-		Proj->MD.HorizInfo.Flags,
-		(USHORT)XPot, Proj->MD.HorizInfo.VertPot,
-		(USHORT)XBody, Proj->MD.HorizInfo.VertBody	);
-    ModifyProp(	&Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
-		Proj->MD.VertInfo.Flags,
-		Proj->MD.VertInfo.HorizPot, (USHORT)YPot,
-		Proj->MD.VertInfo.HorizBody, (USHORT)YBody	);
+    ModifyProp( &Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
+                Proj->MD.HorizInfo.Flags,
+                (USHORT)XPot, Proj->MD.HorizInfo.VertPot,
+                (USHORT)XBody, Proj->MD.HorizInfo.VertBody      );
+    ModifyProp( &Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
+                Proj->MD.VertInfo.Flags,
+                Proj->MD.VertInfo.HorizPot, (USHORT)YPot,
+                Proj->MD.VertInfo.HorizBody, (USHORT)YBody      );
 
     SaveEcho();
     vp_destroy( Proj->Paper );
     Proj->Paper = MakeVP( Proj, Proj->PaperMinX, Proj->PaperMinY,
-				Proj->PaperMaxX, Proj->PaperMaxY );
+                                Proj->PaperMaxX, Proj->PaperMaxY );
     DisplayAll();
     DoCommand( REFRESH, 0, 0, 0 );
     RestoreEcho();
@@ -355,15 +355,15 @@ void FullZoom( void )
     Proj->PaperMaxY = Proj->P_YMAX;
     SaveEcho();
     vp_destroy( Proj->Paper );
-    Proj->Paper = MakeVP(	Proj,
-					Proj->PaperMinX, Proj->PaperMinY,
-					Proj->PaperMaxX, Proj->PaperMaxY );
-    ModifyProp(	&Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
-			Proj->MD.HorizInfo.Flags,
-			0x0000, 0x0000, 0xFFFF, 0xFFFF );
-    ModifyProp(	&Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
-			Proj->MD.VertInfo.Flags,
-			0x0000, 0x0000, 0xFFFF, 0xFFFF );
+    Proj->Paper = MakeVP(       Proj,
+                                        Proj->PaperMinX, Proj->PaperMinY,
+                                        Proj->PaperMaxX, Proj->PaperMaxY );
+    ModifyProp( &Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
+                        Proj->MD.HorizInfo.Flags,
+                        0x0000, 0x0000, 0xFFFF, 0xFFFF );
+    ModifyProp( &Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
+                        Proj->MD.VertInfo.Flags,
+                        0x0000, 0x0000, 0xFFFF, 0xFFFF );
     DisplayAll();
     UnSelect( 0 );
     RestoreEcho();
@@ -373,7 +373,7 @@ void FullZoom( void )
 void PattFill( void *Win, int Val )
 {
     struct Window
-	*MyWindow;
+        *MyWindow;
 
     MyWindow = Win;
 
@@ -387,40 +387,40 @@ void PattFill( void *Win, int Val )
 void ColorFill( void *Win, int C, int M, int Y, int K )
 {
     struct Window
-	*MyWindow;
+        *MyWindow;
     static unsigned short __attribute__((chip))
-	TempFill[8*DP_SIZE];
+        TempFill[8*DP_SIZE];
     unsigned char
-	CMYK[4],
-	t;
+        CMYK[4],
+        t;
 
     MyWindow = Win;
     if( DoDither ) {
-	MakeColor( C, M, Y, K, TempFill, 1, YMag == 2 );
-	SetAfPt( MyWindow->RPort, TempFill, DP_FACT );
-	SetAPen( MyWindow->RPort, 255 );  SetBPen( MyWindow->RPort, 0 );
-	SetDrMd( MyWindow->RPort, JAM2 );  BNDRYOFF( MyWindow->RPort );
+        MakeColor( C, M, Y, K, TempFill, 1, YMag == 2 );
+        SetAfPt( MyWindow->RPort, TempFill, DP_FACT );
+        SetAPen( MyWindow->RPort, 255 );  SetBPen( MyWindow->RPort, 0 );
+        SetDrMd( MyWindow->RPort, JAM2 );  BNDRYOFF( MyWindow->RPort );
     }
     else {
-	SetAfPt( MyWindow->RPort, FillPats[1], 3 );
-	SetDrMd( MyWindow->RPort, JAM1 );
-	CMYK[0] = C; CMYK[1] = M; CMYK[2] = Y; CMYK[3] = K;
-	FindLineColors( &t, (unsigned char (*)[4])CMYK, 1 );
-	SetAPen( MyWindow->RPort, t );
-	BNDRYOFF( MyWindow->RPort );
+        SetAfPt( MyWindow->RPort, FillPats[1], 3 );
+        SetDrMd( MyWindow->RPort, JAM1 );
+        CMYK[0] = C; CMYK[1] = M; CMYK[2] = Y; CMYK[3] = K;
+        FindLineColors( &t, (unsigned char (*)[4])CMYK, 1 );
+        SetAPen( MyWindow->RPort, t );
+        BNDRYOFF( MyWindow->RPort );
     }
 }
 
 
 void UpdateColor( int Val )
 {
-    if( Val >= STATIC_RGB )	return;
-    MakeColor(		Proj->ColorMap[Val][0],
-			Proj->ColorMap[Val][1],
-			Proj->ColorMap[Val][2],
-			Proj->ColorMap[Val][3],
-			(void *)(Proj->MD.FillBits + Depth*DP_SIZE*Val),
-			1, YMag - 1 );
+    if( Val >= STATIC_RGB )     return;
+    MakeColor(          Proj->ColorMap[Val][0],
+                        Proj->ColorMap[Val][1],
+                        Proj->ColorMap[Val][2],
+                        Proj->ColorMap[Val][3],
+                        (void *)(Proj->MD.FillBits + Depth*DP_SIZE*Val),
+                        1, YMag - 1 );
 }
 
 
@@ -471,7 +471,7 @@ void ProjPixel( int X, int Y )
 void WinFG( void *win )
 {
     struct Window
-	*MyWindow;
+        *MyWindow;
 
     MyWindow = win;
     SetAPen( MyWindow->RPort, FG_COLOR );
@@ -483,7 +483,7 @@ void WinFG( void *win )
 void WinBG( void *win )
 {
     struct Window
-	*MyWindow;
+        *MyWindow;
 
     MyWindow = win;
     SetAPen( MyWindow->RPort, BG_COLOR );
@@ -495,7 +495,7 @@ void WinBG( void *win )
 void WinN( void *win, int Pen )
 {
     struct Window
-	*MyWindow;
+        *MyWindow;
 
     MyWindow = win;
     SetAPen( MyWindow->RPort, Pen );
@@ -505,7 +505,7 @@ void WinN( void *win, int Pen )
 void Win0( void *win )
 {
     struct Window
-	*MyWindow;
+        *MyWindow;
 
     MyWindow = win;
     SetAPen( MyWindow->RPort, 0 );
@@ -588,66 +588,66 @@ void SetLinePat( long Pat )
 }
 
 
-#define	RULER_MIN	100
+#define RULER_MIN       100
 
 void ResizeWindow( void )
 {
-    if(		(Proj->MD.MyWindow->Width < RULER_MIN) ||
-		(Proj->MD.MyWindow->Height < RULER_MIN)		) {
-	RulersOff( 0 );
+    if(         (Proj->MD.MyWindow->Width < RULER_MIN) ||
+                (Proj->MD.MyWindow->Height < RULER_MIN)         ) {
+        RulersOff( 0 );
     }
 
     Proj->DMaxX = Proj->MD.MyWindow->Width -
-			Proj->MD.MyWindow->BorderRight - 1;
+                        Proj->MD.MyWindow->BorderRight - 1;
     Proj->DMaxY = Proj->MD.MyWindow->Height -
-			Proj->MD.MyWindow->BorderBottom - 1;
+                        Proj->MD.MyWindow->BorderBottom - 1;
 }
 
 void DrawDigit( int Which, float PX, float PY )
 {
     static unsigned short __attribute__((chip))
-	Tiny1Bits[5] = {0x2000, 0x2000, 0x2000, 0x2000, 0x2000 };
+        Tiny1Bits[5] = {0x2000, 0x2000, 0x2000, 0x2000, 0x2000 };
     static unsigned short __attribute__((chip))
-	TinyNBits[5] = {0x8800, 0xC800, 0xA800, 0x9800, 0x8800 };
+        TinyNBits[5] = {0x8800, 0xC800, 0xA800, 0x9800, 0x8800 };
     static struct BitMap
-	Tiny1, TinyN;
+        Tiny1, TinyN;
     static int
-	BMInit = 0;
+        BMInit = 0;
     int
-	i;
+        i;
     int16
-	DX, DY;
+        DX, DY;
 
     if( !BMInit ) {
-	BMInit = 1;
-	InitBitMap( &Tiny1, 4, 4, 5 );
-	InitBitMap( &TinyN, 4, 5, 5 );
-	for( i = 0; i < 4; i++ ) {
-	    Tiny1.Planes[i] = (PLANEPTR)Tiny1Bits;
-	    TinyN.Planes[i] = (PLANEPTR)TinyNBits;
-	}
+        BMInit = 1;
+        InitBitMap( &Tiny1, 4, 4, 5 );
+        InitBitMap( &TinyN, 4, 5, 5 );
+        for( i = 0; i < 4; i++ ) {
+            Tiny1.Planes[i] = (PLANEPTR)Tiny1Bits;
+            TinyN.Planes[i] = (PLANEPTR)TinyNBits;
+        }
     }
 
-    if(		Between( PX, Proj->PaperMinX, Proj->PaperMaxX) &&
-		Between( PY, Proj->PaperMinY, Proj->PaperMaxY)		)
+    if(         Between( PX, Proj->PaperMinX, Proj->PaperMaxX) &&
+                Between( PY, Proj->PaperMinY, Proj->PaperMaxY)          )
     {
-	vp_vtog( Proj->Paper, PX, PY, &DX, &DY );
-	if(	((DX-2) >= Proj->DMinX) && ((DX+2) <= Proj->DMaxX) &&
-		((DY-2) >= Proj->DMinY) && ((DY+2) <= Proj->DMaxY)	)
-	{
-	    switch( Which ) {
-	    case 0 :
-		BltBitMapRastPort(	&Tiny1, 0, 0,
-					Proj->MD.MyScreen, DX + 3, DY + 3,
-					4, 5, 0x60 );
-		break;
-	    case 1 :
-		BltBitMapRastPort(	&TinyN, 0, 0,
-					Proj->MD.MyScreen, DX + 3, DY + 3,
-					5, 5, 0x60 );
-		break;
-	    }
-	}
+        vp_vtog( Proj->Paper, PX, PY, &DX, &DY );
+        if(     ((DX-2) >= Proj->DMinX) && ((DX+2) <= Proj->DMaxX) &&
+                ((DY-2) >= Proj->DMinY) && ((DY+2) <= Proj->DMaxY)      )
+        {
+            switch( Which ) {
+            case 0 :
+                BltBitMapRastPort(      &Tiny1, 0, 0,
+                                        Proj->MD.MyScreen, DX + 3, DY + 3,
+                                        4, 5, 0x60 );
+                break;
+            case 1 :
+                BltBitMapRastPort(      &TinyN, 0, 0,
+                                        Proj->MD.MyScreen, DX + 3, DY + 3,
+                                        5, 5, 0x60 );
+                break;
+            }
+        }
     }
 }
 
@@ -655,24 +655,24 @@ void DrawDigit( int Which, float PX, float PY )
 void DrawCross( float PX, float PY )
 {
     int16
-	DX, DY;
+        DX, DY;
 
-    if(		Between( PX, Proj->PaperMinX, Proj->PaperMaxX) &&
-		Between( PY, Proj->PaperMinY, Proj->PaperMaxY)		)
+    if(         Between( PX, Proj->PaperMinX, Proj->PaperMaxX) &&
+                Between( PY, Proj->PaperMinY, Proj->PaperMaxY)          )
     {
-	vp_vtog( Proj->Paper, PX, PY, &DX, &DY );
-	if(	((DX-2) >= Proj->DMinX) && ((DX+2) <= Proj->DMaxX) &&
-		((DY-2) >= Proj->DMinY) && ((DY+2) <= Proj->DMaxY)	)
-	{
-	    SetAPen( Proj->MD.MyScreen, 255 );
-	    SetDrMd( Proj->MD.MyScreen, COMPLEMENT );
-	    Move( Proj->MD.MyScreen, DX - 2, DY - 2 );
-	    Draw( Proj->MD.MyScreen, DX + 2, DY + 2 );
-	    Move( Proj->MD.MyScreen, DX + 2, DY - 2 );
-	    Draw( Proj->MD.MyScreen, DX - 2, DY + 2 );
-	    SetAPen( Proj->MD.MyScreen, BG_COLOR );
-	    SetDrMd( Proj->MD.MyScreen, JAM1 );
-	}
+        vp_vtog( Proj->Paper, PX, PY, &DX, &DY );
+        if(     ((DX-2) >= Proj->DMinX) && ((DX+2) <= Proj->DMaxX) &&
+                ((DY-2) >= Proj->DMinY) && ((DY+2) <= Proj->DMaxY)      )
+        {
+            SetAPen( Proj->MD.MyScreen, 255 );
+            SetDrMd( Proj->MD.MyScreen, COMPLEMENT );
+            Move( Proj->MD.MyScreen, DX - 2, DY - 2 );
+            Draw( Proj->MD.MyScreen, DX + 2, DY + 2 );
+            Move( Proj->MD.MyScreen, DX + 2, DY - 2 );
+            Draw( Proj->MD.MyScreen, DX - 2, DY + 2 );
+            SetAPen( Proj->MD.MyScreen, BG_COLOR );
+            SetDrMd( Proj->MD.MyScreen, JAM1 );
+        }
     }
 }
 
@@ -680,17 +680,17 @@ void DrawCross( float PX, float PY )
 void DrawPoint( float PX, float PY )
 {
     int16
-	DX, DY;
+        DX, DY;
 
-    if(		Between( PX, Proj->PaperMinX, Proj->PaperMaxX) &&
-		Between( PY, Proj->PaperMinY, Proj->PaperMaxY)		)
+    if(         Between( PX, Proj->PaperMinX, Proj->PaperMaxX) &&
+                Between( PY, Proj->PaperMinY, Proj->PaperMaxY)          )
     {
-	vp_vtog( Proj->Paper, PX, PY, &DX, &DY );
-	if(	((DX-2) >= Proj->DMinX) && ((DX+2) <= Proj->DMaxX) &&
-		((DY-2) >= Proj->DMinY) && ((DY+2) <= Proj->DMaxY)	)
-	{
-	    RectFill( Proj->MD.MyScreen, DX - 2, DY - 2, DX + 2, DY + 2 );
-	}
+        vp_vtog( Proj->Paper, PX, PY, &DX, &DY );
+        if(     ((DX-2) >= Proj->DMinX) && ((DX+2) <= Proj->DMaxX) &&
+                ((DY-2) >= Proj->DMinY) && ((DY+2) <= Proj->DMaxY)      )
+        {
+            RectFill( Proj->MD.MyScreen, DX - 2, DY - 2, DX + 2, DY + 2 );
+        }
     }
 }
 
@@ -698,168 +698,168 @@ void DrawPoint( float PX, float PY )
 void DoSlideMenu( int Which )
 {
     int
-	Changed;
+        Changed;
     long
-	Pot;
+        Pot;
     float
-	Size,
-	Delta;
+        Size,
+        Delta;
 
-    if( !Proj )	return;
+    if( !Proj ) return;
 
     if( CurrGadget == VM_INZOOM ) {
-	DoCommand( CANCEL, 0, 0, VM_INZOOM );
+        DoCommand( CANCEL, 0, 0, VM_INZOOM );
     }
 
     Changed = 0;
     switch( Which ) {
-	case SM_LEFT :
-	    Changed = 1;
-	    if(		(Proj->MD.HorizInfo.HorizPot & 0xFFFF)	>=
-			Proj->MD.HorizInfo.HorizBody )
-	    {
-		ModifyProp(	&Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
-				Proj->MD.HorizInfo.Flags,
-				(Proj->MD.HorizInfo.HorizPot & 0xFFFF)
-					- Proj->MD.HorizInfo.HorizBody,
-				Proj->MD.HorizInfo.VertPot,
-				Proj->MD.HorizInfo.HorizBody,
-				Proj->MD.HorizInfo.VertBody	);
-	    }
-	    else {
-		ModifyProp(	&Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
-				Proj->MD.HorizInfo.Flags,
-				0x0000, Proj->MD.HorizInfo.VertPot,
-				Proj->MD.HorizInfo.HorizBody,
-				Proj->MD.HorizInfo.VertBody );
-	    }
-	    goto CalcHoriz;
+        case SM_LEFT :
+            Changed = 1;
+            if(         (Proj->MD.HorizInfo.HorizPot & 0xFFFF)  >=
+                        Proj->MD.HorizInfo.HorizBody )
+            {
+                ModifyProp(     &Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
+                                Proj->MD.HorizInfo.Flags,
+                                (Proj->MD.HorizInfo.HorizPot & 0xFFFF)
+                                        - Proj->MD.HorizInfo.HorizBody,
+                                Proj->MD.HorizInfo.VertPot,
+                                Proj->MD.HorizInfo.HorizBody,
+                                Proj->MD.HorizInfo.VertBody     );
+            }
+            else {
+                ModifyProp(     &Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
+                                Proj->MD.HorizInfo.Flags,
+                                0x0000, Proj->MD.HorizInfo.VertPot,
+                                Proj->MD.HorizInfo.HorizBody,
+                                Proj->MD.HorizInfo.VertBody );
+            }
+            goto CalcHoriz;
 
-	case SM_RIGHT :
-	    Changed = 1;
-	    if(		(Proj->MD.HorizInfo.HorizPot&0xFFFF) <=
-			(0xFFFFL - Proj->MD.HorizInfo.HorizBody) )
-	    {
-		ModifyProp(	&Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
-				Proj->MD.HorizInfo.Flags,
-				(Proj->MD.HorizInfo.HorizPot & 0xFFFF)
-					+ Proj->MD.HorizInfo.HorizBody,
-				Proj->MD.HorizInfo.VertPot,
-				Proj->MD.HorizInfo.HorizBody,
-				Proj->MD.HorizInfo.VertBody	);
-	    }
-	    else {
-		ModifyProp(	&Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
-				Proj->MD.HorizInfo.Flags,
-				0xFFFF, Proj->MD.HorizInfo.VertPot,
-				Proj->MD.HorizInfo.HorizBody,
-				Proj->MD.HorizInfo.VertBody );
-	    }
-	    goto CalcHoriz;
+        case SM_RIGHT :
+            Changed = 1;
+            if(         (Proj->MD.HorizInfo.HorizPot&0xFFFF) <=
+                        (0xFFFFL - Proj->MD.HorizInfo.HorizBody) )
+            {
+                ModifyProp(     &Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
+                                Proj->MD.HorizInfo.Flags,
+                                (Proj->MD.HorizInfo.HorizPot & 0xFFFF)
+                                        + Proj->MD.HorizInfo.HorizBody,
+                                Proj->MD.HorizInfo.VertPot,
+                                Proj->MD.HorizInfo.HorizBody,
+                                Proj->MD.HorizInfo.VertBody     );
+            }
+            else {
+                ModifyProp(     &Proj->MD.HorizGadget, Proj->MD.MyWindow, NULL,
+                                Proj->MD.HorizInfo.Flags,
+                                0xFFFF, Proj->MD.HorizInfo.VertPot,
+                                Proj->MD.HorizInfo.HorizBody,
+                                Proj->MD.HorizInfo.VertBody );
+            }
+            goto CalcHoriz;
 
-	case SM_UP :
-	    Changed = 1;
-	    if(		(Proj->MD.VertInfo.VertPot & 0xFFFF) >=
-			Proj->MD.VertInfo.VertBody )
-	    {
-		ModifyProp(	&Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
-				Proj->MD.VertInfo.Flags,
-				Proj->MD.VertInfo.HorizPot,
-				(Proj->MD.VertInfo.VertPot & 0xFFFF)
-					- Proj->MD.VertInfo.VertBody,
-				Proj->MD.VertInfo.HorizBody,
-				Proj->MD.VertInfo.VertBody	);
-	    }
-	    else {
-		ModifyProp(	&Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
-				Proj->MD.VertInfo.Flags,
-				Proj->MD.VertInfo.HorizPot, 0x0000,
-				Proj->MD.VertInfo.HorizBody,
-				Proj->MD.VertInfo.VertBody );
-	    }
-	    goto CalcVert;
+        case SM_UP :
+            Changed = 1;
+            if(         (Proj->MD.VertInfo.VertPot & 0xFFFF) >=
+                        Proj->MD.VertInfo.VertBody )
+            {
+                ModifyProp(     &Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
+                                Proj->MD.VertInfo.Flags,
+                                Proj->MD.VertInfo.HorizPot,
+                                (Proj->MD.VertInfo.VertPot & 0xFFFF)
+                                        - Proj->MD.VertInfo.VertBody,
+                                Proj->MD.VertInfo.HorizBody,
+                                Proj->MD.VertInfo.VertBody      );
+            }
+            else {
+                ModifyProp(     &Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
+                                Proj->MD.VertInfo.Flags,
+                                Proj->MD.VertInfo.HorizPot, 0x0000,
+                                Proj->MD.VertInfo.HorizBody,
+                                Proj->MD.VertInfo.VertBody );
+            }
+            goto CalcVert;
 
-	case SM_DOWN :
-	    Changed = 1;
-	    if(		(Proj->MD.VertInfo.VertPot&0xFFFF) <=
-			(0xFFFF - Proj->MD.VertInfo.VertBody) )
-	    {
-		ModifyProp(	&Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
-				Proj->MD.VertInfo.Flags,
-				Proj->MD.VertInfo.HorizPot,
-				(Proj->MD.VertInfo.VertPot & 0xFFFF)
-					+ Proj->MD.VertInfo.VertBody,
-				Proj->MD.VertInfo.HorizBody,
-				Proj->MD.VertInfo.VertBody	);
-	    }
-	    else {
-		ModifyProp(	&Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
-				Proj->MD.VertInfo.Flags,
-				Proj->MD.VertInfo.HorizPot, 0xFFFF,
-				Proj->MD.VertInfo.HorizBody,
-				Proj->MD.VertInfo.VertBody );
-	    }
-	    goto CalcVert;
+        case SM_DOWN :
+            Changed = 1;
+            if(         (Proj->MD.VertInfo.VertPot&0xFFFF) <=
+                        (0xFFFF - Proj->MD.VertInfo.VertBody) )
+            {
+                ModifyProp(     &Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
+                                Proj->MD.VertInfo.Flags,
+                                Proj->MD.VertInfo.HorizPot,
+                                (Proj->MD.VertInfo.VertPot & 0xFFFF)
+                                        + Proj->MD.VertInfo.VertBody,
+                                Proj->MD.VertInfo.HorizBody,
+                                Proj->MD.VertInfo.VertBody      );
+            }
+            else {
+                ModifyProp(     &Proj->MD.VertGadget, Proj->MD.MyWindow, NULL,
+                                Proj->MD.VertInfo.Flags,
+                                Proj->MD.VertInfo.HorizPot, 0xFFFF,
+                                Proj->MD.VertInfo.HorizBody,
+                                Proj->MD.VertInfo.VertBody );
+            }
+            goto CalcVert;
 
-	case SM_HORIZ :
-	    Changed = 1;
+        case SM_HORIZ :
+            Changed = 1;
 CalcHoriz :
-	    Pot = Proj->MD.HorizInfo.HorizPot & 0xFFFF;
-	    if( Proj->PaperMinX < Proj->PaperMaxX ) {
-		Delta = Proj->PaperMaxX - Proj->PaperMinX;
-		Size = Proj->P_XMAX - Proj->P_XMIN;
-		Proj->PaperMinX = Proj->P_XMIN + (Pot*(Size-Delta)/65535.0);
-		Proj->PaperMaxX = Proj->PaperMinX + Delta;
-	    }
-	    else {
-		Delta = Proj->PaperMinX - Proj->PaperMaxX;
-		Size = Proj->P_XMIN - Proj->P_XMAX;
-		Proj->PaperMinX = Proj->P_XMIN - (Pot*(Size-Delta)/65535.0);
-		Proj->PaperMaxX = Proj->PaperMinX - Delta;
-	    }
-	    break;
+            Pot = Proj->MD.HorizInfo.HorizPot & 0xFFFF;
+            if( Proj->PaperMinX < Proj->PaperMaxX ) {
+                Delta = Proj->PaperMaxX - Proj->PaperMinX;
+                Size = Proj->P_XMAX - Proj->P_XMIN;
+                Proj->PaperMinX = Proj->P_XMIN + (Pot*(Size-Delta)/65535.0);
+                Proj->PaperMaxX = Proj->PaperMinX + Delta;
+            }
+            else {
+                Delta = Proj->PaperMinX - Proj->PaperMaxX;
+                Size = Proj->P_XMIN - Proj->P_XMAX;
+                Proj->PaperMinX = Proj->P_XMIN - (Pot*(Size-Delta)/65535.0);
+                Proj->PaperMaxX = Proj->PaperMinX - Delta;
+            }
+            break;
 
-	case SM_VERT :
-	    Changed = 1;
+        case SM_VERT :
+            Changed = 1;
 CalcVert :
-	    Pot = Proj->MD.VertInfo.VertPot & 0xFFFF;
-	    if( Proj->PaperMinY < Proj->PaperMaxY ) {
-		Delta = Proj->PaperMaxY - Proj->PaperMinY;
-		Size = Proj->P_YMAX - Proj->P_YMIN;
-		Proj->PaperMinY = Proj->P_YMIN + (Pot*(Size-Delta)/65535.0);
-		Proj->PaperMaxY = Proj->PaperMinY + Delta;
-	    }
-	    else {
-		Delta = Proj->PaperMinY - Proj->PaperMaxY;
-		Size = Proj->P_YMIN - Proj->P_YMAX;
-		Proj->PaperMinY = Proj->P_YMIN - (Pot*(Size-Delta)/65535.0);
-		Proj->PaperMaxY = Proj->PaperMinY - Delta;
-	    }
-	    break;
+            Pot = Proj->MD.VertInfo.VertPot & 0xFFFF;
+            if( Proj->PaperMinY < Proj->PaperMaxY ) {
+                Delta = Proj->PaperMaxY - Proj->PaperMinY;
+                Size = Proj->P_YMAX - Proj->P_YMIN;
+                Proj->PaperMinY = Proj->P_YMIN + (Pot*(Size-Delta)/65535.0);
+                Proj->PaperMaxY = Proj->PaperMinY + Delta;
+            }
+            else {
+                Delta = Proj->PaperMinY - Proj->PaperMaxY;
+                Size = Proj->P_YMIN - Proj->P_YMAX;
+                Proj->PaperMinY = Proj->P_YMIN - (Pot*(Size-Delta)/65535.0);
+                Proj->PaperMaxY = Proj->PaperMinY - Delta;
+            }
+            break;
 
     }
 
     if( Changed ) {
-	SaveEcho();
-	vp_destroy( Proj->Paper );
-	Proj->Paper = MakeVP(	Proj,
-				Proj->PaperMinX, Proj->PaperMinY,
-				Proj->PaperMaxX, Proj->PaperMaxY );
-	DisplayAll();
-	UnSelect( 0 );
-	RestoreEcho();
-	DoCommand( REFRESH, 0, 0, CurrGadget );
+        SaveEcho();
+        vp_destroy( Proj->Paper );
+        Proj->Paper = MakeVP(   Proj,
+                                Proj->PaperMinX, Proj->PaperMinY,
+                                Proj->PaperMaxX, Proj->PaperMaxY );
+        DisplayAll();
+        UnSelect( 0 );
+        RestoreEcho();
+        DoCommand( REFRESH, 0, 0, CurrGadget );
     }
 }
 
 #include "about.h"
 
-void DrawAbout(	int Event,
-		ReqGadget *GList, int which,
-		int x, int y )
+void DrawAbout( int Event,
+                ReqGadget *GList, int which,
+                int x, int y )
 {
     struct Window
-	*Win;
+        *Win;
     struct Image
         Img;
     static int
@@ -892,65 +892,65 @@ void DrawAbout(	int Event,
 
 static unsigned short __attribute__((chip))
     TinyBits1[17][5] = {
-	{ 0x0000, 0x6000, 0x6000, 0x6000, 0x0000 },	/* 0 */
-	{ 0xD000, 0xD000, 0xD000, 0xD000, 0xD000 },	/* 1 */
-	{ 0x0000, 0xE000, 0x0000, 0x7000, 0x0000 },	/* 2 */
-	{ 0x0000, 0xE000, 0x0000, 0xE000, 0x0000 },	/* 3 */
-	{ 0x6000, 0x6000, 0x0000, 0xE000, 0xE000 },	/* 4 */
-	{ 0x0000, 0x7000, 0x0000, 0xE000, 0x0000 },	/* 5 */
-	{ 0x0000, 0x7000, 0x0000, 0x6000, 0x0000 },	/* 6 */
-	{ 0x0000, 0xE000, 0xE000, 0xE000, 0xE000 },	/* 7 */
-	{ 0x0000, 0x6000, 0x0000, 0x6000, 0x0000 },	/* 8 */
-	{ 0x0000, 0x6000, 0x0000, 0xE000, 0xE000 },	/* 9 */
-	{ 0x7000, 0x7000, 0x5000, 0x5000, 0xA800 },	/* W */
-	{ 0xF000, 0x0000, 0xF000, 0x0000, 0xF000 },	/* = */
-	{ 0x6000, 0x6000, 0x9000, 0x6000, 0x6000 },	/* X */
-	{ 0x6000, 0x6000, 0x9000, 0xD000, 0xD000 },	/* Y */
-	{ 0xF000, 0xB000, 0xF000, 0xB000, 0xF000 },	/* : */
-	{ 0xF000, 0xF000, 0xF000, 0xF000, 0xB000 },	/* . */
-	{ 0xF000, 0xF000, 0x0000, 0xF000, 0xF000 },	/* - */
+        { 0x0000, 0x6000, 0x6000, 0x6000, 0x0000 },     /* 0 */
+        { 0xD000, 0xD000, 0xD000, 0xD000, 0xD000 },     /* 1 */
+        { 0x0000, 0xE000, 0x0000, 0x7000, 0x0000 },     /* 2 */
+        { 0x0000, 0xE000, 0x0000, 0xE000, 0x0000 },     /* 3 */
+        { 0x6000, 0x6000, 0x0000, 0xE000, 0xE000 },     /* 4 */
+        { 0x0000, 0x7000, 0x0000, 0xE000, 0x0000 },     /* 5 */
+        { 0x0000, 0x7000, 0x0000, 0x6000, 0x0000 },     /* 6 */
+        { 0x0000, 0xE000, 0xE000, 0xE000, 0xE000 },     /* 7 */
+        { 0x0000, 0x6000, 0x0000, 0x6000, 0x0000 },     /* 8 */
+        { 0x0000, 0x6000, 0x0000, 0xE000, 0xE000 },     /* 9 */
+        { 0x7000, 0x7000, 0x5000, 0x5000, 0xA800 },     /* W */
+        { 0xF000, 0x0000, 0xF000, 0x0000, 0xF000 },     /* = */
+        { 0x6000, 0x6000, 0x9000, 0x6000, 0x6000 },     /* X */
+        { 0x6000, 0x6000, 0x9000, 0xD000, 0xD000 },     /* Y */
+        { 0xF000, 0xB000, 0xF000, 0xB000, 0xF000 },     /* : */
+        { 0xF000, 0xF000, 0xF000, 0xF000, 0xB000 },     /* . */
+        { 0xF000, 0xF000, 0x0000, 0xF000, 0xF000 },     /* - */
     };
 static unsigned short __attribute__((chip))
     TinyBits2[17][10];
 
 static struct Image
     TinyFont1[17] = {
-	{ 0, 0, 4, 5, 1, TinyBits1[0], 1, 0, 0 },	/* 0 */
-	{ 0, 0, 4, 5, 1, TinyBits1[1], 1, 0, 0 },	/* 1 */
-	{ 0, 0, 4, 5, 1, TinyBits1[2], 1, 0, 0 },	/* 2 */
-	{ 0, 0, 4, 5, 1, TinyBits1[3], 1, 0, 0 },	/* 3 */
-	{ 0, 0, 4, 5, 1, TinyBits1[4], 1, 0, 0 },	/* 4 */
-	{ 0, 0, 4, 5, 1, TinyBits1[5], 1, 0, 0 },	/* 5 */
-	{ 0, 0, 4, 5, 1, TinyBits1[6], 1, 0, 0 },	/* 6 */
-	{ 0, 0, 4, 5, 1, TinyBits1[7], 1, 0, 0 },	/* 7 */
-	{ 0, 0, 4, 5, 1, TinyBits1[8], 1, 0, 0 },	/* 8 */
-	{ 0, 0, 4, 5, 1, TinyBits1[9], 1, 0, 0 },	/* 9 */
-	{ 0, 0, 5, 5, 1, TinyBits1[10], 1, 0, 0 },	/* W */
-	{ 0, 0, 4, 5, 1, TinyBits1[11], 1, 0, 0 },
-	{ 0, 0, 4, 5, 1, TinyBits1[12], 1, 0, 0 },
-	{ 0, 0, 4, 5, 1, TinyBits1[13], 1, 0, 0 },
-	{ 0, 0, 4, 5, 1, TinyBits1[14], 1, 0, 0 },
-	{ 0, 0, 4, 5, 1, TinyBits1[15], 1, 0, 0 },
-	{ 0, 0, 4, 5, 1, TinyBits1[16], 1, 0, 0 },
+        { 0, 0, 4, 5, 1, TinyBits1[0], 1, 0, 0 },       /* 0 */
+        { 0, 0, 4, 5, 1, TinyBits1[1], 1, 0, 0 },       /* 1 */
+        { 0, 0, 4, 5, 1, TinyBits1[2], 1, 0, 0 },       /* 2 */
+        { 0, 0, 4, 5, 1, TinyBits1[3], 1, 0, 0 },       /* 3 */
+        { 0, 0, 4, 5, 1, TinyBits1[4], 1, 0, 0 },       /* 4 */
+        { 0, 0, 4, 5, 1, TinyBits1[5], 1, 0, 0 },       /* 5 */
+        { 0, 0, 4, 5, 1, TinyBits1[6], 1, 0, 0 },       /* 6 */
+        { 0, 0, 4, 5, 1, TinyBits1[7], 1, 0, 0 },       /* 7 */
+        { 0, 0, 4, 5, 1, TinyBits1[8], 1, 0, 0 },       /* 8 */
+        { 0, 0, 4, 5, 1, TinyBits1[9], 1, 0, 0 },       /* 9 */
+        { 0, 0, 5, 5, 1, TinyBits1[10], 1, 0, 0 },      /* W */
+        { 0, 0, 4, 5, 1, TinyBits1[11], 1, 0, 0 },
+        { 0, 0, 4, 5, 1, TinyBits1[12], 1, 0, 0 },
+        { 0, 0, 4, 5, 1, TinyBits1[13], 1, 0, 0 },
+        { 0, 0, 4, 5, 1, TinyBits1[14], 1, 0, 0 },
+        { 0, 0, 4, 5, 1, TinyBits1[15], 1, 0, 0 },
+        { 0, 0, 4, 5, 1, TinyBits1[16], 1, 0, 0 },
     },
     TinyFont2[17] = {
-	{ 0, 0, 4, 10, 1, TinyBits2[0], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[1], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[2], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[3], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[4], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[5], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[6], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[7], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[8], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[9], 1, 0, 0 },
-	{ 0, 0, 5, 10, 1, TinyBits2[10], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[11], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[12], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[13], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[14], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[15], 1, 0, 0 },
-	{ 0, 0, 4, 10, 1, TinyBits2[16], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[0], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[1], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[2], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[3], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[4], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[5], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[6], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[7], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[8], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[9], 1, 0, 0 },
+        { 0, 0, 5, 10, 1, TinyBits2[10], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[11], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[12], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[13], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[14], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[15], 1, 0, 0 },
+        { 0, 0, 4, 10, 1, TinyBits2[16], 1, 0, 0 },
     };
 static int
     TF2_Init = 0;
@@ -958,31 +958,31 @@ static int
 void TinyWinText( void *W, int X, int Y, char *Str )
 {
     static char
-	CharSet[] = "0123456789W=XY:.-";
+        CharSet[] = "0123456789W=XY:.-";
     char
-	*Ch, *strchr();
+        *Ch, *strchr();
     int
-	i, j;
+        i, j;
     struct RastPort
-	*RPort;
+        *RPort;
 
     if( !TF2_Init ) {
-	TF2_Init = 1;
-	for( i = 0; i < 17; i++ ) {
-	    for( j = 0; j < 5; j++ ) {
+        TF2_Init = 1;
+        for( i = 0; i < 17; i++ ) {
+            for( j = 0; j < 5; j++ ) {
                 if (TinyFont1[i].Width == 5) {
                     TinyFont1[i].ImageData[j] ^= 0xF800;
                 }
                 else {
                     TinyFont1[i].ImageData[j] ^= 0xF000;
                 }
-		TinyFont2[i].ImageData[2*j  ] = TinyFont1[i].ImageData[j];
-		TinyFont2[i].ImageData[2*j+1] = TinyFont1[i].ImageData[j];
-	    }
-	}
+                TinyFont2[i].ImageData[2*j  ] = TinyFont1[i].ImageData[j];
+                TinyFont2[i].ImageData[2*j+1] = TinyFont1[i].ImageData[j];
+            }
+        }
     }
 
-    if( !W )	return;
+    if( !W )    return;
     RPort = ((struct Window *)W)->RPort;
 
     Str[11] = 0;
@@ -990,10 +990,10 @@ void TinyWinText( void *W, int X, int Y, char *Str )
     /* Strip trailing zeros from decimal text */
     Ch = strchr( Str, '.' );
     if( Ch ) {
-	for( i = strlen(Ch) - 1; i > 0; i-- ) {
-	    if( Ch[i] != '0' )	break;
-	    Ch[i] = ' ';
-	}
+        for( i = strlen(Ch) - 1; i > 0; i-- ) {
+            if( Ch[i] != '0' )  break;
+            Ch[i] = ' ';
+        }
     }
 
     SetAfPt( RPort, FillPats[1], 3 );
@@ -1002,26 +1002,26 @@ void TinyWinText( void *W, int X, int Y, char *Str )
     SetAPen( RPort, 0 );
 
     for( ; *Str; Str++ ) {
-	Ch = strchr( CharSet, *Str );
-	if( Ch ) {
-	    i = Ch - CharSet;
-	    if( YMag == 1 ) {
+        Ch = strchr( CharSet, *Str );
+        if( Ch ) {
+            i = Ch - CharSet;
+            if( YMag == 1 ) {
                 WinBitmap( W, X, Y,
-			    TinyFont1[i].ImageData,
-			    TinyFont1[i].Width, TinyFont1[i].Height,
-			    FG_COLOR, 0 );
-	    }
-	    else {
+                            TinyFont1[i].ImageData,
+                            TinyFont1[i].Width, TinyFont1[i].Height,
+                            FG_COLOR, 0 );
+            }
+            else {
                 WinBitmap( W, X, Y,
-			    TinyFont2[i].ImageData,
-			    TinyFont2[i].Width, TinyFont2[i].Height,
-			    FG_COLOR, 0 );
-	    }
-	}
-	else {
-	    RectFill( RPort, X, Y, X+4, Y+YMag*5 );
-	}
-	X += 5;
+                            TinyFont2[i].ImageData,
+                            TinyFont2[i].Width, TinyFont2[i].Height,
+                            FG_COLOR, 0 );
+            }
+        }
+        else {
+            RectFill( RPort, X, Y, X+4, Y+YMag*5 );
+        }
+        X += 5;
     }
 }
 

@@ -42,14 +42,14 @@ struct Menu *CreateStrip( void )
 static void ExtendList( void )
 {
     if( NumMenu >= NumAlloc ) {
-	if( NumAlloc ) {
-	    NumAlloc *= 2;
-	    MenuList = nrealloc( MenuList, NumAlloc*sizeof(struct NewMenu) );
-	}
-	else {
-	    NumAlloc = 64;
-	    MenuList = nalloc( NumAlloc*sizeof(struct NewMenu) );
-	}
+        if( NumAlloc ) {
+            NumAlloc *= 2;
+            MenuList = nrealloc( MenuList, NumAlloc*sizeof(struct NewMenu) );
+        }
+        else {
+            NumAlloc = 64;
+            MenuList = nalloc( NumAlloc*sizeof(struct NewMenu) );
+        }
     }
 }
 
@@ -57,7 +57,7 @@ static void ExtendList( void )
 int AddMenu( char *Name )
 {
     ExtendList();
-    if( !MenuList )	return -1;
+    if( !MenuList )     return -1;
 
     MenuList[NumMenu].nm_Type = NM_TITLE;
     MenuList[NumMenu].nm_Label = Name;
@@ -73,30 +73,30 @@ int AddMenu( char *Name )
 int AddItem( char *Name, int Key )
 {
     int
-	n;
+        n;
 
     ExtendList();
-    if( !MenuList )	return -1;
+    if( !MenuList )     return -1;
 
     /* KLUDGE KLUDGE KLUDGE */
     /* Delete the '>>' */
     n = strlen( Name ) - 1;
     if( Name[n] == '\273' ) {
-	n--;
-	while( Name[n] == ' ' )	n--;
-	Name[n+1] = 0;
+        n--;
+        while( Name[n] == ' ' ) n--;
+        Name[n+1] = 0;
     }
 
     MenuList[NumMenu].nm_Type = NM_ITEM;
     MenuList[NumMenu].nm_Label = Name;
     if( Key ) {
-	n = strlen( CommKeys );
-	CommKeys[n] = Key;
-	CommKeys[n+1] = 0;
-	MenuList[NumMenu].nm_CommKey = CommKeys + n;
+        n = strlen( CommKeys );
+        CommKeys[n] = Key;
+        CommKeys[n+1] = 0;
+        MenuList[NumMenu].nm_CommKey = CommKeys + n;
     }
     else {
-	MenuList[NumMenu].nm_CommKey = 0;
+        MenuList[NumMenu].nm_CommKey = 0;
     }
     MenuList[NumMenu].nm_Flags = 0;
     MenuList[NumMenu].nm_MutualExclude = 0;
@@ -109,21 +109,21 @@ int AddItem( char *Name, int Key )
 int AddSubItem( char *Name, int Key )
 {
     int
-	n;
+        n;
 
     ExtendList();
-    if( !MenuList )	return -1;
+    if( !MenuList )     return -1;
 
     MenuList[NumMenu].nm_Type = NM_SUB;
     MenuList[NumMenu].nm_Label = Name;
     if( Key ) {
-	n = strlen( CommKeys );
-	CommKeys[n] = Key;
-	CommKeys[n+1] = 0;
-	MenuList[NumMenu].nm_CommKey = CommKeys + n;
+        n = strlen( CommKeys );
+        CommKeys[n] = Key;
+        CommKeys[n+1] = 0;
+        MenuList[NumMenu].nm_CommKey = CommKeys + n;
     }
     else {
-	MenuList[NumMenu].nm_CommKey = 0;
+        MenuList[NumMenu].nm_CommKey = 0;
     }
     MenuList[NumMenu].nm_Flags = 0;
     MenuList[NumMenu].nm_MutualExclude = 0;
@@ -135,7 +135,7 @@ int AddSubItem( char *Name, int Key )
 int AddDivider( void )
 {
     ExtendList();
-    if( !MenuList )	return -1;
+    if( !MenuList )     return -1;
 
     MenuList[NumMenu].nm_Type = NM_ITEM;
     MenuList[NumMenu].nm_Label = NM_BARLABEL;
@@ -156,23 +156,23 @@ void ChangeItem( char *OldName, char *NewName )
 static int FindItem( int N, int M )
 {
     int
-	i;
+        i;
 
 
     for( i = 0; i < NumMenu; i++ ) {
-	if( MenuList[i].nm_Type == NM_TITLE ) {
-	    N--;
-	    if( N < 0 )	break;
-	}
+        if( MenuList[i].nm_Type == NM_TITLE ) {
+            N--;
+            if( N < 0 ) break;
+        }
     }
-    if( i >= NumMenu )	return i;
+    if( i >= NumMenu )  return i;
     i++;
 
     for( ; i < NumMenu; i++ ) {
-	if( MenuList[i].nm_Type == NM_ITEM ) {
-	    M--;
-	    if( M < 0 )	return i;
-	}
+        if( MenuList[i].nm_Type == NM_ITEM ) {
+            M--;
+            if( M < 0 ) return i;
+        }
     }
     return i;
 }
@@ -181,18 +181,18 @@ static int FindItem( int N, int M )
 int DeleteItem( char *Name )
 {
     int
-	i;
+        i;
 
     for( i = 0; i < NumMenu; i++ ) {
-	if( strcmp( MenuList[i].nm_Label, Name ) == 0 ) {
-	    break;
-	}
+        if( strcmp( MenuList[i].nm_Label, Name ) == 0 ) {
+            break;
+        }
     }
-    if( i >= NumMenu )	return -1;
+    if( i >= NumMenu )  return -1;
 
     NumMenu--;
     for( ; i < NumMenu; i++ ) {
-	MenuList[i] = MenuList[i+1];
+        MenuList[i] = MenuList[i+1];
     }
     return 0;
 }
@@ -201,26 +201,26 @@ int DeleteItem( char *Name )
 void ChangeStrip( struct Menu *Strip )
 {
     APTR
-	VisualInfo;
+        VisualInfo;
     struct Screen
-	*WB;
+        *WB;
 
     if( UseWorkBench ) {
-	WB = LockPubScreen( 0 );
-	if( !WB )	return;
-	VisualInfo = GetVisualInfo( WB, TAG_END );
+        WB = LockPubScreen( 0 );
+        if( !WB )       return;
+        VisualInfo = GetVisualInfo( WB, TAG_END );
     }
     else {
-	VisualInfo = GetVisualInfo( MyIntScr, TAG_END );
+        VisualInfo = GetVisualInfo( MyIntScr, TAG_END );
     }
 
     if( VisualInfo ) {
-	LayoutMenus( Strip, VisualInfo, GTMN_NewLookMenus, 1, TAG_END );
-	FreeVisualInfo( VisualInfo );
+        LayoutMenus( Strip, VisualInfo, GTMN_NewLookMenus, 1, TAG_END );
+        FreeVisualInfo( VisualInfo );
     }
 
     if( UseWorkBench ) {
-	UnlockPubScreen( 0, WB );
+        UnlockPubScreen( 0, WB );
     }
 }
 
@@ -234,15 +234,15 @@ void DeleteStrip( struct Menu *Strip )
 void EnableItem( int M, int N, int OnOff )
 {
     int
-	i;
+        i;
 
     i = FindItem( M, N );
-    if( i >= NumMenu )	return;
+    if( i >= NumMenu )  return;
     if( OnOff ) {
-	MenuList[i].nm_Flags &= ~NM_ITEMDISABLED;
+        MenuList[i].nm_Flags &= ~NM_ITEMDISABLED;
     }
     else {
-	MenuList[i].nm_Flags |= NM_ITEMDISABLED;
+        MenuList[i].nm_Flags |= NM_ITEMDISABLED;
     }
 }
 
@@ -250,15 +250,15 @@ void EnableItem( int M, int N, int OnOff )
 void CheckItem( int M, int N, int OnOff )
 {
     int
-	i;
+        i;
 
     i = FindItem( M, N );
-    if( i >= NumMenu )	return;
+    if( i >= NumMenu )  return;
     if( OnOff ) {
-	MenuList[i].nm_Flags |= CHECKED;
+        MenuList[i].nm_Flags |= CHECKED;
     }
     else {
-	MenuList[i].nm_Flags &= ~CHECKED;
+        MenuList[i].nm_Flags &= ~CHECKED;
     }
 }
 
@@ -266,15 +266,15 @@ void CheckItem( int M, int N, int OnOff )
 void ItemIsCheck( int M, int N, int OnOff )
 {
     int
-	i;
+        i;
 
     i = FindItem( M, N );
-    if( i >= NumMenu )	return;
+    if( i >= NumMenu )  return;
     if( OnOff ) {
-	MenuList[i].nm_Flags |= (CHECKIT|MENUTOGGLE);
+        MenuList[i].nm_Flags |= (CHECKIT|MENUTOGGLE);
     }
     else {
-	MenuList[i].nm_Flags &= ~(CHECKIT|MENUTOGGLE);
+        MenuList[i].nm_Flags &= ~(CHECKIT|MENUTOGGLE);
     }
 }
 
@@ -282,16 +282,16 @@ void ItemIsCheck( int M, int N, int OnOff )
 int IsChecked( struct Menu *Strip, int M, int N )
 {
     struct MenuItem
-	*Curr;
+        *Curr;
 
     for( ; Strip && M; Strip = Strip->NextMenu, M-- )
-	/*NOTHING*/;
-    if( !Strip )	return 0;
+        /*NOTHING*/;
+    if( !Strip )        return 0;
     for( Curr = Strip->FirstItem; Curr && N; Curr = Curr->NextItem, N-- )
-	/* NOTHING */;
-    if( !Curr )		return 0;
-    if( Curr->Flags & CHECKED )	return 1;
-    else			return 0;
+        /* NOTHING */;
+    if( !Curr )         return 0;
+    if( Curr->Flags & CHECKED ) return 1;
+    else                        return 0;
 }
 
 

@@ -26,7 +26,7 @@
 #include <stdlib.h>
 
 #ifndef PI
-#	define	PI  3.141592653589
+#       define  PI  3.141592653589
 #endif
 
 #include "errors.h"
@@ -40,23 +40,23 @@ extern Stream
     InStream;
 
 /*** From init.c ***/
-#define	MAXFONTS	32
-#define	MAXGSAVES	31
-#define	MAXSYSTEMDICT	300
-#define	MAXUSERDICT	200
+#define MAXFONTS        32
+#define MAXGSAVES       31
+#define MAXSYSTEMDICT   300
+#define MAXUSERDICT     200
 
 extern SegPtr
-    ErrorDict,		/* Error dictionary */
+    ErrorDict,          /* Error dictionary */
     StatusDict,
-    DollarError,	/* $error */
-    OStack,		/* Copy of the operand stack */
-    EStack,		/* Copy of the execution stack */
-    DStack,		/* Copy of the dictionary stack */
-    FontDict,		/* Dictionary of font names */
-    DefaultFont,	/* Used when findfont can't find anything */
+    DollarError,        /* $error */
+    OStack,             /* Copy of the operand stack */
+    EStack,             /* Copy of the execution stack */
+    DStack,             /* Copy of the dictionary stack */
+    FontDict,           /* Dictionary of font names */
+    DefaultFont,        /* Used when findfont can't find anything */
     SystemDict,
     UserDict,
-    StandardEncoding;	/* The standard encoding */
+    StandardEncoding;   /* The standard encoding */
 extern Var
     ErrorDictVar,
     DollarErrorVar,
@@ -66,9 +66,9 @@ extern Var
     SystemDictVar,
     UserDictVar;
 extern int
-    LineNum,		/* Current line number */
-    Debugging,		/* Are we debugging? */
-    NoStop,		/* Ignore stop commands? */
+    LineNum,            /* Current line number */
+    Debugging,          /* Are we debugging? */
+    NoStop,             /* Ignore stop commands? */
     NumGSave;
 extern GState
     CurrState,
@@ -87,7 +87,7 @@ int
     MakeFont( char *Name );
 
 /*** From dict.c ***/
-#define	DICTSTACKSIZE	20
+#define DICTSTACKSIZE   20
 extern SegPtr
     DictStack[];
 extern int
@@ -153,9 +153,9 @@ int
     ExecLoop( Var proc );
 
 /*** From vars.c ***/
-#define	OPSTACKSIZE	500
+#define OPSTACKSIZE     500
 
-#define	RESULT(Res)	{OpStack[OpStackSize++]=(Res);return 0;}
+#define RESULT(Res)     {OpStack[OpStackSize++]=(Res);return 0;}
 
 extern int
     OpStackSize;
@@ -189,9 +189,9 @@ Var
     FloatVar( double Val );
 
 /*** From lexer.c ***/
-#define	TOKLEN		128		/* Maximum length of a token */
-#define	INIT_SIZE	16		/* Initial array/string size */
-#define	MAX_NEST	32		/* Maximum nesting of {} pairs */
+#define TOKLEN          128             /* Maximum length of a token */
+#define INIT_SIZE       16              /* Initial array/string size */
+#define MAX_NEST        32              /* Maximum nesting of {} pairs */
 
 /* Returns -N for error #N, 0 for EOF, 1 for success */
 int
@@ -211,7 +211,7 @@ int
 
 /*** From names.c ***/
 int
-    AddName( char *Name, char **Res ),	/* Also looks up a name */
+    AddName( char *Name, char **Res ),  /* Also looks up a name */
     StaticName( char *Name, char **Res ); /* Also looks up a name */
 
 /*** From graphics.c ***/
@@ -222,9 +222,9 @@ int
     DoGRestoreAll( int Which );
 void
     CMYKtoRGB( double c, double m, double y, double k,
-				float *r, float *g, float *b ),
+                                float *r, float *g, float *b ),
     RGBtoCMYK( double r, double g, double b,
-				float *c, float *m, float *y, float *k ),
+                                float *c, float *m, float *y, float *k ),
     RGBtoHSL( double r, double g, double b, float *h, float *s, float *l ),
     HSLtoRGB( double h, double s, double l, float *r, float *g, float *b ),
     DoInitGraphics( void );
@@ -236,12 +236,12 @@ void
 int
     Inverse( float Dest[], float Source[] );
 
-#define	STRLEN(s)	strlen((char *)(s))
-#define	STRCPY(a,b)	(void)strcpy((char *)(a),(char *)(b))
-#define	MALLOC(n)	malloc((unsigned)(n))
-#define	FREE(p)		free((void *)(p))
-#define	REALLOC(p,n)	realloc((void *)(p),(unsigned)(n))
-#define	SPRINTF		(void)sprintf
-#define	PUTCHAR		(void)putchar
+#define STRLEN(s)       strlen((char *)(s))
+#define STRCPY(a,b)     (void)strcpy((char *)(a),(char *)(b))
+#define MALLOC(n)       malloc((unsigned)(n))
+#define FREE(p)         free((void *)(p))
+#define REALLOC(p,n)    realloc((void *)(p),(unsigned)(n))
+#define SPRINTF         (void)sprintf
+#define PUTCHAR         (void)putchar
 
 /*** EOF globals.h ***/

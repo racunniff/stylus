@@ -22,95 +22,95 @@
 #include <stdio.h>
 #include <math.h>
 
-#ifndef	M_PI
-#	define	M_PI	3.141592653589
+#ifndef M_PI
+#       define  M_PI    3.141592653589
 #endif
 
 /* Character classes */
-#define C_ETX	0x01
-#define C_TRM	0x02
-#define C_SEP	0x04
-#define C_SPC	0x08
-#define C_NUM	0x10
-#define C_ALF	0x20
+#define C_ETX   0x01
+#define C_TRM   0x02
+#define C_SEP   0x04
+#define C_SPC   0x08
+#define C_NUM   0x10
+#define C_ALF   0x20
 
 /* Commands */
 struct CmdStruct {
     char
-	CmdName[4];
+        CmdName[4];
     int
-	(*Interp)( void ),
-	TakesString;
+        (*Interp)( void ),
+        TakesString;
 };
 
 /* Parameter types */
-#define	PT_NULL		0
-#define	PT_INT		1
-#define	PT_FLOAT	2
+#define PT_NULL         0
+#define PT_INT          1
+#define PT_FLOAT        2
 
 union ParmVal {
-    int		IVal;
-    float	FVal;
+    int         IVal;
+    float       FVal;
 };
 
 /* Polygon defs */
 
-#define IND	0xFFFFFFFF
-#define CURVETO	1
-#define MOVETO	2
+#define IND     0xFFFFFFFF
+#define CURVETO 1
+#define MOVETO  2
 
 /* Global variables */
 extern struct CmdStruct
-    Commands[];		/* Supported commands */
+    Commands[];         /* Supported commands */
 extern int
-    CurrCommand,	/* Current command we're working on */
-    NumParms,		/* Number of parameters to the current command */
-    MaxParms;		/* Number of parameters allocated */
+    CurrCommand,        /* Current command we're working on */
+    NumParms,           /* Number of parameters to the current command */
+    MaxParms;           /* Number of parameters allocated */
 extern unsigned char
-    CharClass[],	/* Class for each ASCII char */
-    *ParmTypes;		/* Type of each parameter to the current command */
+    CharClass[],        /* Class for each ASCII char */
+    *ParmTypes;         /* Type of each parameter to the current command */
 extern union ParmVal
-    *ParmVals;		/* Value for each parameter to the current command */
+    *ParmVals;          /* Value for each parameter to the current command */
 extern FILE
-    *InFile;		/* Current intput file (default: stdin) */
+    *InFile;            /* Current intput file (default: stdin) */
 extern unsigned char
-    PenMap[];		/* Maps pen indexes to PV indexes */
+    PenMap[];           /* Maps pen indexes to PV indexes */
 extern int
-    ScaleMode,		/* 0 or 1 */
-    SymbolMode,		/* 0 or character to be plotted */
-    PenState,		/* 0 or 1 */
-    FillType,		/* Current fill type */
-    LineType,		/* Current linetype */
-    LineJoin,		/* Current line join */
-    Rotate,		/* Rotate mode */
-    TextFill, TextBorder,	/* Text styles */
-    CurrPen,		/* 0 through N */
-    RelMode,		/* 0 or 1 */
-    PolyMode,		/* 0, 1, or 2 */
-    NumLine,		/* # of points in current line */
-    MaxLine,		/* # of points allocated */
-    NumPoly,		/* # of points in current polygon */
-    MaxPoly;		/* # of points allocated */
+    ScaleMode,          /* 0 or 1 */
+    SymbolMode,         /* 0 or character to be plotted */
+    PenState,           /* 0 or 1 */
+    FillType,           /* Current fill type */
+    LineType,           /* Current linetype */
+    LineJoin,           /* Current line join */
+    Rotate,             /* Rotate mode */
+    TextFill, TextBorder,       /* Text styles */
+    CurrPen,            /* 0 through N */
+    RelMode,            /* 0 or 1 */
+    PolyMode,           /* 0, 1, or 2 */
+    NumLine,            /* # of points in current line */
+    MaxLine,            /* # of points allocated */
+    NumPoly,            /* # of points in current polygon */
+    MaxPoly;            /* # of points allocated */
 extern float
-    PenWeights[],	/* Weight of pens */
-    PaperWidth, PaperHeight,	/* Paper size */
-    PaperX1, PaperY1,	/* Paper lower-left corner */
-    PaperX2, PaperY2,	/* Paper upper-right corner */
-    UX1, UY1, UX2, UY2,	/* Scaled user-coordinates */
-    P1X, P1Y, P2X, P2Y,	/* P1 and P2 */
-    FillSpace,		/* Fill parameters */
-    FillAngle,		/* Fill parameters */
-    SinText, CosText,	/* Text direction */
-    TextWidth, TextHeight,	/* Text size */
-    CurrX, CurrY,	/* Current point */
-    *Line,		/* Current polyline */
-    *Poly;		/* Current polygon */
+    PenWeights[],       /* Weight of pens */
+    PaperWidth, PaperHeight,    /* Paper size */
+    PaperX1, PaperY1,   /* Paper lower-left corner */
+    PaperX2, PaperY2,   /* Paper upper-right corner */
+    UX1, UY1, UX2, UY2, /* Scaled user-coordinates */
+    P1X, P1Y, P2X, P2Y, /* P1 and P2 */
+    FillSpace,          /* Fill parameters */
+    FillAngle,          /* Fill parameters */
+    SinText, CosText,   /* Text direction */
+    TextWidth, TextHeight,      /* Text size */
+    CurrX, CurrY,       /* Current point */
+    *Line,              /* Current polyline */
+    *Poly;              /* Current polygon */
 
 /* Function prototypes */
 
 /* circle.c */
 extern int Circle3( float, float, float, float, float, float,
-				float *, float *, float * );
+                                float *, float *, float * );
 
 /* interp.c */
 extern int CmdNOP( void );

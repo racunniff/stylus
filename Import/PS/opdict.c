@@ -27,10 +27,10 @@
 int OpBegin( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[--OpStackSize];
-    if( Op1.Type != TY_DICT )	return -E_TYPECHECK;
+    if( Op1.Type != TY_DICT )   return -E_TYPECHECK;
 
     return PushDict( Op1.Val.ArrVal );
 }
@@ -47,7 +47,7 @@ int OpEnd( int Op )
 int OpDef( int Op )
 {
     Var
-	Key, Val;
+        Key, Val;
 
     CheckCancel();
     Val = OpStack[--OpStackSize];
@@ -60,22 +60,22 @@ int OpDef( int Op )
 int OpLoad( int Op )
 {
     Var
-	Op1, Res;
+        Op1, Res;
     int
-	e;
+        e;
 
     Op1 = OpStack[--OpStackSize];
     e = SearchDicts( Op1, &Res );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     if( IS_COMPOSITE(Res.Type) ) {
-	e = AddRef( Res.Val.ArrVal );
-	if( e < 0 )	return e;
+        e = AddRef( Res.Val.ArrVal );
+        if( e < 0 )     return e;
     }
 
     if( IS_COMPOSITE(Op1.Type) ) {
-	e = DestroySeg( Op1.Val.ArrVal );
-	if( e < 0 )	return e;
+        e = DestroySeg( Op1.Val.ArrVal );
+        if( e < 0 )     return e;
     }
 
     RESULT(Res);
@@ -86,27 +86,27 @@ int OpLoad( int Op )
 int OpKnown( int Op )
 {
     Var
-	Op1, Op2, *Val, Res;
+        Op1, Op2, *Val, Res;
     int
-	e;
+        e;
 
     Op1 = OpStack[--OpStackSize];
     Op2 = OpStack[--OpStackSize];
-    if( Op2.Type != TY_DICT )	return -E_TYPECHECK;
+    if( Op2.Type != TY_DICT )   return -E_TYPECHECK;
 
     e = FindElem( Op2.Val.ArrVal, Op1, &Val );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
     Res.Val.IntVal = (Val) ? 1 : 0;
 
     e = DestroySeg( Op2.Val.ArrVal );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     if( IS_COMPOSITE(Op1.Type) ) {
-	e = DestroySeg( Op1.Val.ArrVal );
-	if( e < 0 )	return e;
+        e = DestroySeg( Op1.Val.ArrVal );
+        if( e < 0 )     return e;
     }
 
-    Res.Type = TY_BOOL;	Res.AccType = ACC_UNLIMITED|ACC_LITERAL;
+    Res.Type = TY_BOOL; Res.AccType = ACC_UNLIMITED|ACC_LITERAL;
     Res.NumElems = 0;
 
     RESULT(Res);
@@ -117,35 +117,35 @@ int OpKnown( int Op )
 int OpWhere( int Op )
 {
     Var
-	Op1, Res;
+        Op1, Res;
     int
-	e;
+        e;
 
     Op1 = OpStack[--OpStackSize];
     e = SearchDicts( Op1, &Res );
-    if( (e < 0) && (e != -E_UNDEFINED) )	return e;
+    if( (e < 0) && (e != -E_UNDEFINED) )        return e;
 
     if( IS_COMPOSITE(Op1.Type) ) {
-	e = DestroySeg( Op1.Val.ArrVal );
-	if( e < 0 )	return e;
+        e = DestroySeg( Op1.Val.ArrVal );
+        if( e < 0 )     return e;
     }
 
-    Res.Type = TY_BOOL;	Res.AccType = ACC_UNLIMITED | ACC_LITERAL;
+    Res.Type = TY_BOOL; Res.AccType = ACC_UNLIMITED | ACC_LITERAL;
     Res.NumElems = 0;
 
     if( e < 0 ) {
-	Res.Val.IntVal = 0;
+        Res.Val.IntVal = 0;
     }
     else {
-	Op1.Type = TY_DICT;	Op1.AccType = ACC_UNLIMITED | ACC_LITERAL;
-	Op1.NumElems = 0;	Op1.Val.ArrVal = DictStack[e];
+        Op1.Type = TY_DICT;     Op1.AccType = ACC_UNLIMITED | ACC_LITERAL;
+        Op1.NumElems = 0;       Op1.Val.ArrVal = DictStack[e];
 
-	e = AddRef( Op1.Val.ArrVal );
-	if( e < 0 )	return e;
+        e = AddRef( Op1.Val.ArrVal );
+        if( e < 0 )     return e;
 
-	OpStack[++OpStackSize] = Op1;
+        OpStack[++OpStackSize] = Op1;
 
-	Res.Val.IntVal = 1;
+        Res.Val.IntVal = 1;
     }
 
     return Push( Res );
@@ -156,13 +156,13 @@ int OpWhere( int Op )
 int OpCurrentDict( int Op )
 {
     static Var
-	Res = { TY_DICT, ACC_UNLIMITED | ACC_LITERAL, 0 };
+        Res = { TY_DICT, ACC_UNLIMITED | ACC_LITERAL, 0 };
     int
-	e;
+        e;
 
     Res.Val.ArrVal = DictStack[DictStackSize - 1];
     e = AddRef( Res.Val.ArrVal );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     return Push( Res );
 }
@@ -170,48 +170,48 @@ int OpCurrentDict( int Op )
 int OpMark( int Op )
 {
     int
-	i, n;
+        i, n;
     Var
-	*Ptr,
-	Res;
+        *Ptr,
+        Res;
 
     switch( Op ) {
     case OP_MARK :
-	Res.Type = TY_MARK;
-	Res.AccType = ACC_UNLIMITED;
-	Res.NumElems = 0;
-	Res.Val.IntVal = 0;
-	RESULT( Res );
+        Res.Type = TY_MARK;
+        Res.AccType = ACC_UNLIMITED;
+        Res.NumElems = 0;
+        Res.Val.IntVal = 0;
+        RESULT( Res );
 
     case OP_ENDMARK :
-	for( i = OpStackSize - 1; i >= 0; i-- ) {
-	    if( OpStack[i].Type == TY_MARK ) {
-		break;
-	    }
-	}
-	if( i < 0 ) {
-	    return -E_UNMATCHEDMARK;
-	}
+        for( i = OpStackSize - 1; i >= 0; i-- ) {
+            if( OpStack[i].Type == TY_MARK ) {
+                break;
+            }
+        }
+        if( i < 0 ) {
+            return -E_UNMATCHEDMARK;
+        }
 
-	/* Get number of elements */
-	n = OpStackSize - i - 1;
+        /* Get number of elements */
+        n = OpStackSize - i - 1;
 
-	/* Copy into an array */
-	Res.Type = TY_ARRAY;
-	Res.AccType = ACC_UNLIMITED|ACC_LITERAL;
-	Res.NumElems = n;
-	n = CreateArray( n, &Res.Val.ArrVal );
-	if( n < 0 )	return n;
+        /* Copy into an array */
+        Res.Type = TY_ARRAY;
+        Res.AccType = ACC_UNLIMITED|ACC_LITERAL;
+        Res.NumElems = n;
+        n = CreateArray( n, &Res.Val.ArrVal );
+        if( n < 0 )     return n;
 
-	Ptr = VarPtr( Res.Val.ArrVal );
-	for( n = 0, i++; i < OpStackSize; n++, i++ ) {
-	    Ptr[n] = OpStack[i];
-	}
+        Ptr = VarPtr( Res.Val.ArrVal );
+        for( n = 0, i++; i < OpStackSize; n++, i++ ) {
+            Ptr[n] = OpStack[i];
+        }
 
-	/* Pop n elements plus mark off stack */
-	OpStackSize -= (n + 1);
+        /* Pop n elements plus mark off stack */
+        OpStackSize -= (n + 1);
 
-	RESULT( Res );
+        RESULT( Res );
     }
 
     return 0;
@@ -224,9 +224,9 @@ int OpMark( int Op )
 int OpMaxlength (int Op)
 {
     Var
-	Op1;
+        Op1;
     int
-	e, Res;
+        e, Res;
 
 
     /* Pops the dict off the operand stack */
@@ -237,16 +237,16 @@ int OpMaxlength (int Op)
     /* Checks to see if it is REALLY a dictionary... :-) */
 
     if( Op1.Type != TY_DICT )
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
 
     if( !CAN_READ(Op1.AccType) )
-	return -E_INVALIDACCESS;
+        return -E_INVALIDACCESS;
 
     /* Finds the max length of that dictionary */
     Res = MaxDictSize( Op1.Val.ArrVal );
 
     e = DestroySeg ( Op1.Val.ArrVal );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     RESULT( IntVar( Res ) );
 }
@@ -256,9 +256,9 @@ int OpMaxlength (int Op)
 int OpStore (int Op)
 {
     Var
-	Key, Val, Dummy;
+        Key, Val, Dummy;
     int
-	e;
+        e;
 
     /* Pops the value and key off the stack */
     Val = OpStack[--OpStackSize];
@@ -267,12 +267,12 @@ int OpStore (int Op)
     /* First, search the dictionaries to see if the key exists */
     e = SearchDicts( Key, &Dummy );
     if( (e < 0) && (e != -E_UNDEFINED) )
-	return e;
+        return e;
 
 
     /* If the key hasn't been defined, just put it in curr dict */
     if( e == -E_UNDEFINED )
-	e = DictStackSize - 1;
+        e = DictStackSize - 1;
 
     /* Put new value in that dict */
     return SetItem( DictStack[e], Key, Val );
@@ -283,7 +283,7 @@ int OpStore (int Op)
 int OpCountdictstack (int Op)
 {
     if( (OpStackSize + 1) >= OPSTACKSIZE )
-	return -E_STACKOVERFLOW;
+        return -E_STACKOVERFLOW;
 
     RESULT( IntVar( DictStackSize ) );
 }
@@ -293,38 +293,38 @@ int OpCountdictstack (int Op)
 int OpDictstack (int Op)
 {
     Var
-	Op1, *Ptr, Res;
+        Op1, *Ptr, Res;
     int
-	e, x;
+        e, x;
 
     Op1 = OpStack[--OpStackSize];
 
     if( Op1.Type != TY_ARRAY )
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
 
     if( !CAN_WRITE(Op1.AccType) )
-	return -E_INVALIDACCESS;
+        return -E_INVALIDACCESS;
 
     if( Op1.NumElems < DictStackSize )
-	return -E_RANGECHECK;
+        return -E_RANGECHECK;
 
     e = Damage( Op1.Val.ArrVal );
-    if (e < 0)	return e;
+    if (e < 0)  return e;
 
     Ptr = VarPtr( Op1.Val.ArrVal );
 
     for( x = 0; x < DictStackSize; x++ ) {
-	if( IS_COMPOSITE(Ptr[x].Type) ) {
-	    e = DestroySeg (Ptr[x].Val.ArrVal);
-	    if (e < 0)	return e;
-	}
+        if( IS_COMPOSITE(Ptr[x].Type) ) {
+            e = DestroySeg (Ptr[x].Val.ArrVal);
+            if (e < 0)  return e;
+        }
 
-	Ptr[x].Type = TY_DICT;
-	Ptr[x].AccType = ACC_UNLIMITED | ACC_LITERAL;
-	Ptr[x].NumElems = 0;
-	Ptr[x].Val.ArrVal = DictStack[x];
-	e = AddRef( Ptr[x].Val.ArrVal );
-	if (e < 0)	return e;
+        Ptr[x].Type = TY_DICT;
+        Ptr[x].AccType = ACC_UNLIMITED | ACC_LITERAL;
+        Ptr[x].NumElems = 0;
+        Ptr[x].Val.ArrVal = DictStack[x];
+        e = AddRef( Ptr[x].Val.ArrVal );
+        if (e < 0)      return e;
     }
 
     Res.Type = TY_ARRAY;

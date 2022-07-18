@@ -27,19 +27,19 @@ void UnGroupOne( ObjectList, int );
 void BreakObjs( void )
 {
     SelectList
-	Sel, Next;
+        Sel, Next;
     ObjectList
-	Src;
+        Src;
 
     PushUndo();
 
     for( Sel = Proj->Selected; Sel; Sel = Next ) {
-	Src = Sel->SL_Object;
-	HighlightObject( Src );
-	BreakOne( Src );
+        Src = Sel->SL_Object;
+        HighlightObject( Src );
+        BreakOne( Src );
 
-	Next = Sel->SL_Next;
-	nfree( Sel );
+        Next = Sel->SL_Next;
+        nfree( Sel );
     }
     Proj->Selected = Proj->LastSelect = 0;
     Repair();
@@ -49,12 +49,12 @@ void BreakObjs( void )
 void UnsmoothObjs( void )
 {
     SelectList
-	Curr;
+        Curr;
 
     PushUndo();
 
     for( Curr = Proj->Selected; Curr; Curr = Curr->SL_Next ) {
-	UnsmoothOne( Curr->SL_Object, 1 );
+        UnsmoothOne( Curr->SL_Object, 1 );
     }
     Repair();
 }
@@ -63,11 +63,11 @@ void UnsmoothObjs( void )
 void SmoothObjs( void )
 {
     SelectList
-	Curr;
+        Curr;
 
     PushUndo();
     for( Curr = Proj->Selected; Curr; Curr = Curr->SL_Next ) {
-	SmoothOne( Curr->SL_Object, 1 );
+        SmoothOne( Curr->SL_Object, 1 );
     }
     Repair();
 }
@@ -76,137 +76,137 @@ void SmoothObjs( void )
 void DeleteObjs( void )
 {
     SelectList
-	Curr;
+        Curr;
     ObjectList
-	Obj;
+        Obj;
 
     PushUndo();
 
-    if( Proj->Magnets )	GadHighlight( VM_GRAVITY, 0 );
+    if( Proj->Magnets ) GadHighlight( VM_GRAVITY, 0 );
     for( Curr = Proj->Selected; Curr; Curr = Curr->SL_Next ) {
-	Obj = Curr->SL_Object;
-	Curr->SL_Object = (ObjectList)0;
-	DeMagnetize( Obj );
-	DeleteOne( Obj, 1 );
+        Obj = Curr->SL_Object;
+        Curr->SL_Object = (ObjectList)0;
+        DeMagnetize( Obj );
+        DeleteOne( Obj, 1 );
     }
-    if( Proj->Magnets )	GadHighlight( VM_GRAVITY, 1 );
+    if( Proj->Magnets ) GadHighlight( VM_GRAVITY, 1 );
     UnSelect( 1 );
     Repair();
 }
 
 
 static void ChangeOne( ObjectList Obj, int Interactive,
-		int Kinds, ObjectHeader *Hdr, int Mask )
+                int Kinds, ObjectHeader *Hdr, int Mask )
 {
     ObjectList
-	Curr;
+        Curr;
     int
-	ChangeBounds;
+        ChangeBounds;
     float
-	TextUnits,
-	XSize, YSize;
+        TextUnits,
+        XSize, YSize;
 
     TextUnits = IntUnits( U_PICA, (float)(TextPointSize/12.0) );
     XSize = TextUnits / 2;
     YSize = TextUnits;
-    if( Proj->PaperMinX > Proj->PaperMaxX )	XSize = -XSize;
-    if( Proj->PaperMinY > Proj->PaperMaxY )	YSize = -YSize;
+    if( Proj->PaperMinX > Proj->PaperMaxX )     XSize = -XSize;
+    if( Proj->PaperMinY > Proj->PaperMaxY )     YSize = -YSize;
 
     ChangeBounds = 0;
     switch( Obj->OL_Header.OH_Kind ) {
     case O_O_BEZ :
     case O_C_BEZ :
-	if( Mask & CH_KIND ) {
-	    Obj->OL_Header.OH_Kind = Hdr->OH_Kind;
-	}
-	break;
+        if( Mask & CH_KIND ) {
+            Obj->OL_Header.OH_Kind = Hdr->OH_Kind;
+        }
+        break;
 
     case O_TEXTPATH :
-	if( Mask & CH_FONT ) {
-	    if( !CurrFont )	break;
-	    Obj->OL_Data.O_TextPath->T_Font = CurrFont;
-	    Obj->OL_Data.O_TextPath->T_XSize = XSize;
-	    Obj->OL_Data.O_TextPath->T_YSize = YSize;
-	    ChangeBounds = 1;
-	}
-	break;
+        if( Mask & CH_FONT ) {
+            if( !CurrFont )     break;
+            Obj->OL_Data.O_TextPath->T_Font = CurrFont;
+            Obj->OL_Data.O_TextPath->T_XSize = XSize;
+            Obj->OL_Data.O_TextPath->T_YSize = YSize;
+            ChangeBounds = 1;
+        }
+        break;
 
     case O_TEXT :
-	if( Mask & CH_FONT ) {
-	    if( !CurrFont )	break;
-	    Obj->OL_Data.O_Text->T_Font = CurrFont;
-	    Obj->OL_Data.O_Text->T_XSize = XSize;
-	    Obj->OL_Data.O_Text->T_YSize = YSize;
-	    fnt_bounds(	Obj->OL_Data.O_Text->T_XPos,
-			Obj->OL_Data.O_Text->T_YPos,
-			Obj->OL_Data.O_Text->T_Rot,
-			Obj->OL_Data.O_Text->T_XSize,
-			Obj->OL_Data.O_Text->T_YSize,
-			Obj->OL_Data.O_Text->T_String,
-			Obj->OL_Data.O_Text->T_Font->FontData,
-			Obj->OL_Data.O_Text->T_Bounds	);
-	    ChangeBounds = 1;
-	}
-	break;
+        if( Mask & CH_FONT ) {
+            if( !CurrFont )     break;
+            Obj->OL_Data.O_Text->T_Font = CurrFont;
+            Obj->OL_Data.O_Text->T_XSize = XSize;
+            Obj->OL_Data.O_Text->T_YSize = YSize;
+            fnt_bounds( Obj->OL_Data.O_Text->T_XPos,
+                        Obj->OL_Data.O_Text->T_YPos,
+                        Obj->OL_Data.O_Text->T_Rot,
+                        Obj->OL_Data.O_Text->T_XSize,
+                        Obj->OL_Data.O_Text->T_YSize,
+                        Obj->OL_Data.O_Text->T_String,
+                        Obj->OL_Data.O_Text->T_Font->FontData,
+                        Obj->OL_Data.O_Text->T_Bounds   );
+            ChangeBounds = 1;
+        }
+        break;
 
     case O_EXTERNAL :
-	if( Interactive && Obj->OL_Data.O_Extern->Flags & EXT_CHANGE ) {
-	    sprintf( ExtrnCmd, "%s CHANGE %d %d %d %d %d %g %d %s",
-			Obj->OL_Data.O_Extern->CallBack, (long)Obj,
-			Hdr->OH_EStyle, Hdr->OH_EColor,
-			Hdr->OH_FStyle, Hdr->OH_FColor,
-			Hdr->OH_Weight, Hdr->OH_EJoin,
-			CurrFont->FontName );
-	    CallRex( ExtrnCmd );
-	}
-	else {
-	    Curr = Obj->OL_Data.O_Extern->Object;
-	    if( Kinds & (1 << Curr->OL_Header.OH_Kind) ) {
-		ChangeOne( Curr, 0, Kinds, Hdr, Mask );
-	    }
-	}
-	/* Short circuit stuff below... */
-	return;
+        if( Interactive && Obj->OL_Data.O_Extern->Flags & EXT_CHANGE ) {
+            sprintf( ExtrnCmd, "%s CHANGE %d %d %d %d %d %g %d %s",
+                        Obj->OL_Data.O_Extern->CallBack, (long)Obj,
+                        Hdr->OH_EStyle, Hdr->OH_EColor,
+                        Hdr->OH_FStyle, Hdr->OH_FColor,
+                        Hdr->OH_Weight, Hdr->OH_EJoin,
+                        CurrFont->FontName );
+            CallRex( ExtrnCmd );
+        }
+        else {
+            Curr = Obj->OL_Data.O_Extern->Object;
+            if( Kinds & (1 << Curr->OL_Header.OH_Kind) ) {
+                ChangeOne( Curr, 0, Kinds, Hdr, Mask );
+            }
+        }
+        /* Short circuit stuff below... */
+        return;
 
     case O_GROUP :
-	for( Curr = Obj->OL_Data.O_Objs; Curr; Curr = Curr->OL_Next ) {
-	    if( !(Kinds & (1 << Curr->OL_Header.OH_Kind)) )	continue;
-	    ChangeOne( Curr, 0, Kinds, Hdr, Mask );
-	}
-	ChangeBounds = 1;
-	break;
+        for( Curr = Obj->OL_Data.O_Objs; Curr; Curr = Curr->OL_Next ) {
+            if( !(Kinds & (1 << Curr->OL_Header.OH_Kind)) )     continue;
+            ChangeOne( Curr, 0, Kinds, Hdr, Mask );
+        }
+        ChangeBounds = 1;
+        break;
 
-    case O_MASK :	/* TBD: ? */
-	break;
+    case O_MASK :       /* TBD: ? */
+        break;
 
     case O_BITMAP :
-	return;
+        return;
     }
 
     if( Mask & CH_ESTYLE ) {
-	Obj->OL_Header.OH_EStyle = Hdr->OH_EStyle;
+        Obj->OL_Header.OH_EStyle = Hdr->OH_EStyle;
     }
     if( Mask & CH_ECOLOR ) {
-	Obj->OL_Header.OH_EColor = Hdr->OH_EColor;
+        Obj->OL_Header.OH_EColor = Hdr->OH_EColor;
     }
     if( Mask & CH_FSTYLE ) {
-	Obj->OL_Header.OH_FStyle = Hdr->OH_FStyle;
+        Obj->OL_Header.OH_FStyle = Hdr->OH_FStyle;
     }
     if( Mask & CH_FCOLOR ) {
-	Obj->OL_Header.OH_FColor = Hdr->OH_FColor;
+        Obj->OL_Header.OH_FColor = Hdr->OH_FColor;
     }
     if( Mask & CH_EJOIN ) {
-	Obj->OL_Header.OH_EJoin = Hdr->OH_EJoin;
+        Obj->OL_Header.OH_EJoin = Hdr->OH_EJoin;
     }
     if( Mask & CH_WEIGHT ) {
-	Obj->OL_Header.OH_Weight = Hdr->OH_Weight;
-	ChangeBounds = 1;
+        Obj->OL_Header.OH_Weight = Hdr->OH_Weight;
+        ChangeBounds = 1;
     }
 
     if( ChangeBounds ) {
-	ObjExtent( Obj,	&Obj->OL_XMin, &Obj->OL_YMin,
-			&Obj->OL_XMax, &Obj->OL_YMax,
-			1 );
+        ObjExtent( Obj, &Obj->OL_XMin, &Obj->OL_YMin,
+                        &Obj->OL_XMax, &Obj->OL_YMax,
+                        1 );
     }
     Damage( Obj->OL_XMin, Obj->OL_YMin, Obj->OL_XMax, Obj->OL_YMax );
 }
@@ -215,20 +215,20 @@ static void ChangeOne( ObjectList Obj, int Interactive,
 void ChangeObjs( int Kinds, ObjectHeader *Hdr, int Mask )
 {
     SelectList
-	Curr;
+        Curr;
     ObjectList
-	Obj, O;
+        Obj, O;
 
     PushUndo();
 
     GadHighlight( OM_CHANGE, 1 );
     for( Curr = Proj->Selected; Curr; Curr = Curr->SL_Next ) {
-	Obj = Curr->SL_Object;
-	if( !(Kinds & (1 << Obj->OL_Header.OH_Kind)) )	continue;
-	O = CopyObject( Obj, 0.f, 0.f );
-	AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
-	Damage( Obj->OL_XMin, Obj->OL_YMin, Obj->OL_XMax, Obj->OL_YMax );
-	ChangeOne( Obj, 1, Kinds, Hdr, Mask );
+        Obj = Curr->SL_Object;
+        if( !(Kinds & (1 << Obj->OL_Header.OH_Kind)) )  continue;
+        O = CopyObject( Obj, 0.f, 0.f );
+        AddUndoAction( U_REPLACE, (void *)Obj, (void *)O );
+        Damage( Obj->OL_XMin, Obj->OL_YMin, Obj->OL_XMax, Obj->OL_YMax );
+        ChangeOne( Obj, 1, Kinds, Hdr, Mask );
     }
 
     GadHighlight( OM_CHANGE, 0 );
@@ -239,14 +239,14 @@ void ChangeObjs( int Kinds, ObjectHeader *Hdr, int Mask )
 void GroupObjs( void )
 {
     SelectList
-	Sel, OldSel, NewSel, Next;
+        Sel, OldSel, NewSel, Next;
     ObjectList
-	Curr, NewObj,
-	MakeGroup();
+        Curr, NewObj,
+        MakeGroup();
     int
-	AcrossLayers, i;
+        AcrossLayers, i;
 
-    if( !Proj->Selected )	return;
+    if( !Proj->Selected )       return;
 
     UnSelect( 0 );
 
@@ -254,34 +254,34 @@ void GroupObjs( void )
     AcrossLayers = 0;
     Sel = Next = 0;
     for( i = 0; i < Proj->NumLayers; i++ ) {
-	for( Curr = Proj->LayerList[i]; Curr; Curr = Curr->OL_Next ) {
-	    OldSel = IsSelected( Curr );
-	    if( OldSel ) {
-		if( Curr->OL_Header.OH_Layer != Proj->CurrLayer ) {
-		    AcrossLayers = 1;
-		}
-		OldSel->SL_Object = 0;
-		NewSel = nalloc( sizeof( struct _sl ) );
-		NewSel->SL_Object = Curr;
-		AddToTail( (void *)NewSel, (void *)&Sel, (void *)&Next );
-	    }
-	}
+        for( Curr = Proj->LayerList[i]; Curr; Curr = Curr->OL_Next ) {
+            OldSel = IsSelected( Curr );
+            if( OldSel ) {
+                if( Curr->OL_Header.OH_Layer != Proj->CurrLayer ) {
+                    AcrossLayers = 1;
+                }
+                OldSel->SL_Object = 0;
+                NewSel = nalloc( sizeof( struct _sl ) );
+                NewSel->SL_Object = Curr;
+                AddToTail( (void *)NewSel, (void *)&Sel, (void *)&Next );
+            }
+        }
     }
 
     /* Unselect everything */
     for( OldSel = Proj->Selected; OldSel; OldSel = NewSel ) {
-	NewSel = OldSel->SL_Next;
-	nfree( OldSel );
+        NewSel = OldSel->SL_Next;
+        nfree( OldSel );
     }
     Proj->Selected = Proj->LastSelect = 0;
 
     if( AcrossLayers ) {
-	if( !GetString( "Group across layers?", "Yes", "No", (char *)0, 0 ) ) {
-	    Proj->Selected = Sel;
-	    Proj->LastSelect = Next;
-	    UnSelect( 0 );
-	    return;
-	}
+        if( !GetString( "Group across layers?", "Yes", "No", (char *)0, 0 ) ) {
+            Proj->Selected = Sel;
+            Proj->LastSelect = Next;
+            UnSelect( 0 );
+            return;
+        }
     }
 
     PushUndo();
@@ -291,8 +291,8 @@ void GroupObjs( void )
 
     /* Free the temp list */
     for( /* NO INIT */; Sel; Sel = Next ) {
-	Next = Sel->SL_Next;
-	nfree( Sel );
+        Next = Sel->SL_Next;
+        nfree( Sel );
     }
 
     Sel = nalloc( sizeof(struct _sl) );
@@ -306,21 +306,21 @@ void GroupObjs( void )
 void UngroupObjs( void )
 {
     ObjectList
-	Obj;
+        Obj;
     SelectList
-	Sel;
+        Sel;
 
     PushUndo();
 
     UnSelect( 0 );
-    if( Proj->Magnets )	GadHighlight( VM_GRAVITY, 0 );
+    if( Proj->Magnets ) GadHighlight( VM_GRAVITY, 0 );
     for( Sel = Proj->Selected; Sel; Sel = Sel->SL_Next ) {
-	Obj = Sel->SL_Object;
-	Sel->SL_Object = (ObjectList)0;
-	DeMagnetize( Obj );
-	UnGroupOne( Obj, 1 );
+        Obj = Sel->SL_Object;
+        Sel->SL_Object = (ObjectList)0;
+        DeMagnetize( Obj );
+        UnGroupOne( Obj, 1 );
     }
-    if( Proj->Magnets )	GadHighlight( VM_GRAVITY, 1 );
+    if( Proj->Magnets ) GadHighlight( VM_GRAVITY, 1 );
 
     UnSelect( 1 );
     Repair();
@@ -330,14 +330,14 @@ void UngroupObjs( void )
 void RaiseObjs( void )
 {
     SelectList
-	Curr;
+        Curr;
 
     PushUndo();
     GadHighlight( OM_RAISE, 1 );
     UnSelect( 0 );
 
     for( Curr = Proj->Selected; Curr; Curr = Curr->SL_Next ) {
-	ObjUp( Curr->SL_Object );
+        ObjUp( Curr->SL_Object );
     }
     Repair();
 
@@ -348,14 +348,14 @@ void RaiseObjs( void )
 void LowerObjs( void )
 {
     SelectList
-	Curr;
+        Curr;
 
     PushUndo();
     GadHighlight( OM_LOWER, 1 );
     UnSelect( 0 );
 
     for( Curr = Proj->Selected; Curr; Curr = Curr->SL_Next ) {
-	ObjDown( Curr->SL_Object );
+        ObjDown( Curr->SL_Object );
     }
     Repair();
 
@@ -366,7 +366,7 @@ void LowerObjs( void )
 void TopObjs( void )
 {
     SelectList
-	Curr;
+        Curr;
 
     PushUndo();
 
@@ -374,8 +374,8 @@ void TopObjs( void )
 
     UnSelect( 0 );
     for( Curr = Proj->Selected; Curr; Curr = Curr->SL_Next ) {
-	ObjToTop( Curr->SL_Object );
-	DisplayNew( Curr->SL_Object, 0 );
+        ObjToTop( Curr->SL_Object );
+        DisplayNew( Curr->SL_Object, 0 );
     }
     FinishNew();
 
@@ -386,14 +386,14 @@ void TopObjs( void )
 void BotObjs( void )
 {
     SelectList
-	Curr;
+        Curr;
 
     PushUndo();
 
     GadHighlight( OM_LOWER, 1 );
 
     for( Curr = Proj->Selected; Curr; Curr = Curr->SL_Next ) {
-	ObjToBot( Curr->SL_Object );
+        ObjToBot( Curr->SL_Object );
     }
     Repair();
 

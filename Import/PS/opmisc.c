@@ -29,13 +29,13 @@
 void PrintEQ( Var Val )
 {
     int
-	i, n;
+        i, n;
     char
-	*Ptr;
+        *Ptr;
 
     n = PrintName( Val, &Ptr );
     for( i = 0; i < n; i++ ) {
-	PUTCHAR( Ptr[i] );
+        PUTCHAR( Ptr[i] );
     }
     PUTCHAR( '\n' );
 }
@@ -45,15 +45,15 @@ void PrintEQ( Var Val )
 int OpEQ( int Op )
 {
     Var
-	Val;
+        Val;
     int
-	e;
+        e;
 
     Val = OpStack[--OpStackSize];
     PrintEQ( Val );
     if( IS_COMPOSITE(Val.Type) ) {
-	e = DestroySeg( Val.Val.ArrVal );
-	if( e < 0 )	return e;
+        e = DestroySeg( Val.Val.ArrVal );
+        if( e < 0 )     return e;
     }
     (void)fflush( stdout );
     return 0;
@@ -63,34 +63,34 @@ int OpEQ( int Op )
 void PrintEQEQ( Var Val )
 {
     int
-	i, n;
+        i, n;
     Var
-	*Arr;
+        *Arr;
     char
-	*Pre, *Post,
-	*Ptr;
+        *Pre, *Post,
+        *Ptr;
 
     if( Val.Type == TY_ARRAY ) {
-	if( Val.AccType & ACC_LITERAL ) {
-	    PUTCHAR( '[' );
-	}
-	else {
-	    PUTCHAR( '{' );
-	}
-	PUTCHAR( ' ' );
-	n = Val.NumElems;
-	Arr = VarPtr( Val.Val.ArrVal );
-	for( i = 0; i < n; i++ ) {
-	    PrintEQEQ( Arr[i] );
-	    PUTCHAR( ' ' );
-	}
-	if( Val.AccType & ACC_LITERAL ) {
-	    PUTCHAR( ']' );
-	}
-	else {
-	    PUTCHAR( '}' );
-	}
-	return;
+        if( Val.AccType & ACC_LITERAL ) {
+            PUTCHAR( '[' );
+        }
+        else {
+            PUTCHAR( '{' );
+        }
+        PUTCHAR( ' ' );
+        n = Val.NumElems;
+        Arr = VarPtr( Val.Val.ArrVal );
+        for( i = 0; i < n; i++ ) {
+            PrintEQEQ( Arr[i] );
+            PUTCHAR( ' ' );
+        }
+        if( Val.AccType & ACC_LITERAL ) {
+            PUTCHAR( ']' );
+        }
+        else {
+            PUTCHAR( '}' );
+        }
+        return;
     }
 
     Pre = Post = "";
@@ -98,46 +98,46 @@ void PrintEQEQ( Var Val )
 
     switch( Val.Type ) {
     case TY_NULL :
-	Ptr = "-nulltype-";
-	n = strlen( Ptr );
-	break;
+        Ptr = "-nulltype-";
+        n = strlen( Ptr );
+        break;
     case TY_NAME :
-	if( Val.AccType & ACC_LITERAL ) {
-	    Pre = "/";
-	}
-	break;
+        if( Val.AccType & ACC_LITERAL ) {
+            Pre = "/";
+        }
+        break;
     case TY_OP :
-	Pre = Post = "--";
-	break;
+        Pre = Post = "--";
+        break;
     case TY_FILE :
-	Ptr = "-filetype-";
-	n = strlen( Ptr );
-	break;
+        Ptr = "-filetype-";
+        n = strlen( Ptr );
+        break;
     case TY_MARK :
-	Ptr = "-marktype-";
-	n = strlen( Ptr );
-	break;
+        Ptr = "-marktype-";
+        n = strlen( Ptr );
+        break;
     case TY_SAVE :
-	Ptr = "-savetype-";
-	n = strlen( Ptr );
-	break;
+        Ptr = "-savetype-";
+        n = strlen( Ptr );
+        break;
     case TY_FONT :
-	Ptr = "-fonttype-";
-	n = strlen( Ptr );
-	break;
+        Ptr = "-fonttype-";
+        n = strlen( Ptr );
+        break;
     case TY_STRING :
-	Pre = "(";	Post = ")";
-	n = strlen( Ptr );
-	break;
+        Pre = "(";      Post = ")";
+        n = strlen( Ptr );
+        break;
     case TY_DICT :
-	Ptr = "-dicttype-";
-	n = strlen( Ptr );
-	break;
+        Ptr = "-dicttype-";
+        n = strlen( Ptr );
+        break;
     }
 
     (void)fputs( Pre, stdout );
     for( i = 0; i < n; i++ ) {
-	PUTCHAR( Ptr[i] );
+        PUTCHAR( Ptr[i] );
     }
     (void)fputs( Post, stdout );
 }
@@ -147,9 +147,9 @@ void PrintEQEQ( Var Val )
 int OpEQEQ( int Op )
 {
     Var
-	Val;
+        Val;
     int
-	e;
+        e;
 
     Val = OpStack[--OpStackSize];
     PrintEQEQ( Val );
@@ -157,8 +157,8 @@ int OpEQEQ( int Op )
     (void)fflush( stdout );
 
     if( IS_COMPOSITE(Val.Type) ) {
-	e = DestroySeg( Val.Val.ArrVal );
-	if( e < 0 )	return e;
+        e = DestroySeg( Val.Val.ArrVal );
+        if( e < 0 )     return e;
     }
 
     return 0;
@@ -168,10 +168,10 @@ int OpEQEQ( int Op )
 int OpSStack( int Op )
 {
     int
-	i;
+        i;
 
     for( i = OpStackSize - 1; i >= 0; i-- ) {
-	PrintEQ( OpStack[i] );
+        PrintEQ( OpStack[i] );
     }
     (void)fflush( stdout );
     return 0;
@@ -182,11 +182,11 @@ int OpSStack( int Op )
 int OpPStack( int Op )
 {
     int
-	i;
+        i;
 
     for( i = OpStackSize - 1; i >= 0; i-- ) {
-	PrintEQEQ( OpStack[i] );
-	PUTCHAR( '\n' );
+        PrintEQEQ( OpStack[i] );
+        PUTCHAR( '\n' );
     }
     (void)fflush( stdout );
     return 0;
@@ -197,12 +197,12 @@ int OpPStack( int Op )
 int OpSave( int Op )
 {
     Var
-	Res;
+        Res;
     int
-	e;
+        e;
 
     e = DoSave( &Res );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     RESULT( Res );
 }
@@ -212,11 +212,11 @@ int OpSave( int Op )
 int OpRestore( int Op )
 {
     Var
-	Tok;
+        Tok;
 
     Tok = OpStack[--OpStackSize];
     if( Tok.Type != TY_SAVE ) {
-	return -E_INVALIDRESTORE;
+        return -E_INVALIDRESTORE;
     }
     return DoRestore( Tok );
 }
@@ -225,29 +225,29 @@ int OpRestore( int Op )
 int DoBind( Var Arr )
 {
     int
-	i, e;
+        i, e;
     Var
-	Val, *Ptr;
+        Val, *Ptr;
     
     if( !CAN_WRITE(Arr.AccType) ) {
-	return 0;
+        return 0;
     }
 
     e = Damage( Arr.Val.ArrVal );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     Ptr = VarPtr( Arr.Val.ArrVal );
     for( i = 0; i < (int)Arr.NumElems; i++ ) {
-	if( (Ptr[i].Type == TY_ARRAY) && !(Ptr[i].AccType & ACC_LITERAL) ) {
-	    e = DoBind( Ptr[i] );
-	    if( e < 0 )	return e;
-	}
-	else if( (Ptr[i].Type == TY_NAME) && !(Ptr[i].AccType & ACC_LITERAL) ) {
-	    e = SearchDicts( Ptr[i], &Val );
-	    if( (e >= 0) && (Val.Type == TY_OP) ) {
-		Ptr[i] = Val;
-	    }
-	}
+        if( (Ptr[i].Type == TY_ARRAY) && !(Ptr[i].AccType & ACC_LITERAL) ) {
+            e = DoBind( Ptr[i] );
+            if( e < 0 ) return e;
+        }
+        else if( (Ptr[i].Type == TY_NAME) && !(Ptr[i].AccType & ACC_LITERAL) ) {
+            e = SearchDicts( Ptr[i], &Val );
+            if( (e >= 0) && (Val.Type == TY_OP) ) {
+                Ptr[i] = Val;
+            }
+        }
     }
 
     return 0;
@@ -258,12 +258,12 @@ int DoBind( Var Arr )
 int OpBind( int Op )
 {
     Var
-	Op1;
+        Op1;
 
-    Op1 = OpStack[OpStackSize - 1];	/* I.e. don't pop it */
+    Op1 = OpStack[OpStackSize - 1];     /* I.e. don't pop it */
 
     if( (Op1.Type != TY_ARRAY) || (Op1.AccType & ACC_LITERAL) ) {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 
     return DoBind( Op1 );
@@ -275,16 +275,16 @@ int OpBind( int Op )
 int OpCreate( int Op )
 {
     Var
-	Op1, Res;
+        Op1, Res;
     int
-	e;
+        e;
 
     Op1 = OpStack[--OpStackSize];
     if( Op1.Type != TY_INT ) {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
     if( (Op1.Val.IntVal < 0) || (Op1.Val.IntVal > 65535L) ) {
-	return -E_RANGECHECK;
+        return -E_RANGECHECK;
     }
 
     Res.AccType = ACC_LITERAL | ACC_UNLIMITED;
@@ -292,20 +292,20 @@ int OpCreate( int Op )
 
     switch( Op ) {
     case OP_ARRAY :
-	Res.Type = TY_ARRAY;
-	e = CreateArray( Op1.Val.IntVal, &Res.Val.ArrVal );
-	if( e < 0 )	return e;
-	break;
+        Res.Type = TY_ARRAY;
+        e = CreateArray( Op1.Val.IntVal, &Res.Val.ArrVal );
+        if( e < 0 )     return e;
+        break;
     case OP_STRING :
-	Res.Type = TY_STRING;
-	e = CreateString( Op1.Val.IntVal, &Res.Val.ArrVal );
-	if( e < 0 )	return e;
-	break;
+        Res.Type = TY_STRING;
+        e = CreateString( Op1.Val.IntVal, &Res.Val.ArrVal );
+        if( e < 0 )     return e;
+        break;
     case OP_DICT :
-	Res.Type = TY_DICT;
-	e = CreateDict( Op1.Val.IntVal, &Res.Val.ArrVal );
-	if( e < 0 )	return e;
-	break;
+        Res.Type = TY_DICT;
+        e = CreateDict( Op1.Val.IntVal, &Res.Val.ArrVal );
+        if( e < 0 )     return e;
+        break;
     }
     RESULT( Res );
 }
@@ -315,26 +315,26 @@ int OpCreate( int Op )
 int OpLength( int Op )
 {
     Var
-	Op1;
+        Op1;
     int
-	Res,
-	e;
+        Res,
+        e;
 
     Op1 = OpStack[--OpStackSize];
 
     switch( Op1.Type ) {
     case TY_ARRAY :
     case TY_STRING :
-	Res = Op1.NumElems;
-	break;
+        Res = Op1.NumElems;
+        break;
     case TY_DICT :
-	Res = CurrDictSize( Op1.Val.ArrVal );
-	break;
+        Res = CurrDictSize( Op1.Val.ArrVal );
+        break;
     default :
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
     e = DestroySeg( Op1.Val.ArrVal );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     RESULT( IntVar( Res ) );
 }
@@ -344,61 +344,61 @@ int OpLength( int Op )
 int OpGet( int Op )
 {
     Var
-	*Ptr,
-	Op1, Op2, Res;
+        *Ptr,
+        Op1, Op2, Res;
     unsigned char
-	*CPtr;
+        *CPtr;
     int
-	e;
+        e;
 
     Op1 = OpStack[--OpStackSize];
     Op2 = OpStack[--OpStackSize];
     switch( Op2.Type ) {
     case TY_STRING :
     case TY_ARRAY :
-	if( Op1.Type != TY_INT ) {
-	    return -E_TYPECHECK;
-	}
-	if( (Op1.Val.IntVal < 0) || (Op1.Val.IntVal >= Op2.NumElems) ) {
-	    return -E_RANGECHECK;
-	}
-	if( !CAN_READ(Op2.AccType) ) {
-	    return -E_INVALIDACCESS;
-	}
-	if( Op2.Type == TY_STRING ) {
-	    CPtr = (unsigned char *)StrPtr( Op2.Val.ArrVal );
-	    Res = IntVar( CPtr[Op1.Val.IntVal] );
-	}
-	else {
-	    Ptr = VarPtr( Op2.Val.ArrVal );
-	    Res = Ptr[Op1.Val.IntVal];
-	}
-	break;
+        if( Op1.Type != TY_INT ) {
+            return -E_TYPECHECK;
+        }
+        if( (Op1.Val.IntVal < 0) || (Op1.Val.IntVal >= Op2.NumElems) ) {
+            return -E_RANGECHECK;
+        }
+        if( !CAN_READ(Op2.AccType) ) {
+            return -E_INVALIDACCESS;
+        }
+        if( Op2.Type == TY_STRING ) {
+            CPtr = (unsigned char *)StrPtr( Op2.Val.ArrVal );
+            Res = IntVar( CPtr[Op1.Val.IntVal] );
+        }
+        else {
+            Ptr = VarPtr( Op2.Val.ArrVal );
+            Res = Ptr[Op1.Val.IntVal];
+        }
+        break;
 
     case TY_DICT :
-	e = FindElem( Op2.Val.ArrVal, Op1, &Ptr );
-	if( e < 0 )	return e;
-	if( !Ptr ) {
-	    return -E_UNDEFINED;
-	}
+        e = FindElem( Op2.Val.ArrVal, Op1, &Ptr );
+        if( e < 0 )     return e;
+        if( !Ptr ) {
+            return -E_UNDEFINED;
+        }
 
-	Res = *Ptr;
-	if( IS_COMPOSITE( Op1.Type ) ) {
-	    e = DestroySeg( Op1.Val.ArrVal );
-	    if( e < 0 )	return e;
-	}
-	break;
+        Res = *Ptr;
+        if( IS_COMPOSITE( Op1.Type ) ) {
+            e = DestroySeg( Op1.Val.ArrVal );
+            if( e < 0 ) return e;
+        }
+        break;
 
     default :
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 
     if( IS_COMPOSITE( Res.Type ) ) {
-	e = AddRef( Res.Val.ArrVal );
-	if( e < 0 )	return e;
+        e = AddRef( Res.Val.ArrVal );
+        if( e < 0 )     return e;
     }
     e = DestroySeg( Op2.Val.ArrVal );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     RESULT( Res );
 }
@@ -408,12 +408,12 @@ int OpGet( int Op )
 int OpPut( int Op )
 {
     Var
-	*Ptr,
-	Op0, Op1, Op2;
+        *Ptr,
+        Op0, Op1, Op2;
     unsigned char
-	*CPtr;
+        *CPtr;
     int
-	e;
+        e;
 
     Op0 = OpStack[--OpStackSize];
     Op1 = OpStack[--OpStackSize];
@@ -421,43 +421,43 @@ int OpPut( int Op )
     switch( Op2.Type ) {
     case TY_STRING :
     case TY_ARRAY :
-	if( Op1.Type != TY_INT ) {
-	    return -E_TYPECHECK;
-	}
-	if( (Op1.Val.IntVal < 0) || (Op1.Val.IntVal >= Op2.NumElems) ) {
-	    return -E_RANGECHECK;
-	}
-	if( !CAN_WRITE(Op2.AccType) ) {
-	    return -E_INVALIDACCESS;
-	}
+        if( Op1.Type != TY_INT ) {
+            return -E_TYPECHECK;
+        }
+        if( (Op1.Val.IntVal < 0) || (Op1.Val.IntVal >= Op2.NumElems) ) {
+            return -E_RANGECHECK;
+        }
+        if( !CAN_WRITE(Op2.AccType) ) {
+            return -E_INVALIDACCESS;
+        }
 
-	e = Damage( Op2.Val.ArrVal );
-	if( e < 0 )	return e;
+        e = Damage( Op2.Val.ArrVal );
+        if( e < 0 )     return e;
 
-	if( Op2.Type == TY_STRING ) {
-	    if( Op0.Type != TY_INT ) {
-		return -E_TYPECHECK;
-	    }
-	    CPtr = (unsigned char *)StrPtr( Op2.Val.ArrVal );
-	    CPtr[ Op1.Val.IntVal ] = (unsigned short)Op0.Val.IntVal;
-	}
-	else {
-	    Ptr = VarPtr( Op2.Val.ArrVal );
-	    if( IS_COMPOSITE( Ptr[ Op1.Val.IntVal ].Type ) ) {
-		e = DestroySeg( Ptr[ Op1.Val.IntVal ].Val.ArrVal );
-		if( e < 0 )	return e;
-	    }
-	    Ptr[ Op1.Val.IntVal ] = Op0;
-	}
-	break;
+        if( Op2.Type == TY_STRING ) {
+            if( Op0.Type != TY_INT ) {
+                return -E_TYPECHECK;
+            }
+            CPtr = (unsigned char *)StrPtr( Op2.Val.ArrVal );
+            CPtr[ Op1.Val.IntVal ] = (unsigned short)Op0.Val.IntVal;
+        }
+        else {
+            Ptr = VarPtr( Op2.Val.ArrVal );
+            if( IS_COMPOSITE( Ptr[ Op1.Val.IntVal ].Type ) ) {
+                e = DestroySeg( Ptr[ Op1.Val.IntVal ].Val.ArrVal );
+                if( e < 0 )     return e;
+            }
+            Ptr[ Op1.Val.IntVal ] = Op0;
+        }
+        break;
 
     case TY_DICT :
-	e = SetItem( Op2.Val.ArrVal, Op1, Op0 );
-	if( e < 0 )	return e;
-	break;
+        e = SetItem( Op2.Val.ArrVal, Op1, Op0 );
+        if( e < 0 )     return e;
+        break;
 
     default :
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 
     return DestroySeg( Op2.Val.ArrVal );
@@ -468,37 +468,37 @@ int OpPut( int Op )
 int OpGetInterval( int Op )
 {
     Var
-	Res, Src, Idx, Cnt;
+        Res, Src, Idx, Cnt;
     int
-	i, n, e;
+        i, n, e;
 
     Cnt = OpStack[--OpStackSize];
     Idx = OpStack[--OpStackSize];
     Src = OpStack[--OpStackSize];
 
-    if(		(Idx.Type != TY_INT) || (Cnt.Type != TY_INT) ||
-		((Src.Type != TY_ARRAY) && (Src.Type != TY_STRING))	)
+    if(         (Idx.Type != TY_INT) || (Cnt.Type != TY_INT) ||
+                ((Src.Type != TY_ARRAY) && (Src.Type != TY_STRING))     )
     {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 
-    if( !CAN_READ(Src.AccType) )	return -E_INVALIDACCESS;
+    if( !CAN_READ(Src.AccType) )        return -E_INVALIDACCESS;
 
-    i = Idx.Val.IntVal;	n = Cnt.Val.IntVal;
+    i = Idx.Val.IntVal; n = Cnt.Val.IntVal;
 
     if( (i < 0) || (n < 0) || ((i + n) > (int)Src.NumElems) ) {
-	return -E_RANGECHECK;
+        return -E_RANGECHECK;
     }
 
     Res = Src;
     Res.NumElems = n;
     if( Res.Type == TY_ARRAY ) {
-	e = ArraySection( Src.Val.ArrVal, i, &Res.Val.ArrVal );
+        e = ArraySection( Src.Val.ArrVal, i, &Res.Val.ArrVal );
     }
     else {
-	e = StringSection( Src.Val.ArrVal, i, &Res.Val.ArrVal );
+        e = StringSection( Src.Val.ArrVal, i, &Res.Val.ArrVal );
     }
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     RESULT(Res);
 }
@@ -508,57 +508,57 @@ int OpGetInterval( int Op )
 int OpPutInterval( int Op )
 {
     Var
-	*SrcPtr, *DstPtr,
-	Dst, Idx, Src;
+        *SrcPtr, *DstPtr,
+        Dst, Idx, Src;
     int
-	i, j, n, e;
+        i, j, n, e;
     char
-	*SrcStr, *DstStr;
+        *SrcStr, *DstStr;
 
     Src = OpStack[--OpStackSize];
     Idx = OpStack[--OpStackSize];
     Dst = OpStack[--OpStackSize];
 
-    if(		(Idx.Type != TY_INT) || (Src.Type != Dst.Type) ||
-		((Src.Type != TY_ARRAY) && (Src.Type != TY_STRING))	)
+    if(         (Idx.Type != TY_INT) || (Src.Type != Dst.Type) ||
+                ((Src.Type != TY_ARRAY) && (Src.Type != TY_STRING))     )
     {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 
-    if( !CAN_READ(Src.AccType) )	return -E_INVALIDACCESS;
-    if( !CAN_WRITE(Dst.AccType) )	return -E_INVALIDACCESS;
+    if( !CAN_READ(Src.AccType) )        return -E_INVALIDACCESS;
+    if( !CAN_WRITE(Dst.AccType) )       return -E_INVALIDACCESS;
 
     i = Idx.Val.IntVal;
     n = Src.NumElems;
 
     if( (i < 0) || ((i + n) > (int)Dst.NumElems) ) {
-	return -E_RANGECHECK;
+        return -E_RANGECHECK;
     }
 
     e = Damage( Dst.Val.ArrVal );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     if( Src.Type == TY_ARRAY ) {
-	SrcPtr = VarPtr( Src.Val.ArrVal );
-	DstPtr = VarPtr( Dst.Val.ArrVal );
-	for( j = 0; j < n; j++ ) {
-	    if( IS_COMPOSITE( SrcPtr[j].Type ) ) {
-		e = AddRef( SrcPtr[j].Val.ArrVal );
-		if( e < 0 )	return e;
-	    }
-	    if( IS_COMPOSITE( DstPtr[i+j].Type ) ) {
-		e = DestroySeg( DstPtr[i+j].Val.ArrVal );
-		if( e < 0 )	return e;
-	    }
-	    DstPtr[i+j] = SrcPtr[j];
-	}
+        SrcPtr = VarPtr( Src.Val.ArrVal );
+        DstPtr = VarPtr( Dst.Val.ArrVal );
+        for( j = 0; j < n; j++ ) {
+            if( IS_COMPOSITE( SrcPtr[j].Type ) ) {
+                e = AddRef( SrcPtr[j].Val.ArrVal );
+                if( e < 0 )     return e;
+            }
+            if( IS_COMPOSITE( DstPtr[i+j].Type ) ) {
+                e = DestroySeg( DstPtr[i+j].Val.ArrVal );
+                if( e < 0 )     return e;
+            }
+            DstPtr[i+j] = SrcPtr[j];
+        }
     }
     else {
-	SrcStr = StrPtr( Src.Val.ArrVal );
-	DstStr = StrPtr( Dst.Val.ArrVal );
-	for( j = 0; j < n; j++ ) {
-	    DstStr[i+j] = SrcStr[j];
-	}
+        SrcStr = StrPtr( Src.Val.ArrVal );
+        DstStr = StrPtr( Dst.Val.ArrVal );
+        for( j = 0; j < n; j++ ) {
+            DstStr[i+j] = SrcStr[j];
+        }
     }
 
     return 0;
@@ -569,25 +569,25 @@ int OpPutInterval( int Op )
 int OpALoad( int Op )
 {
     Var
-	*Ptr, Src;
+        *Ptr, Src;
     int
-	i, e;
+        i, e;
 
     Src = OpStack[--OpStackSize];
 
-    if( Src.Type != TY_ARRAY )		return -E_TYPECHECK;
-    if( !CAN_READ( Src.AccType ) )	return -E_INVALIDACCESS;
+    if( Src.Type != TY_ARRAY )          return -E_TYPECHECK;
+    if( !CAN_READ( Src.AccType ) )      return -E_INVALIDACCESS;
     if( (int)(OpStackSize + Src.NumElems + 1) >= OPSTACKSIZE ) {
-	return -E_STACKOVERFLOW;
+        return -E_STACKOVERFLOW;
     }
 
     Ptr = VarPtr( Src.Val.ArrVal );
     for( i = 0; i < (int)Src.NumElems; i++ ) {
-	if( IS_COMPOSITE( Ptr[i].Type ) ) {
-	    e = AddRef( Ptr[i].Val.ArrVal );
-	    if( e < 0 )	return e;
-	}
-	OpStack[OpStackSize++] = Ptr[i];
+        if( IS_COMPOSITE( Ptr[i].Type ) ) {
+            e = AddRef( Ptr[i].Val.ArrVal );
+            if( e < 0 ) return e;
+        }
+        OpStack[OpStackSize++] = Ptr[i];
     }
 
     RESULT(Src);
@@ -598,26 +598,26 @@ int OpALoad( int Op )
 int OpAStore( int Op )
 {
     Var
-	*Ptr, Dst;
+        *Ptr, Dst;
     int
-	i, e;
+        i, e;
 
     Dst = OpStack[--OpStackSize];
 
-    if( Dst.Type != TY_ARRAY )		return -E_TYPECHECK;
-    if( !CAN_WRITE( Dst.AccType ) )	return -E_INVALIDACCESS;
-    if( OpStackSize < (int)Dst.NumElems )	return -E_STACKUNDERFLOW;
+    if( Dst.Type != TY_ARRAY )          return -E_TYPECHECK;
+    if( !CAN_WRITE( Dst.AccType ) )     return -E_INVALIDACCESS;
+    if( OpStackSize < (int)Dst.NumElems )       return -E_STACKUNDERFLOW;
 
     e = Damage( Dst.Val.ArrVal );
-    if( e < 0 )	return e;
+    if( e < 0 ) return e;
 
     Ptr = VarPtr( Dst.Val.ArrVal );
     for( i = Dst.NumElems - 1; i >= 0; i-- ) {
-	if( IS_COMPOSITE( Ptr[i].Type ) ) {
-	    e = DestroySeg( Ptr[i].Val.ArrVal );
-	    if( e < 0 )	return e;
-	}
-	Ptr[i] = OpStack[--OpStackSize];
+        if( IS_COMPOSITE( Ptr[i].Type ) ) {
+            e = DestroySeg( Ptr[i].Val.ArrVal );
+            if( e < 0 ) return e;
+        }
+        Ptr[i] = OpStack[--OpStackSize];
     }
 
     RESULT(Dst);
@@ -628,29 +628,29 @@ int OpAStore( int Op )
 int OpAnchorsearch( int Op )
 {
     Var
-	String, Seek, Match, Post;
+        String, Seek, Match, Post;
     char
-	*Ptr1, *Ptr2;
+        *Ptr1, *Ptr2;
     int
-	e;
+        e;
 
     Seek = OpStack[--OpStackSize];
     String = OpStack[--OpStackSize];
 
     if( (Seek.Type != TY_STRING) || (String.Type != TY_STRING) )
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
 
     if( !CAN_READ(Seek.AccType) || !CAN_READ(String.AccType) )
-	return -E_INVALIDACCESS;
+        return -E_INVALIDACCESS;
 
     /* If Seek is longer than String, then return FALSE */
     if( Seek.NumElems > String.NumElems ) {
-	if( (OpStackSize + 2) >= OPSTACKSIZE )
-	    return -E_STACKOVERFLOW;
-	e = DestroySeg( Seek.Val.ArrVal );
-	if (e < 0)	return e;
-	OpStack[OpStackSize++] = String;
-	RESULT( BoolVar(0) );
+        if( (OpStackSize + 2) >= OPSTACKSIZE )
+            return -E_STACKOVERFLOW;
+        e = DestroySeg( Seek.Val.ArrVal );
+        if (e < 0)      return e;
+        OpStack[OpStackSize++] = String;
+        RESULT( BoolVar(0) );
     }
 
     Ptr1 = StrPtr( String.Val.ArrVal );
@@ -658,26 +658,26 @@ int OpAnchorsearch( int Op )
 
     /* If no match, then return FALSE */
     if( CmpString( Ptr1, Seek.NumElems, Ptr2, Seek.NumElems ) != 0 ) {
-	if( (OpStackSize + 2) >= OPSTACKSIZE )
-	    return -E_STACKOVERFLOW;
-	e = DestroySeg( Seek.Val.ArrVal );
-	if( e < 0 )	return e;
-	OpStack[OpStackSize++] = String;
-	RESULT( BoolVar(0) );
+        if( (OpStackSize + 2) >= OPSTACKSIZE )
+            return -E_STACKOVERFLOW;
+        e = DestroySeg( Seek.Val.ArrVal );
+        if( e < 0 )     return e;
+        OpStack[OpStackSize++] = String;
+        RESULT( BoolVar(0) );
     }
 
     if( (OpStackSize + 3) >= OPSTACKSIZE )
-	return -E_STACKOVERFLOW;
+        return -E_STACKOVERFLOW;
 
     e = DestroySeg (Seek.Val.ArrVal);
-    if (e < 0)	return e;
+    if (e < 0)  return e;
 
     /* Break up the string into Match and Post strings */
     Post.Type = TY_STRING;
     Post.AccType = ACC_UNLIMITED | ACC_LITERAL;
     Post.NumElems = String.NumElems - Seek.NumElems;
     e = StringSection( String.Val.ArrVal, Seek.NumElems, &Post.Val.ArrVal );
-    if (e < 0)	return e;
+    if (e < 0)  return e;
 
     Match.Type = TY_STRING;
     Match.AccType = ACC_UNLIMITED | ACC_LITERAL;
@@ -694,29 +694,29 @@ int OpAnchorsearch( int Op )
 int OpSearch( int Op )
 {
     Var
-	String, Seek, Pre, Match, Post;
+        String, Seek, Pre, Match, Post;
     char
-	*Ptr1, *Ptr2;
+        *Ptr1, *Ptr2;
     int
-	Res, e, x, n;
+        Res, e, x, n;
 
     Seek = OpStack[--OpStackSize];
     String = OpStack[--OpStackSize];
 
     if( (Seek.Type != TY_STRING) || (String.Type != TY_STRING) )
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
 
     if( !CAN_READ(Seek.AccType) || !CAN_READ(String.AccType))
-	return -E_INVALIDACCESS;
+        return -E_INVALIDACCESS;
 
     /* If Seek is longer than String, then return FALSE */
     if( Seek.NumElems > String.NumElems ) {
-	if ((OpStackSize + 2) >= OPSTACKSIZE)
-	    return -E_STACKOVERFLOW;
-	e = DestroySeg (Seek.Val.ArrVal);
-	if (e < 0)	return e;
-	OpStack[OpStackSize++] = String;
-	RESULT( BoolVar(0) );
+        if ((OpStackSize + 2) >= OPSTACKSIZE)
+            return -E_STACKOVERFLOW;
+        e = DestroySeg (Seek.Val.ArrVal);
+        if (e < 0)      return e;
+        OpStack[OpStackSize++] = String;
+        RESULT( BoolVar(0) );
     }
 
     Ptr1 = StrPtr( String.Val.ArrVal );
@@ -726,25 +726,25 @@ int OpSearch( int Op )
     n = String.NumElems - Seek.NumElems + 1;
     Res = 0;
     for ( x = 0; x <  n; x++ ) {
-	if( CmpString( Ptr1 + x, Seek.NumElems, Ptr2, Seek.NumElems ) == 0 ) {
-	    Res = 1;
-	    break;
-	}
+        if( CmpString( Ptr1 + x, Seek.NumElems, Ptr2, Seek.NumElems ) == 0 ) {
+            Res = 1;
+            break;
+        }
     }
 
     /* If not found... */
     if( !Res ) {
-	if( (OpStackSize + 2) >= OPSTACKSIZE )
-	    return -E_STACKOVERFLOW;
-	e = DestroySeg( Seek.Val.ArrVal );
-	if (e < 0)	return e;
-	OpStack[OpStackSize++] = String;
-	RESULT( BoolVar(0) );
+        if( (OpStackSize + 2) >= OPSTACKSIZE )
+            return -E_STACKOVERFLOW;
+        e = DestroySeg( Seek.Val.ArrVal );
+        if (e < 0)      return e;
+        OpStack[OpStackSize++] = String;
+        RESULT( BoolVar(0) );
     }
 
 
     if( (OpStackSize + 4) >= OPSTACKSIZE )
-	return -E_STACKOVERFLOW;
+        return -E_STACKOVERFLOW;
 
     /* Break up the string into Pre, Match and Post strings */
     Pre.Type = TY_STRING;
@@ -756,16 +756,16 @@ int OpSearch( int Op )
     Match.AccType = ACC_UNLIMITED | ACC_LITERAL;
     Match.NumElems = Seek.NumElems;
     e = StringSection( String.Val.ArrVal, x, &Match.Val.ArrVal );
-    if (e < 0)	return e;
+    if (e < 0)  return e;
 
     Post.Type = TY_STRING;
     Post.AccType = ACC_UNLIMITED | ACC_LITERAL;
     Post.NumElems = String.NumElems - (x + Seek.NumElems);
     e = StringSection (String.Val.ArrVal, x+Seek.NumElems, &Post.Val.ArrVal);
-    if (e < 0)	return e;
+    if (e < 0)  return e;
 
     e = DestroySeg (Seek.Val.ArrVal);
-    if (e < 0)	return e;
+    if (e < 0)  return e;
 
     OpStack[OpStackSize++] = Post;
     OpStack[OpStackSize++] = Match;

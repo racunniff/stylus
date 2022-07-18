@@ -34,23 +34,23 @@ static void StripIntuiMessages( struct MsgPort *mp, struct Window *win )
     struct IntuiMessage *msg;
     struct Node *succ;
 
-    if( !mp )	return;
+    if( !mp )   return;
 
     msg = (struct IntuiMessage *) mp->mp_MsgList.lh_Head;
-    if( !msg )	return;
+    if( !msg )  return;
 
     while( succ = msg->ExecMessage.mn_Node.ln_Succ ) {
 
-	if( msg->IDCMPWindow ==  win ) {
-	    /* Intuition is about to rudely free this message.
-	     * Make sure that we have politely sent it back.
-	     */
-	    Remove( (struct Node *)msg );
+        if( msg->IDCMPWindow ==  win ) {
+            /* Intuition is about to rudely free this message.
+             * Make sure that we have politely sent it back.
+             */
+            Remove( (struct Node *)msg );
 
-	    ReplyMsg( (struct Message *)msg );
-	}
+            ReplyMsg( (struct Message *)msg );
+        }
 
-	msg = (struct IntuiMessage *) succ;
+        msg = (struct IntuiMessage *) succ;
     }
 }
 
@@ -74,11 +74,11 @@ void CloseWindowSafely( struct Window *win, long keepidcmp )
     StripIntuiMessages( win->UserPort, win );
 
     if( keepidcmp ) {
-	/* clear UserPort so Intuition will not free it */
-	win->UserPort = NULL;
+        /* clear UserPort so Intuition will not free it */
+        win->UserPort = NULL;
 
-	/* tell inuition to stop sending more messages */
-	ModifyIDCMP( win, 0L );
+        /* tell inuition to stop sending more messages */
+        ModifyIDCMP( win, 0L );
     }
 
     /* turn tasking back on */
@@ -90,10 +90,10 @@ void CloseWindowSafely( struct Window *win, long keepidcmp )
 
 
 /*enjoy
- *	jimm
+ *      jimm
  *-- 
- *Jim Mackraz, I and I Computing    	"Like you said when we crawled down
+ *Jim Mackraz, I and I Computing        "Like you said when we crawled down
  *{cbmvax,well,oliveb}!amiga!jimm        from the trees: We're in transition."
- *							- Gang of Four
+ *                                                      - Gang of Four
  *Opinions are my own.  Comments are not to be taken as Commodore official policy.
  */

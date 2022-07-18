@@ -26,22 +26,22 @@
 #include "charstr.h"
 
 /* Types */
-#define	TY_NAME		0
-#define	TY_LITERAL	1
-#define	TY_STRING	2
-#define	TY_INT		3
-#define	TY_REAL		4
-#define	TY_ARRAY	5
-#define	TY_LBRACE	6
-#define	TY_RBRACE	7
-#define	TY_LBRACK	8
-#define	TY_RBRACK	9
+#define TY_NAME         0
+#define TY_LITERAL      1
+#define TY_STRING       2
+#define TY_INT          3
+#define TY_REAL         4
+#define TY_ARRAY        5
+#define TY_LBRACE       6
+#define TY_RBRACE       7
+#define TY_LBRACK       8
+#define TY_RBRACK       9
 
 /* Name classes */
-#define	CL_UNKNOWN	0	/* Don't know what it is */
-#define	CL_CODE		1	/* Character code */
-#define	CL_OP		2	/* Interesting operator */
-#define	CL_ENT		3	/* Dictionary entry */
+#define CL_UNKNOWN      0       /* Don't know what it is */
+#define CL_CODE         1       /* Character code */
+#define CL_OP           2       /* Interesting operator */
+#define CL_ENT          3       /* Dictionary entry */
 
 /* Lexical variables */
 extern char
@@ -58,9 +58,9 @@ extern int
     PaintType,
     FontType;
 extern short
-    InitEncode[],		/* Initial encoding vector */
-    Encoding[],			/* ANSI/ISO encoding vector */
-    PSEncoding[];		/* PostScript encoding vector */
+    InitEncode[],               /* Initial encoding vector */
+    Encoding[],                 /* ANSI/ISO encoding vector */
+    PSEncoding[];               /* PostScript encoding vector */
 extern float
     FontMatrix[],
     FontBBox[];
@@ -72,7 +72,7 @@ extern unsigned char
     *PSCharStrings[],
     **Subrs;
 extern int
-    StdEncoding,	/* Are we using standard encoding? */
+    StdEncoding,        /* Are we using standard encoding? */
     NumSubrs,
     *SubrLengths,
     CharLengths[],

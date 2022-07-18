@@ -27,14 +27,14 @@
 int OpCeil( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_REAL ) {
-	Op1.Val.FloatVal = ceil( Op1.Val.FloatVal );
+        Op1.Val.FloatVal = ceil( Op1.Val.FloatVal );
     }
     else if( Op1.Type != TY_INT ) {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
     RESULT( Op1 );
 }
@@ -44,14 +44,14 @@ int OpCeil( int Op )
 int OpFloor( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_REAL ) {
-	Op1.Val.FloatVal = floor( Op1.Val.FloatVal );
+        Op1.Val.FloatVal = floor( Op1.Val.FloatVal );
     }
     else if( Op1.Type != TY_INT ) {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
     RESULT( Op1 );
 }
@@ -61,14 +61,14 @@ int OpFloor( int Op )
 int OpRound( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_REAL ) {
-	Op1.Val.FloatVal = floor( 0.5 + Op1.Val.FloatVal );
+        Op1.Val.FloatVal = floor( 0.5 + Op1.Val.FloatVal );
     }
     else if( Op1.Type != TY_INT ) {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
     RESULT( Op1 );
 }
@@ -78,19 +78,19 @@ int OpRound( int Op )
 int OpTrunc( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_REAL ) {
-	if( Op1.Val.FloatVal < 0.0 ) {
-	    Op1.Val.FloatVal = floor( Op1.Val.FloatVal );
-	}
-	else {
-	    Op1.Val.FloatVal = ceil( Op1.Val.FloatVal );
-	}
+        if( Op1.Val.FloatVal < 0.0 ) {
+            Op1.Val.FloatVal = floor( Op1.Val.FloatVal );
+        }
+        else {
+            Op1.Val.FloatVal = ceil( Op1.Val.FloatVal );
+        }
     }
     else if( Op1.Type != TY_INT ) {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
     RESULT( Op1 );
 }
@@ -100,25 +100,25 @@ int OpTrunc( int Op )
 int OpSqrt( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_INT ) {
-	Op1.Val.FloatVal = Op1.Val.IntVal;
-	Op1.Type = TY_REAL;
+        Op1.Val.FloatVal = Op1.Val.IntVal;
+        Op1.Type = TY_REAL;
     }
 
     if( Op1.Type == TY_REAL ) {
-	if( Op1.Val.FloatVal < 0 ) {
-	    return -E_RANGECHECK;
-	}
-	else {
-	    Op1.Val.FloatVal = sqrt( Op1.Val.FloatVal );
-	    RESULT( Op1 );
-	}
+        if( Op1.Val.FloatVal < 0 ) {
+            return -E_RANGECHECK;
+        }
+        else {
+            Op1.Val.FloatVal = sqrt( Op1.Val.FloatVal );
+            RESULT( Op1 );
+        }
     }
     else {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 }
 
@@ -127,32 +127,32 @@ int OpSqrt( int Op )
 int OpAtan( int Op )
 {
     Var
-	Op1, Op2;
+        Op1, Op2;
 
     Op1 = OpStack[ --OpStackSize ];
     Op2 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_INT ) {
-	Op1.Val.FloatVal = Op1.Val.IntVal;
-	Op1.Type = TY_REAL;
+        Op1.Val.FloatVal = Op1.Val.IntVal;
+        Op1.Type = TY_REAL;
     }
     if( Op2.Type == TY_INT ) {
-	Op2.Val.FloatVal = Op2.Val.IntVal;
-	Op2.Type = TY_REAL;
+        Op2.Val.FloatVal = Op2.Val.IntVal;
+        Op2.Type = TY_REAL;
     }
 
     if( (Op1.Type == TY_REAL) && (Op2.Type == TY_REAL) ) {
-	if( (Op1.Val.FloatVal == 0.0) && (Op2.Val.FloatVal == 0.0) ) {
-	    return -E_RANGECHECK;
-	}
-	else {
-	    Op1.Val.FloatVal =
-		180 * atan2( Op2.Val.FloatVal, Op1.Val.FloatVal ) / PI;
-	    if( Op1.Val.FloatVal < 0 )	Op1.Val.FloatVal += 360.0;
-	    RESULT( Op1 );
-	}
+        if( (Op1.Val.FloatVal == 0.0) && (Op2.Val.FloatVal == 0.0) ) {
+            return -E_RANGECHECK;
+        }
+        else {
+            Op1.Val.FloatVal =
+                180 * atan2( Op2.Val.FloatVal, Op1.Val.FloatVal ) / PI;
+            if( Op1.Val.FloatVal < 0 )  Op1.Val.FloatVal += 360.0;
+            RESULT( Op1 );
+        }
     }
     else {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 }
 
@@ -161,20 +161,20 @@ int OpAtan( int Op )
 int OpCos( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_INT ) {
-	Op1.Val.FloatVal = Op1.Val.IntVal;
-	Op1.Type = TY_REAL;
+        Op1.Val.FloatVal = Op1.Val.IntVal;
+        Op1.Type = TY_REAL;
     }
 
     if( Op1.Type == TY_REAL ) {
-	Op1.Val.FloatVal = cos( PI*Op1.Val.FloatVal/180.0 );
-	RESULT( Op1 );
+        Op1.Val.FloatVal = cos( PI*Op1.Val.FloatVal/180.0 );
+        RESULT( Op1 );
     }
     else {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 }
 
@@ -183,20 +183,20 @@ int OpCos( int Op )
 int OpSin( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_INT ) {
-	Op1.Val.FloatVal = Op1.Val.IntVal;
-	Op1.Type = TY_REAL;
+        Op1.Val.FloatVal = Op1.Val.IntVal;
+        Op1.Type = TY_REAL;
     }
 
     if( Op1.Type == TY_REAL ) {
-	Op1.Val.FloatVal = sin( PI*Op1.Val.FloatVal/180.0 );
-	RESULT( Op1 );
+        Op1.Val.FloatVal = sin( PI*Op1.Val.FloatVal/180.0 );
+        RESULT( Op1 );
     }
     else {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 }
 
@@ -205,30 +205,30 @@ int OpSin( int Op )
 int OpExp( int Op )
 {
     Var
-	Op1, Op2;
+        Op1, Op2;
 
-    Op1 = OpStack[ --OpStackSize ];	/* Exponent */
-    Op2 = OpStack[ --OpStackSize ];	/* Base */
+    Op1 = OpStack[ --OpStackSize ];     /* Exponent */
+    Op2 = OpStack[ --OpStackSize ];     /* Base */
     if( Op1.Type == TY_INT ) {
-	Op1.Val.FloatVal = Op1.Val.IntVal;
-	Op1.Type = TY_REAL;
+        Op1.Val.FloatVal = Op1.Val.IntVal;
+        Op1.Type = TY_REAL;
     }
     if( Op2.Type == TY_INT ) {
-	Op2.Val.FloatVal = Op2.Val.IntVal;
-	Op2.Type = TY_REAL;
+        Op2.Val.FloatVal = Op2.Val.IntVal;
+        Op2.Type = TY_REAL;
     }
 
     if( (Op1.Type == TY_REAL) && (Op2.Type == TY_REAL) ) {
-	if( Op2.Val.FloatVal < 0.0 ) {
-	    if( Op1.Val.FloatVal != floor( Op1.Val.FloatVal ) ) {
-		return -E_RANGECHECK;
-	    }
-	}
-	Op1.Val.FloatVal = pow( Op2.Val.FloatVal, Op1.Val.FloatVal );
-	RESULT( Op1 );
+        if( Op2.Val.FloatVal < 0.0 ) {
+            if( Op1.Val.FloatVal != floor( Op1.Val.FloatVal ) ) {
+                return -E_RANGECHECK;
+            }
+        }
+        Op1.Val.FloatVal = pow( Op2.Val.FloatVal, Op1.Val.FloatVal );
+        RESULT( Op1 );
     }
     else {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 }
 
@@ -237,25 +237,25 @@ int OpExp( int Op )
 int OpLn( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_INT ) {
-	Op1.Val.FloatVal = Op1.Val.IntVal;
-	Op1.Type = TY_REAL;
+        Op1.Val.FloatVal = Op1.Val.IntVal;
+        Op1.Type = TY_REAL;
     }
 
     if( Op1.Type == TY_REAL ) {
-	if( Op1.Val.FloatVal < 0.0 ) {
-	    return -E_RANGECHECK;
-	}
-	else {
-	    Op1.Val.FloatVal = log( Op1.Val.FloatVal );
-	    RESULT( Op1 );
-	}
+        if( Op1.Val.FloatVal < 0.0 ) {
+            return -E_RANGECHECK;
+        }
+        else {
+            Op1.Val.FloatVal = log( Op1.Val.FloatVal );
+            RESULT( Op1 );
+        }
     }
     else {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 }
 
@@ -264,30 +264,30 @@ int OpLn( int Op )
 int OpLog( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_INT ) {
-	Op1.Val.FloatVal = Op1.Val.IntVal;
-	Op1.Type = TY_REAL;
+        Op1.Val.FloatVal = Op1.Val.IntVal;
+        Op1.Type = TY_REAL;
     }
 
     if( Op1.Type == TY_REAL ) {
-	if( Op1.Val.FloatVal < 0.0 ) {
-	    return -E_RANGECHECK;
-	}
-	else {
-	    Op1.Val.FloatVal = log10( Op1.Val.FloatVal );
-	    RESULT( Op1 );
-	}
+        if( Op1.Val.FloatVal < 0.0 ) {
+            return -E_RANGECHECK;
+        }
+        else {
+            Op1.Val.FloatVal = log10( Op1.Val.FloatVal );
+            RESULT( Op1 );
+        }
     }
     else {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 }
 
 
-#define	RAND_FACT	59546842
+#define RAND_FACT       59546842
 
 static long
     RandSeed;
@@ -296,10 +296,10 @@ static long
 int OpRand( int Op )
 {
     if( RandSeed & 1 ) {
-	RandSeed = (1103527590 + (RandSeed/2) * RAND_FACT) & 0x7FFFFFFF;
+        RandSeed = (1103527590 + (RandSeed/2) * RAND_FACT) & 0x7FFFFFFF;
     }
     else {
-	RandSeed = (12345 + (RandSeed/2) * RAND_FACT) & 0x7FFFFFFF;
+        RandSeed = (12345 + (RandSeed/2) * RAND_FACT) & 0x7FFFFFFF;
     }
 
     RESULT( IntVar( RandSeed ) );
@@ -310,15 +310,15 @@ int OpRand( int Op )
 int OpSRand( int Op )
 {
     Var
-	Op1;
+        Op1;
 
     Op1 = OpStack[ --OpStackSize ];
     if( Op1.Type == TY_INT ) {
-	RandSeed = Op1.Val.IntVal & 0x7FFFFFFF;
-	return 0;
+        RandSeed = Op1.Val.IntVal & 0x7FFFFFFF;
+        return 0;
     }
     else {
-	return -E_TYPECHECK;
+        return -E_TYPECHECK;
     }
 }
 

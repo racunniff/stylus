@@ -35,115 +35,115 @@ int ReadBitmap( char *FullPath, int Interactive, ObjBitmap **FromFile )
 {
     /* This needs mondo fixage. */
     static char
-	Path[MAXPATH],
-	FileName[FCHARS + 1],
-	DirName[MAXPATH];
+        Path[MAXPATH],
+        FileName[FCHARS + 1],
+        DirName[MAXPATH];
     static ReqGadget
-	GList[] = {
-	    { 150, 75, 300, 68 },
-	    {  20, 52,  64, 12, G_BUTTON|M_OK, "OK" },
-	    { 200, 52,  64, 12, G_BUTTON|M_CANCEL, "Cancel" },
-	    {   4,  4, 290, 12, G_LABEL, "Can't open ILBM" },
-	    {   4, 20, 290, 12, G_LABEL, },
-	    {   4, 36, 290, 12, G_LABEL, "rename it?" },
-	};
+        GList[] = {
+            { 150, 75, 300, 68 },
+            {  20, 52,  64, 12, G_BUTTON|M_OK, "OK" },
+            { 200, 52,  64, 12, G_BUTTON|M_CANCEL, "Cancel" },
+            {   4,  4, 290, 12, G_LABEL, "Can't open ILBM" },
+            {   4, 20, 290, 12, G_LABEL, },
+            {   4, 36, 290, 12, G_LABEL, "rename it?" },
+        };
     ObjBitmap
-	*OBits;
+        *OBits;
     ObjectPtr
-	Obj;
+        Obj;
     int
-	i, t;
+        i, t;
     int
-	Modes;
+        Modes;
     struct Image
-	BMImage;
+        BMImage;
     int
-	BMSize;
+        BMSize;
 
-    if( Interactive )	StartSnooze();
+    if( Interactive )   StartSnooze();
 
     OBits = nalloc( sizeof( ObjBitmap ) );
 
     OBits->XPos = OBits->YPos = 0.;
 
     while( 1 ) {
-	/* See if this image already exists... */
-	t = -1;
-	for( i = 0; i < RasterCacheSize; i++ ) {
-	    if( RasterCache[i].RefCount <= 0 )	continue;
-	    if( stricmp( RasterCache[i].PathName, FullPath ) == 0 ) {
-		t = i;
-		break;
-	    }
-	}
+        /* See if this image already exists... */
+        t = -1;
+        for( i = 0; i < RasterCacheSize; i++ ) {
+            if( RasterCache[i].RefCount <= 0 )  continue;
+            if( stricmp( RasterCache[i].PathName, FullPath ) == 0 ) {
+                t = i;
+                break;
+            }
+        }
 
-	if( t >= 0 ) {
-	    OBits->ID = t;
-	    break;	/* from while() */
-	}
+        if( t >= 0 ) {
+            OBits->ID = t;
+            break;      /* from while() */
+        }
 
-	if( ReadILBM( FullPath, &BMImage, &BMSize, &Modes, 1 ) >= 0 ) {
-	    t = -1;
-	    for( i = 0; i < RasterCacheSize; i++ ) {
-		if( RasterCache[i].RefCount <= 0 ) {
-		    t = i;
-		    break;
-		}
-	    }
+        if( ReadILBM( FullPath, &BMImage, &BMSize, &Modes, 1 ) >= 0 ) {
+            t = -1;
+            for( i = 0; i < RasterCacheSize; i++ ) {
+                if( RasterCache[i].RefCount <= 0 ) {
+                    t = i;
+                    break;
+                }
+            }
 
-	    if( (t < 0) && (RasterCacheSize >= RasterCacheAlloc) ) {
-		if( !RasterCacheAlloc )	RasterCacheAlloc = 2;
-		RasterCacheAlloc *= 2;
-		RasterCache = nrealloc( RasterCache,
-				RasterCacheAlloc*sizeof(RasterEntry) );
-	    }
+            if( (t < 0) && (RasterCacheSize >= RasterCacheAlloc) ) {
+                if( !RasterCacheAlloc ) RasterCacheAlloc = 2;
+                RasterCacheAlloc *= 2;
+                RasterCache = nrealloc( RasterCache,
+                                RasterCacheAlloc*sizeof(RasterEntry) );
+            }
 
-	    if( t < 0 ) {
-		t = RasterCacheSize++;
-	    }
+            if( t < 0 ) {
+                t = RasterCacheSize++;
+            }
 
-	    /* Initialize this raster cache entry */
-	    RasterCache[t].PathName = nalloc( strlen(FullPath) + 1 );
-	    (void)strcpy( RasterCache[t].PathName, FullPath );
-	    RasterCache[t].RefCount = 0;
-	    RasterCache[t].Width = BMImage.Width;
-	    RasterCache[t].Height = BMImage.Height;
-	    RasterCache[t].Bits = (unsigned char *)BMImage.ImageData;
+            /* Initialize this raster cache entry */
+            RasterCache[t].PathName = nalloc( strlen(FullPath) + 1 );
+            (void)strcpy( RasterCache[t].PathName, FullPath );
+            RasterCache[t].RefCount = 0;
+            RasterCache[t].Width = BMImage.Width;
+            RasterCache[t].Height = BMImage.Height;
+            RasterCache[t].Bits = (unsigned char *)BMImage.ImageData;
 
-	    /* Figure out size - TBD: Use DPI in file... */
-	    if( Modes & HIRES )	RasterCache[i].XDPI = 131;
-	    else		RasterCache[i].XDPI = 65;
-	    if( Modes & LACE )	RasterCache[i].YDPI = 104;
-	    else		RasterCache[i].YDPI = 57;
+            /* Figure out size - TBD: Use DPI in file... */
+            if( Modes & HIRES ) RasterCache[i].XDPI = 131;
+            else                RasterCache[i].XDPI = 65;
+            if( Modes & LACE )  RasterCache[i].YDPI = 104;
+            else                RasterCache[i].YDPI = 57;
 
-	    OBits->ID = t;
-	    break;	/* from while() */
-	}
+            OBits->ID = t;
+            break;      /* from while() */
+        }
 
-	GList[4].Label = FullPath;
-	if( GetRequest( GList, 6 ) > 0 ) {
-	    if( GetFileName( DirName, FileName, "Rename ILBM:" ) ) {
-		strcpy( Path, DirName );
-		if( *DirName && (DirName[strlen(DirName)-1] != ':') &&
-				(DirName[strlen(DirName)-1] != '/') )
-		{
-		    strcat( Path, "/" );
-		}
-		strcat( Path, FileName );
-		FullPath = Path; 
-	    }
-	    else {
-		EndSnooze();
-		return -1;
-	    }
-	}
-	else {
-	    EndSnooze();
-	    return -1;
-	}
+        GList[4].Label = FullPath;
+        if( GetRequest( GList, 6 ) > 0 ) {
+            if( GetFileName( DirName, FileName, "Rename ILBM:" ) ) {
+                strcpy( Path, DirName );
+                if( *DirName && (DirName[strlen(DirName)-1] != ':') &&
+                                (DirName[strlen(DirName)-1] != '/') )
+                {
+                    strcat( Path, "/" );
+                }
+                strcat( Path, FileName );
+                FullPath = Path; 
+            }
+            else {
+                EndSnooze();
+                return -1;
+            }
+        }
+        else {
+            EndSnooze();
+            return -1;
+        }
     }
 
-    if( Interactive )	EndSnooze();
+    if( Interactive )   EndSnooze();
 
     t = OBits->ID;
     OBits->XSize = RasterCache[t].Width / (float)RasterCache[t].XDPI;
@@ -151,57 +151,57 @@ int ReadBitmap( char *FullPath, int Interactive, ObjBitmap **FromFile )
     OBits->Rotation = 0.0;
 
     if( FromFile ) {
-	*FromFile = OBits;
-	RasterCache[t].RefCount++;
+        *FromFile = OBits;
+        RasterCache[t].RefCount++;
     }
     else {
-	Obj.O_Bits = OBits;
-	Proj->Saved = 0;
-	if( Interactive ) {
-	    PushUndo();
-	    UnSelect( 1 );
-	}
-	t = ObjectModes.OH_Kind;
-	ObjectModes.OH_Kind = O_BITMAP;
-	AddObject( Obj );
-	ObjectModes.OH_Kind = t;
+        Obj.O_Bits = OBits;
+        Proj->Saved = 0;
+        if( Interactive ) {
+            PushUndo();
+            UnSelect( 1 );
+        }
+        t = ObjectModes.OH_Kind;
+        ObjectModes.OH_Kind = O_BITMAP;
+        AddObject( Obj );
+        ObjectModes.OH_Kind = t;
 
-	if( Interactive ) {
-	    Select( Proj->LastList[Proj->CurrLayer] );
-	}
+        if( Interactive ) {
+            Select( Proj->LastList[Proj->CurrLayer] );
+        }
     }
 
     return 0;
 }
 
 
-static void bmscale(	unsigned short *src,	/* The source bitmap */
-			int srcw, int srch,	/* Size of source bitmap, pixels */
-			int srcx, int srcy,	/* Where to start in source */
-			int numx, int numy,	/* How far to go in source */
-			int dstx, int dsty,	/* Where to go in destination */
-			int dstw, int dsth )	/* How big to make it */
+static void bmscale(    unsigned short *src,    /* The source bitmap */
+                        int srcw, int srch,     /* Size of source bitmap, pixels */
+                        int srcx, int srcy,     /* Where to start in source */
+                        int numx, int numy,     /* How far to go in source */
+                        int dstx, int dsty,     /* Where to go in destination */
+                        int dstw, int dsth )    /* How big to make it */
 {
     int
-	inth,			/* Intermediate height variable */
-	xmax,			/* Maximum positions in source bitmap */
-	avgw, avgh,		/* Average width of magnified pixel */
-	extw, exth,		/* Number of left-over pixels */
-	limw, limh,		/* Size of individual magnified pixel */
-	i, j, di, dj,		/* Various loop counters */
-	errw, errh;		/* Error accumulators */
+        inth,                   /* Intermediate height variable */
+        xmax,                   /* Maximum positions in source bitmap */
+        avgw, avgh,             /* Average width of magnified pixel */
+        extw, exth,             /* Number of left-over pixels */
+        limw, limh,             /* Size of individual magnified pixel */
+        i, j, di, dj,           /* Various loop counters */
+        errw, errh;             /* Error accumulators */
     struct BitMap
-	SrcB, DstB;
+        SrcB, DstB;
     static struct Image
-	DstI;
+        DstI;
     unsigned short
-	*TmpData;
+        *TmpData;
     void
-	*AllocMem(),
-	FreeMem();
+        *AllocMem(),
+        FreeMem();
 
-    if( numy > dsth )	inth = numy;
-    else		inth = dsth;
+    if( numy > dsth )   inth = numy;
+    else                inth = dsth;
 
     /* Initialize src, dst bitmaps and the dst image */
     InitBitMap( &SrcB, 1, srcw, srch );
@@ -209,88 +209,88 @@ static void bmscale(	unsigned short *src,	/* The source bitmap */
 
     InitBitMap( &DstB, 1, dstw, inth );
     DstB.Planes[0] = AllocMem( RASSIZE(dstw,inth), MEMF_CHIP | MEMF_CLEAR );
-    if( !DstB.Planes[0] )	return;
+    if( !DstB.Planes[0] )       return;
 
     TmpData = AllocMem( RASSIZE(dstw,1), MEMF_CHIP );
     if( !TmpData ) {
-	FreeMem( DstB.Planes[0], RASSIZE(dstw, inth) );
-	return;
+        FreeMem( DstB.Planes[0], RASSIZE(dstw, inth) );
+        return;
     }
 
-    DstI.Width = dstw;	DstI.Height = dsth;
-    DstI.Depth = 1;	DstI.ImageData = (USHORT *)DstB.Planes[0];
+    DstI.Width = dstw;  DstI.Height = dsth;
+    DstI.Depth = 1;     DstI.ImageData = (USHORT *)DstB.Planes[0];
     DstI.PlanePick = BG_COLOR;
 
     WaitBlit();
 
     if( numx <= dstw ) {
-	xmax = srcx + numx;
-	avgw = dstw / numx;
-	extw = dstw % numx;
-	for( j = srcx, errw = dj = 0; j < xmax; j++ ) {
-	    limw = avgw;	errw += extw;
-	    if( errw >= numx ) { errw -= numx; limw++; }
-	    while( limw-- ) {
-		BltBitMap( &SrcB, j, srcy, &DstB, dj++, 0, 1, numy,
-				0xC0, 0xFF, (unsigned char *)TmpData );
-		WaitBlit();
-	    }
-	}
+        xmax = srcx + numx;
+        avgw = dstw / numx;
+        extw = dstw % numx;
+        for( j = srcx, errw = dj = 0; j < xmax; j++ ) {
+            limw = avgw;        errw += extw;
+            if( errw >= numx ) { errw -= numx; limw++; }
+            while( limw-- ) {
+                BltBitMap( &SrcB, j, srcy, &DstB, dj++, 0, 1, numy,
+                                0xC0, 0xFF, (unsigned char *)TmpData );
+                WaitBlit();
+            }
+        }
     }
     else {
-	avgw = numx / dstw;
-	extw = numx % dstw;
-	for( j = srcx, errw = dj = 0; dj < dstw; j += limw, dj++ ) {
-	    limw = avgw;	errw += extw;
-	    if( errw >= dstw )	{ errw -= dstw; limw++; }
-	    BltBitMap( &SrcB, j, srcy, &DstB, dj, 0, 1, numy,
-				0xC0, 0xFF, (unsigned char *)TmpData );
-	    WaitBlit();
-	}
+        avgw = numx / dstw;
+        extw = numx % dstw;
+        for( j = srcx, errw = dj = 0; dj < dstw; j += limw, dj++ ) {
+            limw = avgw;        errw += extw;
+            if( errw >= dstw )  { errw -= dstw; limw++; }
+            BltBitMap( &SrcB, j, srcy, &DstB, dj, 0, 1, numy,
+                                0xC0, 0xFF, (unsigned char *)TmpData );
+            WaitBlit();
+        }
     }
 
     if( numy <= dsth ) {
-	avgh = dsth / numy;
-	exth = dsth % numy;
-	for( i = numy-1, di = dsth-1, errh = 0; i >= 0; i-- ) {
-	    limh = avgh;	errh += exth;
-	    if( errh >= numy ) { errh -= numy; limh++; }
-	    while( limh-- ) {
-		if( i == di ) {
-		    di--;
-		}
-		else {
-		    BltBitMap( &DstB, 0, i, &DstB, 0, di--, dstw, 1,
-				0xC0, 0xFF, (unsigned char *)TmpData );
-		    WaitBlit();
-		}
-	    }
-	}
+        avgh = dsth / numy;
+        exth = dsth % numy;
+        for( i = numy-1, di = dsth-1, errh = 0; i >= 0; i-- ) {
+            limh = avgh;        errh += exth;
+            if( errh >= numy ) { errh -= numy; limh++; }
+            while( limh-- ) {
+                if( i == di ) {
+                    di--;
+                }
+                else {
+                    BltBitMap( &DstB, 0, i, &DstB, 0, di--, dstw, 1,
+                                0xC0, 0xFF, (unsigned char *)TmpData );
+                    WaitBlit();
+                }
+            }
+        }
     }
     else {
-	avgh = numy / dsth;
-	exth = numy % dsth;
-	for( i = di = errh = 0; di < dsth; i += limh, di++ ) {
-	    limh = avgh;	errh += exth;
-	    if( errh >= dsth )	{ errh -= dsth; limh++; }
-	    if( i != di ) {
-		BltBitMap( &DstB, 0, i, &DstB, 0, di, dstw, 1,
-				0xC0, 0xFF, (unsigned char *)TmpData );
-		WaitBlit();
-	    }
-	}
+        avgh = numy / dsth;
+        exth = numy % dsth;
+        for( i = di = errh = 0; di < dsth; i += limh, di++ ) {
+            limh = avgh;        errh += exth;
+            if( errh >= dsth )  { errh -= dsth; limh++; }
+            if( i != di ) {
+                BltBitMap( &DstB, 0, i, &DstB, 0, di, dstw, 1,
+                                0xC0, 0xFF, (unsigned char *)TmpData );
+                WaitBlit();
+            }
+        }
     }
 
     if( DoingClipPath ) {
-	AmiBounds( dstx, dsty, dstx + DstI.Width - 1, dsty + DstI.Height - 1 );
-	DrawBitmap( &TempRP, dstx, dsty,
-			DstI.ImageData, DstI.Width, DstI.Height,
-			FG_COLOR, BG_COLOR );
+        AmiBounds( dstx, dsty, dstx + DstI.Width - 1, dsty + DstI.Height - 1 );
+        DrawBitmap( &TempRP, dstx, dsty,
+                        DstI.ImageData, DstI.Width, DstI.Height,
+                        FG_COLOR, BG_COLOR );
     }
     else {
-	DrawBitmap( Proj->MD.MyWindow->RPort, dstx, dsty,
-			DstI.ImageData, DstI.Width, DstI.Height,
-			FG_COLOR, BG_COLOR );
+        DrawBitmap( Proj->MD.MyWindow->RPort, dstx, dsty,
+                        DstI.ImageData, DstI.Width, DstI.Height,
+                        FG_COLOR, BG_COLOR );
     }
     WaitBlit();
 
@@ -301,30 +301,30 @@ static void bmscale(	unsigned short *src,	/* The source bitmap */
 
 
 void AmiBitmap( Driver D, int X, int Y, int W, int H,
-			int CX1, int CY1, int CX2, int CY2,
-			unsigned short *Bits,
-			int BW, int BH, char *BP )
+                        int CX1, int CY1, int CX2, int CY2,
+                        unsigned short *Bits,
+                        int BW, int BH, char *BP )
 {
     int
-	srcx, srcy, numx, numy, dstx, dsty, dstw, dsth, t;
+        srcx, srcy, numx, numy, dstx, dsty, dstw, dsth, t;
 
-    dstx = X;	dsty = Y;	dstw = X + W - 1;	dsth = Y + H - 1;
+    dstx = X;   dsty = Y;       dstw = X + W - 1;       dsth = Y + H - 1;
 
     /* Flip things around if they're backwards */
-    if( dstx > dstw )	{ t = dstx; dstx = dstw; dstw = t; X = dstx; W = -W; }
-    if( dsty > dsth )	{ t = dsty; dsty = dsth; dsth = t; Y = dsty; H = -H; }
-    if( CX1 > CX2 )	{ t = CX1; CX1 = CX2; CX2 = t;  }
-    if( CY1 > CY2 )	{ t = CY1; CY1 = CY2; CY2 = t;  }
+    if( dstx > dstw )   { t = dstx; dstx = dstw; dstw = t; X = dstx; W = -W; }
+    if( dsty > dsth )   { t = dsty; dsty = dsth; dsth = t; Y = dsty; H = -H; }
+    if( CX1 > CX2 )     { t = CX1; CX1 = CX2; CX2 = t;  }
+    if( CY1 > CY2 )     { t = CY1; CY1 = CY2; CY2 = t;  }
 
-    if( dstx < CX1 )	dstx = CX1;
-    if( dsty < CY1 )	dsty = CY1;
-    if( dstw >= CX2 )	dstw = CX2 - 1;
-    if( dsth >= CY2 )	dsth = CY2 - 1;
+    if( dstx < CX1 )    dstx = CX1;
+    if( dsty < CY1 )    dsty = CY1;
+    if( dstw >= CX2 )   dstw = CX2 - 1;
+    if( dsth >= CY2 )   dsth = CY2 - 1;
     srcx = 0.5 + ((dstx - X) / (float)W) * BW;
     srcy = 0.5 + ((dsty - Y) / (float)H) * BH;
     numx = -srcx + (int)(0.5 + ((dstw - X) / (float)W) * BW);
     numy = -srcy + (int)(0.5 + ((dsth - Y) / (float)H) * BH);
-    dstw = dstw - dstx + 1;	dsth = dsth - dsty + 1;
+    dstw = dstw - dstx + 1;     dsth = dsth - dsty + 1;
 
     /*StartSnooze();*/
     bmscale(Bits, BW,BH, srcx,srcy, numx,numy, dstx,dsty, dstw,dsth);
@@ -332,23 +332,23 @@ void AmiBitmap( Driver D, int X, int Y, int W, int H,
 }
 
 
-void DrawBitmap(	struct RastPort *RP,		/* Where to draw it */
-			int X, int Y,			/* Position to draw at */
-			unsigned short *BM,		/* Bitmap to draw */
-			int W, int H,			/* Size of bitmap */
-			int Color0, int Color1 )	/* Black and white pixels */
+void DrawBitmap(        struct RastPort *RP,            /* Where to draw it */
+                        int X, int Y,                   /* Position to draw at */
+                        unsigned short *BM,             /* Bitmap to draw */
+                        int W, int H,                   /* Size of bitmap */
+                        int Color0, int Color1 )        /* Black and white pixels */
 {
     unsigned char
-	Ones,
-	Zeros;
+        Ones,
+        Zeros;
     struct RastPort
-	OneRast,
-	ZeroRast;
+        OneRast,
+        ZeroRast;
     struct BitMap
-	OneBits,
-	ZeroBits;
+        OneBits,
+        ZeroBits;
     int
-	i;
+        i;
 
 
     InitBitMap( &OneBits, Depth, W, H );
@@ -360,46 +360,46 @@ void DrawBitmap(	struct RastPort *RP,		/* Where to draw it */
 
     Ones = Zeros = 0;
     for( i = 0; i < Depth; i++ ) {
-	OneBits.Planes[i] = ZeroBits.Planes[i] = (unsigned char *)BM;
-	if( Color0 & (1 << i) ) {
-	    Ones |= 1 << i;
-	}
-	else {
-	    Zeros |= 1 << i;
-	}
+        OneBits.Planes[i] = ZeroBits.Planes[i] = (unsigned char *)BM;
+        if( Color0 & (1 << i) ) {
+            Ones |= 1 << i;
+        }
+        else {
+            Zeros |= 1 << i;
+        }
     }
 
     if( Ones ) {
-	RP->Mask = Ones;
-	/* 0xB0 = (NOT A) OR B */
-	ClipBlit( &OneRast, 0, 0, RP, X, Y, W, H, 0xB0 );
+        RP->Mask = Ones;
+        /* 0xB0 = (NOT A) OR B */
+        ClipBlit( &OneRast, 0, 0, RP, X, Y, W, H, 0xB0 );
     }
     if( Zeros ) {
-	RP->Mask = Zeros;
-	/* 0x80 = A AND B */
-	ClipBlit( &ZeroRast, 0, 0, RP, X, Y, W, H, 0x80 );
+        RP->Mask = Zeros;
+        /* 0x80 = A AND B */
+        ClipBlit( &ZeroRast, 0, 0, RP, X, Y, W, H, 0x80 );
     }
 
     Ones = Zeros = 0;
     for( i = 0; i < Depth; i++ ) {
-	OneBits.Planes[i] = ZeroBits.Planes[i] = (unsigned char *)BM;
-	if( Color1 & (1 << i) ) {
-	    Ones |= 1 << i;
-	}
-	else {
-	    Zeros |= 1 << i;
-	}
+        OneBits.Planes[i] = ZeroBits.Planes[i] = (unsigned char *)BM;
+        if( Color1 & (1 << i) ) {
+            Ones |= 1 << i;
+        }
+        else {
+            Zeros |= 1 << i;
+        }
     }
 
     if( Ones ) {
-	RP->Mask = Ones;
-	/* 0xE0 = A OR B */
-	ClipBlit( &OneRast, 0, 0, RP, X, Y, W, H, 0xE0 );
+        RP->Mask = Ones;
+        /* 0xE0 = A OR B */
+        ClipBlit( &OneRast, 0, 0, RP, X, Y, W, H, 0xE0 );
     }
     if( Zeros ) {
-	RP->Mask = Zeros;
-	/* 0x20 = (NOT A) AND B */
-	ClipBlit( &ZeroRast, 0, 0, RP, X, Y, W, H, 0x20 );
+        RP->Mask = Zeros;
+        /* 0x20 = (NOT A) AND B */
+        ClipBlit( &ZeroRast, 0, 0, RP, X, Y, W, H, 0x20 );
     }
     RP->Mask = 0xFF;
 }

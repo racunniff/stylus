@@ -32,30 +32,30 @@
 #include <libraries/dos.h>
 #include <libraries/dosextens.h>
 
-#define	FCHARS		256
-#define MAXPATH		256
+#define FCHARS          256
+#define MAXPATH         256
 
 typedef struct {
     int
-	X, Y, W, H;			/* Window position/size */
+        X, Y, W, H;                     /* Window position/size */
     short
-	*FillBits,			/* The bitmaps for the color fills */
-	*LineBits;			/* The bitmaps for the bitmap fills */
+        *FillBits,                      /* The bitmaps for the color fills */
+        *LineBits;                      /* The bitmaps for the bitmap fills */
     struct Window
-	*MyWindow;			/* From OpenWindow() */
+        *MyWindow;                      /* From OpenWindow() */
     struct RastPort
-	*MyScreen;			/* MyWindow->RPort */
+        *MyScreen;                      /* MyWindow->RPort */
     struct PropInfo
-	HorizInfo,			/* Info block for horizontal slider */
-	VertInfo;			/* Info block for vertical slider */
+        HorizInfo,                      /* Info block for horizontal slider */
+        VertInfo;                       /* Info block for vertical slider */
     struct Image
-	HorizImage,			/* Image for horizontal slider */
-	VertImage;			/* Image for vertical slider */
+        HorizImage,                     /* Image for horizontal slider */
+        VertImage;                      /* Image for vertical slider */
     struct Gadget
-	LeftGadget, RightGadget,	/* Left/right arrow gadgets */
-	UpGadget, DownGadget,		/* Up/down arrow gadgets */
-	HorizGadget,			/* Horizontal slider */
-	VertGadget;			/* Vertical slider */
+        LeftGadget, RightGadget,        /* Left/right arrow gadgets */
+        UpGadget, DownGadget,           /* Up/down arrow gadgets */
+        HorizGadget,                    /* Horizontal slider */
+        VertGadget;                     /* Vertical slider */
 } MachDep;
 
 
@@ -90,8 +90,8 @@ extern struct NewWindow
     NewGadWin;
 
 extern WORD
-    *Images[],				/* Icon images			*/
-    *FillPats[];			/* Fill pattern			*/
+    *Images[],                          /* Icon images                  */
+    *FillPats[];                        /* Fill pattern                 */
 
 extern struct Menu
     *MenuBar;
@@ -123,10 +123,10 @@ extern char
     *ExportDrivers[],
     ExportPath[];
 
-#define	DP_SIZE	4	/* Size of a dither plane, in words */
-#define	DP_FACT	-2	/* Power of two of above */
-#define	LP_SIZE	16	/* Size of a line pattern, in words */
-#define	LP_FACT	4	/* Power of two of above */
+#define DP_SIZE 4       /* Size of a dither plane, in words */
+#define DP_FACT -2      /* Power of two of above */
+#define LP_SIZE 16      /* Size of a line pattern, in words */
+#define LP_FACT 4       /* Power of two of above */
 
 #include "preferences.h"
 

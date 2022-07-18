@@ -26,28 +26,28 @@ typedef struct _seg
 
 struct _seg {
     unsigned short
-	SegRefs,			/* Reference count */
-	SegId,				/* ID of the segment */
-	SegSize;			/* Size of the segment */
+        SegRefs,                        /* Reference count */
+        SegId,                          /* ID of the segment */
+        SegSize;                        /* Size of the segment */
     short
-	CreateLevel,			/* Level segment created at */
-	SaveLevel;			/* Current level segment at */
+        CreateLevel,                    /* Level segment created at */
+        SaveLevel;                      /* Current level segment at */
     Segment
-	NextSeg;			/* Next segment in hash table */
+        NextSeg;                        /* Next segment in hash table */
     Var
-	SegData[1];			/* Actual data */
+        SegData[1];                     /* Actual data */
 };
 
-#define	MAXSAVELEVEL	20		/* Maximum # of nested saves */
+#define MAXSAVELEVEL    20              /* Maximum # of nested saves */
 
 static short
     CurrSaveLevel = -1;
 
 typedef struct {
     Segment
-	SaveList;			/* List of segments saved */
+        SaveList;                       /* List of segments saved */
     long
-	GSaveLevel;			/* gsave level when saved */
+        GSaveLevel;                     /* gsave level when saved */
 } Save;
 
 Save
@@ -55,19 +55,19 @@ Save
 
 unsigned char
     TypeAttrs[] = {
-	/* TY_NULL */	0,
-	/* TY_INT */	ATT_NUMERIC,
-	/* TY_REAL */	ATT_NUMERIC,
-	/* TY_BOOL */	0,
-	/* TY_NAME */	ATT_STRING,
-	/* TY_OP */	0,
-	/* TY_FILE */	0,
-	/* TY_MARK */	0,
-	/* TY_SAVE */	0,
-	/* TY_FONT */	0,
-	/* TY_ARRAY */	ATT_COMPOSITE,
-	/* TY_STRING */	ATT_STRING | ATT_COMPOSITE,
-	/* TY_DICT */	ATT_COMPOSITE,
+        /* TY_NULL */   0,
+        /* TY_INT */    ATT_NUMERIC,
+        /* TY_REAL */   ATT_NUMERIC,
+        /* TY_BOOL */   0,
+        /* TY_NAME */   ATT_STRING,
+        /* TY_OP */     0,
+        /* TY_FILE */   0,
+        /* TY_MARK */   0,
+        /* TY_SAVE */   0,
+        /* TY_FONT */   0,
+        /* TY_ARRAY */  ATT_COMPOSITE,
+        /* TY_STRING */ ATT_STRING | ATT_COMPOSITE,
+        /* TY_DICT */   ATT_COMPOSITE,
     };
 
 Var
@@ -78,7 +78,7 @@ Var
 int
     OpStackSize;
 
-#define	NUMSEG	512
+#define NUMSEG  512
 
 static Segment
     SegHash[NUMSEG];
@@ -88,15 +88,15 @@ static unsigned short
 Segment FindSeg( int ID, Segment *Prev )
 {
     Segment
-	Curr;
+        Curr;
 
-    for(	*Prev = 0, Curr = SegHash[ID%NUMSEG];
-		Curr;
-		*Prev = Curr, Curr = Curr->NextSeg	)
+    for(        *Prev = 0, Curr = SegHash[ID%NUMSEG];
+                Curr;
+                *Prev = Curr, Curr = Curr->NextSeg      )
     {
-	if( Curr->SegId == ID ) {
-	    return Curr;
-	}
+        if( Curr->SegId == ID ) {
+            return Curr;
+        }
     }
     return 0;
 }
@@ -105,13 +105,13 @@ Segment FindSeg( int ID, Segment *Prev )
 int CreateArray( int NumElems, SegPtr *Res )
 {
     Segment
-	Curr;
+        Curr;
     int
-	i;
+        i;
 
     Curr = MALLOC( sizeof(struct _seg) + (NumElems-1)*sizeof(Var) );
     if( !Curr ) {
-	return -E_VMERROR;
+        return -E_VMERROR;
     }
     Curr->SegRefs = 1;
     Curr->CreateLevel = Curr->SaveLevel = CurrSaveLevel;
@@ -124,14 +124,14 @@ int CreateArray( int NumElems, SegPtr *Res )
     Res->Offs = 0;
 
     for( i = 0; i < NumElems; i++ ) {
-	Curr->SegData[i] = NullVar;
+        Curr->SegData[i] = NullVar;
     }
 
     do {
-	NumSegs++;
-	if( NumSegs == 0 ) {
-	    NumSegs++;
-	}
+        NumSegs++;
+        if( NumSegs == 0 ) {
+            NumSegs++;
+        }
     } while( FindSeg( NumSegs,  &Curr ) );
 
     return 0;
@@ -141,18 +141,18 @@ int CreateArray( int NumElems, SegPtr *Res )
 int ArraySection( SegPtr Arr, int Start, SegPtr *Res )
 {
     Segment
-	Prev,
-	Curr;
+        Prev,
+        Curr;
 
     Curr = FindSeg( Arr.Seg, &Prev );
     if( !Curr ) {
-	if( Debugging )	printf( "ArraySection\n" );
-	return -E_INTERNAL;
+        if( Debugging ) printf( "ArraySection\n" );
+        return -E_INTERNAL;
     }
 
     if( Curr->CreateLevel == CurrSaveLevel ) {
-	/* Currently on the top of the stack */
-	Curr->SegRefs++;
+        /* Currently on the top of the stack */
+        Curr->SegRefs++;
     }
     Res->Seg = Arr.Seg;
     Res->Offs = Arr.Offs + Start*sizeof(Var);
@@ -163,27 +163,27 @@ int ArraySection( SegPtr Arr, int Start, SegPtr *Res )
 int GrowSegment( SegPtr Arr )
 {
     Segment
-	Prev,
-	Curr;
+        Prev,
+        Curr;
     int
-	i,
-	OldSize,
-	NewSize;
+        i,
+        OldSize,
+        NewSize;
 
     if( Arr.Offs ) {
-	if( Debugging )	printf( "GrowSegment 1\n" );
-	return -E_INTERNAL;
+        if( Debugging ) printf( "GrowSegment 1\n" );
+        return -E_INTERNAL;
     }
 
     Curr = FindSeg( Arr.Seg, &Prev );
     if( !Curr ) {
-	if( Debugging )	printf( "GrowSegment 2\n" );
-	return E_INTERNAL;
+        if( Debugging ) printf( "GrowSegment 2\n" );
+        return E_INTERNAL;
     }
 
     if( Curr->SegRefs > 1 ) {
-	if( Debugging )	printf( "GrowSegment 3\n" );
-	return E_INTERNAL;
+        if( Debugging ) printf( "GrowSegment 3\n" );
+        return E_INTERNAL;
     }
 
     OldSize = Curr->SegSize;
@@ -191,17 +191,17 @@ int GrowSegment( SegPtr Arr )
 
     Curr = REALLOC( Curr, sizeof(struct _seg) + (NewSize-1)*sizeof(Var) );
     if( !Curr ) {
-	return -E_VMERROR;
+        return -E_VMERROR;
     }
 
     Curr->SegSize = NewSize;
 
     for( i = OldSize; i < NewSize; i++ ) {
-	Curr->SegData[i] = NullVar;
+        Curr->SegData[i] = NullVar;
     }
 
-    if( Prev )	Prev->NextSeg = Curr;
-    else	SegHash[((int)Arr.Seg)%NUMSEG] = Curr;
+    if( Prev )  Prev->NextSeg = Curr;
+    else        SegHash[((int)Arr.Seg)%NUMSEG] = Curr;
 
     return 0;
 }
@@ -210,25 +210,25 @@ int GrowSegment( SegPtr Arr )
 int DestroySeg( SegPtr Arr )
 {
     Segment
-	Prev, Curr;
+        Prev, Curr;
 
     Curr = FindSeg( Arr.Seg, &Prev );
     if( !Curr ) {
-	return -E_INTERNAL;
+        return -E_INTERNAL;
     }
 
     /* Unlike AddRef, we don't want to always do this. */
     /* We will leak some memory, but, oh, well. */
     if( Curr->CreateLevel != CurrSaveLevel ) {
-	return 0;
+        return 0;
     }
 
     Curr->SegRefs--;
 
     if( !Curr->SegRefs ) {
-	if( Prev )	Prev->NextSeg = Curr->NextSeg;
-	else		SegHash[((int)Arr.Seg)%NUMSEG] = Curr->NextSeg;
-	FREE( Curr );
+        if( Prev )      Prev->NextSeg = Curr->NextSeg;
+        else            SegHash[((int)Arr.Seg)%NUMSEG] = Curr->NextSeg;
+        FREE( Curr );
     }
     return 0;
 }
@@ -237,22 +237,22 @@ int DestroySeg( SegPtr Arr )
 int AddRef( SegPtr Arr )
 {
     Segment
-	Curr, Prev;
+        Curr, Prev;
 
     Curr = FindSeg( Arr.Seg, &Prev );
     if( !Curr ) {
-	return -E_INTERNAL;
+        return -E_INTERNAL;
     }
 
 #if 0
     /* This causes problems with the following code: */
-    /* /vmr {restore} bind def	*/
+    /* /vmr {restore} bind def  */
     /* save vmr */
     /* By deleting this, we may keep a few segments around more */
     /* than we need, but we won't end up freeing things that shouldn't */
     /* be freed. */
     if( Curr->CreateLevel != CurrSaveLevel ) {
-	return 0;
+        return 0;
     }
 #endif
 
@@ -265,11 +265,11 @@ int AddRef( SegPtr Arr )
 int SegSize( SegPtr S )
 {
     Segment
-	Curr, Prev;
+        Curr, Prev;
 
     Curr = FindSeg( S.Seg, &Prev );
     if( !Curr ) {
-	return -E_INTERNAL;
+        return -E_INTERNAL;
     }
     return Curr->SegSize - S.Offs;
 }
@@ -278,23 +278,23 @@ int SegSize( SegPtr S )
 int CreateString( int NumElems, SegPtr *Res )
 {
     Segment
-	Curr, Prev;
+        Curr, Prev;
     char
-	*Data;
+        *Data;
     int
-	i;
+        i;
 
     i = CreateArray( (NumElems + sizeof(Var) - 1) / sizeof(Var), Res );
-    if( i < 0 )	return i;
+    if( i < 0 ) return i;
 
     Curr = FindSeg( Res->Seg, &Prev );
     if( !Curr ) {
-	return -E_INTERNAL;
+        return -E_INTERNAL;
     }
 
     Data = (char *)Curr->SegData;
     for( i = 0; i < NumElems; i++ ) {
-	Data[i] = 0;
+        Data[i] = 0;
     }
     return 0;
 }
@@ -303,15 +303,15 @@ int CreateString( int NumElems, SegPtr *Res )
 int StringSection( SegPtr Str, int Start, SegPtr *Res )
 {
     Segment
-	Curr, Prev;
+        Curr, Prev;
 
     Curr = FindSeg( Str.Seg, &Prev );
     if( !Curr ) {
-	return -E_INTERNAL;
+        return -E_INTERNAL;
     }
 
     if( Curr->CreateLevel == CurrSaveLevel ) {
-	Curr->SegRefs++;
+        Curr->SegRefs++;
     }
     Res->Seg = Str.Seg;
     Res->Offs = Str.Offs + Start;
@@ -322,11 +322,11 @@ int StringSection( SegPtr Str, int Start, SegPtr *Res )
 char *StrPtr( SegPtr Str )
 {
     Segment
-	Curr, Prev;
+        Curr, Prev;
 
     Curr = FindSeg( Str.Seg, &Prev );
     if( !Curr ) {
-	return 0;
+        return 0;
     }
     return ((char *)Curr->SegData) + Str.Offs;
 }
@@ -335,11 +335,11 @@ char *StrPtr( SegPtr Str )
 Var *VarPtr( SegPtr Str )
 {
     Segment
-	Curr, Prev;
+        Curr, Prev;
 
     Curr = FindSeg( Str.Seg, &Prev );
     if( !Curr ) {
-	return 0;
+        return 0;
     }
     return Curr->SegData + (Str.Offs / sizeof(Var));
 }
@@ -348,30 +348,30 @@ Var *VarPtr( SegPtr Str )
 int Damage( SegPtr Arr )
 {
     Segment
-	New, Curr, Prev;
+        New, Curr, Prev;
     int
-	i, n;
+        i, n;
 
     Curr = FindSeg( Arr.Seg, &Prev );
     if( !Curr ) {
-	return -E_INTERNAL;
+        return -E_INTERNAL;
     }
 
     if( Curr->SaveLevel != CurrSaveLevel ) {
-	New = MALLOC( sizeof(struct _seg) + Curr->SegSize - sizeof(Var) );
-	if( !New ) {
-	    return -E_VMERROR;
-	}
-	*New = *Curr;
-	n = Curr->SegSize / sizeof(Var);
-	for( i = 1; i < n; i++ ) {
-	    New->SegData[i] = Curr->SegData[i];
-	}
-	New->NextSeg = SaveStack[CurrSaveLevel].SaveList;
-	SaveStack[CurrSaveLevel].SaveList = New;
+        New = MALLOC( sizeof(struct _seg) + Curr->SegSize - sizeof(Var) );
+        if( !New ) {
+            return -E_VMERROR;
+        }
+        *New = *Curr;
+        n = Curr->SegSize / sizeof(Var);
+        for( i = 1; i < n; i++ ) {
+            New->SegData[i] = Curr->SegData[i];
+        }
+        New->NextSeg = SaveStack[CurrSaveLevel].SaveList;
+        SaveStack[CurrSaveLevel].SaveList = New;
 
-	/* Update the save level */
-	Curr->SaveLevel = CurrSaveLevel;
+        /* Update the save level */
+        Curr->SaveLevel = CurrSaveLevel;
     }
     return 0;
 }
@@ -380,14 +380,14 @@ int Damage( SegPtr Arr )
 int DoSave( Var *Res )
 {
     int
-	g;
+        g;
 
     if( CurrSaveLevel >= (MAXSAVELEVEL-1) ) {
-	return -E_LIMITCHECK;
+        return -E_LIMITCHECK;
     }
 
     g = DoGSave();
-    if( g < 0 )	return g;
+    if( g < 0 ) return g;
 
     Res->Type = TY_SAVE;
     Res->AccType = ACC_LITERAL | ACC_UNLIMITED;
@@ -404,13 +404,13 @@ int DoSave( Var *Res )
 int OpGRestoreAll( int Op )
 {
     int
-	e;
+        e;
 
     if( CurrSaveLevel >= 0 ) {
-	e = DoGRestoreAll( SaveStack[CurrSaveLevel].GSaveLevel );
+        e = DoGRestoreAll( SaveStack[CurrSaveLevel].GSaveLevel );
     }
     else {
-	e = DoGRestoreAll( 0 );
+        e = DoGRestoreAll( 0 );
     }
     return e;
 }
@@ -419,83 +419,83 @@ int OpGRestoreAll( int Op )
 int DoRestore( Var Saved )
 {
     int
-	i, j, n, Which;
+        i, j, n, Which;
     Segment
-	Temp, Prev, Curr, Next;
+        Temp, Prev, Curr, Next;
 
     Which = Saved.Val.IntVal;
     if( Which > CurrSaveLevel ) {
-	return -E_INVALIDRESTORE;
+        return -E_INVALIDRESTORE;
     }
 
     for( i = 0; i < OpStackSize; i++ ) {
-	if( IS_COMPOSITE(OpStack[i].Type) ) {
-	    Curr = FindSeg( OpStack[i].Val.ArrVal.Seg, &Prev );
-	    if( !Curr ) {
-		if( Debugging )
-		    printf( "R(1): No %d\n", OpStack[i].Val.ArrVal.Seg );
-		return -E_INTERNAL;
-	    }
-	    if( Curr->CreateLevel >= Which ) {
-		return -E_INVALIDRESTORE;
-	    }
-	}
+        if( IS_COMPOSITE(OpStack[i].Type) ) {
+            Curr = FindSeg( OpStack[i].Val.ArrVal.Seg, &Prev );
+            if( !Curr ) {
+                if( Debugging )
+                    printf( "R(1): No %d\n", OpStack[i].Val.ArrVal.Seg );
+                return -E_INTERNAL;
+            }
+            if( Curr->CreateLevel >= Which ) {
+                return -E_INVALIDRESTORE;
+            }
+        }
     }
 
     for( i = 0; i < DictStackSize; i++ ) {
-	Curr = FindSeg( DictStack[i].Seg, &Prev );
-	if( !Curr ) {
-	    if( Debugging )
-		printf( "R(2): No %d\n", DictStack[i].Seg );
-	    return -E_INTERNAL;
-	}
-	if( Curr->CreateLevel >= Which ) {
-	    return -E_INVALIDRESTORE;
-	}
+        Curr = FindSeg( DictStack[i].Seg, &Prev );
+        if( !Curr ) {
+            if( Debugging )
+                printf( "R(2): No %d\n", DictStack[i].Seg );
+            return -E_INTERNAL;
+        }
+        if( Curr->CreateLevel >= Which ) {
+            return -E_INVALIDRESTORE;
+        }
     }
 
     n = DoGRestoreAll( SaveStack[Which].GSaveLevel );
-    if( n < 0 )	return n;
+    if( n < 0 ) return n;
     n = DoGRestore();
-    if( n < 0 )	return n;
+    if( n < 0 ) return n;
 
     /* Restore all the segments */
     for( i = CurrSaveLevel; i >= Which; i-- ) {
-	for( Curr = SaveStack[i].SaveList; Curr; Curr = Next ) {
-	    Next = Curr->NextSeg;
-	    if( Curr->CreateLevel < Which ) {
-		/* Created before current save, obviously modified... */
-		Temp = FindSeg( Curr->SegId, &Prev );
-		if( !Temp ) {
-		    /* I sincerely hope this never happens... */
-		    if( Debugging )
-			printf( "R(3): No %d\n", Curr->SegId );
-		    return -E_INTERNAL;
-		}
-		n = Curr->SegSize / sizeof(Var);
-		for( j = 0; j < n; j++ ) {
-		    Temp->SegData[j] = Curr->SegData[j];
-		}
-		Temp->SaveLevel = Curr->SaveLevel;
-		FREE( Curr );
-	    }
-	}
-	SaveStack[i].SaveList = 0;
+        for( Curr = SaveStack[i].SaveList; Curr; Curr = Next ) {
+            Next = Curr->NextSeg;
+            if( Curr->CreateLevel < Which ) {
+                /* Created before current save, obviously modified... */
+                Temp = FindSeg( Curr->SegId, &Prev );
+                if( !Temp ) {
+                    /* I sincerely hope this never happens... */
+                    if( Debugging )
+                        printf( "R(3): No %d\n", Curr->SegId );
+                    return -E_INTERNAL;
+                }
+                n = Curr->SegSize / sizeof(Var);
+                for( j = 0; j < n; j++ ) {
+                    Temp->SegData[j] = Curr->SegData[j];
+                }
+                Temp->SaveLevel = Curr->SaveLevel;
+                FREE( Curr );
+            }
+        }
+        SaveStack[i].SaveList = 0;
     }
 
     /* Destroy all segments created since the save */
     for( i = 0; i < NUMSEG; i++ ) {
-	for( Prev = 0, Curr = SegHash[i]; Curr; Curr = Next ) {
-	    Next = Curr->NextSeg;
-	    if( Curr->CreateLevel >= Which ) {
-		FREE( Curr );
-		if( Prev )	Prev->NextSeg = Next;
-		else		SegHash[i] = Next;
-	    }
-	    else {
-		Prev = Curr;
-	    }
-	}
+        for( Prev = 0, Curr = SegHash[i]; Curr; Curr = Next ) {
+            Next = Curr->NextSeg;
+            if( Curr->CreateLevel >= Which ) {
+                FREE( Curr );
+                if( Prev )      Prev->NextSeg = Next;
+                else            SegHash[i] = Next;
+            }
+            else {
+                Prev = Curr;
+            }
+        }
     }
 
     CurrSaveLevel = Which - 1;
@@ -506,9 +506,9 @@ int DoRestore( Var Saved )
 int TokenVar( int TokType, void *TokVal, Var *Res )
 {
     char
-	*s;
+        *s;
     int
-	e, Base, Val, Curr;
+        e, Base, Val, Curr;
 
     s = TokVal;
     Res->AccType = ACC_UNLIMITED | ACC_LITERAL;
@@ -516,83 +516,83 @@ int TokenVar( int TokType, void *TokVal, Var *Res )
 
     switch( TokType ) {
     case TY_ARRAY :
-	Res->Type = TY_ARRAY;
-	Res->Val.ArrVal = *(SegPtr *)TokVal;
-	return 0;
+        Res->Type = TY_ARRAY;
+        Res->Val.ArrVal = *(SegPtr *)TokVal;
+        return 0;
 
     case TY_STRING :
-	Res->Type = TY_STRING;
-	Res->Val.ArrVal = *(SegPtr *)TokVal;
-	return 0;
+        Res->Type = TY_STRING;
+        Res->Val.ArrVal = *(SegPtr *)TokVal;
+        return 0;
 
     case TY_NAME :
-	Res->Type = TY_NAME;
-	e = AddName( (char *)TokVal, &Res->Val.NameVal );
-	if( e < 0 )	return e;
-	return 0;
+        Res->Type = TY_NAME;
+        e = AddName( (char *)TokVal, &Res->Val.NameVal );
+        if( e < 0 )     return e;
+        return 0;
 
     case TY_HEX :
-	Res->Type = TY_INT;
-	s = strchr( (char *)TokVal, '#' );
-	*s++ = 0;
-	Base = atol( (char *)TokVal );
-	if( (Base < 2) || (Base > 36 ) ) {
-	    return -E_SYNTAXERROR;
-	}
+        Res->Type = TY_INT;
+        s = strchr( (char *)TokVal, '#' );
+        *s++ = 0;
+        Base = atol( (char *)TokVal );
+        if( (Base < 2) || (Base > 36 ) ) {
+            return -E_SYNTAXERROR;
+        }
 
-	/* Skip leading zeros */
-	for( ; *s == '0'; s++ ) {
-	}
+        /* Skip leading zeros */
+        for( ; *s == '0'; s++ ) {
+        }
 
-	/* Convert to 'int', ignoring overflow */
-	for( Val = 0; *s; s++ ) {
-	    if( isdigit(*s) )	Curr = *s - '0';
-	    else		Curr = 9 + tolower(*s) - 'a';
-	    if( Curr >= Base ) {
-		return -E_SYNTAXERROR;
-	    }
-	    Val = Base * Val + Curr;
-	}
+        /* Convert to 'int', ignoring overflow */
+        for( Val = 0; *s; s++ ) {
+            if( isdigit(*s) )   Curr = *s - '0';
+            else                Curr = 9 + tolower(*s) - 'a';
+            if( Curr >= Base ) {
+                return -E_SYNTAXERROR;
+            }
+            Val = Base * Val + Curr;
+        }
 
-	Res->Val.IntVal = Val;
-	return 0;
+        Res->Val.IntVal = Val;
+        return 0;
 
     case TY_INT :
-	Res->Type = TY_INT;
-	/* Automatically convert to float if too big */
-	if( s[0] == '-' ) {
-	    /* Skip leading zeros */
-	    for( s++; *s == '0'; s++ ) {
-		/* NOTHING */
-	    }
-	    if(	(STRLEN(s) < 10) ||
-		((STRLEN(s) == 10) && (strcmp( s, "2147483648" ) <= 0)) )
-	    {
-		Res->Val.IntVal = atol( (char *)TokVal );
-		return 0;
-	    }
-	}
-	else {
-	    if( *s == '+' ) {
-		s++;
-	    }
-	    /* Skip leading zeros */
-	    for( ; *s == '0'; s++ ) {
-		/* NOTHING */
-	    }
-	    if(	(STRLEN(s) < 10) ||
-		((STRLEN(s) == 10) && (strcmp( s, "2147483647" ) <= 0)) )
-	    {
-		Res->Val.IntVal = atol( (char *)TokVal );
-		return 0;
-	    }
-	}
-	/* FALLTHROUGH! */
+        Res->Type = TY_INT;
+        /* Automatically convert to float if too big */
+        if( s[0] == '-' ) {
+            /* Skip leading zeros */
+            for( s++; *s == '0'; s++ ) {
+                /* NOTHING */
+            }
+            if( (STRLEN(s) < 10) ||
+                ((STRLEN(s) == 10) && (strcmp( s, "2147483648" ) <= 0)) )
+            {
+                Res->Val.IntVal = atol( (char *)TokVal );
+                return 0;
+            }
+        }
+        else {
+            if( *s == '+' ) {
+                s++;
+            }
+            /* Skip leading zeros */
+            for( ; *s == '0'; s++ ) {
+                /* NOTHING */
+            }
+            if( (STRLEN(s) < 10) ||
+                ((STRLEN(s) == 10) && (strcmp( s, "2147483647" ) <= 0)) )
+            {
+                Res->Val.IntVal = atol( (char *)TokVal );
+                return 0;
+            }
+        }
+        /* FALLTHROUGH! */
 
     case TY_REAL :
-	Res->Type = TY_REAL;
-	Res->Val.FloatVal = atof( (char *)TokVal );
-	return 0;
+        Res->Type = TY_REAL;
+        Res->Val.FloatVal = atof( (char *)TokVal );
+        return 0;
     }
 
     /* Never hit, but just in case... */
@@ -603,19 +603,19 @@ int TokenVar( int TokType, void *TokVal, Var *Res )
 int PrintName( Var Val, char **Res )
 {
     static char
-	Buff[256];
+        Buff[256];
     int
-	l;
+        l;
 
     switch( Val.Type ) {
     case TY_NAME :
-	*Res = Val.Val.NameVal;
-	l = strlen( *Res );
-	break;
+        *Res = Val.Val.NameVal;
+        l = strlen( *Res );
+        break;
     case TY_OP :
-	*Res = OpTable[Val.Val.IntVal].OpName;
-	l = strlen( *Res );
-	break;
+        *Res = OpTable[Val.Val.IntVal].OpName;
+        l = strlen( *Res );
+        break;
     case TY_FILE :
     case TY_MARK :
     case TY_SAVE :
@@ -623,27 +623,27 @@ int PrintName( Var Val, char **Res )
     case TY_FONT :
     case TY_ARRAY :
     case TY_NULL :
-	*Res = "--nostringval--";
-	l = strlen( *Res );
-	break;
+        *Res = "--nostringval--";
+        l = strlen( *Res );
+        break;
     case TY_INT :
-	SPRINTF( Buff, "%d", Val.Val.IntVal );
-	*Res = Buff;
-	l = strlen( *Res );
-	break;
+        SPRINTF( Buff, "%d", Val.Val.IntVal );
+        *Res = Buff;
+        l = strlen( *Res );
+        break;
     case TY_REAL :
-	SPRINTF( Buff, "%g", Val.Val.FloatVal );
-	*Res = Buff;
-	l = strlen( *Res );
-	break;
+        SPRINTF( Buff, "%g", Val.Val.FloatVal );
+        *Res = Buff;
+        l = strlen( *Res );
+        break;
     case TY_BOOL :
-	*Res = Val.Val.IntVal ? "true" : "false";
-	l = strlen( *Res );
-	break;
+        *Res = Val.Val.IntVal ? "true" : "false";
+        l = strlen( *Res );
+        break;
     case TY_STRING :
-	*Res = StrPtr( Val.Val.ArrVal );
-	l = Val.NumElems;
-	break;
+        *Res = StrPtr( Val.Val.ArrVal );
+        l = Val.NumElems;
+        break;
     }
 
     return l;
@@ -653,7 +653,7 @@ int PrintName( Var Val, char **Res )
 Var IntVar( int Val )
 {
     Var
-	Res;
+        Res;
 
     Res.Type = TY_INT;
     Res.AccType = ACC_UNLIMITED | ACC_LITERAL;
@@ -666,7 +666,7 @@ Var IntVar( int Val )
 Var FloatVar( double Val )
 {
     Var
-	Res;
+        Res;
 
     Res.Type = TY_REAL;
     Res.AccType = ACC_UNLIMITED | ACC_LITERAL;
@@ -680,7 +680,7 @@ Var FloatVar( double Val )
 Var BoolVar( int Val )
 {
     Var
-	Res;
+        Res;
 
     Res.Type = TY_BOOL;
     Res.AccType = ACC_UNLIMITED | ACC_LITERAL;

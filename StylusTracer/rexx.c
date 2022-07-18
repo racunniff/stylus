@@ -57,45 +57,45 @@ extern char *SelectPath( char *Path );
 static int FindProg( char *ProgName, char *Buff )
 {
     long
-	FileLock;
+        FileLock;
     char
-	*Space;
+        *Space;
     int
-	n;
+        n;
 
     Space = strchr( ProgName, ' ' );
     if( Space ) {
-	*Space = 0;
+        *Space = 0;
     }
 
     strcpy( Buff, ProgName );
     FileLock = Lock( Buff, ACCESS_READ );
     if( !FileLock ) {
-	(void)strcpy( Buff, SelectPath( "REXX" ) );
-	n = strlen( Buff );
-	if( n && (Buff[n-1] != '/') && (Buff[n-1] != ':') ) {
-	    (void)strcat( Buff, "/" );
-	}
-	(void)strcat( Buff, ProgName );
-	FileLock = Lock( Buff, ACCESS_READ );
+        (void)strcpy( Buff, SelectPath( "REXX" ) );
+        n = strlen( Buff );
+        if( n && (Buff[n-1] != '/') && (Buff[n-1] != ':') ) {
+            (void)strcat( Buff, "/" );
+        }
+        (void)strcat( Buff, ProgName );
+        FileLock = Lock( Buff, ACCESS_READ );
     }
     if( !FileLock ) {
-	(void)strcat( Buff, ".strx" );
-	FileLock = Lock( Buff, ACCESS_READ );
+        (void)strcat( Buff, ".strx" );
+        FileLock = Lock( Buff, ACCESS_READ );
     }
 
     if( Space ) {
-	strcat( Buff, " " );
-	strcat( Buff, Space+1 );
-	*Space = ' ';
+        strcat( Buff, " " );
+        strcat( Buff, Space+1 );
+        *Space = ' ';
     }
 
     if( FileLock ) {
-	UnLock( FileLock );
-	return 1;
+        UnLock( FileLock );
+        return 1;
     }
     else {
-	return 0;
+        return 0;
     }
 }
 
@@ -103,16 +103,16 @@ static int FindProg( char *ProgName, char *Buff )
 void CallRexx( char *Str )
 {
     static char
-	MacroPath[512];
+        MacroPath[512];
     struct MsgPort
-	*RxPort,
-	*FindPort();
+        *RxPort,
+        *FindPort();
     struct RexxMsg
-	*RMsg,
-	*CreateRexxMsg();
+        *RMsg,
+        *CreateRexxMsg();
 
-    if( !RexxSysBase )			return;
-    if( !FindProg( Str, MacroPath ) )	return;
+    if( !RexxSysBase )                  return;
+    if( !FindProg( Str, MacroPath ) )   return;
  
     RMsg = CreateRexxMsg( &ReplyPort, "strx", PortName );
     RMsg->rm_Action = RXCOMM | (1 << RXFB_NOIO);
@@ -121,8 +121,8 @@ void CallRexx( char *Str )
     Forbid();
     RxPort = FindPort( "REXX" );
     if( RxPort ) {
-	PutMsg( RxPort, (struct Message *) RMsg );
-	NumReplys++;
+        PutMsg( RxPort, (struct Message *) RMsg );
+        NumReplys++;
     }
     Permit();
 }
@@ -131,30 +131,30 @@ void CallRexx( char *Str )
 void InitRexx( void )
 {
     struct MsgPort
-	*RxPort,
-	*FindPort();
+        *RxPort,
+        *FindPort();
 
     RexxSysBase = OpenLibrary( "rexxsyslib.library", 0L );
     if( !RexxSysBase ) {
-	Error( "Rexx not available!", "OK" );
-	return;
+        Error( "Rexx not available!", "OK" );
+        return;
     }
 
     RxPort = FindPort( PortName );
     if( RxPort ) {
-	Error( "StylusTracer already running", "OK" );
-	CloseLibrary( RexxSysBase );
-	(void)TermInterface();
-	TermRequest();
-	nexit( 1 );
+        Error( "StylusTracer already running", "OK" );
+        CloseLibrary( RexxSysBase );
+        (void)TermInterface();
+        TermRequest();
+        nexit( 1 );
     }
 
     RxPort = FindPort( "REXX" );
     if( !RxPort ) {
-	Error( "Rexx not available!", "OK" );
-	CloseLibrary( RexxSysBase );
-	RexxSysBase = 0;
-	return;
+        Error( "Rexx not available!", "OK" );
+        CloseLibrary( RexxSysBase );
+        RexxSysBase = 0;
+        return;
     }
 
     PvInitPort( &ReplyPort, ReplyName );
@@ -174,59 +174,59 @@ void StartRexx( void )
 void CheckRexx( void )
 {
     struct RexxMsg
-	*SaveMsg,
-	*RMsg;
+        *SaveMsg,
+        *RMsg;
     int
-	AC;
+        AC;
     static long
-	AV[256],
-	Res1;
+        AV[256],
+        Res1;
     static char
-	Res2[32];
+        Res2[32];
     char
-	*s, *t;
+        *s, *t;
 
-    if( !RexxSysBase )		return;
+    if( !RexxSysBase )          return;
 
     /* Make this function reentrant */
     SaveMsg = RxMsg;
 
     for( RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ); RMsg; RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ) ) {
-	DeleteArgstring( RMsg->rm_Args[0] );
-	DeleteRexxMsg( RMsg );
-	NumReplys--;
+        DeleteArgstring( RMsg->rm_Args[0] );
+        DeleteRexxMsg( RMsg );
+        NumReplys--;
     }
 
     for( RMsg = (struct RexxMsg *) GetMsg( &AV_Port ); RMsg; RMsg = (struct RexxMsg *) GetMsg( &AV_Port ) ) {
-	RxMsg = RMsg;
-	t = RMsg->rm_Args[0];
-	s = nalloc( strlen(t) + 1 );
-	if( !s )	continue;
-	strcpy( s, t );
-	AC = Parse( s, AV );
-	if( AC < 0 ) {
-	    /* TBD: Error reporting */
-	    RMsg->rm_Result1 = 20;
-	}
-	CmdRes = CmdLength = 0;
-	Res1 = Interp( AC, AV );
-	AllDone();
-	if( Res1 < 0 )	Res1 = 20;
-	nfree( s );
+        RxMsg = RMsg;
+        t = RMsg->rm_Args[0];
+        s = nalloc( strlen(t) + 1 );
+        if( !s )        continue;
+        strcpy( s, t );
+        AC = Parse( s, AV );
+        if( AC < 0 ) {
+            /* TBD: Error reporting */
+            RMsg->rm_Result1 = 20;
+        }
+        CmdRes = CmdLength = 0;
+        Res1 = Interp( AC, AV );
+        AllDone();
+        if( Res1 < 0 )  Res1 = 20;
+        nfree( s );
 
-	/* TBD: Return values */
-	RMsg->rm_Result1 = Res1;
-	if( Res1 ) {
-	    RMsg->rm_Result2 = 0;
-	}
-	else if( CmdLength ) {
-	    RMsg->rm_Result2 = (LONG) (intptr_t) CreateArgstring( (char *)&CmdRes, 4 );
-	}
-	else {
-	    sprintf( Res2, "%ld", CmdRes );
-	    RMsg->rm_Result2 = (LONG) (intptr_t) CreateArgstring( Res2, strlen(Res2) );
-	}
-	ReplyMsg( (struct Message *) RMsg );
+        /* TBD: Return values */
+        RMsg->rm_Result1 = Res1;
+        if( Res1 ) {
+            RMsg->rm_Result2 = 0;
+        }
+        else if( CmdLength ) {
+            RMsg->rm_Result2 = (LONG) (intptr_t) CreateArgstring( (char *)&CmdRes, 4 );
+        }
+        else {
+            sprintf( Res2, "%ld", CmdRes );
+            RMsg->rm_Result2 = (LONG) (intptr_t) CreateArgstring( Res2, strlen(Res2) );
+        }
+        ReplyMsg( (struct Message *) RMsg );
     }
 
     /* Make this function reentrant */
@@ -238,7 +238,7 @@ void CheckRexx( void )
 static void UpperCase( char *Name )
 {
     for( ; *Name; Name++ ) {
-	*Name = toupper( *Name );
+        *Name = toupper( *Name );
     }
 }
 
@@ -246,22 +246,22 @@ static void UpperCase( char *Name )
 static char *ValOf( char *Name )
 {
     char
-	*Res;
+        *Res;
 
     if( (*Name == '-') || (*Name == '.') || isdigit(*Name) ) {
-	return Name;
+        return Name;
     }
     UpperCase( Name );
     if( GetRexxVar( RxMsg, Name, &Res ) != 0 ) {
-	return Name;
+        return Name;
     }
     if( !Res ) {
-	return Name;
+        return Name;
     }
     nfree( Name );
     Name = nalloc( strlen( Res ) + 1 );
     if( Name ) {
-	strcpy( Name, Res );
+        strcpy( Name, Res );
     }
     return Name;
 }
@@ -269,22 +269,22 @@ static char *ValOf( char *Name )
 static char *GetVar( char *VarName, int SubScript, char *DotName, int Err )
 {
     char
-	*Res;
+        *Res;
 
     if( SubScript < 0 ) {
-	sprintf( WholeName, "%s%s", VarName, DotName );
+        sprintf( WholeName, "%s%s", VarName, DotName );
     }
     else {
-	sprintf( WholeName, "%s.%d%s", VarName, SubScript, DotName );
+        sprintf( WholeName, "%s.%d%s", VarName, SubScript, DotName );
     }
     UpperCase( WholeName );
     if( GetRexxVar( RxMsg, WholeName, &Res ) != 0 ) {
-	if( Err )	longjmp( ErrLoc, 1 );
-	else		return 0;
+        if( Err )       longjmp( ErrLoc, 1 );
+        else            return 0;
     }
     if( !Res ) {
-	if( Err )	longjmp( ErrLoc, 1 );
-	else		return 0;
+        if( Err )       longjmp( ErrLoc, 1 );
+        else            return 0;
     }
     return Res;
 }
@@ -293,14 +293,14 @@ static char *GetVar( char *VarName, int SubScript, char *DotName, int Err )
 static void SetVar( char *VarName, int SubScript, char *DotName, char *Value )
 {
     if( SubScript < 0 ) {
-	sprintf( WholeName, "%s%s", VarName, DotName );
+        sprintf( WholeName, "%s%s", VarName, DotName );
     }
     else {
-	sprintf( WholeName, "%s.%d%s", VarName, SubScript, DotName );
+        sprintf( WholeName, "%s.%d%s", VarName, SubScript, DotName );
     }
     UpperCase( WholeName );
     if( SetRexxVar( RxMsg, WholeName, Value, strlen(Value) ) != 0 ) {
-	longjmp( ErrLoc, 1 );
+        longjmp( ErrLoc, 1 );
     }
 }
 #endif
@@ -308,17 +308,17 @@ static void SetVar( char *VarName, int SubScript, char *DotName, char *Value )
 void TermRexx( void )
 {
     struct RexxMsg
-	*RMsg;
+        *RMsg;
 
-    if( !RexxSysBase )		return;
+    if( !RexxSysBase )          return;
 
     while( NumReplys ) {
-	Wait( 1 << ReplyPort.mp_SigBit );
-	for( RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ); RMsg; RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ) ) {
-	    DeleteArgstring( RMsg->rm_Args[0] );
-	    DeleteRexxMsg( RMsg );
-	    NumReplys--;
-	}
+        Wait( 1 << ReplyPort.mp_SigBit );
+        for( RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ); RMsg; RMsg = (struct RexxMsg *) GetMsg( &ReplyPort ) ) {
+            DeleteArgstring( RMsg->rm_Args[0] );
+            DeleteRexxMsg( RMsg );
+            NumReplys--;
+        }
     }
 
     RemPort( &ReplyPort );

@@ -34,22 +34,22 @@ static int
 void OpenClip( void )
 {
     ClipboardOpen = !OpenDevice( "clipboard.device", 0,
-			(struct IORequest *)&ClipboardIO, 0 );
+                        (struct IORequest *)&ClipboardIO, 0 );
 }
 
 
 void CloseClip( void )
 {
     if( ClipboardOpen ) {
-	CloseDevice( (struct IORequest *)&ClipboardIO );
-	ClipboardOpen = 0;
+        CloseDevice( (struct IORequest *)&ClipboardIO );
+        ClipboardOpen = 0;
     }
 }
 
 
 int StartRead( void )
 {
-    if( !ClipboardOpen )	return -1;
+    if( !ClipboardOpen )        return -1;
     ClipboardIO.io_Offset = 0;
     ClipboardIO.io_ClipID = 0;
     return 0;
@@ -58,7 +58,7 @@ int StartRead( void )
 
 int StartWrite( void )
 {
-    if( !ClipboardOpen )	return -1;
+    if( !ClipboardOpen )        return -1;
     ClipboardIO.io_Command = CMD_CLEAR;
     DoIO( (struct IORequest *)&ClipboardIO );
     ClipboardIO.io_Offset = 0;
@@ -69,7 +69,7 @@ int StartWrite( void )
 
 void EndRead( void )
 {
-    if( !ClipboardOpen )	return;
+    if( !ClipboardOpen )        return;
     /* Force EOF to terminate read */
     ClipboardIO.io_Command = CMD_READ;
     ClipboardIO.io_Offset = 2147483646;
@@ -81,7 +81,7 @@ void EndRead( void )
 
 void EndWrite( void )
 {
-    if( !ClipboardOpen )	return;
+    if( !ClipboardOpen )        return;
     ClipboardIO.io_Command = CMD_UPDATE;
     DoIO( (struct IORequest *)&ClipboardIO );
 }
@@ -89,7 +89,7 @@ void EndWrite( void )
 
 int ReadClip( char *Data, int Size, int N, void *Where )
 {
-    if( !ClipboardOpen )	return 0;
+    if( !ClipboardOpen )        return 0;
 
     ClipboardIO.io_Command = CMD_READ;
     ClipboardIO.io_Data = Data;
@@ -101,7 +101,7 @@ int ReadClip( char *Data, int Size, int N, void *Where )
 
 int WriteClip( char *Data, int Size, int N, void *Where )
 {
-    if( !ClipboardOpen )	return 0;
+    if( !ClipboardOpen )        return 0;
 
     ClipboardIO.io_Command = CMD_WRITE;
     ClipboardIO.io_Data = Data;

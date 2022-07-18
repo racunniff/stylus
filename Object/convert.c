@@ -21,7 +21,7 @@
  */
 /* Kludge kludge kludge kludge */
 #define CLIB_MATHFFP_PROTOS_H
-#define	CLIB_MATHTRANS_PROTOS_H
+#define CLIB_MATHTRANS_PROTOS_H
 
 long SPFieee( long );
 long SPTieee( long );
@@ -29,8 +29,8 @@ long SPTieee( long );
 #include "globals.h"
 
 static union {
-    float	f;
-    long	l;
+    float       f;
+    long        l;
 } cvt;
 
 
@@ -48,9 +48,9 @@ void FLOATtoIEEE( float src, long *dst )
 float ExtUnits( int U, float Num )
 {
     switch( U ) {
-    case U_INCH :	return Num;
-    case U_CM :		return Num * 2.54;
-    case U_PICA :	return Num / (12*0.01384);
+    case U_INCH :       return Num;
+    case U_CM :         return Num * 2.54;
+    case U_PICA :       return Num / (12*0.01384);
     }
 }
 
@@ -58,22 +58,22 @@ float ExtUnits( int U, float Num )
 float IntUnits( int U, float Num )
 {
     switch( U ) {
-    case U_INCH :	return Num;
-    case U_CM :		return Num * (1 / 2.54);
-    case U_PICA :	return Num * (12*0.01384);
+    case U_INCH :       return Num;
+    case U_CM :         return Num * (1 / 2.54);
+    case U_PICA :       return Num * (12*0.01384);
     }
 }
 
 
 
-#define	max3(a,b,c)	((a>b?a:b)>c?(a>b?a:b):c)
-#define	min3(a,b,c)	((a<b?a:b)<c?(a<b?a:b):c)
+#define max3(a,b,c)     ((a>b?a:b)>c?(a>b?a:b):c)
+#define min3(a,b,c)     ((a<b?a:b)<c?(a<b?a:b):c)
 
 
 void RGBtoCMYK( int R, int G, int B, int *C, int *M, int *Y, int *K )
 {
     int
-	c, m, y, k;
+        c, m, y, k;
 
     c = 255 - R;
     m = 255 - G;
@@ -89,9 +89,9 @@ void RGBtoCMYK( int R, int G, int B, int *C, int *M, int *Y, int *K )
 void CMYKtoRGB( int C, int M, int Y, int K, int *R, int *G, int *B )
 {
     C += K; M += K; Y += K;
-    if( C > 255 )	C = 255;
-    if( M > 255 )	M = 255;
-    if( Y > 255 )	Y = 255;
+    if( C > 255 )       C = 255;
+    if( M > 255 )       M = 255;
+    if( Y > 255 )       Y = 255;
 
     *R = 255 - C;
     *G = 255 - M;
@@ -102,26 +102,26 @@ void CMYKtoRGB( int C, int M, int Y, int K, int *R, int *G, int *B )
 void RGBtoHSL( int r, int g, int b, int *h, int *s, int *l )
 {
     int
-	x, dx, dx2, tr, tg, tb;
+        x, dx, dx2, tr, tg, tb;
 
     *h = 0;  *s = 255;  *l = max3(r,g,b);
     x = min3(r,g,b);
     if( *l != 0 ) {
-	dx = *l - x;
-	dx2 = dx / 2;
-	*s = (255*dx+127) / *l;
-	if( *s > 255 )	*s = 255;
-	if( dx != 0 ) {
-	    tr = (60*(*l - r)+dx2) / dx;
-	    tg = (60*(*l - g)+dx2) / dx;
-	    tb = (60*(*l - b)+dx2) / dx;
-	    if( r == *l )
-		*h = (g == x ? 300 + tb : 60 - tg);
-	    else if( g == *l )
-		*h = (b == x ? 60 + tr : 180 - tb);
-	    else
-		*h = (r == x ? 180 + tg : 300 - tr);
-	}
+        dx = *l - x;
+        dx2 = dx / 2;
+        *s = (255*dx+127) / *l;
+        if( *s > 255 )  *s = 255;
+        if( dx != 0 ) {
+            tr = (60*(*l - r)+dx2) / dx;
+            tg = (60*(*l - g)+dx2) / dx;
+            tb = (60*(*l - b)+dx2) / dx;
+            if( r == *l )
+                *h = (g == x ? 300 + tb : 60 - tg);
+            else if( g == *l )
+                *h = (b == x ? 60 + tr : 180 - tb);
+            else
+                *h = (r == x ? 180 + tg : 300 - tr);
+        }
     }
 }
 
@@ -129,12 +129,12 @@ void RGBtoHSL( int r, int g, int b, int *h, int *s, int *l )
 void HSLtoRGB( int h, int s, int l, int *r, int *g, int *b )
 {
     int
-	whole,
-	frac,
-	lx, ly, lz;
+        whole,
+        frac,
+        lx, ly, lz;
 
-    whole = h / 60;			/* Whole from 0 to 6 */
-    frac = h - 60*whole;		/* Frac from 0 to 59 */
+    whole = h / 60;                     /* Whole from 0 to 6 */
+    frac = h - 60*whole;                /* Frac from 0 to 59 */
 
     lx = (l*(255 - s)+127)/255;
     ly = (l*(255 - (s*frac+30)/60)+127)/255;
@@ -142,17 +142,17 @@ void HSLtoRGB( int h, int s, int l, int *r, int *g, int *b )
 
     switch( whole ) {
     case 0 : case 6 :
-	*r = l;  *g = lz; *b = lx; break;
+        *r = l;  *g = lz; *b = lx; break;
     case 1 :
-	*r = ly; *g = l;  *b = lx; break;
+        *r = ly; *g = l;  *b = lx; break;
     case 2 :
-	*r = lx; *g = l;  *b = lz; break;
+        *r = lx; *g = l;  *b = lz; break;
     case 3 :
-	*r = lx; *g = ly; *b = l;  break;
+        *r = lx; *g = ly; *b = l;  break;
     case 4 :
-	*r = lz; *g = lx; *b = l;  break;
+        *r = lz; *g = lx; *b = l;  break;
     case 5 :
-	*r = l;  *g = lx; *b = ly; break;
+        *r = l;  *g = lx; *b = ly; break;
     }
 }
 

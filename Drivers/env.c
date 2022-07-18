@@ -27,12 +27,12 @@
 char *MyGetenv( char *Name )
 {
     static char
-	Result[512];
+        Result[512];
     int
-	Len;
+        Len;
 
     Len = GetVar( Name, Result, 511, LV_VAR | GVF_GLOBAL_ONLY );
-    if( Len < 0 )	return 0;
+    if( Len < 0 )       return 0;
 
     Result[511] = 0;
     return Result;
@@ -41,10 +41,10 @@ char *MyGetenv( char *Name )
 void MyPutenv( char *Name )
 {
     char
-	*EQPos;
+        *EQPos;
 
     EQPos = strchr( Name, '=' );
-    if( !EQPos )	return;
+    if( !EQPos )        return;
 
     *EQPos = 0;
     (void)SetVar( Name, EQPos+1, strlen(EQPos+1), LV_VAR | GVF_GLOBAL_ONLY );

@@ -60,31 +60,31 @@ extern struct BitMap
     TempBM;
 
 #ifdef AMIGA
-#	include <exec/memory.h>
-#	define	ALLOC(Size)	AllocMem( Size, MEMF_PUBLIC )
-#	define	FREE(Buf,Size)	FreeMem( Buf, Size )
+#       include <exec/memory.h>
+#       define  ALLOC(Size)     AllocMem( Size, MEMF_PUBLIC )
+#       define  FREE(Buf,Size)  FreeMem( Buf, Size )
 #else
-#	define	ALLOC(Size)	malloc( Size )
-#	define	FREE(Buf,Size)	free( Buf )
+#       define  ALLOC(Size)     malloc( Size )
+#       define  FREE(Buf,Size)  free( Buf )
 #endif
 
 extern unsigned long
-    ScreenMode;				/* User-selected Screen modeID */
+    ScreenMode;                         /* User-selected Screen modeID */
 
 extern int
-    ScreenWidth, ScreenHeight,		/* User-selected screen size */
-    ScreenShades,			/* Color resolution of screen */
-    ScreenOScan,			/* Overscan prefs of screen */
-    DoAutoScroll,			/* Almost always true :-) */
-    DoDither,				/* True if dithering */
-    GrayDepth,				/* Desired screen depth */
-    HamMode,				/* True if HAM screen */
-    XMag, YMag,				/* Icon scaling factors */
-    DisplayLeft, DisplayTop,		/* Start of image display */
-    DisplayWidth, DisplayHeight;	/* Size of image display */
+    ScreenWidth, ScreenHeight,          /* User-selected screen size */
+    ScreenShades,                       /* Color resolution of screen */
+    ScreenOScan,                        /* Overscan prefs of screen */
+    DoAutoScroll,                       /* Almost always true :-) */
+    DoDither,                           /* True if dithering */
+    GrayDepth,                          /* Desired screen depth */
+    HamMode,                            /* True if HAM screen */
+    XMag, YMag,                         /* Icon scaling factors */
+    DisplayLeft, DisplayTop,            /* Start of image display */
+    DisplayWidth, DisplayHeight;        /* Size of image display */
 
 /* Icon sizes */
-#define	ICON_W	12
-#define	ICON_H	12
+#define ICON_W  12
+#define ICON_H  12
 
 /*** EOF system.h ***/

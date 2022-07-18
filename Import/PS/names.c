@@ -23,38 +23,38 @@
 
 typedef struct _symb {
     char
-	*SymName;			/* Name of the symbol */
+        *SymName;                       /* Name of the symbol */
     struct _symb
-	*NextSym;			/* Next symbol in hash bucket */
+        *NextSym;                       /* Next symbol in hash bucket */
 } *Symbol;
 
-#define	MAXHASH	512		/* Size of hash table */
+#define MAXHASH 512             /* Size of hash table */
 
 static Symbol
     Table[ MAXHASH ];
 
 
-	/***************************************************************\
-	*								*
-	* Hash( s ) - compute the hash value of the string s		*
-	*		Adapted from Principles of Compiler Design	*
-	*		by Aho, etc.					*
-	*								*
-	\***************************************************************/
+        /***************************************************************\
+        *                                                               *
+        * Hash( s ) - compute the hash value of the string s            *
+        *               Adapted from Principles of Compiler Design      *
+        *               by Aho, etc.                                    *
+        *                                                               *
+        \***************************************************************/
 
 static unsigned long Hash( register char *s )
 {
     register unsigned long
-	Res, t;
+        Res, t;
 
     Res = 0;
     for( /* NO INIT */; *s; s++ ) {
-	Res = (Res << 4) + *s;
-	t = Res & 0xF0000000;
-	if( t ) {
-	    Res ^= (t >> 24);
-	    Res ^= t;
-	}
+        Res = (Res << 4) + *s;
+        t = Res & 0xF0000000;
+        if( t ) {
+            Res ^= (t >> 24);
+            Res ^= t;
+        }
     }
     return Res % MAXHASH;
 }
@@ -63,27 +63,27 @@ static unsigned long Hash( register char *s )
 int AddName( char *Name, char **Res )
 {
     unsigned long
-	HashVal;
+        HashVal;
     Symbol
-	Curr;
+        Curr;
 
     /* Check to see if it's here */
     HashVal = Hash( Name );
     for( Curr = Table[HashVal]; Curr; Curr = Curr->NextSym ) {
-	if( strcmp( Curr->SymName, Name ) == 0 ) {
-	    *Res = Curr->SymName;
-	    return 0;
-	}
+        if( strcmp( Curr->SymName, Name ) == 0 ) {
+            *Res = Curr->SymName;
+            return 0;
+        }
     }
-	    
+            
     /* Not in symbol table, add it */
     Curr = MALLOC( sizeof( struct _symb ) );
     if( !Curr ) {
-	return -E_VMERROR;
+        return -E_VMERROR;
     }
     Curr->SymName = MALLOC( STRLEN( Name ) + 1 );
     if( !Curr->SymName ) {
-	return -E_VMERROR;
+        return -E_VMERROR;
     }
     STRCPY( Curr->SymName, Name );
     Curr->NextSym = Table[HashVal];
@@ -96,23 +96,23 @@ int AddName( char *Name, char **Res )
 int StaticName( char *Name, char **Res )
 {
     unsigned long
-	HashVal;
+        HashVal;
     Symbol
-	Curr;
+        Curr;
 
     /* Check to see if it's here */
     HashVal = Hash( Name );
     for( Curr = Table[HashVal]; Curr; Curr = Curr->NextSym ) {
-	if( strcmp( Curr->SymName, Name ) == 0 ) {
-	    *Res = Curr->SymName;
-	    return 0;
-	}
+        if( strcmp( Curr->SymName, Name ) == 0 ) {
+            *Res = Curr->SymName;
+            return 0;
+        }
     }
-	    
+            
     /* Not in symbol table, add it */
     Curr = MALLOC( sizeof( struct _symb ) );
     if( !Curr ) {
-	return -E_VMERROR;
+        return -E_VMERROR;
     }
     Curr->SymName = Name;
     Curr->NextSym = Table[HashVal];

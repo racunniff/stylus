@@ -46,24 +46,24 @@ char
 int main( void )
 {
     long
-	Flags,
-	RxFlags;
+        Flags,
+        RxFlags;
 
-    if( !InitRexx() )		nexit( 1 );
+    if( !InitRexx() )           nexit( 1 );
     if( !InitRequest() ) {
-	TermRexx();
-	nexit( 1 );
+        TermRexx();
+        nexit( 1 );
     }
 
     RxFlags = 1 << AV_Port.mp_SigBit;
     while( !Done ) {
-	Flags = Wait( RxFlags | SIGBREAKF_CTRL_C );
-	if( Flags & SIGBREAKF_CTRL_C ) {
-	    Done = 1;
-	}
-	if( Flags & RxFlags ) {
-	    CheckRexx();
-	}
+        Flags = Wait( RxFlags | SIGBREAKF_CTRL_C );
+        if( Flags & SIGBREAKF_CTRL_C ) {
+            Done = 1;
+        }
+        if( Flags & RxFlags ) {
+            CheckRexx();
+        }
     }
 
     TermRequest();

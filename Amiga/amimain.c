@@ -54,14 +54,14 @@ int AmigaMain( int argc, char ***pArgv )
         argv = AllocMem( (argc + 1)*sizeof(char *), 0 );
         if( !argv ) OutOfMemory();
 
-	argv[0] = WBenchMsg->sm_ArgList[0].wa_Name;
+        argv[0] = WBenchMsg->sm_ArgList[0].wa_Name;
 
         for( int i = 1; i < argc; i++ ) {
             int PathLen, NameLen;
             char *FileName;
 
             if( !NameFromLock( WBenchMsg->sm_ArgList[i].wa_Lock, TmpPath, WB_MAXPATH ) ) {
-		FatalError( "Cannot find WB arg" );
+                FatalError( "Cannot find WB arg" );
             }
             FileName = WBenchMsg->sm_ArgList[i].wa_Name;
             PathLen = strlen(TmpPath);

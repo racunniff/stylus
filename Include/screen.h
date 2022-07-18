@@ -19,23 +19,23 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-/* Constants defining the position and shape of requestor boxes		*/
-#define RQ_TEXT_LEN	80	/* Length of text editor accepts	*/
-#define RQ_TBOX_LEN	30	/* Length of text box (in chars)	*/
-#define RQ_PROMPT_LEN	30	/* Length of prompts			*/
+/* Constants defining the position and shape of requestor boxes         */
+#define RQ_TEXT_LEN     80      /* Length of text editor accepts        */
+#define RQ_TBOX_LEN     30      /* Length of text box (in chars)        */
+#define RQ_PROMPT_LEN   30      /* Length of prompts                    */
 
-/* Gadget display constants						*/
-#define GAD_LEFT	4	/* Offset from left border		*/
-#define GAD_RIGHT	17	/* Offset from right border		*/
-#define GAD_TOP		12	/* Offset from top border	*/
-#define GAD_BOT		12	/* Offset from bottom border		*/
+/* Gadget display constants                                             */
+#define GAD_LEFT        4       /* Offset from left border              */
+#define GAD_RIGHT       17      /* Offset from right border             */
+#define GAD_TOP         12      /* Offset from top border       */
+#define GAD_BOT         12      /* Offset from bottom border            */
 
-/* A very small number, for use in floating point comparisons		*/
-#define EPSILON		0.005
+/* A very small number, for use in floating point comparisons           */
+#define EPSILON         0.005
 
-/* Three results of checking if an object is selected			*/
-#define YES		1
-#define	NO		0
-#define	MAYBE		-1
+/* Three results of checking if an object is selected                   */
+#define YES             1
+#define NO              0
+#define MAYBE           -1
 
 /*** EOF screen.h ***/

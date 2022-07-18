@@ -19,22 +19,22 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-#ifndef	PVMATH_H_INCLUDED
-#	define	PVMATH_H_INCLUDED	1
+#ifndef PVMATH_H_INCLUDED
+#       define  PVMATH_H_INCLUDED       1
 
-#define FLOAT_INF	1.0e38
+#define FLOAT_INF       1.0e38
 #define PV_SQRT_2       1.41421356
-#define DTOR(x)		((3.141592653589/180.0)*(x))
-#define RTOD(x)		((180.0/3.141592653589)*(x))
-#define isin(x)		sin(DTOR(x))
-#define icos(x)		cos(DTOR(x))
-#define itan(x)		tan(DTOR(x))
-#define i_asin(x)	RTOD(asin(DTOR(x)))
-#define i_acos(x)	RTOD(acos(DTOR(x)))
-#define i_atan(x)	RTOD(atan(DTOR(x)))
-#define i_atan2(x,y)	RTOD(atan2(x,y))
+#define DTOR(x)         ((3.141592653589/180.0)*(x))
+#define RTOD(x)         ((180.0/3.141592653589)*(x))
+#define isin(x)         sin(DTOR(x))
+#define icos(x)         cos(DTOR(x))
+#define itan(x)         tan(DTOR(x))
+#define i_asin(x)       RTOD(asin(DTOR(x)))
+#define i_acos(x)       RTOD(acos(DTOR(x)))
+#define i_atan(x)       RTOD(atan(DTOR(x)))
+#define i_atan2(x,y)    RTOD(atan2(x,y))
 
-#define FSIGN(a)		(((a) < 0.0) ? -1 : 1)
+#define FSIGN(a)                (((a) < 0.0) ? -1 : 1)
 
 #endif /* PVMATH_H_INCLUDED */
 

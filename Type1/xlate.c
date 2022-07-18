@@ -23,7 +23,7 @@
 #include "type1.h"
 #include "ofnt.h"
 
-#define	STATPATH	4000
+#define STATPATH        4000
 static float
     TPoints[2*STATPATH+2];
 static int
@@ -43,27 +43,27 @@ void PV_Error( char *s )
 static void Transform( float *X, float *Y, float Mat[6] )
 {
     float
-	TX, TY;
+        TX, TY;
 
     TX = *X * Mat[0] + *Y * Mat[2] + Mat[4];
     TY = *X * Mat[1] + *Y * Mat[3] + Mat[5];
-    *X = TX;	*Y = TY;
+    *X = TX;    *Y = TY;
 }
 
 
 void PV_EndFont( Font *WhichFont, int OK )
 {
     int
-	n;
+        n;
 
     if( !OK ) {
-	for( n = 0; n < 224; n++ ) {
-	    if( WhichFont->Data[n].Points ) {
-		nfree( WhichFont->Data[n].Points );
-		WhichFont->Data[n].Points = 0;
-	    }
-	    WhichFont->Data[n].NumPoints = 0;
-	}
+        for( n = 0; n < 224; n++ ) {
+            if( WhichFont->Data[n].Points ) {
+                nfree( WhichFont->Data[n].Points );
+                WhichFont->Data[n].Points = 0;
+            }
+            WhichFont->Data[n].NumPoints = 0;
+        }
     }
 
     WhichFont->Desc.FontWidth = 0.5;
@@ -75,15 +75,15 @@ void PV_EndFont( Font *WhichFont, int OK )
 void PV_BeginFont( Font *WhichFont, char *Name )
 {
     int
-	i;
+        i;
 
     (void)strncpy( WhichFont->Desc.FontName, Name, 255 );
     WhichFont->Desc.FontName[255] = 0;
 
     for( i = 0; i < 224; i++ ) {
-	WhichFont->Data[i].NumPoints = 0;
-	WhichFont->Data[i].Width = 0.;
-	WhichFont->Data[i].Points = 0;
+        WhichFont->Data[i].NumPoints = 0;
+        WhichFont->Data[i].Width = 0.;
+        WhichFont->Data[i].Points = 0;
     }
 
     FontMat = FontMatrix;
@@ -102,7 +102,7 @@ void PV_BeginFont( Font *WhichFont, char *Name )
 void PV_BeginChar( Font *WhichFont, int WhichChar )
 {
     CurrChar = WhichChar - ' ';
-    if( CurrChar < 0 )	return;
+    if( CurrChar < 0 )  return;
 
     WhichFont->Data[CurrChar].NumPoints = 0;
     NumPath = LastInd = 0;
@@ -112,9 +112,9 @@ void PV_BeginChar( Font *WhichFont, int WhichChar )
 void PV_CharSize( Font *WhichFont, double X, double Y )
 {
     float
-	FX, FY;
+        FX, FY;
 
-    if( CurrChar < 0 )	return;
+    if( CurrChar < 0 )  return;
 
     FX = X; FY = Y;
     Transform( &FX, &FY, FontMat );
@@ -124,66 +124,66 @@ void PV_CharSize( Font *WhichFont, double X, double Y )
 
 void PV_CharMoveTo( double X, double Y )
 {
-    if( CurrChar < 0 )	return;
+    if( CurrChar < 0 )  return;
 
     if( NumPath == 0 ) {
-	TPoints[0] = X;	TPoints[1] = Y;
-	Transform( TPoints+0, TPoints+1, FontMat );
-	NumPath = 1;
+        TPoints[0] = X; TPoints[1] = Y;
+        Transform( TPoints+0, TPoints+1, FontMat );
+        NumPath = 1;
     }
     else if( NumPath < (STATPATH-3) ) {
-	((long *)TPoints)[2*NumPath] = OFNT_IND;
-	((long *)TPoints)[2*NumPath+1] = IND_MOVETO;
-	TPoints[2*NumPath+2] = X;
-	TPoints[2*NumPath+3] = Y;
-	Transform( TPoints+2*NumPath+2, TPoints+2*NumPath+3, FontMat );
-	LastInd = NumPath;
-	NumPath += 2;
+        ((long *)TPoints)[2*NumPath] = OFNT_IND;
+        ((long *)TPoints)[2*NumPath+1] = IND_MOVETO;
+        TPoints[2*NumPath+2] = X;
+        TPoints[2*NumPath+3] = Y;
+        Transform( TPoints+2*NumPath+2, TPoints+2*NumPath+3, FontMat );
+        LastInd = NumPath;
+        NumPath += 2;
     }
 }
 
 
 void PV_CharLineTo( double X, double Y )
 {
-    if( CurrChar < 0 )	return;
+    if( CurrChar < 0 )  return;
 
     if( NumPath < STATPATH ) {
-	TPoints[2*NumPath] = X;
-	TPoints[2*NumPath+1] = Y;
-	Transform( TPoints+2*NumPath, TPoints+2*NumPath+1, FontMat );
-	NumPath++;
+        TPoints[2*NumPath] = X;
+        TPoints[2*NumPath+1] = Y;
+        Transform( TPoints+2*NumPath, TPoints+2*NumPath+1, FontMat );
+        NumPath++;
     }
 }
 
 
-void PV_CharCurveTo(	double X1, double Y1,
-			double X2, double Y2,
-			double X3, double Y3 )
+void PV_CharCurveTo(    double X1, double Y1,
+                        double X2, double Y2,
+                        double X3, double Y3 )
 {
-    if( CurrChar < 0 )	return;
+    if( CurrChar < 0 )  return;
 
     if( NumPath < 3 ) {
-	TPoints[2*NumPath  ] = TPoints[2*NumPath-2];
-	TPoints[2*NumPath+1] = TPoints[2*NumPath-1];
-	((long *)TPoints)[2*NumPath-2] = OFNT_IND;
-	((long *)TPoints)[2*NumPath-1] = IND_SPLINE;
-	LastInd = NumPath;
-	NumPath++;
+        TPoints[2*NumPath  ] = TPoints[2*NumPath-2];
+        TPoints[2*NumPath+1] = TPoints[2*NumPath-1];
+        ((long *)TPoints)[2*NumPath-2] = OFNT_IND;
+        ((long *)TPoints)[2*NumPath-1] = IND_SPLINE;
+        LastInd = NumPath;
+        NumPath++;
     }
     else if( (NumPath - LastInd) < 3 ) {
-	if( NumPath < (STATPATH-2) ) {
-	    ((long *)TPoints)[2*LastInd+1] |= IND_SPLINE;
-	}
+        if( NumPath < (STATPATH-2) ) {
+            ((long *)TPoints)[2*LastInd+1] |= IND_SPLINE;
+        }
     }
     else if( NumPath < (STATPATH-4) ) {
-	((long *)TPoints)[2*NumPath] = OFNT_IND;
-	((long *)TPoints)[2*NumPath+1] = IND_SPLINE;
-	TPoints[2*NumPath+2] = TPoints[2*NumPath-2];
-	TPoints[2*NumPath+3] = TPoints[2*NumPath-1];
-	LastInd = NumPath;
-	NumPath += 2;
+        ((long *)TPoints)[2*NumPath] = OFNT_IND;
+        ((long *)TPoints)[2*NumPath+1] = IND_SPLINE;
+        TPoints[2*NumPath+2] = TPoints[2*NumPath-2];
+        TPoints[2*NumPath+3] = TPoints[2*NumPath-1];
+        LastInd = NumPath;
+        NumPath += 2;
     }
-    if( NumPath >= (STATPATH-2) )	return;
+    if( NumPath >= (STATPATH-2) )       return;
 
     TPoints[2*NumPath  ] = X1;
     TPoints[2*NumPath+1] = Y1;
@@ -201,11 +201,11 @@ void PV_CharCurveTo(	double X1, double Y1,
 void PV_EndChar( Font *WhichFont )
 {
     int
-	n;
+        n;
     float
-	*Path;
+        *Path;
 
-    if( CurrChar < 0 )	return;
+    if( CurrChar < 0 )  return;
 
     ((long *)TPoints)[2*NumPath] = OFNT_IND;
     ((long *)TPoints)[2*NumPath+1] = IND_FILL;
@@ -216,14 +216,14 @@ void PV_EndChar( Font *WhichFont )
     WhichFont->Data[CurrChar].Points = Path;
 
     for( n = 0; n < NumPath; n++ ) {
-	if( ((long *)TPoints)[2*n] == OFNT_IND ) {
-	    SET_IND( Path, n );
-	    SET_FLG( Path, n, ((long *)TPoints)[2*n+1] );
-	}
-	else {
-	    Path[2*n  ] = (TPoints[2*n  ]);
-	    Path[2*n+1] = (TPoints[2*n+1]);
-	}
+        if( ((long *)TPoints)[2*n] == OFNT_IND ) {
+            SET_IND( Path, n );
+            SET_FLG( Path, n, ((long *)TPoints)[2*n+1] );
+        }
+        else {
+            Path[2*n  ] = (TPoints[2*n  ]);
+            Path[2*n+1] = (TPoints[2*n+1]);
+        }
     }
 }
 

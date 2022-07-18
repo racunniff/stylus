@@ -184,9 +184,9 @@ void *InitCutTrue( void *, void *, void *, int, int );
 void *InitCutCmap( void *, int, int, unsigned char *, int );
 int MedianCut( void *, unsigned char *, int * );
 int MapCutCmap( void *, void *, int, int, unsigned char *, int,
-			unsigned char *, int );
+                        unsigned char *, int );
 int MapCutTrue( void *, void *, void *, void *, int, int,
-			unsigned char *, int );
+                        unsigned char *, int );
 
 /* median.c */
 int Median( void *, void *, int, int, int, int );

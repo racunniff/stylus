@@ -27,10 +27,10 @@ static int
 int Between( float p, float x1, float x2 )
 {
     if( x1 < x2 ) {
-	return (x1 <= p) && (p <= x2);
+        return (x1 <= p) && (p <= x2);
     }
     else {
-	return (x1 >= p) && (p >= x2);
+        return (x1 >= p) && (p >= x2);
     }
 }
 
@@ -38,87 +38,87 @@ int Between( float p, float x1, float x2 )
 int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
 {
     static float
-	PropPoly[8],
-	TMinX, TMinY,
-	X1, Y1,
-	X2, Y2;
+        PropPoly[8],
+        TMinX, TMinY,
+        X1, Y1,
+        X2, Y2;
     float
-	DX, DY, Size,
-	MouseX, MouseY;
+        DX, DY, Size,
+        MouseX, MouseY;
 
     switch( Cmd ) {
     case MOUSE_CLICK :
     case SHIFT_CLICK :
     case MOUSE_RELEASE :
     case CANCEL :
-	break;
+        break;
     default :
-	return 0;
+        return 0;
     }
 
     switch( WhichPoint ) {
     case 0 :
-	if( Cmd == CANCEL ) {
-	    GadHighlight( VM_INZOOM, 0 );
-	    return 1;
-	}
-	SaveEcho();
-	vp_gtov( Proj->Paper, DCMouseX, DCMouseY, &MouseX, &MouseY );
-	GridSnap( &MouseX, &MouseY );
-	TMinX = MouseX;	TMinY = MouseY;
-	vp_gtov( Proj->Paper, Proj->DMinX, Proj->DMinY, &X1, &Y1 );
-	vp_gtov( Proj->Paper, Proj->DMaxX, Proj->DMaxY, &X2, &Y2 );
-	DX = fabsf(X2-X1);
-	DY = fabsf(Y2-Y1);
-	if( DX < DY ) {
-	    DX = (DX)/(DY);
-	    DY = 1.;
-	}
-	else {
-	    DY = (DY)/(DX);
-	    DX = 1.;
-	}
-	PropPoly[0] = MouseX - DX;	PropPoly[1] = MouseY - DY;
-	PropPoly[2] = MouseX + DX;	PropPoly[3] = MouseY - DY;
-	PropPoly[4] = MouseX + DX;	PropPoly[5] = MouseY + DY;
-	PropPoly[6] = MouseX - DX;	PropPoly[7] = MouseY + DY;
-	AnchPoly = PropPoly;
-	NumAnchPoly = 4;
+        if( Cmd == CANCEL ) {
+            GadHighlight( VM_INZOOM, 0 );
+            return 1;
+        }
+        SaveEcho();
+        vp_gtov( Proj->Paper, DCMouseX, DCMouseY, &MouseX, &MouseY );
+        GridSnap( &MouseX, &MouseY );
+        TMinX = MouseX; TMinY = MouseY;
+        vp_gtov( Proj->Paper, Proj->DMinX, Proj->DMinY, &X1, &Y1 );
+        vp_gtov( Proj->Paper, Proj->DMaxX, Proj->DMaxY, &X2, &Y2 );
+        DX = fabsf(X2-X1);
+        DY = fabsf(Y2-Y1);
+        if( DX < DY ) {
+            DX = (DX)/(DY);
+            DY = 1.;
+        }
+        else {
+            DY = (DY)/(DX);
+            DX = 1.;
+        }
+        PropPoly[0] = MouseX - DX;      PropPoly[1] = MouseY - DY;
+        PropPoly[2] = MouseX + DX;      PropPoly[3] = MouseY - DY;
+        PropPoly[4] = MouseX + DX;      PropPoly[5] = MouseY + DY;
+        PropPoly[6] = MouseX - DX;      PropPoly[7] = MouseY + DY;
+        AnchPoly = PropPoly;
+        NumAnchPoly = 4;
 
-	SetEcho( Proj->Paper, LOC_PPOLY, MouseX, MouseY,
-					 MouseX+1., MouseY+1. );
-	WhichPoint = 1;
-	return 0;
+        SetEcho( Proj->Paper, LOC_PPOLY, MouseX, MouseY,
+                                         MouseX+1., MouseY+1. );
+        WhichPoint = 1;
+        return 0;
 
     case 1 :
-	WhichPoint = 0;
-	GadHighlight( VM_INZOOM, 0 );
-	SetEcho( Proj->Paper, LOC_NONE, 0., 0., 0., 0. );
-	RestoreEcho();
-	if( Cmd == CANCEL ) {
-	    return 1;
-	}
-	vp_gtov( Proj->Paper, DCMouseX, DCMouseY, &MouseX, &MouseY );
-	GridSnap( &MouseX, &MouseY );
+        WhichPoint = 0;
+        GadHighlight( VM_INZOOM, 0 );
+        SetEcho( Proj->Paper, LOC_NONE, 0., 0., 0., 0. );
+        RestoreEcho();
+        if( Cmd == CANCEL ) {
+            return 1;
+        }
+        vp_gtov( Proj->Paper, DCMouseX, DCMouseY, &MouseX, &MouseY );
+        GridSnap( &MouseX, &MouseY );
 
-	DX = fabsf(MouseX - TMinX);
-	DY = fabsf(MouseY - TMinY);
-	Size = (DX < DY) ? DY : DX;
-	if( Size < EPSILON )	return 1;
+        DX = fabsf(MouseX - TMinX);
+        DY = fabsf(MouseY - TMinY);
+        Size = (DX < DY) ? DY : DX;
+        if( Size < EPSILON )    return 1;
 
-	DX = fabsf(X2-X1)/2;	DY = fabsf(Y2-Y1)/2;
-	if( DX < DY ) {
-	    DX = (Size * DX) / DY;
-	    DY = Size;
-	}
-	else {
-	    DY = (Size * DY) / DX;
-	    DX = Size;
-	}
+        DX = fabsf(X2-X1)/2;    DY = fabsf(Y2-Y1)/2;
+        if( DX < DY ) {
+            DX = (Size * DX) / DY;
+            DY = Size;
+        }
+        else {
+            DY = (Size * DY) / DX;
+            DX = Size;
+        }
 
-	DoZoom( TMinX - DX, TMinY - DY, TMinX + DX, TMinY + DY );
-	UnSelect( 0 );
-	return 1;
+        DoZoom( TMinX - DX, TMinY - DY, TMinX + DX, TMinY + DY );
+        UnSelect( 0 );
+        return 1;
     }
     return 0;
 }
@@ -127,15 +127,15 @@ int ZoomIn( int Cmd, int DCMouseX, int DCMouseY )
 void ZoomOut( void )
 {
     float
-	XDiff,
-	YDiff;
+        XDiff,
+        YDiff;
 
     XDiff = (Proj->PaperMaxX - Proj->PaperMinX) / 2.;
     YDiff = (Proj->PaperMaxY - Proj->PaperMinY) / 2.;
-    DoZoom(	Proj->PaperMinX - XDiff,
-		Proj->PaperMinY - YDiff,
-		Proj->PaperMaxX + XDiff,
-		Proj->PaperMaxY + YDiff		);
+    DoZoom(     Proj->PaperMinX - XDiff,
+                Proj->PaperMinY - YDiff,
+                Proj->PaperMaxX + XDiff,
+                Proj->PaperMaxY + YDiff         );
 }
 
 

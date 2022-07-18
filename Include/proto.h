@@ -44,7 +44,7 @@ int
     ReadBitmap( char *, int, ObjBitmap ** );
 void
     AmiBitmap( Driver,  int, int, int, int,  int, int, int, int,
-			unsigned short *,  int, int, char * ),
+                        unsigned short *,  int, int, char * ),
     DrawBitmap( struct RastPort *, int, int, unsigned short *, int, int, int, int );
 
 /*** From Amiga/clipboard.c ***/
@@ -135,11 +135,11 @@ char
     *SelectPath( char * );
 
 #ifdef DEMO_COPY
-	void
-	    InitInput( void ),
-	    GenEvent( char **, int ),
-	    TermInput( void ),
-	    RecordEvent( struct IntuiMessage * );
+        void
+            InitInput( void ),
+            GenEvent( char **, int ),
+            TermInput( void ),
+            RecordEvent( struct IntuiMessage * );
 #endif /* DEMO_COPY */
 
 /*** From Amiga/help.c ***/
@@ -262,9 +262,9 @@ void
 
 /*** From Amiga/readilbm.c ***/
 int
-    ReadILBM(	char *,
-		struct Image *, int *,
-		int *, int );
+    ReadILBM(   char *,
+                struct Image *, int *,
+                int *, int );
 
 /*** From Amiga/request.c ***/
 void
@@ -368,22 +368,22 @@ int
 /*** From Interface/main.c ***/
 int
     main( int, char ** ),
-    DoFileMenu( int );		/* TBD: Local to main? */
+    DoFileMenu( int );          /* TBD: Local to main? */
 void
     HandleEvent( int, int, int, int ),
     MainGadget( int, int, int ),/* TBD: Local to main? */
-    SaveFile( int ),		/* TBD: Local to main? */
+    SaveFile( int ),            /* TBD: Local to main? */
     DoEditMenu( int, int, int ),/* TBD: Local to main? */
-    DoDrawMenu( int ),		/* TBD: Local to main? */
-    DoObjectMenu( int ),	/* TBD: Local to main? */
-    DoViewMenu( int ),		/* TBD: Local to main? */
-    DoMViewMenu( int ),		/* TBD: Local to main? */
-    DoSettings( int ),		/* TBD: Local to main? */
-    DoHelpMenu( int ),		/* TBD: Local to main? */
-    DoUserMenu( int ),		/* TBD: Local to main? */
-    DoGridMenu( int ),		/* TBD: Local to main? */
-    DoKeyMenu( int ),		/* TBD: Local to main? */
-    DoTextMenu( int );		/* TBD: Local to main? */
+    DoDrawMenu( int ),          /* TBD: Local to main? */
+    DoObjectMenu( int ),        /* TBD: Local to main? */
+    DoViewMenu( int ),          /* TBD: Local to main? */
+    DoMViewMenu( int ),         /* TBD: Local to main? */
+    DoSettings( int ),          /* TBD: Local to main? */
+    DoHelpMenu( int ),          /* TBD: Local to main? */
+    DoUserMenu( int ),          /* TBD: Local to main? */
+    DoGridMenu( int ),          /* TBD: Local to main? */
+    DoKeyMenu( int ),           /* TBD: Local to main? */
+    DoTextMenu( int );          /* TBD: Local to main? */
 
 Project
     *MakeNewProj( char *, char *, int );
@@ -396,16 +396,16 @@ void
     fnt_save( int *, int *, int *, float *, int *, int * ),
     fnt_style( int, int, int, float, int, int ),
     fnt_checkfonts( unsigned char *, void (*)( char * ) ),
-    fnt_bounds(		float, float, float, float, float,
-			unsigned char *, Font *, float * );
+    fnt_bounds(         float, float, float, float, float,
+                        unsigned char *, Font *, float * );
 int
     fnt_strpath( int, float *, int, float, float,
-			unsigned char *, Font *,
+                        unsigned char *, Font *,
                         int (*)(int, float *, int,
                                 int, int, int, int, float,
                                 int, int) ),
     fnt_str( int, float, float, float, float, float,
-			unsigned char *, Font *,
+                        unsigned char *, Font *,
                         int (*)(int, float *, int,
                                 int, int, int, int, float,
                                 int, int) );
@@ -572,8 +572,8 @@ void
     ChangeUndoLayer( int, int ),
     KillUndos( void ),
     PushUndo( void ),
-    StartMultiple( void ),	/* ??? */
-    EndMultiple( void ),	/* ??? */
+    StartMultiple( void ),      /* ??? */
+    EndMultiple( void ),        /* ??? */
     AddUndoAction( int, void *, void * ),
     PerformUndo( void ),
     PerformRedo( void );
@@ -622,10 +622,10 @@ int
 float
     _intersect( float, float, float, float, float );
 int
-    _clipline( int,	float, float,
-			float, float,
-			int16 *, int16 *,
-			int16 *, int16 * );
+    _clipline( int,     float, float,
+                        float, float,
+                        int16 *, int16 *,
+                        int16 *, int16 * );
 void
     _polyclip( int, float *, int, int16 *, int * );
 
@@ -643,16 +643,16 @@ int
     _vp_flatten( int, float *, int, int, float ** ),
     _vp_usercoords( int, float *, int, int16 ** );
 void
-    _vp_render( int,	float *, int, int,
-			int, int, int, float,
-			int, int ),
+    _vp_render( int,    float *, int, int,
+                        int, int, int, float,
+                        int, int ),
     _vp_deboor( float *, float, float *, float * ),
-    vp_spline( int,	float *, int ),
-    vp_bez( int,	float *, int, int,
-			int, int, int, float,
-			int, int ),
-    _vp_fatline( int,	float *, int, int,
-			int, int, int, float );
+    vp_spline( int,     float *, int ),
+    vp_bez( int,        float *, int, int,
+                        int, int, int, float,
+                        int, int ),
+    _vp_fatline( int,   float *, int, int,
+                        int, int, int, float );
 
 /*** From Viewport/viewport.c ***/
 int
