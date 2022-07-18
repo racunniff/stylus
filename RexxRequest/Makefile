@@ -1,5 +1,6 @@
 HDRS=request.h
-OBJS=Obj/main.o Obj/nalloc.o Obj/request.o Obj/rexx.o
+O=Obj/
+OBJS=$(O)main.o $(O)nalloc.o $(O)request.o $(O)rexx.o
 
 CC=m68k-amigaos-gcc
 CFLAGS=-O2 -I../Include
@@ -7,14 +8,22 @@ CFLAGS=-O2 -I../Include
 RexxRequest:	$(OBJS)
 	$(CC) -o $@ $^ -noixemul
 
-Obj/main.o		: main.c	$(HDRS)
+.PHONY: clean
+clean:
+	rm -f $(O)*.o RexxRequest
+
+.PHONY: touch
+touch:
+	touch $(O)*.o
+
+$(O)main.o		: main.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-Obj/nalloc.o	: nalloc.c
+$(O)nalloc.o	: nalloc.c
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-Obj/request.o	: request.c	$(HDRS)
+$(O)request.o	: request.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-Obj/rexx.o		: rexx.c	$(HDRS)
+$(O)rexx.o		: rexx.c	$(HDRS)
 	$(CC) $(CFLAGS) -c -o $@ $<

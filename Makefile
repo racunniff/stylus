@@ -121,15 +121,47 @@ LINK=m68k-amigaos-gcc
 CFLAGS=-IInclude -IBitmaps $(FPD) $(FPF) $(OPTO)
 FPF=-m68040 -m68881
 D=O/F8/
+U=O/UX/
 LFLAGS=$(FPF) -noixemul -lm
 
-all:    ProVector
+.PHONY: all st
+all:    ProVector st imp exp
 
+.PHONY: st
+st:
+	(cd StylusTracer; $(MAKE) StylusTracer)
+
+.PHONY: imp
+imp:
+	(cd Import/HPGL; $(MAKE) HPGLImport)
+	(cd Import/PS; $(MAKE) PSImport)
+
+.PHONY: exp
+exp:
+	(cd Drivers; $(MAKE) all)
+
+.PHONY: DEBUG
 DEBUG:
 	$(MAKE) "D=O/DEBUG/" "FPD=-DFIXPT" "OPTO=-g" ProVector.DEBUG
 
+.PHONY: touch
 touch:
-	touch O/F8/*
+	touch $(D)*.o
+	touch $(U)*.o
+	(cd StylusTracer; $(MAKE) touch)
+	(cd Drivers; $(MAKE) touch)
+	(cd Import/HPGL; $(MAKE) touch)
+	(cd Import/PS; $(MAKE) touch)
+
+.PHONY: clean
+clean:
+	rm -f $(D)*.o
+	rm -f $(U)*.o
+	rm -f ProVector ilbm2c
+	(cd StylusTracer; $(MAKE) clean)
+	(cd Drivers; $(MAKE) clean)
+	(cd Import/HPGL; $(MAKE) clean)
+	(cd Import/PS; $(MAKE) clean)
 
 ProVector:	$(OBJS)
 	$(LINK) -s -o $@ $^ $(LFLAGS)
@@ -355,17 +387,17 @@ $(D)xlate.o:		Type1/xlate.c		$(HDRS)
 ########################################################################
 # Bitmap generation - NOTE: NOT cross-compiled!
 
-ilbm2c:	O/UX/readilbm.o O/UX/bits.o O/UX/ibits.o
-	cc -o ilbm2c O/UX/readilbm.o O/UX/bits.o O/UX/ibits.o
+ilbm2c:	$(U)readilbm.o $(U)bits.o $(U)ibits.o
+	cc -o ilbm2c $(U)readilbm.o $(U)bits.o $(U)ibits.o
 
-O/UX/bits.o:	Amiga/bits.c
-	cc -c Amiga/bits.c -o O/UX/bits.o
+$(U)bits.o:	Amiga/bits.c
+	cc -c Amiga/bits.c -o $(U)bits.o
 
-O/UX/ibits.o:	Amiga/ibits.c
-	cc -c Amiga/ibits.c -o O/UX/ibits.o
+$(U)ibits.o:	Amiga/ibits.c
+	cc -c Amiga/ibits.c -o $(U)ibits.o
 
-O/UX/readilbm.o: Amiga/readilbm.c
-	cc -c Amiga/readilbm.c -o O/UX/readilbm.o -DILBM_TO_C -IInclude -Wno-format-extra-args -DSTYLUS_LITTLE_ENDIAN
+$(U)readilbm.o: Amiga/readilbm.c
+	cc -c Amiga/readilbm.c -o $(U)readilbm.o -DILBM_TO_C -IInclude -Wno-format-extra-args -DSTYLUS_LITTLE_ENDIAN
 
 Bitmaps/about.h:	Bitmaps/Images/about.ilbm ilbm2c
 	./ilbm2c $< $@ -name about -crop 368 180
@@ -400,8 +432,5 @@ Bitmaps/monowheel.h:	Bitmaps/Images/MonoWheel.ILBM ilbm2c
 Bitmaps/stabout.h:	Bitmaps/Images/StAbout.ILBM ilbm2c
 	./ilbm2c $< $@ -name about -crop 214 180
 
-clean:
-	rm -f $(D)*.o
-	rm -f ProVector
 
 ### EOF Makefile ###

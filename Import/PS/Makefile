@@ -28,6 +28,14 @@ SRCS=dict.c exec.c init.c lexer.c main.c names.c opcodes.c streams.c \
 PSImport:	$(OBJS)
 	$(LD) -o PSImport $(OBJS) $(LIBS)
 
+.PHONY: clean
+clean:
+	rm -f $(O)*.o PSImport
+
+.PHONY: touch
+touch:
+	touch $(O)*.o
+
 $(O)copyright.o:	copyright.c
 	$(CC) $(CFLAGS) $(OUT)$(O)copyright.o copyright.c
 

@@ -12,10 +12,16 @@ IOBJ=$(O)channels.o $(O)ReadILBM.o $(O)bits.o $(O)tagfile.o
 
 PROGS=AI_EPS HPGL HPGL_Tile ILBM ILBM24 LWOB PostScript Preferences
 
+.PHONY: all
 all: $(PROGS)
 
+.PHONY: clean
 clean:
 	rm -f $(PROGS) $(O)*.o
+
+.PHONY: touch
+touch:
+	$(O)*.o
 
 AI_EPS:	$(O)AI_EPS.o $(O)request.o
 	$(LINK) -o $@ $^ $(LIBS)

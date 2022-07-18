@@ -11,6 +11,14 @@ OUT=-o
 HPGLImport:	$(OFILES)
 	$(LD) -o HPGLImport $(OFILES) $(LIBS)
 
+.PHONY: clean
+clean:
+	rm -f $(O)*.o HPGLImport
+
+.PHONY: touch
+touch:
+	touch $(O)*.o
+
 $(O)circle.o:	circle.c
 	$(CC) $(CFLAGS) $(OUT)$(O)circle.o circle.c
 
