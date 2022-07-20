@@ -78,6 +78,10 @@ struct GfxBase
     *GfxBase;
 struct Library
     *RexxSysBase;
+struct Library
+    *CyberGfxBase;
+struct Library
+    *P96Base;
 struct MsgPort
     ReplyPort,
     AV_Port;
@@ -108,6 +112,8 @@ int
     DoDither = 1,
     GrayDepth = 5,
     HamMode = 0,
+    CgfxMode = 0,
+    P96Mode = 0,
     XMag = 1, YMag = 1,
     DisplayLeft, DisplayTop,
     DisplayWidth, DisplayHeight;

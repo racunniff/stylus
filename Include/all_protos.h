@@ -19,6 +19,7 @@
 #include <clib/colorwheel_protos.h>
 #include <clib/commodities_protos.h>
 #include <clib/console_protos.h>
+#include <proto/cybergraphics.h>
 #include <clib/datatypes_protos.h>
 #include <clib/datebrowser_protos.h>
 /*#include <clib/ddebug_protos.h>*/

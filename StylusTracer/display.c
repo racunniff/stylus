@@ -167,6 +167,9 @@ int OpenDisplay( void )
     }
     ConsoleDevice = (void *)ConsoleReq->io_Device;
 
+    CyberGfxBase = OpenLibrary("cybergraphics.library", 0);
+    P96Base = OpenLibrary("Picasso96API.library", 0);
+
     return OpenUp();
 }
 
@@ -174,6 +177,8 @@ int OpenDisplay( void )
 int CloseDisplay( void )
 {
     if( !CloseUp() )    return 0;
+    if( CyberGfxBase)   CloseLibrary( CyberGfxBase );
+    if( P96Base )       CloseLibrary( P96Base );
     if( ConsoleOpen )   CloseDevice( (void *)ConsoleReq );
     if( ConsoleReq )    DeleteStdIO( (void *)ConsoleReq );
     if( ConsolePort )   DeletePort( (void *)ConsolePort );
@@ -218,7 +223,9 @@ static int CloseUp()
 static int OpenUp( void )
 {
     int
-        i, Depth, r, g, b;
+        i, Depth;
+    unsigned long
+        r, g, b;
 
     Depth = GrayDepth;
     if( Depth < 2 )     Depth = 2;
@@ -250,12 +257,29 @@ static int OpenUp( void )
                                 TAG_END );
         if( !Scr )      return 0;
 
+        if( CyberGfxBase ) {
+            CgfxMode = IsCyberModeID( ScreenMode );
+        }
+        if( P96Base ) {
+            P96Mode = p96GetModeIDAttr( ScrMode, P96IDA_ISP96 );
+        }
+
         /* Set up default palette */
-        for( i = 0; i < 4; i++ ) {
-            r = DefaultPalette[3*i  ] >> 4;
-            g = DefaultPalette[3*i+1] >> 4;
-            b = DefaultPalette[3*i+2] >> 4;
-            SetRGB4( &Scr->ViewPort, i, r, g, b );
+        if( SysVers < VERSION_3_0 ) {
+            for( i = 0; i < 4; i++ ) {
+                r = DefaultPalette[3*i  ] >> 4;
+                g = DefaultPalette[3*i+1] >> 4;
+                b = DefaultPalette[3*i+2] >> 4;
+                SetRGB4( &Scr->ViewPort, i, r, g, b );
+            }
+        }
+        else {
+            for( i = 0; i < 4; i++ ) {
+                r = DefaultPalette[3*i  ] * 0x01010101U;
+                g = DefaultPalette[3*i+1] * 0x01010101U;
+                b = DefaultPalette[3*i+2] * 0x01010101U;
+                SetRGB32( &Scr->ViewPort, i, r, g, b);
+            }
         }
 
         NewWin.Width = ScreenWidth;

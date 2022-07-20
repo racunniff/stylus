@@ -26,6 +26,7 @@
 #include <intuition/intuition.h>
 #include <graphics/gfxmacros.h>
 #include <graphics/displayinfo.h>
+#include <proto/Picasso96.h>
 #include "all_protos.h"
 #include <rexx/storage.h>
 #include <rexx/rxslib.h>
@@ -44,6 +45,10 @@ extern struct Window
     *MyIntWin;
 extern struct IntuitionBase
     *IntuitionBase;
+extern struct Library
+    *P96Base;
+extern struct Library
+    *CyberGfxBase;
 extern struct GfxBase
     *GfxBase;
 extern struct MsgPort
@@ -79,6 +84,8 @@ extern int
     DoDither,                           /* True if dithering */
     GrayDepth,                          /* Desired screen depth */
     HamMode,                            /* True if HAM screen */
+    CgfxMode,                           /* True if running on a CyberGfx screen */
+    P96Mode,                            /* True if running on a Picasso96 screen */
     XMag, YMag,                         /* Icon scaling factors */
     DisplayLeft, DisplayTop,            /* Start of image display */
     DisplayWidth, DisplayHeight;        /* Size of image display */

@@ -83,7 +83,7 @@ ARCH=-m68040 -m68881
 CC=m68k-amigaos-gcc
 LINK=m68k-amigaos-gcc -s
 LIBS=$(ARCH) -noixemul -lm
-CFLAGS=$(OPTO) $(OPTG) $(ARCH) -I../Include
+CFLAGS=$(OPTO) $(OPTG) $(ARCH) -I../Include -I../P96
 AS=m68k-amigaos-as
 
 .PHONY: all
