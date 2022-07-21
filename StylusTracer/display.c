@@ -43,27 +43,31 @@ static int
     CommandSave,
     ScrWidth, ScrHeight;
 
-#define MAX_W   1500
+#define MAX_W   1600
 #define MAX_H   900
 
 static unsigned char
-    OutRed[MAX_W],      /* Output buffer: Red */
-    OutGreen[MAX_W],    /*              : Green */
-    OutBlue[MAX_W],     /*              : Blue */
-    NextRed[MAX_W],     /* Save areas for F-S dithering */
-    NextGreen[MAX_W],
-    NextBlue[MAX_W],
-    OutLine[MAX_W],     /* Final output pixels */
+    *OutRed,            /* Output buffer: Red */
+    *OutGreen,          /*              : Green */
+    *OutBlue,           /*              : Blue */
+    *NextRed,           /* Save areas for F-S dithering */
+    *NextGreen,
+    *NextBlue,
+    *OutLine,           /* Final output pixels */
     GMap[256];
 
 static short
-    ErrRed[MAX_W],      /* Error buffer : Red */
-    ErrGreen[MAX_W],    /*              : Green */
-    ErrBlue[MAX_W];     /*              : Blue */
+    *ErrRed,            /* Error buffer : Red */
+    *ErrGreen,          /*              : Green */
+    *ErrBlue;           /*              : Blue */
 
 static unsigned long
+    OutWidth = 0,
     ScrDepth,
     ScrMode;
+
+static int
+    P96Depth = 0;
 
 static short
     ScrPens[] = {
@@ -242,6 +246,32 @@ static int OpenUp( void )
         ScrHeight = ScreenHeight;
         ScrMode = ScreenMode;
 
+        if( ScreenWidth > OutWidth ) {
+            /* Reallocate temp buffers */
+            if( OutRed ) nfree( OutRed );
+            if( OutGreen ) nfree( OutGreen );
+            if( OutBlue ) nfree( OutBlue );
+            if( NextRed ) nfree( NextRed );
+            if( NextGreen ) nfree( NextGreen );
+            if( NextBlue ) nfree( NextBlue );
+            if( OutLine ) nfree( OutLine );
+            if( ErrRed ) nfree( ErrRed );
+            if( ErrGreen ) nfree( ErrGreen );
+            if( ErrBlue ) nfree( ErrBlue );
+
+            OutWidth = ScreenWidth;
+            OutRed = (unsigned char *) nalloc( OutWidth );
+            OutGreen = (unsigned char *) nalloc( OutWidth );
+            OutBlue = (unsigned char *) nalloc( OutWidth );
+            NextRed = (unsigned char *) nalloc( OutWidth );
+            NextGreen = (unsigned char *) nalloc( OutWidth );
+            NextBlue = (unsigned char *) nalloc( OutWidth );
+            OutLine = (unsigned char *) nalloc( OutWidth );
+            ErrRed = (short *) nalloc( OutWidth*sizeof(short) );
+            ErrGreen = (short *) nalloc( OutWidth*sizeof(short) );
+            ErrBlue = (short *) nalloc( OutWidth*sizeof(short) );
+        }
+
         /* TBD: Public screens */
         Scr = OpenScreenTags(   NULL,
                                 SA_DisplayID,   ScreenMode,
@@ -262,6 +292,9 @@ static int OpenUp( void )
         }
         if( P96Base ) {
             P96Mode = p96GetModeIDAttr( ScrMode, P96IDA_ISP96 );
+            if( P96Mode ) {
+                P96Depth = p96GetModeIDAttr( ScrMode, P96IDA_DEPTH );
+            }
         }
 
         /* Set up default palette */
@@ -306,13 +339,15 @@ static int OpenUp( void )
         DisplayHeight = ScreenHeight - DisplayTop;
         DrawIcons();
 
-        /* Allocate temp rastport for WriteScanLine */
-        InitBitMap( &TempBM, Depth, ScreenWidth, 1 );
-        InitRastPort( &TempRP );
-        TempRP.BitMap = &TempBM;
-        for( i = 0; i < Depth; i++ ) {
-            TempBM.Planes[i] = AllocRaster( ScreenWidth, 1 );
-            if( !TempBM.Planes[i] )     return 0;
+        if( !(P96Mode || CgfxMode) ) {
+            /* Allocate temp rastport for WriteScanLine */
+            InitBitMap( &TempBM, Depth, ScreenWidth, 1 );
+            InitRastPort( &TempRP );
+            TempRP.BitMap = &TempBM;
+            for( i = 0; i < Depth; i++ ) {
+                TempBM.Planes[i] = AllocRaster( ScreenWidth, 1 );
+                if( !TempBM.Planes[i] )     return 0;
+            }
         }
 
         /* Take the screen public */
@@ -1153,6 +1188,146 @@ static int ShowRGB8D(   unsigned char *Red,
 }
 
 
+/* Picasso96 - color image on truecolor display */
+static int ShowP96rgb( unsigned char *Red,
+                       unsigned char *Green,
+                       unsigned char *Blue,
+                       int w, int y, int mag   )
+{
+    struct TrueColorInfo
+        tci;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    tci.PixelDistance = 1;
+    tci.BytesPerRow = w;
+    tci.RedData = Red;
+    tci.GreenData = Green;
+    tci.BlueData = Blue;
+
+    for (i = y, y += mag; i < y; i++) {
+        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+/* Picasso96 - greyscale on truecolor display */
+static int ShowP96_rgb2grey_tc( unsigned char *Red,
+                               unsigned char *Green,
+                               unsigned char *Blue,
+                               int w, int y, int mag   )
+{
+    struct TrueColorInfo
+        tci;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    tci.PixelDistance = 1;
+    tci.BytesPerRow = w;
+    tci.RedData = Red;
+    tci.GreenData = Red;
+    tci.BlueData = Red;
+
+    for (i = y, y += mag; i < y; i++) {
+        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+static int ShowP96cvtRGB( unsigned char *Red,
+                          unsigned char *Green,
+                          unsigned char *Blue,
+                          int w, int y, int mag   )
+{
+}
+
+static int ShowP96_rgb2idx( unsigned char *Red,
+                            unsigned char *Green,
+                            unsigned char *Blue,
+                            int w, int y, int mag   )
+{
+    short
+        i, j, r, g, b;
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+
+    ri.Memory = (APTR) OutLine;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+
+    for( i = y, y += mag; i < y; i++ ) {
+        for( j = 0; j < w; j++ ) {
+            r = Red[j];
+            g = Green[j];
+            b = Blue[j];
+            OutLine[j] = IndexMap[36*(r/43) + 6*(g/43) + (b/43)];
+        }
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+    return 1;
+}
+
+static int ShowP96_rgb2idx_d( unsigned char *Red,
+                              unsigned char *Green,
+                              unsigned char *Blue,
+                              int w, int y, int mag   )
+{
+    short
+        i, j, r, g, b;
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+
+    ri.Memory = (APTR) OutLine;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+
+    for( i = y, y += mag; i < y; i++ ) {
+        for( j = 0; j < w; j++ ) {
+            r = Red[j];
+            g = Green[j];
+            b = Blue[j];
+            r = DITHER6(r,i,j);
+            g = DITHER6(g,i,j);
+            b = DITHER6(b,i,j);
+            OutLine[j] = IndexMap[36*r + 6*g + b];
+        }
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+    return 1;
+}
+
+static int ShowP96idx( unsigned char *Red,
+                       unsigned char *Green,
+                       unsigned char *Blue,
+                       int w, int y, int mag   )
+{
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    for( i = 0; i < w; i++ ) {
+        OutLine[i] = IndexMap[Red[i]];
+    }
+    ri.Memory = (APTR) OutLine;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+    for (i = y, y += mag; i < y; i++) {
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
 static int ShowHAM6(    unsigned char *Red,
                         unsigned char *Green,
                         unsigned char *Blue,
@@ -1869,7 +2044,22 @@ static void SetShow( int Command )
 {
     switch( Command ) {
     case CMD_SHOWCOLOR :
-        if( HamMode ) {
+        if( P96Mode ) {
+            if( P96Depth == 8 ) {
+                if( DoDither ) {
+                    ShowColors = ShowP96_rgb2idx_d;
+                }
+                else {
+                    ShowColors = ShowP96_rgb2idx;
+                }
+            }
+            else {
+                ShowColors = ShowP96rgb;
+            }
+        }
+        else if( CgfxMode ) {
+        }
+        else if( HamMode ) {
             if( DoDither ) {
                 if( GrayDepth == 6 )    ShowColors = ShowHAM6D;
                 else                    ShowColors = ShowHAM8D;
@@ -1901,7 +2091,17 @@ static void SetShow( int Command )
         }
         break;
     case CMD_SHOWGREY :
-        if( DoDither ) {
+        if( P96Mode ) {
+            if( P96Depth == 8 ) {
+                ShowColors = ShowP96idx;
+            }
+            else {
+                ShowColors = ShowP96_rgb2grey_tc;
+            }
+        }
+        else if( CgfxMode ) {
+        }
+        else if( DoDither ) {
             switch( GrayDepth ) {
             case 1 :    ShowColors = ShowMono1D;        break;
             case 2 :    ShowColors = ShowMono2D;        break;
@@ -1927,7 +2127,19 @@ static void SetShow( int Command )
         }
         break;
     default :
-        ShowColors = ShowCmap;
+        if( P96Mode ) {
+            if( P96Depth == 8 ) {
+                ShowColors = ShowP96idx;
+            }
+            else {
+                ShowColors = ShowP96cvtRGB;
+            }
+        }
+        else if( CgfxMode ) {
+        }
+        else {
+            ShowColors = ShowCmap;
+        }
         break;
     }
 }

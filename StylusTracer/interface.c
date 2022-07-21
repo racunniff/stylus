@@ -815,44 +815,82 @@ static unsigned char
 void SavePalette( void )
 {
     int
-        m, i, c,
+        m, i, c;
+    uint32_t
         r, g, b;
 
     if( !Scr )  return;
 
     if( SaveCount++ )   return;
 
-    for( i = 0; i < 4; i++ ) {
-        c = ((short *)Scr->ViewPort.ColorMap->ColorTable)[i];
-        CMap[i][0] = (c & 0xF00) >> 8;
-        CMap[i][1] = (c & 0x0F0) >> 4;
-        CMap[i][2] =  c & 0x00F;
-    }
-    if( Scr->BitMap.Depth > 2 ) {
-        if( Scr->ViewPort.Modes & HAM ) {
-            m = 16;
-        }
-        else {
-            m = 1 << Scr->BitMap.Depth;
-        }
+    if( SysVers < VERSION_3_0 ) {
         for( i = 0; i < 4; i++ ) {
-            c = ((short *)Scr->ViewPort.ColorMap->ColorTable)[m-i-1];
-            CMap[i+4][0] = (c & 0xF00) >> 8;
-            CMap[i+4][1] = (c & 0x0F0) >> 4;
-            CMap[i+4][2] =  c & 0x00F;
+            c = ((short *)Scr->ViewPort.ColorMap->ColorTable)[i];
+            CMap[i][0] = (c & 0xF00) >> 8;
+            CMap[i][1] = (c & 0x0F0) >> 4;
+            CMap[i][2] =  c & 0x00F;
+        }
+        if( Scr->BitMap.Depth > 2 ) {
+            if( Scr->ViewPort.Modes & HAM ) {
+                m = 16;
+            }
+            else {
+                m = 1 << Scr->BitMap.Depth;
+            }
+            for( i = 0; i < 4; i++ ) {
+                c = ((short *)Scr->ViewPort.ColorMap->ColorTable)[m-i-1];
+                CMap[i+4][0] = (c & 0xF00) >> 8;
+                CMap[i+4][1] = (c & 0x0F0) >> 4;
+                CMap[i+4][2] =  c & 0x00F;
+            }
+            for( i = 0; i < 4; i++ ) {
+                r = DefaultPalette[3*i  ] >> 4;
+                g = DefaultPalette[3*i+1] >> 4;
+                b = DefaultPalette[3*i+2] >> 4;
+                SetRGB4( &Scr->ViewPort, i+m-4, r, g, b );
+            }
         }
         for( i = 0; i < 4; i++ ) {
             r = DefaultPalette[3*i  ] >> 4;
             g = DefaultPalette[3*i+1] >> 4;
             b = DefaultPalette[3*i+2] >> 4;
-            SetRGB4( &Scr->ViewPort, i+m-4, r, g, b );
+            SetRGB4( &Scr->ViewPort, i, r, g, b );
         }
     }
-    for( i = 0; i < 4; i++ ) {
-        r = DefaultPalette[3*i  ] >> 4;
-        g = DefaultPalette[3*i+1] >> 4;
-        b = DefaultPalette[3*i+2] >> 4;
-        SetRGB4( &Scr->ViewPort, i, r, g, b );
+    else {
+        ULONG rgb[3];
+        for( i = 0; i < 4; i++ ) {
+            GetRGB32(Scr->ViewPort.ColorMap, i, 1, rgb);
+            CMap[i][0] = (rgb[0] >> 24) & 0xFF;
+            CMap[i][1] = (rgb[1] >> 24) & 0xFF;
+            CMap[i][2] = (rgb[2] >> 24) & 0xFF;
+        }
+        if( Scr->BitMap.Depth > 2 ) {
+            if( Scr->ViewPort.Modes & HAM ) {
+                m = 16;
+            }
+            else {
+                m = 1 << Scr->BitMap.Depth;
+            }
+            for( i = 0; i < 4; i++ ) {
+                GetRGB32(Scr->ViewPort.ColorMap, m-i-1, 1, rgb);
+                CMap[i+4][0] = (rgb[0] >> 24) & 0xFF;
+                CMap[i+4][1] = (rgb[1] >> 24) & 0xFF;
+                CMap[i+4][2] = (rgb[2] >> 24) & 0xFF;
+            }
+            for( i = 0; i < 4; i++ ) {
+                r = DefaultPalette[3*i  ] * 0x01010101UL;
+                g = DefaultPalette[3*i+1] * 0x01010101UL;
+                b = DefaultPalette[3*i+2] * 0x01010101UL;
+                SetRGB32( &Scr->ViewPort, i+m-4, r, g, b );
+            }
+        }
+        for( i = 0; i < 4; i++ ) {
+            r = DefaultPalette[3*i  ] * 0x01010101UL;
+            g = DefaultPalette[3*i+1] * 0x01010101UL;
+            b = DefaultPalette[3*i+2] * 0x01010101UL;
+            SetRGB32( &Scr->ViewPort, i, r, g, b );
+        }
     }
 }
 
@@ -861,25 +899,51 @@ void RestorePalette( void )
 {
     int
         i, m;
+    uint32_t
+        r, g, b;
 
     if( !Scr )  return;
 
     if( !SaveCount )    return;
     if( --SaveCount )   return;
 
-    for( i = 0; i < 4; i++ ) {
-        SetRGB4( &Scr->ViewPort, i, CMap[i][0], CMap[i][1], CMap[i][2] );
-    }
-    if( Scr->BitMap.Depth > 2 ) {
-        if( Scr->ViewPort.Modes & HAM ) {
-            m = 16;
-        }
-        else {
-            m = 1 << Scr->BitMap.Depth;
-        }
+    if( SysVers < VERSION_3_0 ) {
         for( i = 0; i < 4; i++ ) {
-            SetRGB4( &Scr->ViewPort, m-i-1,
-                        CMap[i+4][0], CMap[i+4][1], CMap[i+4][2] );
+            SetRGB4( &Scr->ViewPort, i, CMap[i][0], CMap[i][1], CMap[i][2] );
+        }
+        if( Scr->BitMap.Depth > 2 ) {
+            if( Scr->ViewPort.Modes & HAM ) {
+                m = 16;
+            }
+            else {
+                m = 1 << Scr->BitMap.Depth;
+            }
+            for( i = 0; i < 4; i++ ) {
+                SetRGB4( &Scr->ViewPort, m-i-1,
+                            CMap[i+4][0], CMap[i+4][1], CMap[i+4][2] );
+            }
+        }
+    }
+    else {
+        for( i = 0; i < 4; i++ ) {
+            r = CMap[i][0] * 0x01010101L;
+            g = CMap[i][1] * 0x01010101L;
+            b = CMap[i][2] * 0x01010101L;
+            SetRGB32( &Scr->ViewPort, i, r, g, b );
+        }
+        if( Scr->BitMap.Depth > 2 ) {
+            if( Scr->ViewPort.Modes & HAM ) {
+                m = 16;
+            }
+            else {
+                m = 1 << Scr->BitMap.Depth;
+            }
+            for( i = 0; i < 4; i++ ) {
+                r = CMap[i+4][0] * 0x01010101L;
+                g = CMap[i+4][1] * 0x01010101L;
+                b = CMap[i+4][2] * 0x01010101L;
+                SetRGB32( &Scr->ViewPort, m-i-1, r, g, b );
+            }
         }
     }
 }
