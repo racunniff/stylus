@@ -187,6 +187,7 @@ int GetResolution( void )
             ScreenWidth = smr->sm_DisplayWidth;
             ScreenHeight = smr->sm_DisplayHeight;
             GrayDepth = smr->sm_DisplayDepth;
+if( GrayDepth > 8 ) GrayDepth = 8; // HACK!
             ScreenOScan = smr->sm_OverscanType;
             DoAutoScroll = smr->sm_AutoScroll;
         }
