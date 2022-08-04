@@ -290,6 +290,7 @@ static int OpenUp( void )
         if( CyberGfxBase ) {
             CgfxMode = IsCyberModeID( ScreenMode );
         }
+        P96Depth = 0;
         if( P96Base ) {
             P96Mode = p96GetModeIDAttr( ScrMode, P96IDA_ISP96 );
             if( P96Mode ) {
@@ -607,7 +608,37 @@ static int GetCmap(     Image *Img,
 }
 
 
-/**************************** Showers ****************************************/
+/**************************** Showers ****************************************
+ * ("Show" prefix assumed)
+ *
+ * AGA Color:
+ * 1       2       3       4       5       6       7       8       HAM6    HAM8
+ *                 RGB3    RGB4    RGB5    RGB6    RGB7    RGGB8   HAM6    HAM8
+ *                 RGB3D   RGB4D   RGB5D   RGB6D   RGB7D   RGB8D   HAM6D   HAM8D
+ *
+ * AGA Grey:
+ * 1       2       3       4       5       6       7       8
+ * Mono1   Mono2   Mono3   Mono4   Mono5   Mono6   Mono7   Mono8D
+ * Mono1D  Mono2D  Mono3D  Mono4D  Mono5D  Mono6D  Mono7D  Mono8D
+ *
+ * AGA CI:
+ * Cmap
+ *
+ * P96 Color: (ShowP96 prefix assumed)
+ * 8       16      32
+ * rgb2x   rgb     rgb
+ * rgb2x_d ?       rgb
+ *
+ * P96 Grey: (ShowP96 prefix assumed)
+ * 8       16      32
+ * mono    rgb2i   rgb2i
+ * mono    ?       rgb2i
+ *
+ * P96 CI:
+ * 8       16      32
+ * idx     x2rgb   x2rgb
+ * idx     ?       x2rgb
+ */
 
 static int ShowCmap(    unsigned char *Red,
                         unsigned char *Green,
@@ -1213,10 +1244,10 @@ static int ShowP96rgb( unsigned char *Red,
 }
 
 /* Picasso96 - greyscale on truecolor display */
-static int ShowP96_rgb2grey_tc( unsigned char *Red,
-                               unsigned char *Green,
-                               unsigned char *Blue,
-                               int w, int y, int mag   )
+static int ShowP96rgb2i( unsigned char *Red,
+                         unsigned char *Green,
+                         unsigned char *Blue,
+                         int w, int y, int mag   )
 {
     struct TrueColorInfo
         tci;
@@ -1236,17 +1267,10 @@ static int ShowP96_rgb2grey_tc( unsigned char *Red,
     }
 }
 
-static int ShowP96cvtRGB( unsigned char *Red,
-                          unsigned char *Green,
-                          unsigned char *Blue,
-                          int w, int y, int mag   )
-{
-}
-
-static int ShowP96_rgb2idx( unsigned char *Red,
-                            unsigned char *Green,
-                            unsigned char *Blue,
-                            int w, int y, int mag   )
+static int ShowP96rgb2x( unsigned char *Red,
+                         unsigned char *Green,
+                         unsigned char *Blue,
+                         int w, int y, int mag   )
 {
     short
         i, j, r, g, b;
@@ -1272,10 +1296,10 @@ static int ShowP96_rgb2idx( unsigned char *Red,
     return 1;
 }
 
-static int ShowP96_rgb2idx_d( unsigned char *Red,
-                              unsigned char *Green,
-                              unsigned char *Blue,
-                              int w, int y, int mag   )
+static int ShowP96rgb2x_d( unsigned char *Red,
+                           unsigned char *Green,
+                           unsigned char *Blue,
+                           int w, int y, int mag   )
 {
     short
         i, j, r, g, b;
@@ -1320,6 +1344,60 @@ static int ShowP96idx( unsigned char *Red,
         OutLine[i] = IndexMap[Red[i]];
     }
     ri.Memory = (APTR) OutLine;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+    for (i = y, y += mag; i < y; i++) {
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+static int ShowP96x2rgb( unsigned char *Red,
+                         unsigned char *Green,
+                         unsigned char *Blue,
+                         int w, int y, int mag   )
+{
+    struct TrueColorInfo
+        tci;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i, x, r, g, b;
+
+    tci.PixelDistance = 1;
+    tci.BytesPerRow = w;
+    tci.RedData = Red;
+    tci.GreenData = Green;
+    tci.BlueData = Blue;
+
+    for (i = 0; i < w; i++) {
+        x = Red[i];
+        r = ColorMap[3*x  ];
+        g = ColorMap[3*x+1];
+        b = ColorMap[3*x+2];
+        Red[i] = r;
+        Green[i] = g;
+        Blue[i] = b;
+    }
+
+    for (i = y, y += mag; i < y; i++) {
+        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+static int ShowP96mono( unsigned char *Red,
+                        unsigned char *Green,
+                        unsigned char *Blue,
+                        int w, int y, int mag   )
+{
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    ri.Memory = (APTR) Red;
     ri.BytesPerRow = w;
     ri.pad = 0;
     ri.RGBFormat = RGBFB_CLUT;
@@ -1750,7 +1828,7 @@ void GetHAMFill( int r, int g, int b, unsigned short *Pat )
             }
         }
     }
- 
+
     COOKPAT( Pat );
 }
 
@@ -2047,10 +2125,10 @@ static void SetShow( int Command )
         if( P96Mode ) {
             if( P96Depth == 8 ) {
                 if( DoDither ) {
-                    ShowColors = ShowP96_rgb2idx_d;
+                    ShowColors = ShowP96rgb2x_d;
                 }
                 else {
-                    ShowColors = ShowP96_rgb2idx;
+                    ShowColors = ShowP96rgb2x;
                 }
             }
             else {
@@ -2093,10 +2171,10 @@ static void SetShow( int Command )
     case CMD_SHOWGREY :
         if( P96Mode ) {
             if( P96Depth == 8 ) {
-                ShowColors = ShowP96idx;
+                ShowColors = ShowP96mono;
             }
             else {
-                ShowColors = ShowP96_rgb2grey_tc;
+                ShowColors = ShowP96rgb2i;
             }
         }
         else if( CgfxMode ) {
@@ -2132,7 +2210,7 @@ static void SetShow( int Command )
                 ShowColors = ShowP96idx;
             }
             else {
-                ShowColors = ShowP96cvtRGB;
+                ShowColors = ShowP96x2rgb;
             }
         }
         else if( CgfxMode ) {
@@ -2355,7 +2433,10 @@ int InitBrowse( Image *Img, int Command )
         IndexMap[i] = i;
     }
 
-    if( !HamMode && (NumColors <= ((1 << GrayDepth)-4)) ) {
+    if( P96Depth > 8 ) {
+        /* No remapping */
+    }
+    else if( !HamMode && (NumColors <= ((1 << GrayDepth)-4)) ) {
         /* Simply shift all the colors up by 4 */
         for( i = NumColors + 3; i > 3; i-- ) {
             ColorMap[3*i  ] = ColorMap[3*i-12];
