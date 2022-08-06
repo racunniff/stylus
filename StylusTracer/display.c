@@ -55,6 +55,8 @@ static unsigned char
     *NextBlue,
     *OutLine,           /* Final output pixels */
     GMap[256];
+static uint32_t
+    *OutARGB;           /* ARGB final output pixels for RTG */
 
 static short
     *ErrRed,            /* Error buffer : Red */
@@ -251,6 +253,7 @@ static int OpenUp( void )
             if( OutRed ) nfree( OutRed );
             if( OutGreen ) nfree( OutGreen );
             if( OutBlue ) nfree( OutBlue );
+            if( OutARGB ) nfree( OutARGB );
             if( NextRed ) nfree( NextRed );
             if( NextGreen ) nfree( NextGreen );
             if( NextBlue ) nfree( NextBlue );
@@ -267,6 +270,7 @@ static int OpenUp( void )
             NextGreen = (unsigned char *) nalloc( OutWidth );
             NextBlue = (unsigned char *) nalloc( OutWidth );
             OutLine = (unsigned char *) nalloc( OutWidth );
+            OutARGB = (uint32_t *) nalloc( OutWidth*sizeof(uint32_t) );
             ErrRed = (short *) nalloc( OutWidth*sizeof(short) );
             ErrGreen = (short *) nalloc( OutWidth*sizeof(short) );
             ErrBlue = (short *) nalloc( OutWidth*sizeof(short) );
@@ -1798,21 +1802,23 @@ static int ShowCGFXrgb( unsigned char *Red,
                        unsigned char *Blue,
                        int w, int y, int mag   )
 {
-    struct TrueColorInfo
-        tci;
     struct RastPort
         *rp = Win->RPort;
     int
         i;
+    uint32_t
+        pix;
 
-    tci.PixelDistance = 1;
-    tci.BytesPerRow = w;
-    tci.RedData = Red;
-    tci.GreenData = Green;
-    tci.BlueData = Blue;
+    for (i = 0; i < w; i++) {
+        pix  = Red[i] << 16;
+        pix |= Green[i] << 8;
+        pix |= Blue[i];
+        OutARGB[i] = pix;
+    }
 
     for (i = y, y += mag; i < y; i++) {
-        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+        WritePixelArray( OutARGB, 0, 0, w*sizeof(uint32_t),
+                rp, DisplayLeft, DisplayTop+i, w, 1, RECTFMT_ARGB);
     }
 }
 
@@ -1822,21 +1828,23 @@ static int ShowCGFXrgb2i( unsigned char *Red,
                          unsigned char *Blue,
                          int w, int y, int mag   )
 {
-    struct TrueColorInfo
-        tci;
     struct RastPort
         *rp = Win->RPort;
     int
         i;
+    uint32_t
+        pix;
 
-    tci.PixelDistance = 1;
-    tci.BytesPerRow = w;
-    tci.RedData = Red;
-    tci.GreenData = Red;
-    tci.BlueData = Red;
+    for (i = 0; i < w; i++) {
+        pix  = Red[i] << 16;
+        pix |= Red[i] << 8;
+        pix |= Red[i];
+        OutARGB[i] = pix;
+    }
 
     for (i = y, y += mag; i < y; i++) {
-        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+        WritePixelArray( OutARGB, 0, 0, w*sizeof(uint32_t),
+                rp, DisplayLeft, DisplayTop+i, w, 1, RECTFMT_ARGB);
     }
 }
 
@@ -1847,15 +1855,8 @@ static int ShowCGFXrgb2x( unsigned char *Red,
 {
     short
         i, j, r, g, b;
-    struct RenderInfo
-        ri;
     struct RastPort
         *rp = Win->RPort;
-
-    ri.Memory = (APTR) OutLine;
-    ri.BytesPerRow = w;
-    ri.pad = 0;
-    ri.RGBFormat = RGBFB_CLUT;
 
     for( i = y, y += mag; i < y; i++ ) {
         for( j = 0; j < w; j++ ) {
@@ -1864,7 +1865,8 @@ static int ShowCGFXrgb2x( unsigned char *Red,
             b = Blue[j];
             OutLine[j] = IndexMap[36*(r/43) + 6*(g/43) + (b/43)];
         }
-        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+        WritePixelArray( OutLine, 0, 0, w,
+                rp, DisplayLeft, DisplayTop+i, w, 1, RECTFMT_LUT8);
     }
     return 1;
 }
@@ -1876,15 +1878,8 @@ static int ShowCGFXrgb2x_d( unsigned char *Red,
 {
     short
         i, j, r, g, b;
-    struct RenderInfo
-        ri;
     struct RastPort
         *rp = Win->RPort;
-
-    ri.Memory = (APTR) OutLine;
-    ri.BytesPerRow = w;
-    ri.pad = 0;
-    ri.RGBFormat = RGBFB_CLUT;
 
     for( i = y, y += mag; i < y; i++ ) {
         for( j = 0; j < w; j++ ) {
@@ -1896,7 +1891,8 @@ static int ShowCGFXrgb2x_d( unsigned char *Red,
             b = DITHER6(b,i,j);
             OutLine[j] = IndexMap[36*r + 6*g + b];
         }
-        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+        WritePixelArray( OutLine, 0, 0, w,
+                rp, DisplayLeft, DisplayTop+i, w, 1, RECTFMT_LUT8);
     }
     return 1;
 }
@@ -1906,8 +1902,6 @@ static int ShowCGFXidx( unsigned char *Red,
                        unsigned char *Blue,
                        int w, int y, int mag   )
 {
-    struct RenderInfo
-        ri;
     struct RastPort
         *rp = Win->RPort;
     int
@@ -1916,12 +1910,9 @@ static int ShowCGFXidx( unsigned char *Red,
     for( i = 0; i < w; i++ ) {
         OutLine[i] = IndexMap[Red[i]];
     }
-    ri.Memory = (APTR) OutLine;
-    ri.BytesPerRow = w;
-    ri.pad = 0;
-    ri.RGBFormat = RGBFB_CLUT;
     for (i = y, y += mag; i < y; i++) {
-        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+        WritePixelArray( OutLine, 0, 0, w,
+                rp, DisplayLeft, DisplayTop+i, w, 1, RECTFMT_LUT8);
     }
 }
 
@@ -1930,31 +1921,25 @@ static int ShowCGFXx2rgb( unsigned char *Red,
                          unsigned char *Blue,
                          int w, int y, int mag   )
 {
-    struct TrueColorInfo
-        tci;
     struct RastPort
         *rp = Win->RPort;
     int
         i, x, r, g, b;
-
-    tci.PixelDistance = 1;
-    tci.BytesPerRow = w;
-    tci.RedData = Red;
-    tci.GreenData = Green;
-    tci.BlueData = Blue;
+    uint32_t
+        pix;
 
     for (i = 0; i < w; i++) {
         x = Red[i];
         r = ColorMap[3*x  ];
         g = ColorMap[3*x+1];
         b = ColorMap[3*x+2];
-        Red[i] = r;
-        Green[i] = g;
-        Blue[i] = b;
+        pix = (r << 16) | (g << 8) | b;
+        OutARGB[i] = pix;
     }
 
     for (i = y, y += mag; i < y; i++) {
-        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+        WritePixelArray( OutARGB, 0, 0, w*sizeof(uint32_t),
+                rp, DisplayLeft, DisplayTop+i, w, 1, RECTFMT_ARGB);
     }
 }
 
@@ -1963,19 +1948,14 @@ static int ShowCGFXmono( unsigned char *Red,
                         unsigned char *Blue,
                         int w, int y, int mag   )
 {
-    struct RenderInfo
-        ri;
     struct RastPort
         *rp = Win->RPort;
     int
         i;
 
-    ri.Memory = (APTR) Red;
-    ri.BytesPerRow = w;
-    ri.pad = 0;
-    ri.RGBFormat = RGBFB_CLUT;
     for (i = y, y += mag; i < y; i++) {
-        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+        WritePixelArray( Red, 0, 0, w,
+                rp, DisplayLeft, DisplayTop+i, w, 1, RECTFMT_LUT8);
     }
 }
 
