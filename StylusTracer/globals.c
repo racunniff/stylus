@@ -112,8 +112,7 @@ int
     DoDither = 1,
     GrayDepth = 5,
     HamMode = 0,
-    CgfxMode = 0,
-    P96Mode = 0,
+    RtgMode = RTG_MODE_AGA,
     XMag = 1, YMag = 1,
     DisplayLeft, DisplayTop,
     DisplayWidth, DisplayHeight;

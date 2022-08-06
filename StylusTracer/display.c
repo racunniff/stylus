@@ -288,12 +288,14 @@ static int OpenUp( void )
         if( !Scr )      return 0;
 
         if( CyberGfxBase ) {
-            CgfxMode = IsCyberModeID( ScreenMode );
+            if( IsCyberModeID( ScreenMode ) ) {
+                RtgMode = RTG_MODE_CGFX;
+            }
         }
         RtgDepth = 0;
         if( P96Base ) {
-            P96Mode = p96GetModeIDAttr( ScrMode, P96IDA_ISP96 );
-            if( P96Mode ) {
+            if( p96GetModeIDAttr( ScrMode, P96IDA_ISP96 ) ) {
+                RtgMode = RTG_MODE_P96;
                 RtgDepth = p96GetModeIDAttr( ScrMode, P96IDA_DEPTH );
             }
         }
@@ -340,7 +342,7 @@ static int OpenUp( void )
         DisplayHeight = ScreenHeight - DisplayTop;
         DrawIcons();
 
-        if( !(P96Mode || CgfxMode) ) {
+        if( RtgMode == RTG_MODE_AGA ) {
             /* Allocate temp rastport for WriteScanLine */
             InitBitMap( &TempBM, Depth, ScreenWidth, 1 );
             InitRastPort( &TempRP );
@@ -2122,7 +2124,7 @@ static void SetShow( int Command )
 {
     switch( Command ) {
     case CMD_SHOWCOLOR :
-        if( P96Mode ) {
+        if( RtgMode == RTG_MODE_P96 ) {
             if( RtgDepth == 8 ) {
                 if( DoDither ) {
                     ShowColors = ShowP96rgb2x_d;
@@ -2135,7 +2137,7 @@ static void SetShow( int Command )
                 ShowColors = ShowP96rgb;
             }
         }
-        else if( CgfxMode ) {
+        else if( RtgMode == RTG_MODE_CGFX ) {
         }
         else if( HamMode ) {
             if( DoDither ) {
@@ -2169,7 +2171,7 @@ static void SetShow( int Command )
         }
         break;
     case CMD_SHOWGREY :
-        if( P96Mode ) {
+        if( RtgMode == RTG_MODE_P96 ) {
             if( RtgDepth == 8 ) {
                 ShowColors = ShowP96mono;
             }
@@ -2177,7 +2179,7 @@ static void SetShow( int Command )
                 ShowColors = ShowP96rgb2i;
             }
         }
-        else if( CgfxMode ) {
+        else if( RtgMode == RTG_MODE_CGFX ) {
         }
         else if( DoDither ) {
             switch( GrayDepth ) {
@@ -2205,7 +2207,7 @@ static void SetShow( int Command )
         }
         break;
     default :
-        if( P96Mode ) {
+        if( RtgMode == RTG_MODE_P96 ) {
             if( RtgDepth == 8 ) {
                 ShowColors = ShowP96idx;
             }
@@ -2213,7 +2215,7 @@ static void SetShow( int Command )
                 ShowColors = ShowP96x2rgb;
             }
         }
-        else if( CgfxMode ) {
+        else if( RtgMode == RTG_MODE_CGFX ) {
         }
         else {
             ShowColors = ShowCmap;

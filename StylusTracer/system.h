@@ -84,11 +84,15 @@ extern int
     DoDither,                           /* True if dithering */
     GrayDepth,                          /* Desired screen depth */
     HamMode,                            /* True if HAM screen */
-    CgfxMode,                           /* True if running on a CyberGfx screen */
-    P96Mode,                            /* True if running on a Picasso96 screen */
+    RtgMode,                            /* True if running on an RTG screen */
     XMag, YMag,                         /* Icon scaling factors */
     DisplayLeft, DisplayTop,            /* Start of image display */
     DisplayWidth, DisplayHeight;        /* Size of image display */
+
+/* Possible RTG modes */
+#define RTG_MODE_AGA    0               /* Default AGA mode */
+#define RTG_MODE_P96    1               /* Picasso96 */
+#define RTG_MODE_CGFX   2               /* CyberGraphics */
 
 /* Icon sizes */
 #define ICON_W  12
