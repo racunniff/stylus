@@ -26,6 +26,7 @@
 #include <intuition/intuition.h>
 #include <graphics/gfxmacros.h>
 #include <graphics/displayinfo.h>
+#include <cybergraphx/cybergraphics.h>
 #include <proto/Picasso96.h>
 #include "all_protos.h"
 #include <rexx/storage.h>

@@ -287,13 +287,14 @@ static int OpenUp( void )
                                 TAG_END );
         if( !Scr )      return 0;
 
+        RtgDepth = 0;
         if( CyberGfxBase ) {
             if( IsCyberModeID( ScreenMode ) ) {
                 RtgMode = RTG_MODE_CGFX;
+                RtgDepth = GetCyberIDAttr( CYBRIDATTR_DEPTH, ScrMode );
             }
         }
-        RtgDepth = 0;
-        if( P96Base ) {
+        else if( P96Base ) {
             if( p96GetModeIDAttr( ScrMode, P96IDA_ISP96 ) ) {
                 RtgMode = RTG_MODE_P96;
                 RtgDepth = p96GetModeIDAttr( ScrMode, P96IDA_DEPTH );
@@ -626,22 +627,25 @@ static int GetCmap(     Image *Img,
  * AGA CI:
  * Cmap
  *
- * P96 Color: (ShowP96 prefix assumed)
+ * ("ShowP96" or "ShowCGFX" prefix assumed)
+ *
+ * RTG Color:
  * 8       16      32
  * rgb2x   rgb     rgb
  * rgb2x_d ?       rgb
  *
- * P96 Grey: (ShowP96 prefix assumed)
+ * RTG Grey:
  * 8       16      32
  * mono    rgb2i   rgb2i
  * mono    ?       rgb2i
  *
- * P96 CI:
+ * RTG CI:
  * 8       16      32
  * idx     x2rgb   x2rgb
  * idx     ?       x2rgb
  */
 
+/******************************** AGA showers [ *******************************/
 static int ShowCmap(    unsigned char *Red,
                         unsigned char *Green,
                         unsigned char *Blue,
@@ -1221,192 +1225,6 @@ static int ShowRGB8D(   unsigned char *Red,
 }
 
 
-/* Picasso96 - color image on truecolor display */
-static int ShowP96rgb( unsigned char *Red,
-                       unsigned char *Green,
-                       unsigned char *Blue,
-                       int w, int y, int mag   )
-{
-    struct TrueColorInfo
-        tci;
-    struct RastPort
-        *rp = Win->RPort;
-    int
-        i;
-
-    tci.PixelDistance = 1;
-    tci.BytesPerRow = w;
-    tci.RedData = Red;
-    tci.GreenData = Green;
-    tci.BlueData = Blue;
-
-    for (i = y, y += mag; i < y; i++) {
-        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
-    }
-}
-
-/* Picasso96 - greyscale on truecolor display */
-static int ShowP96rgb2i( unsigned char *Red,
-                         unsigned char *Green,
-                         unsigned char *Blue,
-                         int w, int y, int mag   )
-{
-    struct TrueColorInfo
-        tci;
-    struct RastPort
-        *rp = Win->RPort;
-    int
-        i;
-
-    tci.PixelDistance = 1;
-    tci.BytesPerRow = w;
-    tci.RedData = Red;
-    tci.GreenData = Red;
-    tci.BlueData = Red;
-
-    for (i = y, y += mag; i < y; i++) {
-        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
-    }
-}
-
-static int ShowP96rgb2x( unsigned char *Red,
-                         unsigned char *Green,
-                         unsigned char *Blue,
-                         int w, int y, int mag   )
-{
-    short
-        i, j, r, g, b;
-    struct RenderInfo
-        ri;
-    struct RastPort
-        *rp = Win->RPort;
-
-    ri.Memory = (APTR) OutLine;
-    ri.BytesPerRow = w;
-    ri.pad = 0;
-    ri.RGBFormat = RGBFB_CLUT;
-
-    for( i = y, y += mag; i < y; i++ ) {
-        for( j = 0; j < w; j++ ) {
-            r = Red[j];
-            g = Green[j];
-            b = Blue[j];
-            OutLine[j] = IndexMap[36*(r/43) + 6*(g/43) + (b/43)];
-        }
-        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
-    }
-    return 1;
-}
-
-static int ShowP96rgb2x_d( unsigned char *Red,
-                           unsigned char *Green,
-                           unsigned char *Blue,
-                           int w, int y, int mag   )
-{
-    short
-        i, j, r, g, b;
-    struct RenderInfo
-        ri;
-    struct RastPort
-        *rp = Win->RPort;
-
-    ri.Memory = (APTR) OutLine;
-    ri.BytesPerRow = w;
-    ri.pad = 0;
-    ri.RGBFormat = RGBFB_CLUT;
-
-    for( i = y, y += mag; i < y; i++ ) {
-        for( j = 0; j < w; j++ ) {
-            r = Red[j];
-            g = Green[j];
-            b = Blue[j];
-            r = DITHER6(r,i,j);
-            g = DITHER6(g,i,j);
-            b = DITHER6(b,i,j);
-            OutLine[j] = IndexMap[36*r + 6*g + b];
-        }
-        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
-    }
-    return 1;
-}
-
-static int ShowP96idx( unsigned char *Red,
-                       unsigned char *Green,
-                       unsigned char *Blue,
-                       int w, int y, int mag   )
-{
-    struct RenderInfo
-        ri;
-    struct RastPort
-        *rp = Win->RPort;
-    int
-        i;
-
-    for( i = 0; i < w; i++ ) {
-        OutLine[i] = IndexMap[Red[i]];
-    }
-    ri.Memory = (APTR) OutLine;
-    ri.BytesPerRow = w;
-    ri.pad = 0;
-    ri.RGBFormat = RGBFB_CLUT;
-    for (i = y, y += mag; i < y; i++) {
-        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
-    }
-}
-
-static int ShowP96x2rgb( unsigned char *Red,
-                         unsigned char *Green,
-                         unsigned char *Blue,
-                         int w, int y, int mag   )
-{
-    struct TrueColorInfo
-        tci;
-    struct RastPort
-        *rp = Win->RPort;
-    int
-        i, x, r, g, b;
-
-    tci.PixelDistance = 1;
-    tci.BytesPerRow = w;
-    tci.RedData = Red;
-    tci.GreenData = Green;
-    tci.BlueData = Blue;
-
-    for (i = 0; i < w; i++) {
-        x = Red[i];
-        r = ColorMap[3*x  ];
-        g = ColorMap[3*x+1];
-        b = ColorMap[3*x+2];
-        Red[i] = r;
-        Green[i] = g;
-        Blue[i] = b;
-    }
-
-    for (i = y, y += mag; i < y; i++) {
-        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
-    }
-}
-
-static int ShowP96mono( unsigned char *Red,
-                        unsigned char *Green,
-                        unsigned char *Blue,
-                        int w, int y, int mag   )
-{
-    struct RenderInfo
-        ri;
-    struct RastPort
-        *rp = Win->RPort;
-    int
-        i;
-
-    ri.Memory = (APTR) Red;
-    ri.BytesPerRow = w;
-    ri.pad = 0;
-    ri.RGBFormat = RGBFB_CLUT;
-    for (i = y, y += mag; i < y; i++) {
-        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
-    }
-}
 
 static int ShowHAM6(    unsigned char *Red,
                         unsigned char *Green,
@@ -1781,6 +1599,387 @@ static int ShowHAM8D(   unsigned char *Red,
     return 1;
 }
 
+/* ] */
+
+/*********************** P96 showers [ *****************************/
+/* Picasso96 - color image on truecolor display */
+static int ShowP96rgb( unsigned char *Red,
+                       unsigned char *Green,
+                       unsigned char *Blue,
+                       int w, int y, int mag   )
+{
+    struct TrueColorInfo
+        tci;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    tci.PixelDistance = 1;
+    tci.BytesPerRow = w;
+    tci.RedData = Red;
+    tci.GreenData = Green;
+    tci.BlueData = Blue;
+
+    for (i = y, y += mag; i < y; i++) {
+        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+/* Picasso96 - greyscale on truecolor display */
+static int ShowP96rgb2i( unsigned char *Red,
+                         unsigned char *Green,
+                         unsigned char *Blue,
+                         int w, int y, int mag   )
+{
+    struct TrueColorInfo
+        tci;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    tci.PixelDistance = 1;
+    tci.BytesPerRow = w;
+    tci.RedData = Red;
+    tci.GreenData = Red;
+    tci.BlueData = Red;
+
+    for (i = y, y += mag; i < y; i++) {
+        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+static int ShowP96rgb2x( unsigned char *Red,
+                         unsigned char *Green,
+                         unsigned char *Blue,
+                         int w, int y, int mag   )
+{
+    short
+        i, j, r, g, b;
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+
+    ri.Memory = (APTR) OutLine;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+
+    for( i = y, y += mag; i < y; i++ ) {
+        for( j = 0; j < w; j++ ) {
+            r = Red[j];
+            g = Green[j];
+            b = Blue[j];
+            OutLine[j] = IndexMap[36*(r/43) + 6*(g/43) + (b/43)];
+        }
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+    return 1;
+}
+
+static int ShowP96rgb2x_d( unsigned char *Red,
+                           unsigned char *Green,
+                           unsigned char *Blue,
+                           int w, int y, int mag   )
+{
+    short
+        i, j, r, g, b;
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+
+    ri.Memory = (APTR) OutLine;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+
+    for( i = y, y += mag; i < y; i++ ) {
+        for( j = 0; j < w; j++ ) {
+            r = Red[j];
+            g = Green[j];
+            b = Blue[j];
+            r = DITHER6(r,i,j);
+            g = DITHER6(g,i,j);
+            b = DITHER6(b,i,j);
+            OutLine[j] = IndexMap[36*r + 6*g + b];
+        }
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+    return 1;
+}
+
+static int ShowP96idx( unsigned char *Red,
+                       unsigned char *Green,
+                       unsigned char *Blue,
+                       int w, int y, int mag   )
+{
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    for( i = 0; i < w; i++ ) {
+        OutLine[i] = IndexMap[Red[i]];
+    }
+    ri.Memory = (APTR) OutLine;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+    for (i = y, y += mag; i < y; i++) {
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+static int ShowP96x2rgb( unsigned char *Red,
+                         unsigned char *Green,
+                         unsigned char *Blue,
+                         int w, int y, int mag   )
+{
+    struct TrueColorInfo
+        tci;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i, x, r, g, b;
+
+    tci.PixelDistance = 1;
+    tci.BytesPerRow = w;
+    tci.RedData = Red;
+    tci.GreenData = Green;
+    tci.BlueData = Blue;
+
+    for (i = 0; i < w; i++) {
+        x = Red[i];
+        r = ColorMap[3*x  ];
+        g = ColorMap[3*x+1];
+        b = ColorMap[3*x+2];
+        Red[i] = r;
+        Green[i] = g;
+        Blue[i] = b;
+    }
+
+    for (i = y, y += mag; i < y; i++) {
+        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+static int ShowP96mono( unsigned char *Red,
+                        unsigned char *Green,
+                        unsigned char *Blue,
+                        int w, int y, int mag   )
+{
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    ri.Memory = (APTR) Red;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+    for (i = y, y += mag; i < y; i++) {
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+/* ] */
+
+/*********************** CGFX showers [ *****************************/
+/* CGFX - color image on truecolor display */
+static int ShowCGFXrgb( unsigned char *Red,
+                       unsigned char *Green,
+                       unsigned char *Blue,
+                       int w, int y, int mag   )
+{
+    struct TrueColorInfo
+        tci;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    tci.PixelDistance = 1;
+    tci.BytesPerRow = w;
+    tci.RedData = Red;
+    tci.GreenData = Green;
+    tci.BlueData = Blue;
+
+    for (i = y, y += mag; i < y; i++) {
+        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+/* CGFX - greyscale on truecolor display */
+static int ShowCGFXrgb2i( unsigned char *Red,
+                         unsigned char *Green,
+                         unsigned char *Blue,
+                         int w, int y, int mag   )
+{
+    struct TrueColorInfo
+        tci;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    tci.PixelDistance = 1;
+    tci.BytesPerRow = w;
+    tci.RedData = Red;
+    tci.GreenData = Red;
+    tci.BlueData = Red;
+
+    for (i = y, y += mag; i < y; i++) {
+        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+static int ShowCGFXrgb2x( unsigned char *Red,
+                         unsigned char *Green,
+                         unsigned char *Blue,
+                         int w, int y, int mag   )
+{
+    short
+        i, j, r, g, b;
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+
+    ri.Memory = (APTR) OutLine;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+
+    for( i = y, y += mag; i < y; i++ ) {
+        for( j = 0; j < w; j++ ) {
+            r = Red[j];
+            g = Green[j];
+            b = Blue[j];
+            OutLine[j] = IndexMap[36*(r/43) + 6*(g/43) + (b/43)];
+        }
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+    return 1;
+}
+
+static int ShowCGFXrgb2x_d( unsigned char *Red,
+                           unsigned char *Green,
+                           unsigned char *Blue,
+                           int w, int y, int mag   )
+{
+    short
+        i, j, r, g, b;
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+
+    ri.Memory = (APTR) OutLine;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+
+    for( i = y, y += mag; i < y; i++ ) {
+        for( j = 0; j < w; j++ ) {
+            r = Red[j];
+            g = Green[j];
+            b = Blue[j];
+            r = DITHER6(r,i,j);
+            g = DITHER6(g,i,j);
+            b = DITHER6(b,i,j);
+            OutLine[j] = IndexMap[36*r + 6*g + b];
+        }
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+    return 1;
+}
+
+static int ShowCGFXidx( unsigned char *Red,
+                       unsigned char *Green,
+                       unsigned char *Blue,
+                       int w, int y, int mag   )
+{
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    for( i = 0; i < w; i++ ) {
+        OutLine[i] = IndexMap[Red[i]];
+    }
+    ri.Memory = (APTR) OutLine;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+    for (i = y, y += mag; i < y; i++) {
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+static int ShowCGFXx2rgb( unsigned char *Red,
+                         unsigned char *Green,
+                         unsigned char *Blue,
+                         int w, int y, int mag   )
+{
+    struct TrueColorInfo
+        tci;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i, x, r, g, b;
+
+    tci.PixelDistance = 1;
+    tci.BytesPerRow = w;
+    tci.RedData = Red;
+    tci.GreenData = Green;
+    tci.BlueData = Blue;
+
+    for (i = 0; i < w; i++) {
+        x = Red[i];
+        r = ColorMap[3*x  ];
+        g = ColorMap[3*x+1];
+        b = ColorMap[3*x+2];
+        Red[i] = r;
+        Green[i] = g;
+        Blue[i] = b;
+    }
+
+    for (i = y, y += mag; i < y; i++) {
+        p96WriteTrueColorData( &tci, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+static int ShowCGFXmono( unsigned char *Red,
+                        unsigned char *Green,
+                        unsigned char *Blue,
+                        int w, int y, int mag   )
+{
+    struct RenderInfo
+        ri;
+    struct RastPort
+        *rp = Win->RPort;
+    int
+        i;
+
+    ri.Memory = (APTR) Red;
+    ri.BytesPerRow = w;
+    ri.pad = 0;
+    ri.RGBFormat = RGBFB_CLUT;
+    for (i = y, y += mag; i < y; i++) {
+        p96WritePixelArray( &ri, 0, 0, rp, DisplayLeft, DisplayTop+i, w, 1);
+    }
+}
+
+/* ] */
 
 static unsigned char
     FillIndex[8][16];
@@ -2138,6 +2337,17 @@ static void SetShow( int Command )
             }
         }
         else if( RtgMode == RTG_MODE_CGFX ) {
+            if( RtgDepth == 8 ) {
+                if( DoDither ) {
+                    ShowColors = ShowCGFXrgb2x_d;
+                }
+                else {
+                    ShowColors = ShowCGFXrgb2x;
+                }
+            }
+            else {
+                ShowColors = ShowCGFXrgb;
+            }
         }
         else if( HamMode ) {
             if( DoDither ) {
@@ -2180,6 +2390,12 @@ static void SetShow( int Command )
             }
         }
         else if( RtgMode == RTG_MODE_CGFX ) {
+            if( RtgDepth == 8 ) {
+                ShowColors = ShowCGFXmono;
+            }
+            else {
+                ShowColors = ShowCGFXrgb2i;
+            }
         }
         else if( DoDither ) {
             switch( GrayDepth ) {
@@ -2216,6 +2432,12 @@ static void SetShow( int Command )
             }
         }
         else if( RtgMode == RTG_MODE_CGFX ) {
+            if( RtgDepth == 8 ) {
+                ShowColors = ShowCGFXidx;
+            }
+            else {
+                ShowColors = ShowCGFXx2rgb;
+            }
         }
         else {
             ShowColors = ShowCmap;
