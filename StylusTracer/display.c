@@ -67,7 +67,7 @@ static unsigned long
     ScrMode;
 
 static int
-    P96Depth = 0;
+    RtgDepth = 0;
 
 static short
     ScrPens[] = {
@@ -290,11 +290,11 @@ static int OpenUp( void )
         if( CyberGfxBase ) {
             CgfxMode = IsCyberModeID( ScreenMode );
         }
-        P96Depth = 0;
+        RtgDepth = 0;
         if( P96Base ) {
             P96Mode = p96GetModeIDAttr( ScrMode, P96IDA_ISP96 );
             if( P96Mode ) {
-                P96Depth = p96GetModeIDAttr( ScrMode, P96IDA_DEPTH );
+                RtgDepth = p96GetModeIDAttr( ScrMode, P96IDA_DEPTH );
             }
         }
 
@@ -2123,7 +2123,7 @@ static void SetShow( int Command )
     switch( Command ) {
     case CMD_SHOWCOLOR :
         if( P96Mode ) {
-            if( P96Depth == 8 ) {
+            if( RtgDepth == 8 ) {
                 if( DoDither ) {
                     ShowColors = ShowP96rgb2x_d;
                 }
@@ -2170,7 +2170,7 @@ static void SetShow( int Command )
         break;
     case CMD_SHOWGREY :
         if( P96Mode ) {
-            if( P96Depth == 8 ) {
+            if( RtgDepth == 8 ) {
                 ShowColors = ShowP96mono;
             }
             else {
@@ -2206,7 +2206,7 @@ static void SetShow( int Command )
         break;
     default :
         if( P96Mode ) {
-            if( P96Depth == 8 ) {
+            if( RtgDepth == 8 ) {
                 ShowColors = ShowP96idx;
             }
             else {
@@ -2433,7 +2433,7 @@ int InitBrowse( Image *Img, int Command )
         IndexMap[i] = i;
     }
 
-    if( P96Depth > 8 ) {
+    if( RtgDepth > 8 ) {
         /* No remapping */
     }
     else if( !HamMode && (NumColors <= ((1 << GrayDepth)-4)) ) {
