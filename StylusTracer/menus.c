@@ -20,464 +20,355 @@
  * THE SOFTWARE.
  */
 #include "globals.h"
-#include <exec/types.h>
-#include <exec/memory.h>
-#include <intuition/intuition.h>
 
-#define CHAR_WIDTH      8
-#define CHAR_HEIGHT     10
-#define ITEM_WIDTH      140
+#include <intuition/gadgetclass.h>
+#include <libraries/gadtools.h>
 
-#define FG_COLOR        1
-#define BACKFILL        2
+static int
+    NumMenu,
+    NumAlloc;
+static struct NewMenu
+    *MenuList;
+static char
+    CommKeys[512];
 
-struct Menu *CreateStrip( char *Name0 )
+struct Menu *CreateStrip( void )
 {
-    struct Menu
-        *Result;
-
-    Result = (struct Menu *)AllocMem(   sizeof( struct Menu ),
-                                        MEMF_PUBLIC | MEMF_CLEAR );
-    if( !Result ) {
-        return 0;
-    }
-
-    Result->Flags = MENUENABLED;
-    Result->MenuName = Name0;
-    Result->Width = CHAR_WIDTH * (strlen(Name0) + 2);
-    Result->Height = CHAR_HEIGHT;
-    return Result;
+    MenuList[NumMenu].nm_Type = NM_END;
+    return CreateMenus( MenuList, GTMN_FrontPen, 1, TAG_END );
 }
 
 
-int AddMenu( struct Menu *Strip, char *Name )
+static void ExtendList( void )
 {
-   struct Menu
-        *Curr, *Result;
-    int
-        Col, Count;
-
-    Result = (struct Menu *)AllocMem(   sizeof( struct Menu ),
-                                        MEMF_PUBLIC | MEMF_CLEAR );
-    if( !Result ) {
-        return -1;
-    }
-
-    Result->Flags = MENUENABLED;
-    Result->MenuName = Name;
-    Result->Width = CHAR_WIDTH * (strlen(Name) + 2);
-    Result->Height = CHAR_HEIGHT;
-    for(        Col = 0, Count = 0,  Curr=Strip;
-                Curr->NextMenu;
-                Count++, Curr = Curr->NextMenu )
-    {
-        Col += Curr->Width;
-    }
-    Col += Curr->Width;
-
-    Result->LeftEdge = Col;
-    Curr->NextMenu = Result;
-
-    return Count + 1;
-}
-
-
-int AddItem( struct Menu *Strip, int Which, char *Name, int Key )
-{
-    int
-        Row;
-    struct MenuItem
-        *Curr, *Res;
-    struct IntuiText
-        *Text;
-
-    for( ; Strip && Which; Strip = Strip->NextMenu, Which-- )
-        /* NOTHING */;
-    if( !Strip ) {
-        return -1;
-    }
-
-    Text = (struct IntuiText *)AllocMem(        sizeof(struct IntuiText),
-                                                MEMF_PUBLIC | MEMF_CLEAR );
-    if( !Text ) {
-        return -1;
-    }
-
-    if( SysVers >= VERSION_3_0 ) {
-        Text->FrontPen = FG_COLOR;
-        Text->BackPen = BACKFILL;
-    }
-    else {
-        Text->FrontPen = BACKFILL;
-        Text->BackPen = FG_COLOR;
-    }
-    Text->DrawMode = JAM2;
-    Text->IText = Name;
-
-    Res = (struct MenuItem *)AllocMem(  sizeof(struct MenuItem),
-                                        MEMF_PUBLIC | MEMF_CLEAR );
-    if( !Res ) {
-        FreeMem( Text, sizeof(struct IntuiText) );
-        return -1;
-    }
-    Res->Width = ITEM_WIDTH;
-    Res->Height = CHAR_HEIGHT + 1;
-    Res->Flags = ITEMTEXT | ITEMENABLED | HIGHCOMP | (Key ? COMMSEQ : 0);
-    Res->ItemFill = (APTR)Text;
-    Res->Command = Key;
-
-    for(        Row = 0, Curr = Strip->FirstItem;
-                Curr && Curr->NextItem;
-                Row++, Curr = Curr->NextItem )
-        /* NOTHING */;
-
-    if( Curr ) {
-        Curr->NextItem = Res;
-        Row += 1;
-    }
-    else {
-        Strip->FirstItem = Res;
-    }
-
-#if 0
-    if( Row > 15 ) {
-        Res->LeftEdge = ITEM_WIDTH + 2*CHAR_HEIGHT;
-        Res->TopEdge = (Row - 15) * (CHAR_HEIGHT + 1);
-    }
-    else {
-#endif
-        Res->TopEdge = Row * (CHAR_HEIGHT + 1);
-#if 0
-    }
-#endif
-    return Row;
-}
-
-
-int AddSubItem( struct Menu *Strip, int Which, int INum, char *Name, int Key )
-{
-    int
-        Row;
-    struct MenuItem
-        *Item, *Curr, *Res;
-    struct IntuiText
-        *Text;
-
-    /* Find menu */
-    for( ; Strip && Which; Strip = Strip->NextMenu, Which-- )
-        /* NOTHING */;
-    if( !Strip ) {
-        return -1;
-    }
-
-    /* Find item */
-    for(        Row = 0, Item = Strip->FirstItem;
-                Item && (Row < INum);
-                Row++, Item = Item->NextItem )
-        /* NOTHING */;
-    if( !Item ) {
-        /* No such row */
-        return -1;
-    }
-
-    Text = (struct IntuiText *)AllocMem(        sizeof(struct IntuiText),
-                                                MEMF_PUBLIC | MEMF_CLEAR );
-    if( !Text ) {
-        return -1;
-    }
-
-    if( SysVers >= VERSION_3_0 ) {
-        Text->FrontPen = FG_COLOR;
-        Text->BackPen = BACKFILL;
-    }
-    else {
-        Text->FrontPen = BACKFILL;
-        Text->BackPen = FG_COLOR;
-    }
-    Text->DrawMode = JAM2;
-    Text->IText = Name;
-
-    Res = (struct MenuItem *)AllocMem(  sizeof(struct MenuItem),
-                                        MEMF_PUBLIC | MEMF_CLEAR );
-    if( !Res ) {
-        FreeMem( Text, sizeof(struct IntuiText) );
-        return -1;
-    }
-    Res->Width = ITEM_WIDTH;
-    Res->Height = CHAR_HEIGHT + 1;
-    Res->Flags = ITEMTEXT | ITEMENABLED | HIGHCOMP | (Key ? COMMSEQ : 0);
-    Res->ItemFill = (APTR)Text;
-    Res->Command = Key;
-
-    /* Get to the end of the list */
-    for(        Row = 0, Curr = Item->SubItem;
-                Curr && Curr->NextItem;
-                Row++, Curr = Curr->NextItem )
-        /* NOTHING */;
-    if( Curr ) {
-        Curr->NextItem = Res;
-        Row += 1;
-    }
-    else {
-        Item->SubItem = Res;
-    }
-
-    Res->LeftEdge = ITEM_WIDTH - 8*CHAR_HEIGHT;
-    Res->TopEdge = Row * (CHAR_HEIGHT + 1);
-
-    return Row;
-}
-
-
-int AddDivider( struct Menu *Strip, int Which )
-{
-    int
-        Row;
-    char
-        *Name = "----------------";
-    struct MenuItem
-        *Curr, *Res;
-    struct IntuiText
-        *Text;
-
-    for( ; Strip && Which; Strip = Strip->NextMenu, Which-- )
-        /* NOTHING */;
-    if( !Strip ) {
-        return -1;
-    }
-
-    Text = (struct IntuiText *)AllocMem(        sizeof(struct IntuiText),
-                                                MEMF_PUBLIC | MEMF_CLEAR );
-    if( !Text ) {
-        return -1;
-    }
-
-    if( SysVers >= VERSION_3_0 ) {
-        Text->FrontPen = FG_COLOR;
-        Text->BackPen = BACKFILL;
-    }
-    else {
-        Text->FrontPen = BACKFILL;
-        Text->BackPen = FG_COLOR;
-    }
-    Text->DrawMode = JAM2;
-    Text->IText = Name;
-
-    Res = (struct MenuItem *)AllocMem(  sizeof(struct MenuItem),
-                                        MEMF_PUBLIC | MEMF_CLEAR );
-    if( !Res ) {
-        FreeMem( Text, sizeof(struct IntuiText) );
-        return -1;
-    }
-    Res->Width = ITEM_WIDTH;
-    Res->Height = CHAR_HEIGHT + 1;
-    Res->Flags = ITEMTEXT;
-    Res->ItemFill = (APTR)Text;
-
-    for(        Row = 0, Curr = Strip->FirstItem;
-                Curr && Curr->NextItem;
-                Row++, Curr = Curr->NextItem )
-        /* NOTHING */;
-
-    if( Curr ) {
-        Curr->NextItem = Res;
-        Row += 1;
-    }
-    else {
-        Strip->FirstItem = Res;
-    }
-
-    Res->TopEdge = Row * (CHAR_HEIGHT + 1);
-
-    return Row;
-}
-
-
-void ChangeItem( struct Menu *Strip, int Which, char *OldName, char *NewName )
-{
-    struct MenuItem
-        *Curr;
-
-    for( ; Strip && Which; Strip = Strip->NextMenu, Which-- )
-        /* NOTHING */;
-    if( !Strip ) {
-        return;
-    }
-
-    for(        Curr = Strip->FirstItem;
-                Curr;
-                Curr = Curr->NextItem   )
-    {
-        if( strcmp(((struct IntuiText *)Curr->ItemFill)->IText, OldName) == 0 )
-            break;
-    }
-
-    if( !Curr ) {
-        return;
-    }
-
-    ((struct IntuiText *)Curr->ItemFill)->IText = NewName;
-}
-
-
-int DeleteItem( struct Menu *Strip, int Which, char *Name )
-{
-    int
-        Res, Row;
-    struct MenuItem
-        *Curr, *Prev;
-
-    for( ; Strip && Which; Strip = Strip->NextMenu, Which-- )
-        /* NOTHING */;
-    if( !Strip ) {
-        return -1;
-    }
-
-    for(        Res = 0, Prev = 0, Curr = Strip->FirstItem;
-                Curr;
-                Res++, Prev = Curr, Curr = Curr->NextItem       )
-    {
-        if( strcmp(((struct IntuiText *)Curr->ItemFill)->IText, Name) == 0 )
-            break;
-    }
-
-    if( !Curr ) {
-        return -1;
-    }
-
-    /* Delete it from the list */
-    if( Prev )  Prev->NextItem = Curr->NextItem;
-    else        Strip->FirstItem = Curr->NextItem;
-
-    /* Free it */
-    FreeMem( Curr->ItemFill, sizeof(struct IntuiText) );
-    FreeMem( Curr, sizeof(struct MenuItem) );
-
-    if( Prev )  Curr = Prev->NextItem;
-    else        Curr = Strip->FirstItem;
-
-    for( Row = Res; Curr; Row++, Curr = Curr->NextItem ) {
-#if 0
-        if( Row > 15 ) {
-            Curr->LeftEdge = ITEM_WIDTH + 2*CHAR_HEIGHT;
-            Curr->TopEdge = (Row - 15) * (CHAR_HEIGHT + 1);
+    if( NumMenu >= NumAlloc ) {
+        if( NumAlloc ) {
+            NumAlloc *= 2;
+            MenuList = nrealloc( MenuList, NumAlloc*sizeof(struct NewMenu) );
         }
         else {
-#endif
-            Curr->LeftEdge = 0;
-            Curr->TopEdge = Row * (CHAR_HEIGHT + 1);
-#if 0
+            NumAlloc = 64;
+            MenuList = nalloc( NumAlloc*sizeof(struct NewMenu) );
         }
-#endif
+    }
+}
+
+
+int AddMenu( char *Name )
+{
+    ExtendList();
+    if( !MenuList )     return -1;
+
+    MenuList[NumMenu].nm_Type = NM_TITLE;
+    MenuList[NumMenu].nm_Label = Name;
+    MenuList[NumMenu].nm_CommKey = 0;
+    MenuList[NumMenu].nm_Flags = 0;
+    MenuList[NumMenu].nm_MutualExclude = 0;
+    MenuList[NumMenu].nm_UserData = 0;
+    NumMenu++;
+    return 0;
+}
+
+
+int AddItem( char *Name, int Key )
+{
+    int
+        n;
+
+    ExtendList();
+    if( !MenuList )     return -1;
+
+    /* KLUDGE KLUDGE KLUDGE */
+    /* Delete the '>>' */
+    n = strlen( Name ) - 1;
+    if( Name[n] == '\273' ) {
+        n--;
+        while( Name[n] == ' ' ) n--;
+        Name[n+1] = 0;
     }
 
-    return Res;
+    MenuList[NumMenu].nm_Type = NM_ITEM;
+    MenuList[NumMenu].nm_Label = Name;
+    if( Key ) {
+        n = strlen( CommKeys );
+        CommKeys[n] = Key;
+        CommKeys[n+1] = 0;
+        MenuList[NumMenu].nm_CommKey = CommKeys + n;
+    }
+    else {
+        MenuList[NumMenu].nm_CommKey = 0;
+    }
+    MenuList[NumMenu].nm_Flags = 0;
+    MenuList[NumMenu].nm_MutualExclude = 0;
+    MenuList[NumMenu].nm_UserData = 0;
+    NumMenu++;
+    return 0;
+}
+
+
+int AddSubItem( char *Name, int Key )
+{
+    int
+        n;
+
+    ExtendList();
+    if( !MenuList )     return -1;
+
+    MenuList[NumMenu].nm_Type = NM_SUB;
+    MenuList[NumMenu].nm_Label = Name;
+    if( Key ) {
+        n = strlen( CommKeys );
+        CommKeys[n] = Key;
+        CommKeys[n+1] = 0;
+        MenuList[NumMenu].nm_CommKey = CommKeys + n;
+    }
+    else {
+        MenuList[NumMenu].nm_CommKey = 0;
+    }
+    MenuList[NumMenu].nm_Flags = 0;
+    MenuList[NumMenu].nm_MutualExclude = 0;
+    MenuList[NumMenu].nm_UserData = 0;
+    NumMenu++;
+    return 0;
+}
+
+int AddDivider( void )
+{
+    ExtendList();
+    if( !MenuList )     return -1;
+
+    MenuList[NumMenu].nm_Type = NM_ITEM;
+    MenuList[NumMenu].nm_Label = NM_BARLABEL;
+    MenuList[NumMenu].nm_CommKey = 0;
+    MenuList[NumMenu].nm_Flags = 0;
+    MenuList[NumMenu].nm_MutualExclude = 0;
+    MenuList[NumMenu].nm_UserData = 0;
+    NumMenu++;
+    return 0;
+}
+
+
+static int FindMenu( int N )
+{
+    int
+        i;
+
+
+    for( i = 0; i < NumMenu; i++ ) {
+        if( MenuList[i].nm_Type == NM_TITLE ) {
+            N--;
+            if( N < 0 ) break;
+        }
+    }
+    return i;
+}
+
+static int FindItem( int N, int M )
+{
+    int
+        i;
+
+
+    for( i = 0; i < NumMenu; i++ ) {
+        if( MenuList[i].nm_Type == NM_TITLE ) {
+            N--;
+            if( N < 0 ) break;
+        }
+    }
+    if( i >= NumMenu )  return i;
+    i++;
+
+    for( ; i < NumMenu; i++ ) {
+        if( MenuList[i].nm_Type == NM_ITEM ) {
+            M--;
+            if( M < 0 ) return i;
+        }
+    }
+    return i;
+}
+
+static int FindSub( int N, int M, int L )
+{
+    int
+        i;
+
+
+    for( i = 0; i < NumMenu; i++ ) {
+        if( MenuList[i].nm_Type == NM_TITLE ) {
+            N--;
+            if( N < 0 ) break;
+        }
+    }
+    if( i >= NumMenu )  return i;
+    i++;
+
+    for( ; i < NumMenu; i++ ) {
+        if( MenuList[i].nm_Type == NM_ITEM ) {
+            M--;
+            if( M < 0 ) break;
+        }
+    }
+    if( i >= NumMenu )  return i;
+    i++;
+
+    for( ; i < NumMenu; i++ ) {
+        if( MenuList[i].nm_Type == NM_SUB ) {
+            L--;
+            if( L < 0 ) return i;
+        }
+    }
+    return i;
+}
+
+int DeleteItem( char *Name )
+{
+    int
+        i;
+
+    for( i = 0; i < NumMenu; i++ ) {
+        if( strcmp( MenuList[i].nm_Label, Name ) == 0 ) {
+            break;
+        }
+    }
+    if( i >= NumMenu )  return -1;
+
+    NumMenu--;
+    for( ; i < NumMenu; i++ ) {
+        MenuList[i] = MenuList[i+1];
+    }
+    return 0;
 }
 
 
 void ChangeStrip( struct Menu *Strip )
 {
-    struct MenuItem
-        *Curr;
-    struct IntuiText
-        *Txt;
-
-    for( ; Strip; Strip = Strip->NextMenu ) {
-        for( Curr = Strip->FirstItem; Curr; Curr = Curr->NextItem ) {
-            Txt = (struct IntuiText *)Curr->ItemFill;
-#if 0
-            Txt->ITextFont = &ScrFont;
-#else
-            Txt->ITextFont = 0;
+    APTR
+        VisualInfo;
+    struct Screen
+        *WB;
+#if !defined(PROVECTOR)
+    const int
+        UseWorkBench = 0;
 #endif
-            if( SysVers >= VERSION_3_0 ) {
-                Txt->FrontPen = FG_COLOR;
-                Txt->BackPen = BACKFILL;
-            }
-            else {
-                Txt->FrontPen = BACKFILL;
-                Txt->BackPen = FG_COLOR;
-            }
-            Txt->DrawMode = JAM2;
-        }
+
+    if( UseWorkBench ) {
+        WB = LockPubScreen( 0 );
+        if( !WB )       return;
+        VisualInfo = GetVisualInfo( WB, TAG_END );
+    }
+    else {
+        VisualInfo = GetVisualInfo( MyIntScr, TAG_END );
+    }
+
+    if( VisualInfo ) {
+        LayoutMenus( Strip, VisualInfo, GTMN_NewLookMenus, 1, TAG_END );
+        FreeVisualInfo( VisualInfo );
+    }
+
+    if( UseWorkBench ) {
+        UnlockPubScreen( 0, WB );
     }
 }
 
 
 void DeleteStrip( struct Menu *Strip )
 {
-    struct Menu
-        *Next;
-    struct MenuItem
-        *Sub, *AfterSub,
-        *Curr, *After;
+    FreeMenus( Strip );
+}
 
-    for( ; Strip; Strip = Next ) {
-        for( Curr = Strip->FirstItem; Curr; Curr = After ) {
-            After = Curr->NextItem;
-            for( Sub = Curr->SubItem; Sub; Sub = AfterSub ) {
-                AfterSub = Sub->NextItem;
-                FreeMem( Sub->ItemFill, sizeof(struct IntuiText) );
-                FreeMem( Sub, sizeof(struct MenuItem) );
-            }
-            FreeMem( Curr->ItemFill, sizeof(struct IntuiText) );
-            FreeMem( Curr, sizeof(struct MenuItem) );
-        }
-        Next = Strip->NextMenu;
-        FreeMem( Strip, sizeof(struct Menu) );
+
+void EnableMenu( int M, int OnOff )
+{
+    int
+        i;
+
+    i = FindMenu( M );
+    if( i >= NumMenu )  return;
+    if( OnOff ) {
+        MenuList[i].nm_Flags &= ~NM_ITEMDISABLED;
+    }
+    else {
+        MenuList[i].nm_Flags |= NM_ITEMDISABLED;
+    }
+}
+
+void EnableItem( int M, int N, int OnOff )
+{
+    int
+        i;
+
+    i = FindItem( M, N );
+    if( i >= NumMenu )  return;
+    if( OnOff ) {
+        MenuList[i].nm_Flags &= ~NM_ITEMDISABLED;
+    }
+    else {
+        MenuList[i].nm_Flags |= NM_ITEMDISABLED;
+    }
+}
+
+void EnableSub( int M, int N, int S, int OnOff )
+{
+    int
+        i;
+
+    i = FindSub( M, N, S );
+
+    if( i >= NumMenu )  return;
+    if( OnOff ) {
+        MenuList[i].nm_Flags &= ~NM_ITEMDISABLED;
+    }
+    else {
+        MenuList[i].nm_Flags |= NM_ITEMDISABLED;
+    }
+}
+
+void CheckItem( int M, int N, int OnOff )
+{
+    int
+        i;
+
+    i = FindItem( M, N );
+    if( i >= NumMenu )  return;
+    if( OnOff ) {
+        MenuList[i].nm_Flags |= CHECKED;
+    }
+    else {
+        MenuList[i].nm_Flags &= ~CHECKED;
     }
 }
 
 
-void EnableMenu( struct Menu *Strip, int M, int OnOff )
+void ItemIsCheck( int M, int N, int OnOff )
 {
-    struct MenuItem
-        *Curr;
+    int
+        i;
 
-    for( ; Strip && M; Strip = Strip->NextMenu, M-- )
-        /*NOTHING*/;
-    if( !Strip )        return;
-    if( OnOff )
-        Strip->Flags |= MENUENABLED;
-    else
-        Strip->Flags &= ~MENUENABLED;
+    i = FindItem( M, N );
+    if( i >= NumMenu )  return;
+    if( OnOff ) {
+        MenuList[i].nm_Flags |= (CHECKIT|MENUTOGGLE);
+    }
+    else {
+        MenuList[i].nm_Flags &= ~(CHECKIT|MENUTOGGLE);
+    }
 }
 
-void EnableItem( struct Menu *Strip, int M, int N, int OnOff )
+
+int IsChecked( struct Menu *Strip, int M, int N )
 {
     struct MenuItem
         *Curr;
 
     for( ; Strip && M; Strip = Strip->NextMenu, M-- )
         /*NOTHING*/;
-    if( !Strip )        return;
+    if( !Strip )        return 0;
     for( Curr = Strip->FirstItem; Curr && N; Curr = Curr->NextItem, N-- )
         /* NOTHING */;
-    if( !Curr )         return;
-    if( OnOff )
-        Curr->Flags |= ITEMENABLED;
-    else
-        Curr->Flags &= ~ITEMENABLED;
+    if( !Curr )         return 0;
+    if( Curr->Flags & CHECKED ) return 1;
+    else                        return 0;
 }
 
-void EnableSub( struct Menu *Strip, int M, int N, int S, int OnOff )
-{
-    struct MenuItem
-        *Curr;
-
-    for( ; Strip && M; Strip = Strip->NextMenu, M-- )
-        /*NOTHING*/;
-    if( !Strip )        return;
-    for( Curr = Strip->FirstItem; Curr && N; Curr = Curr->NextItem, N-- )
-        /* NOTHING */;
-    if( !Curr )         return;
-    for( Curr = Curr->SubItem; Curr && S; Curr = Curr->NextItem, S-- )
-        /* NOTHING */;
-    if( !Curr )         return;
-    if( OnOff )
-        Curr->Flags |= ITEMENABLED;
-    else
-        Curr->Flags &= ~ITEMENABLED;
-}
 
 /*** EOF Menus.c ***/

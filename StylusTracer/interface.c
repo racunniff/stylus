@@ -524,54 +524,54 @@ int InitInterface( void )
     }
 
     /* Set up menus... */
-    MenuBar = CreateStrip( "Project" );
-    e  = AddItem( MenuBar, 0, "Open...", 'O' );
-    e |= AddItem( MenuBar, 0, "Save...", 'S' );
-    e |= AddItem( MenuBar, 0, "Save As...", 0 );
-    e |= AddItem( MenuBar, 0, "AutoTrace...", 'A' );
-    e |= AddItem( MenuBar, 0, "Close", 'C' );
-    e |= AddItem( MenuBar, 0, "About...", 0 );
-    e |= AddItem( MenuBar, 0, "Quit", 'Q' );
+    e = AddMenu( "Project" );
+        e |= AddItem( "Open...", 'O' );
+        e |= AddItem( "Save...", 'S' );
+        e |= AddItem( "Save As...", 0 );
+        e |= AddItem( "AutoTrace...", 'A' );
+        e |= AddItem( "Close", 'C' );
+        e |= AddItem( "About...", 0 );
+        e |= AddItem( "Quit", 'Q' );
 
-    e |= AddMenu( MenuBar, "Process" );
-    e |= AddItem( MenuBar, 1, "Undo", 'U' );
-    e |= AddItem( MenuBar, 1, "Smooth           \273", 0 );
-    e |= AddSubItem( MenuBar, 1, 1, "Average...", 'A' );
-    e |= AddSubItem( MenuBar, 1, 1, "Median...", 'M' );
-    e |= AddSubItem( MenuBar, 1, 1, "Blur...", 0 );
-    e |= AddSubItem( MenuBar, 1, 1, "Gradient...", 0 );
-    e |= AddSubItem( MenuBar, 1, 1, "Region...", 0 );
-    e |= AddSubItem( MenuBar, 1, 1, "Minimum...", 0 );
-    e |= AddSubItem( MenuBar, 1, 1, "Maximum...", 0 );
-    e |= AddItem( MenuBar, 1, "Misc             \273", 0 );
-    e |= AddSubItem( MenuBar, 1, 2, "Posterize...", 0 );
-    e |= AddSubItem( MenuBar, 1, 2, "Remove Isolated", 0 );
-    e |= AddSubItem( MenuBar, 1, 2, "Sharpen...", 0 );
-    e |= AddSubItem( MenuBar, 1, 2, "Edge Detect", 0 );
-    e |= AddSubItem( MenuBar, 1, 2, "Thin...", 0 );
-    e |= AddSubItem( MenuBar, 1, 2, "Scale...", 0 );
-    e |= AddItem( MenuBar, 1, "Remap            \273", 0 );
-    e |= AddSubItem( MenuBar, 1, 3, "Invert", 0 );
-    e |= AddSubItem( MenuBar, 1, 3, "Strip Bits...", 0 );
-    e |= AddSubItem( MenuBar, 1, 3, "Brightness...", 0 );
-    e |= AddSubItem( MenuBar, 1, 3, "Contrast...", 0 );
-    e |= AddSubItem( MenuBar, 1, 3, "Gamma...", 0 );
-    e |= AddItem( MenuBar, 1, "Convert          \273", 0 );
-    e |= AddSubItem( MenuBar, 1, 4, "Black+White...", 'B' );
-    e |= AddSubItem( MenuBar, 1, 4, "Greyscale...", 'G' );
-    e |= AddSubItem( MenuBar, 1, 4, "Indexed...", 'I' );
-    e |= AddSubItem( MenuBar, 1, 4, "Full Color...", 'F' );
+    e |= AddMenu( "Process" );
+        e |= AddItem( "Undo", 'U' );
+        e |= AddItem( "Smooth           \273", 0 );
+            e |= AddSubItem( "Average...", 'A' );
+            e |= AddSubItem( "Median...", 'M' );
+            e |= AddSubItem( "Blur...", 0 );
+            e |= AddSubItem( "Gradient...", 0 );
+            e |= AddSubItem( "Region...", 0 );
+            e |= AddSubItem( "Minimum...", 0 );
+            e |= AddSubItem( "Maximum...", 0 );
+        e |= AddItem( "Misc             \273", 0 );
+            e |= AddSubItem( "Posterize...", 0 );
+            e |= AddSubItem( "Remove Isolated", 0 );
+            e |= AddSubItem( "Sharpen...", 0 );
+            e |= AddSubItem( "Edge Detect", 0 );
+            e |= AddSubItem( "Thin...", 0 );
+            e |= AddSubItem( "Scale...", 0 );
+        e |= AddItem( "Remap            \273", 0 );
+            e |= AddSubItem( "Invert", 0 );
+            e |= AddSubItem( "Strip Bits...", 0 );
+            e |= AddSubItem( "Brightness...", 0 );
+            e |= AddSubItem( "Contrast...", 0 );
+            e |= AddSubItem( "Gamma...", 0 );
+        e |= AddItem( "Convert          \273", 0 );
+            e |= AddSubItem( "Black+White...", 'B' );
+            e |= AddSubItem( "Greyscale...", 'G' );
+            e |= AddSubItem( "Indexed...", 'I' );
+            e |= AddSubItem( "Full Color...", 'F' );
 
-    e |= AddMenu( MenuBar, "Misc" );
-    e |= AddItem( MenuBar, 2, "Help...", 'H' );
-    e |= AddItem( MenuBar, 2, "Active...", 0 );
-    e |= AddItem( MenuBar, 2, "Background...", '0' );
-    e |= AddItem( MenuBar, 2, "Screen Mode...", 0 );
-    e |= AddItem( MenuBar, 2, "Preferences...", 'P' );
-    e |= AddItem( MenuBar, 2, "Save Settings", 0 );
+    e |= AddMenu( "Misc" );
+        e |= AddItem( "Help...", 'H' );
+        e |= AddItem( "Active...", 0 );
+        e |= AddItem( "Background...", '0' );
+        e |= AddItem( "Screen Mode...", 0 );
+        e |= AddItem( "Preferences...", 'P' );
+        e |= AddItem( "Save Settings", 0 );
 
-    e |= AddMenu( MenuBar, "User" );
-    e |= AddItem( MenuBar, 3, "Rexxecute...", 'R' );
+    e |= AddMenu( "User" );
+        e |= AddItem( "Rexxecute...", 'R' );
 
     if( e < 0 ) return 0;
 
@@ -604,12 +604,20 @@ void ClearMenus( void )
 {
     if( !Win )  return;
     ClearMenuStrip( Win );
+
+    if( MenuBar ) {
+        DeleteStrip( MenuBar );
+        MenuBar = NULL;
+    }
 }
 
 
 void RestoreMenus( void )
 {
     if( !Win )  return;
+
+    MenuBar = CreateStrip();
+    ChangeStrip( MenuBar );
     SetMenuStrip( Win, MenuBar );
 }
 
@@ -635,11 +643,7 @@ void EnableMenus( int ImageType )
                 1,
                     0, 1, 1, 1,
             1,
-                1,
-                0,
-                1,
-                1,
-                1,
+                1, 0, 1, 1, 1, 1,
         },
         EnableCmap[] = {
             1,
@@ -659,11 +663,7 @@ void EnableMenus( int ImageType )
                 1,
                     1, 1, 1, 1,
             1,
-                1,
-                0,
-                1,
-                1,
-                1,
+                1, 0, 1, 1, 1, 1,
         },
         EnableMono[] = {
             1,
@@ -683,11 +683,7 @@ void EnableMenus( int ImageType )
                 1,
                     1, 0, 1, 1,
             1,
-                1,
-                0,
-                1,
-                1,
-                1,
+                1, 0, 1, 1, 1, 1,
         },
         EnableRGB[] = {
             1,
@@ -707,11 +703,7 @@ void EnableMenus( int ImageType )
                 1,
                     1, 1, 1, 0,
             1,
-                1,
-                1,
-                1,
-                1,
-                1,
+                1, 1, 1, 1, 1, 1,
         },
         EnableNone[] = {
             1,
@@ -727,83 +719,97 @@ void EnableMenus( int ImageType )
                 0,
                     0, 0, 0, 0,
             1,
-                1,
-                0,
-                0,
-                1,
-                1,
+                1, 0, 0, 1, 1, 1,
         };
     unsigned char
-        *E;
+        *B, *E;
+
+    if( sizeof(EnableCmap) != sizeof(EnableBilevel)) {
+        Error("Size: Cmap vs Bilevel", "OK");
+    }
+    if( sizeof(EnableMono) != sizeof(EnableBilevel)) {
+        Error("Size: Mono vs Bilevel", "OK");
+    }
+    if( sizeof(EnableRGB) != sizeof(EnableBilevel)) {
+        Error("Size: RGB vs Bilevel", "OK");
+    }
+    if( sizeof(EnableNone) != sizeof(EnableBilevel)) {
+        Error("Size: None vs Bilevel", "OK");
+    }
 
     if( !Win )  return;
 
-    ClearMenuStrip( Win );
+    ClearMenus();
 
     switch( ImageType ) {
     case IMG_BILEVEL :
-        E = EnableBilevel;
+        B = E = EnableBilevel;
         break;
     case IMG_CMAP :
-        E = EnableCmap;
+        B = E = EnableCmap;
         break;
     case IMG_MONO :
-        E = EnableMono;
+        B = E = EnableMono;
         break;
     case IMG_RGB :
-        E = EnableRGB;
+        B = E = EnableRGB;
         break;
     case IMG_UNDEF :
-        E = EnableNone;
+        B = E = EnableNone;
         break;
     }
 
-    EnableMenu( MenuBar, 0,       *E++ );       /* Project */
-    EnableItem( MenuBar, 0, 0,    *E++ );       /* Project/Load */
-    EnableItem( MenuBar, 0, 1,    *E++ );       /* Project/Save */
-    EnableItem( MenuBar, 0, 2,    *E++ );       /* Project/Save As */
-    EnableItem( MenuBar, 0, 3,    *E++ );       /* Project/Trace */
-    EnableItem( MenuBar, 0, 4,    *E++ );       /* Project/Close */
-    EnableItem( MenuBar, 0, 5,    *E++ );       /* Project/About */
-    EnableItem( MenuBar, 0, 6,    *E++ );       /* Project/Quit */
+    EnableMenu( 0,       *E++ );       /* Project */
+    EnableItem( 0, 0,    *E++ );       /* Project/Open */
+    EnableItem( 0, 1,    *E++ );       /* Project/Save */
+    EnableItem( 0, 2,    *E++ );       /* Project/Save As */
+    EnableItem( 0, 3,    *E++ );       /* Project/AutoTrace */
+    EnableItem( 0, 4,    *E++ );       /* Project/Close */
+    EnableItem( 0, 5,    *E++ );       /* Project/About */
+    EnableItem( 0, 6,    *E++ );       /* Project/Quit */
 
-    EnableMenu( MenuBar, 1,       *E++ );       /* Process */
-    EnableItem( MenuBar, 1, 0,    *E++ );       /* Process/Undo */
-    EnableItem( MenuBar, 1, 1,    *E++ );       /* Process/Smooth */
-     EnableSub( MenuBar, 1, 1, 0, *E++ );       /* Process/Smooth/Average */
-     EnableSub( MenuBar, 1, 1, 1, *E++ );       /* Process/Smooth/Median */
-     EnableSub( MenuBar, 1, 1, 2, *E++ );       /* Process/Smooth/Blur */
-     EnableSub( MenuBar, 1, 1, 3, *E++ );       /* Process/Smooth/Gradient */
-     EnableSub( MenuBar, 1, 1, 4, *E++ );       /* Process/Smooth/Region */
-     EnableSub( MenuBar, 1, 1, 5, *E++ );       /* Process/Smooth/Minimum */
-     EnableSub( MenuBar, 1, 1, 6, *E++ );       /* Process/Smooth/Maximum */
-    EnableItem( MenuBar, 1, 2,    *E++ );       /* Process/Misc */
-     EnableSub( MenuBar, 1, 2, 0, *E++ );       /* Process/Misc/Posterize */
-     EnableSub( MenuBar, 1, 2, 1, *E++ );       /* Process/Misc/Remove isolated */
-     EnableSub( MenuBar, 1, 2, 2, *E++ );       /* Process/Misc/Sharpen */
-     EnableSub( MenuBar, 1, 2, 3, *E++ );       /* Process/Misc/Edge detect */
-     EnableSub( MenuBar, 1, 2, 4, *E++ );       /* Process/Misc/Thin */
-     EnableSub( MenuBar, 1, 2, 5, *E++ );       /* Process/Misc/Scale */
-    EnableItem( MenuBar, 1, 3,    *E++ );       /* Process/Point */
-     EnableSub( MenuBar, 1, 3, 0, *E++ );       /* Process/Point/Invert */
-     EnableSub( MenuBar, 1, 3, 1, *E++ );       /* Process/Point/Strip bits */
-     EnableSub( MenuBar, 1, 3, 2, *E++ );       /* Process/Point/Brightness */
-     EnableSub( MenuBar, 1, 3, 3, *E++ );       /* Process/Point/Contrast */
-     EnableSub( MenuBar, 1, 3, 4, *E++ );       /* Process/Point/Gamma */
-    EnableItem( MenuBar, 1, 4,    *E++ );       /* Process/Convert */
-     EnableSub( MenuBar, 1, 4, 0, *E++ );       /* Process/Convert/Bilevel */
-     EnableSub( MenuBar, 1, 4, 1, *E++ );       /* Process/Convert/Grayscale */
-     EnableSub( MenuBar, 1, 4, 2, *E++ );       /* Process/Convert/Indexed */
-     EnableSub( MenuBar, 1, 4, 3, *E++ );       /* Process/Convert/Full */
+    EnableMenu( 1,       *E++ );       /* Process */
+    EnableItem( 1, 0,    *E++ );       /* Process/Undo */
+    EnableItem( 1, 1,    *E++ );       /* Process/Smooth */
+     EnableSub( 1, 1, 0, *E++ );       /* Process/Smooth/Average */
+     EnableSub( 1, 1, 1, *E++ );       /* Process/Smooth/Median */
+     EnableSub( 1, 1, 2, *E++ );       /* Process/Smooth/Blur */
+     EnableSub( 1, 1, 3, *E++ );       /* Process/Smooth/Gradient */
+     EnableSub( 1, 1, 4, *E++ );       /* Process/Smooth/Region */
+     EnableSub( 1, 1, 5, *E++ );       /* Process/Smooth/Minimum */
+     EnableSub( 1, 1, 6, *E++ );       /* Process/Smooth/Maximum */
+    EnableItem( 1, 2,    *E++ );       /* Process/Misc */
+     EnableSub( 1, 2, 0, *E++ );       /* Process/Misc/Posterize */
+     EnableSub( 1, 2, 1, *E++ );       /* Process/Misc/Remove isolated */
+     EnableSub( 1, 2, 2, *E++ );       /* Process/Misc/Sharpen */
+     EnableSub( 1, 2, 3, *E++ );       /* Process/Misc/Edge detect */
+     EnableSub( 1, 2, 4, *E++ );       /* Process/Misc/Thin */
+     EnableSub( 1, 2, 5, *E++ );       /* Process/Misc/Scale */
+    EnableItem( 1, 3,    *E++ );       /* Process/Remap */
+     EnableSub( 1, 3, 0, *E++ );       /* Process/Remap/Invert */
+     EnableSub( 1, 3, 1, *E++ );       /* Process/Remap/Strip bits */
+     EnableSub( 1, 3, 2, *E++ );       /* Process/Remap/Brightness */
+     EnableSub( 1, 3, 3, *E++ );       /* Process/Remap/Contrast */
+     EnableSub( 1, 3, 4, *E++ );       /* Process/Remap/Gamma */
+    EnableItem( 1, 4,    *E++ );       /* Process/Convert */
+     EnableSub( 1, 4, 0, *E++ );       /* Process/Convert/Black+White */
+     EnableSub( 1, 4, 1, *E++ );       /* Process/Convert/Grayscale */
+     EnableSub( 1, 4, 2, *E++ );       /* Process/Convert/Indexed */
+     EnableSub( 1, 4, 3, *E++ );       /* Process/Convert/Full */
 
-    EnableMenu( MenuBar, 2,       *E++ );       /* Misc */
-    EnableItem( MenuBar, 2, 0,    *E++ );       /* Misc/Help */
-    EnableItem( MenuBar, 2, 1,    *E++ );       /* Misc/Active */
-    EnableItem( MenuBar, 2, 2,    *E++ );       /* Misc/Background */
-    EnableItem( MenuBar, 2, 3,    *E++ );       /* Misc/Display */
-    EnableItem( MenuBar, 2, 4,    *E );         /* Misc/View proj  */
+    EnableMenu( 2,       *E++ );       /* Misc */
+    EnableItem( 2, 0,    *E++ );       /* Misc/Help */
+    EnableItem( 2, 1,    *E++ );       /* Misc/Active */
+    EnableItem( 2, 2,    *E++ );       /* Misc/Background */
+    EnableItem( 2, 3,    *E++ );       /* Misc/Screen Mode */
+    EnableItem( 2, 4,    *E++ );       /* Misc/Preferences */
+    EnableItem( 2, 5,    *E++ );       /* Misc/Save Settings */
 
-    SetMenuStrip( Win, MenuBar );
+    if( (E - B) != sizeof(EnableBilevel) ) {
+        Error( "Count mismatch", "OK" );
+    }
+
+    RestoreMenus();
 }
 
 

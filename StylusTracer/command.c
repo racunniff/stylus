@@ -812,7 +812,7 @@ static int DoDefine( int ac, long *av )
     strcpy( Command, (char *)av[2] );
 
     ClearMenus();
-    n = AddItem( MenuBar, 3, Menu, 0 );
+    n = AddItem( Menu, 0 );
     RestoreMenus();
 
     if( n < 0 ) return n;
@@ -831,7 +831,7 @@ static int DoUndef( int ac, long *av )
     if( ServerMode )    return 0;
 
     ClearMenus();
-    n = DeleteItem( MenuBar, 3, (char *)av[1] );
+    n = DeleteItem( (char *)av[1] );
     RestoreMenus();
     if( n < 0 ) return n;
 

@@ -192,18 +192,17 @@ int MapCutTrue( void *, void *, void *, void *, int, int,
 int Median( void *, void *, int, int, int, int );
 
 /* menus.c */
-struct Menu *CreateStrip( char * );
-int AddMenu( struct Menu *, char * );
-int AddItem( struct Menu *, int, char *, int );
-int AddSubItem( struct Menu *, int, int, char *, int );
-int AddDivider( struct Menu *, int );
-void ChangeItem( struct Menu *, int, char *, char * );
-int DeleteItem( struct Menu *, int, char * );
+int AddMenu( char * );
+int AddItem( char *, int );
+int AddSubItem( char *, int );
+int AddDivider( void );
+int DeleteItem( char * );
+struct Menu *CreateStrip( void );
 void ChangeStrip( struct Menu * );
 void DeleteStrip( struct Menu * );
-void EnableMenu( struct Menu *, int, int );
-void EnableItem( struct Menu *, int, int, int );
-void EnableSub( struct Menu *, int, int, int, int );
+void EnableMenu( int, int );
+void EnableItem( int, int, int );
+void EnableSub( int, int, int, int );
 
 /* minmax.c */
 int MinSmooth( void *, void *, int, int, int, int );
