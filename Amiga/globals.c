@@ -1359,12 +1359,24 @@ void InitColors( struct Screen *Scr, int Remap )
 {
     int
         i, j;
+    ULONG
+        color[3];
 
-    for( i = 0; i < NumColor; i++ ) {
-        j = GetRGB4( Scr->ViewPort.ColorMap, i );
-        CMap[3*i  ] = ((j & 0xF00) >> 8) | ((j & 0xF00) >> 4);
-        CMap[3*i+1] = ((j & 0x0F0) >> 4) | (j & 0x0F0);
-        CMap[3*i+2] = ((j & 0x00F) << 4) | (j & 0x00F);
+    if( SysVers < 39 ) {
+        for( i = 0; i < NumColor; i++ ) {
+            j = GetRGB4( Scr->ViewPort.ColorMap, i );
+            CMap[3*i  ] = ((j & 0xF00) >> 8) | ((j & 0xF00) >> 4);
+            CMap[3*i+1] = ((j & 0x0F0) >> 4) | (j & 0x0F0);
+            CMap[3*i+2] = ((j & 0x00F) << 4) | (j & 0x00F);
+        }
+    }
+    else {
+        for( i = 0; i < NumColor; i++ ) {
+            GetRGB32( Scr->ViewPort.ColorMap, i, 1, color );
+            CMap[3*i  ] = color[0] >> 24;
+            CMap[3*i+1] = color[1] >> 24;
+            CMap[3*i+2] = color[2] >> 24;
+        }
     }
 }
 
