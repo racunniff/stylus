@@ -114,6 +114,7 @@ int
     NumColor = 8,                       /* The number of colors         */
     YMag = 1,                           /* Y magnification              */
     XMag = 2,                           /* X magnification              */
+    STATIC_RGB = 256,                   /* Weird holdover from old days */
     FG_COLOR = 0,                       /* The current foreground       */
     BG_COLOR = 1,                       /* The current background       */
     BACKFILL = 3,                       /* The current backfill         */
@@ -1658,6 +1659,23 @@ int InitMapping( void )
         i, ui, j, m;
 
     ThreeD = 1;
+    if( Depth > 8 ) {
+        /* 15-, 16-, 24-, or 32-bit display */
+        for( i = 0; i < 256; i++ ) {
+            IndexMap[i] = i;
+            InverseMap[i] = i;
+        }
+
+        /* Always ThreeD */
+        FG_COLOR = 1;
+        BG_COLOR = 2;
+        BACKFILL = BG_COLOR;
+        STATIC_RGB = 0;
+        return 1;
+    }
+    
+    STATIC_RGB = 256;
+
     if( !UseWorkBench && ((Depth < 3) || Monochrome) ) {
         Monochrome = 1;
         ui = 1 << Depth;

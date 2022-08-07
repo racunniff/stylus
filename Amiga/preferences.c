@@ -212,7 +212,7 @@ int ChangePrefStruct( PrefStruct *Prefs )
         else
             CloseWindowSafely( Curr->MD.MyWindow, 0 );
         Curr->MD.MyWindow = 0;
-        if( DoDither ) {
+        if( DoDither && STATIC_RGB ) {
             FreeMem( Curr->MD.FillBits,
                         STATIC_RGB*DP_SIZE*Depth*sizeof(short) );
             Curr->MD.FillBits = 0;

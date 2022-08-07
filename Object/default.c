@@ -33,7 +33,7 @@ char
         "87% Grey", "100% CMYK",
     };
 unsigned char
-    StdColorMap[STATIC_RGB][4] = {
+    StdColorMap[][4] = {
         { 0x00, 0x00, 0x00, 0xFF },     /* Black */
         { 0x00, 0x00, 0x00, 0x00 },     /* White */
         { 0x00, 0xFF, 0xFF, 0x00 },     /* Red */

@@ -144,7 +144,7 @@
 
 /* Number of colors */
 #define NUM_RGB         Proj->NumColors
-#define STATIC_RGB      256             /* Temp until we really fix it... */
+#define PROJ_MAX_COLORS 256             /* Temp until we really fix it... */
 
 /* Number of O-O fill patterns */
 #define NUM_PATT        32
@@ -318,6 +318,7 @@ extern int
     UseWorkBench,                       /* Use the workbench?           */
     Depth,                              /* The depth of the screen      */
     NumColor,                           /* The number of colors         */
+    STATIC_RGB,                         /* Weird holdover from old days */
     FG_COLOR,                           /* The current foreground       */
     BG_COLOR,                           /* The current background       */
     BACKFILL,                           /* Backfill color               */

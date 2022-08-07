@@ -90,7 +90,7 @@ Project
         0, 0, 0, 0,                     /* DMinX, DMinY, DMaxX, DMaxY   */
         0, 0,                           /* GridOn, GridDisp             */
         0, 4, 4,                        /* ShowRulers, MajorDivs, MinorDivs */
-        16, STATIC_RGB,                 /* NumColors, MaxColors         */
+        16, PROJ_MAX_COLORS,            /* NumColors, MaxColors         */
         0, 0,                           /* CurrLayer, NumLayers         */
         0,                              /* MaxLayers                    */
         0, 0,                           /* LayerNames, LayerFlags       */
@@ -253,12 +253,12 @@ Project *CreateProject( char *DirName, char *FileName )
     Res->MD.VertGadget.TopEdge = 2 + MyIntScr->BarHeight;
 
     /* Allocate the initial colormap */
-    Res->ColorMap = nalloc( STATIC_RGB*4 );
-    Res->LineColors = nalloc( STATIC_RGB );
-    Res->ColorNames = nalloc( STATIC_RGB * sizeof(char *) );
-    Res->Trapping = nalloc( STATIC_RGB * 4 * sizeof(TRAP_TYPE) );
+    Res->ColorMap = nalloc( PROJ_MAX_COLORS*4 );
+    Res->LineColors = nalloc( PROJ_MAX_COLORS );
+    Res->ColorNames = nalloc( PROJ_MAX_COLORS * sizeof(char *) );
+    Res->Trapping = nalloc( PROJ_MAX_COLORS * 4 * sizeof(TRAP_TYPE) );
 
-    if( DoDither ) {
+    if( DoDither && STATIC_RGB ) {
         Res->MD.FillBits = (short *)
                 AllocMem(       STATIC_RGB*DP_SIZE*Depth*sizeof(short),
                                 MEMF_CHIP | MEMF_CLEAR );
@@ -267,6 +267,7 @@ Project *CreateProject( char *DirName, char *FileName )
             return (Project *)0;
         }
     }
+
     for( i = 0; i < Res->NumColors; i++ ) {
         Res->ColorNames[i] = nalloc( strlen( StdColorNames[i] ) + 1 );
         strcpy( Res->ColorNames[i], StdColorNames[i] );
@@ -526,7 +527,7 @@ void ReOpenProj( Project *Res )
     int
         Counter, OldRuler;
 
-    if( DoDither ) {
+    if( DoDither && STATIC_RGB ) {
         Res->MD.FillBits = (short *)
                 AllocMem(       STATIC_RGB*DP_SIZE*Depth*sizeof(short),
                                 MEMF_CHIP | MEMF_CLEAR );
