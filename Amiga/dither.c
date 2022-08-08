@@ -25,6 +25,8 @@
 
 typedef unsigned char
     DitherCell[DITH][DITH];
+typedef uint32_t
+    DitherCellTC[DITH][DITH];
 
 static DitherCell
     Dither = {
@@ -78,6 +80,31 @@ static void CookBits(   unsigned char *Dither, int Depth,
     }
 }
 
+static void CookBitsTC( uint32_t *Dither, int Depth,
+                        unsigned short *Res )
+{
+    uint32_t
+        *Dith;
+    unsigned short
+        Plane, Mask, Bit, BitSrc,
+        i, j;
+
+    BitSrc = 0x8888;
+
+    for( Mask = 0x0001, Plane = 0; Plane < Depth; Mask <<= 1, Plane++ ) {
+        Dith = Dither;
+        for( i = 0; i < 4; i++ ) {
+            *Res = 0x0000;
+            for( Bit = BitSrc, j = 0; j < 4; Bit >>= 1, j++ ) {
+                if( *Dith & Mask ) {
+                    *Res |= Bit;
+                }
+                Dith++;
+            }
+            Res++;
+        }
+    }
+}
 
 static void FillDither( int r, int g, int b,
                         DitherCell Dith )
@@ -202,6 +229,38 @@ static void FillDither( int r, int g, int b,
     }
 }
 
+static void FillDitherTC( int r, int g, int b,
+                        DitherCellTC Dith )
+{
+    int
+        i, j,
+        dr, dg, db;
+
+    switch( Depth ) {
+    case 24 :
+    case 32 :
+        for( i = 0; i < DITH; i++ ) for( j = 0; j < DITH; j++ ) {
+            Dith[i][j] = (r << 16) | (g << 8) | b;
+        }
+        break;
+    case 16 : // 565
+        for( i = 0; i < DITH; i++ ) for( j = 0; j < DITH; j++ ) {
+            dr = DITHER32(r,i,j);
+            dg = DITHER64(g,i,j);
+            db = DITHER32(b,i,j);
+            Dith[i][j] = (dr << 16) | (dg << 8) | db;
+        }
+        break;
+    case 15 :
+        for( i = 0; i < DITH; i++ ) for( j = 0; j < DITH; j++ ) {
+            dr = DITHER32(r,i,j);
+            dg = DITHER32(g,i,j);
+            db = DITHER32(b,i,j);
+            Dith[i][j] = (dr << 16) | (dg << 8) | db;
+        }
+        break;
+    }
+}
 
 void MakeColor( int C, int M, int Y, int K,
                 unsigned short *Bits,
@@ -209,6 +268,8 @@ void MakeColor( int C, int M, int Y, int K,
 {
     DitherCell
         Dither;
+    DitherCellTC
+        DitherTC;
     unsigned char
         Dest[8*8];
     int
@@ -217,18 +278,24 @@ void MakeColor( int C, int M, int Y, int K,
 
     CMYKtoRGB( C, M, Y, K, &Red, &Green, &Blue );
 
-    if( (Depth < 3) || Monochrome ) {
-        Red = Green = Blue = (77*Red + 150*Green + 28*Blue) / 255;
-    }
-    FillDither( Red, Green, Blue, Dither );
-    if( lace ) {
-        CookBits( (unsigned char *)Dither, Depth, Bits, 4, 4);
+    if( Depth > 8 ) {
+        FillDitherTC( Red, Green, Blue, DitherTC );
+        CookBitsTC( (uint32_t *) DitherTC, Depth, Bits );
     }
     else {
-        for( Row = 0; Row < 4; Row++ )  for( Col = 0; Col < 4; Col++ ) {
-            Dest[8*Row+2*Col] = Dest[8*Row+2*Col+1] = Dither[Row][Col];
+        if( (Depth < 3) || Monochrome ) {
+            Red = Green = Blue = (77*Red + 150*Green + 28*Blue) / 255;
         }
-        CookBits( (unsigned char *)Dest, Depth, Bits, 8, 4 );
+        FillDither( Red, Green, Blue, Dither );
+        if( lace ) {
+            CookBits( (unsigned char *)Dither, Depth, Bits, 4, 4);
+        }
+        else {
+            for( Row = 0; Row < 4; Row++ )  for( Col = 0; Col < 4; Col++ ) {
+                Dest[8*Row+2*Col] = Dest[8*Row+2*Col+1] = Dither[Row][Col];
+            }
+            CookBits( (unsigned char *)Dest, Depth, Bits, 8, 4 );
+        }
     }
 }
 

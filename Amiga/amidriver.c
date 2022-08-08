@@ -36,6 +36,30 @@ static int
 }
 
 
+void AmiSetPenCMYK( Driver D, int c, int m, int y, int k )
+{
+    int
+        r, g, b;
+    MachDep
+        *MD = &((Project *)D->DriverData)->MD;
+    struct ViewPort
+        *vp = &MD->MyWindow->WScreen->ViewPort;
+    struct RastPort
+        *rp = MD->MyScreen;
+    uint32_t
+        tab[5];
+
+    CMYKtoRGB( c, m, y, k, &r, &g, &b );
+
+    tab[0] = (1L << 16) | RGB_PEN;
+    tab[1] = r*0x01010101;
+    tab[2] = g*0x01010101;
+    tab[3] = b*0x01010101;
+    tab[4] = 0;
+    LoadRGB32( vp, (ULONG *) tab );
+    SetAPen( rp, RGB_PEN );
+}
+
 void AmiBounds( int x1, int y1, int x2, int y2 )
 {
     if( GotClipPoints ) {
@@ -295,7 +319,14 @@ void AmiLineType( Driver D, int Typ, int Val, int Wgt, int Join )
     if( DoingClipPath )         RP = &TempRP;
     else                        RP = P->MD.MyScreen;
 
-    if( !WYSIWYG ) {
+    if( Depth > 8 ) {
+        int c = P->ColorMap[Val][0];
+        int m = P->ColorMap[Val][1];
+        int y = P->ColorMap[Val][2];
+        int k = P->ColorMap[Val][3];
+        AmiSetPenCMYK( D, c, m, y, k );
+    }
+    else if( !WYSIWYG ) {
         SetAPen( RP, 1 );
     }
     else if( Val < STATIC_RGB ) {
@@ -342,7 +373,10 @@ void AmiPolyType( Driver D, int Typ, int Val, int FCol )
         m = (Val >> 16) & 0xFF;
         y = (Val >>  8) & 0xFF;
         k = Val & 0xFF;
-        if( DoDither ) {
+        if( Depth > 8 ) {
+            AmiSetPenCMYK( D, c, m, y, k );
+        }
+        else if( DoDither ) {
             MakeColor( c, m, y, k, Fill, 1, YMag == 2 );
             SetAfPt( RP, Fill, DP_FACT );
             SetAPen( RP, 255 );
@@ -367,7 +401,10 @@ void AmiPolyType( Driver D, int Typ, int Val, int FCol )
         m = P->ColorMap[Val][1];
         y = P->ColorMap[Val][2];
         k = P->ColorMap[Val][3];
-        if( DoDither ) {
+        if( Depth > 8 ) {
+            AmiSetPenCMYK( D, c, m, y, k );
+        }
+        else if( DoDither ) {
             if( Val < STATIC_RGB ) {
                 SetAfPt( RP, P->MD.FillBits + Depth*DP_SIZE*Val, DP_FACT );
             }
@@ -414,7 +451,10 @@ void AmiPolyType( Driver D, int Typ, int Val, int FCol )
             k += Proj->ColorMap[Val][3];
         }
         c /= t; m /= t; y /= t; k /= t;
-        if( DoDither ) {
+        if( Depth > 8 ) {
+            AmiSetPenCMYK( D, c, m, y, k );
+        }
+        else if( DoDither ) {
             MakeColor( c, m, y, k, Fill, 1, YMag == 2 );
             SetAfPt( RP, Fill, DP_FACT );
             SetAPen( RP, 255 );
