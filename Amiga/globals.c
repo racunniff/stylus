@@ -118,6 +118,7 @@ int
     FG_COLOR = 0,                       /* The current foreground       */
     BG_COLOR = 1,                       /* The current background       */
     BACKFILL = 3,                       /* The current backfill         */
+    RGB_PEN = 4,                        /* Pen number for RGB fills     */
     DPISet = 0,                         /* Were the DPI set?            */
     Xtpi = 1400, Ytpi = 1400,           /* Ticks per inch               */
     Xppi, Yppi,                         /* Pixels per inch              */
@@ -1980,7 +1981,6 @@ void OpenDisplay( int ReOpening, int OpenGads )
 
         MaxX = MyIntScr->Width;
         MaxY = MyIntScr->Height;
-
     }
 
     if( WB ) {
@@ -2147,7 +2147,9 @@ void CloseDisplay( void )
     Render = NULL;
     CloseToolBox( (struct Window *)0 );
     TermHelp();
-    if( !UseWorkBench && MyIntScr )     CloseScreen( MyIntScr );
+    if( !UseWorkBench && MyIntScr ) {
+        CloseScreen( MyIntScr );
+    }
     MyMsgPort = NULL;
     ReqWindow = NULL;
     MyIntScr = NULL;

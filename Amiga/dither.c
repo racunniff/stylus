@@ -86,7 +86,9 @@ static void CookBitsTC( uint32_t *Dither, int Depth,
     uint32_t
         *Dith;
     unsigned short
-        Plane, Mask, Bit, BitSrc,
+        Bit, BitSrc;
+    int
+        Plane, Mask,
         i, j;
 
     BitSrc = 0x8888;

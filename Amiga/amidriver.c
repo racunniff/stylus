@@ -56,6 +56,7 @@ void AmiSetPenCMYK( Driver D, int c, int m, int y, int k )
     tab[2] = g*0x01010101;
     tab[3] = b*0x01010101;
     tab[4] = 0;
+
     LoadRGB32( vp, (ULONG *) tab );
     SetAPen( rp, RGB_PEN );
 }

@@ -149,9 +149,6 @@
 /* Number of O-O fill patterns */
 #define NUM_PATT        32
 
-/* Pen number for RGB color pens */
-#define RGB_PEN         255
-
 /* Layer flags */
 #define LF_ACTIVE       0x01            /* Layer is active for editing */
 #define LF_DISPLAYED    0x02            /* Layer is displayed */
@@ -325,6 +322,7 @@ extern int
     FG_COLOR,                           /* The current foreground       */
     BG_COLOR,                           /* The current background       */
     BACKFILL,                           /* Backfill color               */
+    RGB_PEN,                            /* Pen number for RGB color pens */
     CurrGadget,                         /* The current gadget being used */
     GadgetStack[],                      /* The above, saved             */
     GadgetSP,                                   /* Pointer into above   */
