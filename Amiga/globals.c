@@ -193,8 +193,8 @@ struct RastPort
     ClipRP,                             /* The RastPort we're clipping to */
     TempRP;                             /* The RastPort we're rendering in */
 struct BitMap
-    ClipBM,                             /* Bitmaps for the above */
-    TempBM;
+    ClipBM, *ClipBmPtr,                 /* Bitmaps for the above */
+    TempBM, *TempBmPtr;
 int
     DoingClipPath = 0;                  /* Are we clipping to a path? */
 
@@ -2037,30 +2037,55 @@ void InitWYSIWYG( void )
         i;
 
     /* Set up bitplanes */
-    InitBitMap( &ClipBM, Depth, MaxX, MaxY );
-    ClipBM.Planes[0] = AllocRaster( MaxX, MaxY );
-    if( !ClipBM.Planes[0] ) {
-        WYSIWYG = 1;
-        return;
-    }
-    InitRastPort( &ClipRP );
-    ClipRP.BitMap = &ClipBM;
-
-    InitBitMap( &TempBM, Depth, MaxX, MaxY );
-    for( i = 0; i < Depth; i++ ) {
-        ClipBM.Planes[i] = ClipBM.Planes[0];
-        TempBM.Planes[i] = AllocRaster(  MaxX, MaxY );
-        if( !TempBM.Planes[i] ) {
-            for( i--; i >= 0; i-- ) {
-                FreeRaster( TempBM.Planes[i], MaxX, MaxY );
-            }
-            FreeRaster( ClipBM.Planes[0], MaxX, MaxY );
+    if( SysVers < 39 ) {
+        InitBitMap( &ClipBM, Depth, MaxX, MaxY );
+        ClipBM.Planes[0] = AllocRaster( MaxX, MaxY );
+        if( !ClipBM.Planes[0] ) {
             WYSIWYG = 1;
             return;
         }
+        InitRastPort( &ClipRP );
+        ClipRP.BitMap = &ClipBM;
+
+        InitBitMap( &TempBM, Depth, MaxX, MaxY );
+        for( i = 0; i < Depth; i++ ) {
+            ClipBM.Planes[i] = ClipBM.Planes[0];
+            TempBM.Planes[i] = AllocRaster(  MaxX, MaxY );
+            if( !TempBM.Planes[i] ) {
+                for( i--; i >= 0; i-- ) {
+                    FreeRaster( TempBM.Planes[i], MaxX, MaxY );
+                }
+                FreeRaster( ClipBM.Planes[0], MaxX, MaxY );
+                WYSIWYG = 1;
+                return;
+            }
+        }
+        InitRastPort( &TempRP );
+        TempRP.BitMap = &TempBM;
     }
-    InitRastPort( &TempRP );
-    TempRP.BitMap = &TempBM;
+    else {
+        ClipBmPtr = AllocBitMap( MaxX, MaxY, Depth, 0, NULL );
+        if( !ClipBmPtr ) {
+DebugOutput( "ClipBM alloc failed\n" );
+            WYSIWYG = 1;
+            return;
+        }
+
+        TempBmPtr = AllocBitMap( MaxX, MaxY, Depth, 0, NULL );
+        if( !TempBmPtr ) {
+DebugOutput( "TempBM alloc failed\n", i );
+            FreeBitMap( ClipBmPtr );
+            ClipBmPtr = NULL;
+            WYSIWYG = 1;
+            return;
+        }
+
+        InitRastPort( &ClipRP );
+        ClipRP.BitMap = ClipBmPtr;
+
+        InitRastPort( &TempRP );
+        TempRP.BitMap = TempBmPtr;
+    }
 
     /* Set up TmpRas */
     ClipRP.AreaInfo = TempRP.AreaInfo = &MyAreaInfo;
@@ -2073,10 +2098,17 @@ void TermWYSIWYG( void )
     int
         i;
 
-    for( i = 0; i < Depth; i++ ) {
-        FreeRaster( TempBM.Planes[i], MaxX, MaxY );
+    if( SysVers < 39 ) {
+        for( i = 0; i < Depth; i++ ) {
+            FreeRaster( TempBM.Planes[i], MaxX, MaxY );
+        }
+        FreeRaster( ClipBM.Planes[0], MaxX, MaxY );
     }
-    FreeRaster( ClipBM.Planes[0], MaxX, MaxY );
+    else {
+        if( TempBmPtr ) FreeBitMap( TempBmPtr );
+        if( ClipBmPtr ) FreeBitMap( ClipBmPtr );
+        TempBmPtr = ClipBmPtr = NULL;
+    }
 }
 
 
