@@ -20,6 +20,7 @@
  * THE SOFTWARE.
  */
 #include "globals.h"
+#include <stdarg.h>
 
 #include <exec/types.h>
 #include <exec/memory.h>
@@ -85,4 +86,23 @@ int AmigaMain( int argc, char ***pArgv )
     }
 
     return argc;
+}
+
+void DebugOutput( const char *format, ... )
+{
+#if 1
+    FILE
+        *f = fopen( "pv:Debug.txt", "a" );
+    va_list
+        ap;
+
+    if( !f ) return;
+
+
+    va_start( ap, format );
+    vfprintf( f, format, ap );
+    va_end( ap );
+
+    fclose( f );
+#endif
 }

@@ -1387,7 +1387,7 @@ void SetColors( void )
     int
         Counter, r, g, b;
 
-    if( !UseWorkBench ) {
+    if( (!UseWorkBench) && (Depth <= 8) ) {
         if( SysVers < 39 ) {
             for( Counter = 0; Counter < NumColor; Counter++ ) {
                 r = (((CMap[3*Counter  ]) >> 4) & 0x0F);

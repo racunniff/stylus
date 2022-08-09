@@ -38,6 +38,8 @@ void
 /*** From Amiga/amimain.c ***/
 int
     AmigaMain( int, char ***);
+void
+    DebugOutput( const char *fmt, ... );
 
 /*** From Amiga/bitmap.c ***/
 int
