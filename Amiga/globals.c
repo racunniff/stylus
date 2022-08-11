@@ -2083,17 +2083,32 @@ void InitWYSIWYG( void )
         struct BitMap
             *ScrBM = MyIntScr->RastPort.BitMap;
 
-        ClipBmPtr = AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM );
+        if( RtgMode == RTG_MODE_P96 ) {
+            ClipBmPtr = p96AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM, 0 );
+        }
+        else {
+            ClipBmPtr = AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM );
+        }
         if( !ClipBmPtr ) {
 DebugOutput( "ClipBM alloc failed\n" );
             WYSIWYG = 1;
             return;
         }
 
-        TempBmPtr = AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM );
+        if( RtgMode == RTG_MODE_P96 ) {
+            TempBmPtr = p96AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM, 0 );
+        }
+        else {
+            TempBmPtr = AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM );
+        }
         if( !TempBmPtr ) {
 DebugOutput( "TempBM alloc failed\n", i );
-            FreeBitMap( ClipBmPtr );
+            if( RtgMode == RTG_MODE_P96 ) {
+                p96FreeBitMap( ClipBmPtr );
+            }
+            else {
+                FreeBitMap( ClipBmPtr );
+            }
             ClipBmPtr = NULL;
             WYSIWYG = 1;
             return;
@@ -2124,8 +2139,14 @@ void TermWYSIWYG( void )
         FreeRaster( ClipBM.Planes[0], MaxX, MaxY );
     }
     else {
-        if( TempBmPtr ) FreeBitMap( TempBmPtr );
-        if( ClipBmPtr ) FreeBitMap( ClipBmPtr );
+        if( RtgMode == RTG_MODE_P96 ) {
+            if( TempBmPtr ) p96FreeBitMap( TempBmPtr );
+            if( ClipBmPtr ) p96FreeBitMap( ClipBmPtr );
+        }
+        else {
+            if( TempBmPtr ) FreeBitMap( TempBmPtr );
+            if( ClipBmPtr ) FreeBitMap( ClipBmPtr );
+        }
         TempBmPtr = ClipBmPtr = NULL;
     }
 }
