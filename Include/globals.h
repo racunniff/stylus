@@ -146,6 +146,11 @@
 #define NUM_RGB         Proj->NumColors
 #define PROJ_MAX_COLORS 256             /* Temp until we really fix it... */
 
+/* RTG modes */
+#define RTG_MODE_AGA    0
+#define RTG_MODE_P96    1
+#define RTG_MODE_CGFX   2
+
 /* Number of O-O fill patterns */
 #define NUM_PATT        32
 
@@ -323,6 +328,7 @@ extern int
     BG_COLOR,                           /* The current background       */
     BACKFILL,                           /* Backfill color               */
     RGB_PEN,                            /* Pen number for RGB color pens */
+    RtgMode,                            /* What RTG mode are we using?  */
     CurrGadget,                         /* The current gadget being used */
     GadgetStack[],                      /* The above, saved             */
     GadgetSP,                                   /* Pointer into above   */

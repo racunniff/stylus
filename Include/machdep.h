@@ -32,6 +32,9 @@
 #include <libraries/dos.h>
 #include <libraries/dosextens.h>
 
+#include <cybergraphx/cybergraphics.h>
+#include <proto/Picasso96.h>
+
 #define FCHARS          256
 #define MAXPATH         256
 

@@ -119,6 +119,7 @@ int
     BG_COLOR = 1,                       /* The current background       */
     BACKFILL = 3,                       /* The current backfill         */
     RGB_PEN = 4,                        /* Pen number for RGB fills     */
+    RtgMode = RTG_MODE_AGA,             /* What RTG mode are we using?  */
     DPISet = 0,                         /* Were the DPI set?            */
     Xtpi = 1400, Ytpi = 1400,           /* Ticks per inch               */
     Xppi, Yppi,                         /* Pixels per inch              */
@@ -226,7 +227,10 @@ struct Library
     *PvTextFieldBase;                   /* The textfield.gadget base    */
 struct Library
     *IFFParseBase,                      /* The iffparse.library base    */
-    *IconBase;                          /* The icon.library base        */
+    *IconBase,                          /* The icon.library base        */
+    *CyberGfxBase,                      /* For CyberGraphics            */
+    *P96Base;                           /* For Picasso96                */
+
 struct GfxBase
     *GfxBase;                           /* The graphics library base    */
 struct IntuitionBase
@@ -443,6 +447,9 @@ void GlobInit( int argc, char **argv )
                                         37L );
     IFFParseBase = OpenLibrary( "iffparse.library", 37L );
     PvTextFieldBase = OpenLibrary( "gadgets/textfield.gadget", 0 );
+
+    CyberGfxBase = OpenLibrary("cybergraphics.library", 0);
+    P96Base = OpenLibrary("Picasso96API.library", 0);
 
     if( !GfxBase || !IntuitionBase || !IFFParseBase ) {
         GlobTerm();
@@ -1955,6 +1962,8 @@ void OpenDisplay( int ReOpening, int OpenGads )
     }
     ThreeD = InitMapping();
 
+    RtgMode = RTG_MODE_AGA;
+
     if( !UseWorkBench ) {
         MyIntScr = OpenScreenTags(      NULL,
                                 SA_DisplayID,   ScreenMode,
@@ -1981,6 +1990,13 @@ void OpenDisplay( int ReOpening, int OpenGads )
 
         MaxX = MyIntScr->Width;
         MaxY = MyIntScr->Height;
+
+        if( CyberGfxBase && IsCyberModeID( ScreenMode ) ) {
+            RtgMode = RTG_MODE_CGFX;
+        }
+        if( P96Base &&  p96GetModeIDAttr( ScreenMode, P96IDA_ISP96 ) ) {
+            RtgMode = RTG_MODE_P96;
+        }
     }
 
     if( WB ) {
@@ -2152,6 +2168,8 @@ void GlobTerm( void )
     CloseDisplay();
     if( MenuBar )       DeleteStrip( MenuBar );
     MenuBar = 0;
+    if( CyberGfxBase ) CloseLibrary( CyberGfxBase );
+    if( P96Base ) CloseLibrary( P96Base );
     if( PvTextFieldBase ) CloseLibrary( PvTextFieldBase );
     if( IFFParseBase )  CloseLibrary( IFFParseBase );
     if( GfxBase )       CloseLibrary( (struct Library *)GfxBase );
