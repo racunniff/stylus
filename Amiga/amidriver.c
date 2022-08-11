@@ -36,20 +36,11 @@ static int
 }
 
 
-void AmiSetPenCMYK( Driver D, int c, int m, int y, int k )
+static inline void SetPenRGB( struct ViewPort *vp, struct RastPort *rp,
+                              int r, int g, int b )
 {
-    int
-        r, g, b;
-    MachDep
-        *MD = &((Project *)D->DriverData)->MD;
-    struct ViewPort
-        *vp = &MD->MyWindow->WScreen->ViewPort;
-    struct RastPort
-        *rp = MD->MyScreen;
     uint32_t
         tab[5];
-
-    CMYKtoRGB( c, m, y, k, &r, &g, &b );
 
     tab[0] = (1L << 16) | RGB_PEN;
     tab[1] = r*0x01010101;
@@ -59,6 +50,16 @@ void AmiSetPenCMYK( Driver D, int c, int m, int y, int k )
 
     LoadRGB32( vp, (ULONG *) tab );
     SetAPen( rp, RGB_PEN );
+}
+
+static inline void SetPenCMYK( struct ViewPort *vp, struct RastPort *rp,
+                               int c, int m, int y, int k )
+{
+    int
+        r, g, b;
+
+    CMYKtoRGB( c, m, y, k, &r, &g, &b );
+    SetPenRGB( vp, rp, r, g, b );
 }
 
 void AmiBounds( int x1, int y1, int x2, int y2 )
@@ -114,6 +115,10 @@ void AmiClipPath( Driver D, void *Poly, int NumVerts )
         ni, i, x1, y1;
     struct RastPort
         *RP;
+    MachDep
+        *MD = &((Project *)D->DriverData)->MD;
+    struct ViewPort
+        *vp = &MD->MyWindow->WScreen->ViewPort;
 
     DoingClipPath = 1;
 
@@ -122,14 +127,27 @@ void AmiClipPath( Driver D, void *Poly, int NumVerts )
     ClipBlit( RP, 0, 0, &TempRP, 0, 0, MaxX, MaxY, 0xC0 );
 
     /* Set up patterns */
-    ClipRP.Mask = 1;
-    SetRast( &ClipRP, 0 );
-    if( !NumVerts ) {
+    if( Depth > 8 ) {
         ClipRP.Mask = 0xFF;
-        return;
+        SetPenRGB( vp, RP, 0, 0, 0 );
+        SetRast( &ClipRP, RGB_PEN );
+        if( !NumVerts ) {
+            return;
+        }
+        SetAfPt( &ClipRP, FillPats[1], 3 );
+        SetPenRGB( vp, RP, 255, 255, 255 );
     }
-    SetAfPt( &ClipRP, FillPats[1], 3 );
-    SetAPen( &ClipRP, 1 );
+    else {
+        ClipRP.Mask = 1;
+        SetRast( &ClipRP, 0 );
+        if( !NumVerts ) {
+            ClipRP.Mask = 0xFF;
+            return;
+        }
+        SetAfPt( &ClipRP, FillPats[1], 3 );
+        SetAPen( &ClipRP, 1 );
+    }
+
     SetDrMd( &ClipRP, JAM1 );
 
     /* Draw the polygon we're clipping to */
@@ -311,6 +329,10 @@ void AmiLineType( Driver D, int Typ, int Val, int Wgt, int Join )
         *P;
     struct RastPort
         *RP;
+    MachDep
+        *MD = &((Project *)D->DriverData)->MD;
+    struct ViewPort
+        *vp = &MD->MyWindow->WScreen->ViewPort;
     unsigned char
         t;
 
@@ -325,7 +347,7 @@ void AmiLineType( Driver D, int Typ, int Val, int Wgt, int Join )
         int m = P->ColorMap[Val][1];
         int y = P->ColorMap[Val][2];
         int k = P->ColorMap[Val][3];
-        AmiSetPenCMYK( D, c, m, y, k );
+        SetPenCMYK( vp, RP, c, m, y, k );
     }
     else if( !WYSIWYG ) {
         SetAPen( RP, 1 );
@@ -355,6 +377,10 @@ void AmiPolyType( Driver D, int Typ, int Val, int FCol )
         *P;
     struct RastPort
         *RP;
+    MachDep
+        *MD = &((Project *)D->DriverData)->MD;
+    struct ViewPort
+        *vp = &MD->MyWindow->WScreen->ViewPort;
     static unsigned short __attribute__((chip))
         Fill[8*DP_SIZE];
     int
@@ -375,7 +401,7 @@ void AmiPolyType( Driver D, int Typ, int Val, int FCol )
         y = (Val >>  8) & 0xFF;
         k = Val & 0xFF;
         if( Depth > 8 ) {
-            AmiSetPenCMYK( D, c, m, y, k );
+            SetPenCMYK( vp, RP, c, m, y, k );
         }
         else if( DoDither ) {
             MakeColor( c, m, y, k, Fill, 1, YMag == 2 );
@@ -403,7 +429,7 @@ void AmiPolyType( Driver D, int Typ, int Val, int FCol )
         y = P->ColorMap[Val][2];
         k = P->ColorMap[Val][3];
         if( Depth > 8 ) {
-            AmiSetPenCMYK( D, c, m, y, k );
+            SetPenCMYK( vp, RP, c, m, y, k );
         }
         else if( DoDither ) {
             if( Val < STATIC_RGB ) {
@@ -453,7 +479,7 @@ void AmiPolyType( Driver D, int Typ, int Val, int FCol )
         }
         c /= t; m /= t; y /= t; k /= t;
         if( Depth > 8 ) {
-            AmiSetPenCMYK( D, c, m, y, k );
+            SetPenCMYK( vp, RP, c, m, y, k );
         }
         else if( DoDither ) {
             MakeColor( c, m, y, k, Fill, 1, YMag == 2 );

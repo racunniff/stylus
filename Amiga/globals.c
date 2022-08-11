@@ -2064,14 +2064,17 @@ void InitWYSIWYG( void )
         TempRP.BitMap = &TempBM;
     }
     else {
-        ClipBmPtr = AllocBitMap( MaxX, MaxY, Depth, 0, NULL );
+        struct BitMap
+            *ScrBM = MyIntScr->RastPort.BitMap;
+
+        ClipBmPtr = AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM );
         if( !ClipBmPtr ) {
 DebugOutput( "ClipBM alloc failed\n" );
             WYSIWYG = 1;
             return;
         }
 
-        TempBmPtr = AllocBitMap( MaxX, MaxY, Depth, 0, NULL );
+        TempBmPtr = AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM );
         if( !TempBmPtr ) {
 DebugOutput( "TempBM alloc failed\n", i );
             FreeBitMap( ClipBmPtr );
