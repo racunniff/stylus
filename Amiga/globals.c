@@ -2053,7 +2053,7 @@ void InitWYSIWYG( void )
         i;
 
     /* Set up bitplanes */
-    if( SysVers < 39 ) {
+    if( (SysVers < 39) || (RtgMode == RTG_MODE_AGA) ) {
         InitBitMap( &ClipBM, Depth, MaxX, MaxY );
         ClipBM.Planes[0] = AllocRaster( MaxX, MaxY );
         if( !ClipBM.Planes[0] ) {
@@ -2090,7 +2090,6 @@ void InitWYSIWYG( void )
             ClipBmPtr = AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM );
         }
         if( !ClipBmPtr ) {
-DebugOutput( "ClipBM alloc failed\n" );
             WYSIWYG = 1;
             return;
         }
@@ -2102,7 +2101,6 @@ DebugOutput( "ClipBM alloc failed\n" );
             TempBmPtr = AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM );
         }
         if( !TempBmPtr ) {
-DebugOutput( "TempBM alloc failed\n", i );
             if( RtgMode == RTG_MODE_P96 ) {
                 p96FreeBitMap( ClipBmPtr );
             }
