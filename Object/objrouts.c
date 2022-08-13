@@ -134,7 +134,7 @@ static void MiterExtent(        ObjectList Obj, float *XMin, float *YMin,
     SaveWYSIWYG = WYSIWYG;
     SplinePixels = 0;
     NumInterp = 20;
-    WYSIWYG = 0;
+    WYSIWYG = WYSIWYG_WIRE;
 
     vp_scale( NullVP, Proj->P_XMIN, Proj->P_YMIN, Proj->P_XMAX, Proj->P_YMAX );
     vp_setminmax( &TMinX, &TMinY, &TMaxX, &TMaxY );

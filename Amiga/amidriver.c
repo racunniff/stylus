@@ -349,7 +349,7 @@ void AmiLineType( Driver D, int Typ, int Val, int Wgt, int Join )
         int k = P->ColorMap[Val][3];
         SetPenCMYK( vp, RP, c, m, y, k );
     }
-    else if( !WYSIWYG ) {
+    else if( WYSIWYG == WYSIWYG_WIRE ) {
         SetAPen( RP, 1 );
     }
     else if( Val < STATIC_RGB ) {

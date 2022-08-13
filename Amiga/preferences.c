@@ -112,9 +112,9 @@ int ChangePrefStruct( PrefStruct *Prefs )
     {
         /* They didn't change any screen-changing modes */
         if( Prefs->WYSIWYG != WYSIWYG ) {
-            if( WYSIWYG > 1 )   TermWYSIWYG();
+            if( WYSIWYG > WYSIWYG_FILL )   TermWYSIWYG();
             WYSIWYG = Prefs->WYSIWYG;
-            if( WYSIWYG > 1 )   InitWYSIWYG();
+            if( WYSIWYG > WYSIWYG_FILL )   InitWYSIWYG();
         }
         if( !Prefs->Toolbox != !GadWindow ) {
             if( Proj )  ToggleTools();

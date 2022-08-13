@@ -1812,7 +1812,7 @@ static int EditGradient( int Which )
 
     OldScreen = Proj->MD.MyScreen;
     OldWYSIWYG = WYSIWYG;
-    WYSIWYG = 3;        /* Display gradients... */
+    WYSIWYG = WYSIWYG_GRAD;        /* Display gradients... */
 
     Drv = *Proj->Drv;
     Drv.DeviceCaps |= DC_CLIPS;

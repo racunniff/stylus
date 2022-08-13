@@ -139,6 +139,12 @@
 #define SHIFT_RELEASE   17
 #define ALT_RELEASE     18
 
+/* WYSIWYG modes */
+#define WYSIWYG_WIRE    0
+#define WYSIWYG_FILL    1
+#define WYSIWYG_PATT    2
+#define WYSIWYG_GRAD    3
+
 /* Number of layers */
 #define NUM_LAYR        256
 

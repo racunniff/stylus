@@ -427,7 +427,7 @@ static void PlotAll( Driver D )
     NumX = D->NumHoriz * D->CurrXSize + D->RemXSize;
     NumY = D->NumVert * D->CurrYSize + D->RemYSize;
 
-    WYSIWYG = 3;
+    WYSIWYG = WYSIWYG_GRAD;
 
     Proj->Drv = D;
     Proj->Paper = MakePlotVP( D, SaveXMin, SaveYMin, SaveXMax, SaveYMax );

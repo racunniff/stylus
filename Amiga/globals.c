@@ -91,7 +91,7 @@ int
     NumUserData,                        /* Size of UserData             */
     UserEcho, UserMin, UserMax,         /* Data for GETUSERDATA         */
     TextPointSize = 36,                 /* Size of text, in points      */
-    WYSIWYG = 0,                        /* What you See is What you Get */
+    WYSIWYG = WYSIWYG_WIRE,             /* What you See is What you Get */
     ScaleLineWeights = 0,               /* What do you think?           */
     UndoStackDepth = 1,                 /* Depth of undo stack          */
     DoSquare,                           /* Proportional rects?          */
@@ -2039,7 +2039,7 @@ void OpenDisplay( int ReOpening, int OpenGads )
     InitArea( &MyAreaInfo, AreaBuffer, NumAreaBuff );
     InitTmpRas( &MyTmpRas, (void *)Render, RASSIZE( MaxX, MaxY ) );
 
-    if( WYSIWYG > 1 )   InitWYSIWYG();
+    if( WYSIWYG > WYSIWYG_FILL )   InitWYSIWYG();
 
     SetColors();
 
@@ -2057,7 +2057,7 @@ void InitWYSIWYG( void )
         InitBitMap( &ClipBM, Depth, MaxX, MaxY );
         ClipBM.Planes[0] = AllocRaster( MaxX, MaxY );
         if( !ClipBM.Planes[0] ) {
-            WYSIWYG = 1;
+            WYSIWYG = WYSIWYG_FILL;
             return;
         }
         InitRastPort( &ClipRP );
@@ -2072,7 +2072,7 @@ void InitWYSIWYG( void )
                     FreeRaster( TempBM.Planes[i], MaxX, MaxY );
                 }
                 FreeRaster( ClipBM.Planes[0], MaxX, MaxY );
-                WYSIWYG = 1;
+                WYSIWYG = WYSIWYG_FILL;
                 return;
             }
         }
@@ -2090,7 +2090,7 @@ void InitWYSIWYG( void )
             ClipBmPtr = AllocBitMap( MaxX, MaxY, Depth, BMF_DISPLAYABLE, ScrBM );
         }
         if( !ClipBmPtr ) {
-            WYSIWYG = 1;
+            WYSIWYG = WYSIWYG_FILL;
             return;
         }
 
@@ -2108,7 +2108,7 @@ void InitWYSIWYG( void )
                 FreeBitMap( ClipBmPtr );
             }
             ClipBmPtr = NULL;
-            WYSIWYG = 1;
+            WYSIWYG = WYSIWYG_FILL;
             return;
         }
 
@@ -2215,7 +2215,7 @@ void CloseDisplay( void )
 {
     ProjTerm();
     if( Render )        FreeRaster( (void *)Render, MaxX, MaxY );
-    if( WYSIWYG > 1 )   TermWYSIWYG();
+    if( WYSIWYG > WYSIWYG_FILL )   TermWYSIWYG();
     Render = NULL;
     CloseToolBox( (struct Window *)0 );
     TermHelp();
@@ -2514,9 +2514,9 @@ void OutOfMemory( void )
     GadWindow = StatusWindow = CoordWindow = 0;
 
     /* Kill WYSIWYG */
-    if( WYSIWYG > 1 ) {
+    if( WYSIWYG > WYSIWYG_FILL ) {
         TermWYSIWYG();
-        WYSIWYG = 1;
+        WYSIWYG = WYSIWYG_FILL;
     }
     /* Go into wireframe? */
 

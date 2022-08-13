@@ -392,7 +392,7 @@ static int PolySelected(        float *Poly, int n, float X, float Y,
     Dist = y2 - y1;     if( Dist < 0 )  Dist = -Dist;
     if( Dist < DISTANCE )       Dist = DISTANCE;
 
-    if( CheckInside && (WYSIWYG > 0) ) {
+    if( CheckInside && (WYSIWYG != WYSIWYG_WIRE) ) {
         res = pt_in_poly( Poly, n, X, Y );
         if( res ) {
             nfree( (void *)Poly );
@@ -494,7 +494,7 @@ int ObjectSelected( ObjectList Obj, float SelX, float SelY )
             break;
         case O_C_BEZ :
             Save = WYSIWYG;
-            if( Obj->OL_Header.OH_FStyle == F_NONE )    WYSIWYG = 0;
+            if( Obj->OL_Header.OH_FStyle == F_NONE )    WYSIWYG = WYSIWYG_WIRE;
             RetVal = PolySelected(      Obj->OL_Data.O_Points,
                                         Obj->OL_Header.OH_Size,
                                         SelX, SelY,
@@ -504,7 +504,7 @@ int ObjectSelected( ObjectList Obj, float SelX, float SelY )
         case O_MASK :
             /* See if border selected... */
             Save = WYSIWYG;
-            if( Obj->OL_Header.OH_FStyle == F_NONE )    WYSIWYG = 0;
+            if( Obj->OL_Header.OH_FStyle == F_NONE )    WYSIWYG = WYSIWYG_WIRE;
             RetVal = PolySelected(      Obj->OL_Data.O_Mask->Path,
                                         Obj->OL_Header.OH_Size,
                                         SelX, SelY,

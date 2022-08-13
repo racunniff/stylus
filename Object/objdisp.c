@@ -250,7 +250,7 @@ static int DoPattern( int vp, float *Joints, int Count, int FillVal )
     int
         r;
 
-    if( !(Proj->Drv->DeviceCaps & DC_CLIPS)  || (WYSIWYG<2) || DrawingFill ) {
+    if( !(Proj->Drv->DeviceCaps & DC_CLIPS)  || (WYSIWYG<WYSIWYG_PATT) || DrawingFill ) {
         return 0;
     }
     Curr = Proj->LinePatts[ FillVal ];
@@ -341,8 +341,8 @@ int DoGrad(     Driver          Drv,            /* Which driver to use */
     if( !Grad ) {
         goto Error;
     }
-    if( !(Drv->DeviceCaps & DC_CLIPS) || (WYSIWYG<3) || DrawingFill ) {
-        if( (WYSIWYG > 0) && Grad->NumColors ) {
+    if( !(Drv->DeviceCaps & DC_CLIPS) || (WYSIWYG<WYSIWYG_GRAD) || DrawingFill ) {
+        if( (WYSIWYG != WYSIWYG_WIRE) && Grad->NumColors ) {
             c = m = y = k = 0;
             for( i = 0; i < Grad->NumColors; i++ ) {
                 n = Grad->GradColors[i];
@@ -618,7 +618,7 @@ Error :
         nfree( NewPts );
     }
 
-    if( (Drv->DeviceCaps & DC_CLIPS) && (WYSIWYG >= 3) && !DrawingFill ) {
+    if( (Drv->DeviceCaps & DC_CLIPS) && (WYSIWYG >= WYSIWYG_GRAD) && !DrawingFill ) {
         vp_endclip( VP );
     }
 
@@ -642,7 +642,7 @@ static int fnt_bez(     int vp, float *Joints, int Count, int close,
     int
         r;
 
-    if( WYSIWYG < 1 ) {
+    if( WYSIWYG == WYSIWYG_WIRE ) {
         EdgeWidth = 0.;
         EdgeType = E_SOLID;
         /* TBD: Make edge black... */
@@ -780,7 +780,7 @@ void DisplayOne( int VP, Driver D, ObjectList Object, int CheckEsc, int CheckBou
         break;
 
     case O_O_BEZ :
-        if( WYSIWYG > 0 ) {
+        if( WYSIWYG != WYSIWYG_WIRE ) {
             vp_bez( VP,         Object->OL_Data.O_Points,
                                 Object->OL_Header.OH_Size, 0,
                                 EdgeType, EdgeVal, EdgeJoin, EdgeWidth,
@@ -871,13 +871,13 @@ void DisplayOne( int VP, Driver D, ObjectList Object, int CheckEsc, int CheckBou
         ChkEsc = CheckEsc;
         OldCurrObj = CurrObj;
         CurrObj = Object;
-        if( (FillType != F_NONE) && (WYSIWYG > 0) ) {
+        if( (FillType != F_NONE) && (WYSIWYG != WYSIWYG_WIRE) ) {
             vp_bez( VP, Object->OL_Data.O_Mask->Path,
                         Object->OL_Header.OH_Size,
                         1, E_NONE, 0, 0, 0.,
                         FillType, FillVal );
         }
-        if( (D->DeviceCaps & DC_CLIPS) && (WYSIWYG > 1) && !DrawingFill ) {
+        if( (D->DeviceCaps & DC_CLIPS) && (WYSIWYG > WYSIWYG_FILL) && !DrawingFill ) {
             vp_cliptopath( VP, Object->OL_Data.O_Mask->Path,
                         Object->OL_Header.OH_Size );
             if( !(D->DeviceCaps & DC_NESTCLIP) )        DrawingFill = 1;
@@ -896,7 +896,7 @@ void DisplayOne( int VP, Driver D, ObjectList Object, int CheckEsc, int CheckBou
             DrawingFill = 0;
             vp_endclip( VP );
         }
-        if( WYSIWYG > 0 ) {
+        if( WYSIWYG != WYSIWYG_WIRE ) {
             vp_bez( VP, Object->OL_Data.O_Mask->Path, Object->OL_Header.OH_Size,
                         1, EdgeType, EdgeVal, EdgeJoin, EdgeWidth,
                         F_NONE, 0 );
