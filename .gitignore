@@ -19,3 +19,13 @@ Drivers/Preferences
 ProVector
 ilbm2c
 Dist
+P96/GNUmakefile
+P96/autodocs
+P96/clib
+P96/e
+P96/fd
+P96/inline
+P96/libraries
+P96/lvo_p96.i
+P96/pragmas
+P96/proto
