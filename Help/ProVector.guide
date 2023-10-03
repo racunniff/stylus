@@ -1,7 +1,7 @@
 @DATABASE ProVector.guide
 ## $VER: ProVector.guide 1.0 (18.Feb.95)
 
-@NODE Main "ProVector® Help - Copyright © 1994 by Stylus, Inc."
+@NODE Main "ProVectorÂ® Help - Copyright Â© 1994 by Stylus, Inc."
 
 @{b}@{u}ProVector Help Table of Contents@{uu}@{ub}
 
@@ -13,9 +13,9 @@ The @{" Toolbox & Summary of Operations " link Toolbox}    @{b}Technical Support
 	@{" Grid Display " link GM_DISP}@{"   Grid Snap  " link GM_SNAP}     support to non-registered users.
 	@{"    Magnet    " link GM_MAGNET}@{"    Magnify   " link VM_INZOOM}
 	-----------------------------           Stylus, Inc.
-	@{"    Clone     " link OM_CLONE}@{"     Move     " link OM_MOVE}           (303) 484-7321
-	@{"    Rotate    " link OM_ROTATE}@{"     Scale    " link OM_SCALE}           P.O. Box 1671
-	@{"    Front     " link OM_FRONT}@{"    Change    " link OM_CHANGE}           Ft. Collins, CO   80522
+	@{"    Clone     " link OM_CLONE}@{"     Move     " link OM_MOVE}           --- --- ----
+	@{"    Rotate    " link OM_ROTATE}@{"     Scale    " link OM_SCALE}           ---- --- ----
+	@{"    Front     " link OM_FRONT}@{"    Change    " link OM_CHANGE}           --- -------- -- -----
 	@{"     Back     " link OM_BACK}@{"      Rx      " link OM_REXX}           Monday through Friday
                                                 9:00 am to 5:00 pm MST
 The @{" Project " link PM_NEW} Menu
@@ -25,8 +25,8 @@ The @{" Project " link PM_NEW} Menu
 	@{" Save As... " link PM_SAVE_AS}
 	@{" Page Setup... " link FM_PAGE}
 	@{" Define Output Area " link SM_OUTPUTAREA}             @{b}Miscellaneous Topics@{ub}
-	@{" Import  » " link PM_IMPORT}                        @{" Hotkey Summary          " link Hotkeys}
-	@{" Export  » " link PM_FPLOT}                        @{" Configuration Summary   " link Config}
+	@{" Import  Â» " link PM_IMPORT}                        @{" Hotkey Summary          " link Hotkeys}
+	@{" Export  Â» " link PM_FPLOT}                        @{" Configuration Summary   " link Config}
 	@{" Close " link PM_CLOSE}                            @{" Installation Notes      " link Install}
 	@{" About... " link PM_ABOUT}                         @{" Summary of New Features " link Changes}
 	@{" Quit ProVector... " link PM_QUIT}                @{" Trademarks              " link Trademarks}
@@ -51,8 +51,8 @@ The @{" Object " link OM_ATTRS} Menu
 	@{" Group " link OM_GROUP}
 	@{" UnGroup " link OM_UNGROUP}
 	@{" Relayer " link OM_RELAYER}
-	@{" Path  » " link OM_PATH}
-	@{" Effect  » " link OM_EFFECT}
+	@{" Path  Â» " link OM_PATH}
+	@{" Effect  Â» " link OM_EFFECT}
 
 The @{" View " link VM_100} Menu
 	@{" Refresh " link VM_Refresh}
@@ -81,7 +81,7 @@ The @{" Help " link HM_HELP} Menu
 	@{" Export... " link HM_EXP}
 	@{" Macros... " link HM_MACROS}
 
-The @{" User " link UM_REXXECUTE} Menu and ARexx®
+The @{" User " link UM_REXXECUTE} Menu and ARexxÂ®
 	@{" Rexxecute... " link UM_REXXECUTE}
 
 @ENDNODE
@@ -96,7 +96,7 @@ The @{" User " link UM_REXXECUTE} Menu and ARexx®
 
 @{u}Function Key:	F1@{uu}
 
-	The tools of the @{b}ProVector®@{ub} toolbox are organized into three groups,
+	The tools of the @{b}ProVectorÂ®@{ub} toolbox are organized into three groups,
 generally according to their purpose and the mode in which they are
 effective. The top group, comprising the six tools in the first three rows,
 is for creating new objects.  The middle four tools are global in their
@@ -1540,12 +1540,12 @@ lower-left and into the non-printable area.
 @PREV SM_OUTPUTAREA
 @NEXT PM_FPLOT
 
-@{b}@{u}Menu Item:	Project/Import  »@{uu}@{ub}
+@{b}@{u}Menu Item:	Project/Import  Â»@{uu}@{ub}
 
 @{u}Command Key:	Not available@{uu}
 
-	The @{b}Project/Import  »@{ub} sub-menu lists the different file formats that
-ProVector® can load.  There will always be at least three items in the
+	The @{b}Project/Import  Â»@{ub} sub-menu lists the different file formats that
+ProVectorÂ® can load.  There will always be at least three items in the
 sub-menu:
 
 	@{" External.. " link PM_EXTERNAL} - Load module from other drive/device
@@ -1555,7 +1555,7 @@ sub-menu:
 	These three functions are built into ProVector.  Additional sub-menu
 items may be present, depending on whether you have any external import
 modules installed.  Any import modules that ProVector finds in the PV_Import
-drawer at startup will automatically be added to the @{b}Project/Import  »@{ub}
+drawer at startup will automatically be added to the @{b}Project/Import  Â»@{ub}
 sub-menu*.
 
 	The ProVector Installer program may have installed, or given you the
@@ -1563,7 +1563,7 @@ option to install external import modules.  Some external modules may have
 been included in your package; other specialized modules may be available as
 separate products from Stylus, Inc.  Import modules currently available from
 Stylus, Inc. include PSImport, featuring full PostScript to IFF-DR2D
-interpretation; and HPGLImport, for importing HP-GL® files.  Other import
+interpretation; and HPGLImport, for importing HP-GLÂ® files.  Other import
 modules may be available.  If you have need for particular import
 capabilities, please contact Stylus, Inc.
 
@@ -1571,11 +1571,11 @@ capabilities, please contact Stylus, Inc.
 @{u}External Import Modules@{uu}
 
 	@{" HPGLImport " link PV_Import.guide/HPGL} -  Import HP-GL, commonly used by plotters & sign-cutters
-	@{" LightWave® " link PV_Import.guide/LightWave} -  Import Video Toaster® 3-D
+	@{" LightWaveÂ® " link PV_Import.guide/LightWave} -  Import Video ToasterÂ® 3-D
 	@{" PSImport   " link PV_Import.guide/PostScript} -  Import PostScript, EPS, Illustrator, etc.
 
 
-	Choosing an import module from the @{b}Project/Import »@{ub} sub-menu will
+	Choosing an import module from the @{b}Project/Import Â»@{ub} sub-menu will
 open a requester with options specific to that module.  The exception is
 @{b}Project/Import/External...@{ub}, which opens a file requester to allow you to
 load an import module from a drawer other than the standard PV_Import drawer.
@@ -1688,7 +1688,7 @@ reloaded.
 @PREV PM_IMPORT
 @NEXT PM_CLOSE
 
-@{b}@{u}Menu Item:	Project/Export  »@{uu}@{ub}
+@{b}@{u}Menu Item:	Project/Export  Â»@{uu}@{ub}
 
 @{u}Command Key:	Not available@{uu}
 
@@ -1878,7 +1878,7 @@ on the use of the Clipboard.
 objects.  Note that @{b}Delete@{ub} does NOT copy to the clipboard; Delete'd objects
 can only be recovered by @{" Undo " link EM_UNDO}.
 
-	The Del­ (Delete) key is another equivalent to the @{b}Delete@{ub} menu item.
+	The DelÂ­ (Delete) key is another equivalent to the @{b}Delete@{ub} menu item.
 
 @ENDNODE
 
@@ -2799,7 +2799,7 @@ object(s) will be deselected after relayering.
 
 
 @NODE OM_PATH
-@TITLE "Object/Path  »"
+@TITLE "Object/Path  Â»"
 @TOC Main
 @PREV EM_SELECT_ALL
 @NEXT OM_EFFECT
@@ -2963,7 +2963,7 @@ values in the @{b}Curve Tolerance@{ub} and @{b}Break Angle@{ub} numeric gadget i
 @{" Edit Prefs " link SM_EDIT} requester.
 
 	This menu item can be used to simplify complex shapes (for instance
-shapes that have too many points for a PostScript® printer to print
+shapes that have too many points for a PostScriptÂ® printer to print
 properly).
 
 	The larger the value of the @{b}Curve Tolerance@{ub} setting the more
@@ -2973,7 +2973,7 @@ relaxed, or simplified, the objects will become.
 
 
 @NODE OM_EFFECT
-@TITLE "Object/Effect  »"
+@TITLE "Object/Effect  Â»"
 @TOC Main
 @PREV OM_PATH
 @NEXT OM_SKEW
@@ -3540,7 +3540,7 @@ approximate all the colors in a drawing's palette, no matter what the screen
 color map is.  When the gadget is not selected, each color is instead
 displayed in the closest available screen color.  A ProVector drawing may
 potentially have as many as 16 million colors in it; however, the
-conventional (ie. non-HAM) Amiga® display modes allow a maximum of 256
+conventional (ie. non-HAM) AmigaÂ® display modes allow a maximum of 256
 colors.  Dithering allows ProVector to display a reasonable approximation of
 the additional colors.
 
@@ -3833,8 +3833,8 @@ font entries already present.
 in the ProVector tool icon.  These Settings will then be the default settings
 next time you load ProVector.
 
-	Since the Settings are saved as standard Amiga® Tool Types, you may
-also edit them by selecting the ProVector® icon, then choosing the
+	Since the Settings are saved as standard AmigaÂ® Tool Types, you may
+also edit them by selecting the ProVectorÂ® icon, then choosing the
 @{b}Icons/Information...@{ub} menu item from the Workbench.
 
 	The saved settings and their options are listed below.  See the
@@ -3937,7 +3937,7 @@ loaded.  The default for Startup macro is "ProVector.pvrx"
 
 @{u}Hotkey:		Help@{uu}
 
-	ProVector® uses the AmigaGuide hyper-text system to provide on-line
+	ProVectorÂ® uses the AmigaGuide hyper-text system to provide on-line
 help.  The Help menu has menu items to call up help for several general
 topics.
 
@@ -3990,7 +3990,7 @@ performance alone is worth the investment.
 
 	The @{b}Help/Import...@{ub} menu item loads the AmigaGuide help for general
 importing.  From there you may link to help for specific import modules
-(PSImport, HPGLImport, etc.) found in the @{b}Project/Import  »@{ub} sub-menu.
+(PSImport, HPGLImport, etc.) found in the @{b}Project/Import  Â»@{ub} sub-menu.
 
 @ENDNODE
 
@@ -4008,7 +4008,7 @@ importing.  From there you may link to help for specific import modules
 	The @{b}Help/Export...@{ub} menu item loads the AmigaGuide help for
 general exporting (printing or export file formats).  From there you may
 link to help for specific export drivers (PostScript, Preferences, etc.)
-found in the @{b}Project/Export  »@{ub} sub-menu.
+found in the @{b}Project/Export  Â»@{ub} sub-menu.
 
 @ENDNODE
 
@@ -4157,7 +4157,7 @@ logical device assignments to facilitate this.  See @{" Installation Notes " lin
 
 @{u}@{b}Supporting Directory Paths@{ub}@{uu}
 
-	ProVector® relies on a number of files in various drawers
+	ProVectorÂ® relies on a number of files in various drawers
 (directories) for typefaces, import and export drivers, macros, etc.  The
 principal ones are the following:
 
@@ -4830,7 +4830,7 @@ Preview options in @{" Settings/Edit Prefs... " link SM_EDIT} menu item for conf
 
 	* The @{b}Project/Full Plot...@{ub} and @{b}Project/Partial Plot...@{ub} menu items
 have been removed.  The procedures for plotting and partial plotting have
-been changed, and are now controlled by the @{" Project/Export  » " link PM_FPLOT} sub-menu
+been changed, and are now controlled by the @{" Project/Export  Â» " link PM_FPLOT} sub-menu
 and the @{" Project/Define Output Area " link SM_OUTPUTAREA} menu item.
 
 	* The ILBM plotting driver also supports AGA color depths now.
@@ -4885,7 +4885,7 @@ the @{" Text " link DM_TEXT} tool.
 
 @{u}PSImport@{uu}
 
-	* PSImport now supports PostScript® text objects.  If there is a
+	* PSImport now supports PostScriptÂ® text objects.  If there is a
 typeface in the ProVector font list of the same name as that used by a
 PostScript text object, the newly created IFF-DR2D text object will use the
 equivalent typeface.  If there is no matching typeface available, a
