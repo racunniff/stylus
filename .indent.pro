@@ -1,0 +1,13 @@
+-di4
+-br
+-brs
+-bbo
+-npsl
+-nce
+-npcs
+-nut
+-slc
+-di0
+-nbc
+-i4
+-l130
